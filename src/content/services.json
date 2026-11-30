@@ -1342,12 +1342,6 @@
    }
   },
   "heroImage": "/assets/photos/hero-electro.jpg",
-  "gallery": [
-   "/assets/photos/g-electro-apilus.jpg",
-   "/assets/photos/g-electro-1.jpg",
-   "/assets/photos/g-electro-2.jpg",
-   "/assets/photos/g-electro-3.jpg"
-  ],
   "quick": {
    "ru": [
     "Убирает любой волос, включая светлый, рыжий и седой: игла работает с фолликулом, пигмент не важен.",
