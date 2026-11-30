@@ -1,0 +1,212 @@
+{
+ "active": true,
+ "theme": "newyear",
+ "cities": [
+  "prague"
+ ],
+ "currency": "Kč",
+ "ui": {
+  "ru": {
+   "label": "Новый год 2027",
+   "dates": "1–31 декабря",
+   "title": "Декабрьские цены на процедуры, которые вы давно откладывали",
+   "lead": "Подарок себе к Новому году: до 31 декабря — специальные цены на уход за лицом, трихологию и инъекционные процедуры.",
+   "save": "экономия",
+   "cta": "Записаться по новогодней цене",
+   "terms": "Условия",
+   "alt": "Девушка в синем атласном платье с большим бантом под падающим снегом"
+  },
+  "uk": {
+   "label": "Новий рік 2027",
+   "dates": "1–31 грудня",
+   "title": "Грудневі ціни на процедури, які ви давно відкладали",
+   "lead": "Подарунок собі до Нового року: до 31 грудня — спеціальні ціни на догляд за обличчям, трихологію та ін’єкційні процедури.",
+   "save": "економія",
+   "cta": "Записатися за новорічною ціною",
+   "terms": "Умови",
+   "alt": "Дівчина в синій атласній сукні з великим бантом під снігом"
+  },
+  "cs": {
+   "label": "Nový rok 2027",
+   "dates": "1.–31. prosince",
+   "title": "Prosincové ceny na ošetření, která jste dlouho odkládala",
+   "lead": "Dárek pro sebe k Novému roku: do 31. prosince speciální ceny na péči o pleť a trichologii.",
+   "save": "úspora",
+   "cta": "Objednat se za novoroční cenu",
+   "terms": "Podmínky",
+   "alt": "Dívka v modrých saténových šatech s velkou mašlí v padajícím sněhu"
+  },
+  "en": {
+   "label": "New Year 2027",
+   "dates": "1–31 December",
+   "title": "December prices on the treatments you have been putting off",
+   "lead": "A present to yourself for the New Year: special prices on facial care and trichology until 31 December.",
+   "save": "you save",
+   "cta": "Book at the New Year price",
+   "terms": "Terms",
+   "alt": "A woman in a blue satin dress with a large bow in falling snow"
+  },
+  "es": {
+   "label": "Año Nuevo 2027",
+   "dates": "1–31 de diciembre",
+   "title": "Precios de diciembre en los tratamientos que llevas tiempo aplazando",
+   "lead": "Un regalo para ti de cara al Año Nuevo: precios especiales en cuidado facial y tricología hasta el 31 de diciembre.",
+   "save": "ahorras",
+   "cta": "Reservar al precio de Año Nuevo",
+   "terms": "Condiciones",
+   "alt": "Una mujer con vestido azul de satén y un gran lazo bajo la nieve"
+  }
+ },
+ "offers": [
+  {
+   "key": "botox",
+   "langs": [
+    "ru",
+    "uk"
+   ],
+   "link": "injections/",
+   "title": {
+    "ru": "Ботокс",
+    "uk": "Ботокс"
+   },
+   "desc": {
+    "ru": "Расслабляет мимические мышцы и разглаживает морщины в верхней трети лица. Зоны и схему подбираем на приёме.",
+    "uk": "Розслаблює мімічні м’язи й розгладжує зморшки у верхній третині обличчя. Зони та схему добираємо на прийомі."
+   },
+   "tiers": [
+    {
+     "was": 3700,
+     "now": 3500,
+     "label": {
+      "ru": "Лоб + межбровье",
+      "uk": "Лоб + міжбрів’я"
+     }
+    },
+    {
+     "was": 7500,
+     "now": 6500,
+     "label": {
+      "ru": "Лоб + межбровье + глаза",
+      "uk": "Лоб + міжбрів’я + очі"
+     }
+    },
+    {
+     "was": 9200,
+     "now": 8000,
+     "label": {
+      "ru": "Лоб + межбровье + глаза + нос",
+      "uk": "Лоб + міжбрів’я + очі + ніс"
+     }
+    }
+   ]
+  },
+  {
+   "key": "enzyme",
+   "was": 2200,
+   "now": 1700,
+   "link": "cosmetology/enzyme-therapy/",
+   "title": {
+    "ru": "Ферментотерапия",
+    "uk": "Ферментотерапія",
+    "cs": "Enzymoterapie",
+    "en": "Enzyme therapy",
+    "es": "Enzimoterapia"
+   },
+   "desc": {
+    "ru": "Процедура с ферментной маской, которая ощутимо стягивает кожу и разгоняет кровоток. Одна из самых заметных по ощущениям — и по результату.",
+    "uk": "Процедура з ферментною маскою, яка відчутно стягує шкіру й розганяє кровотік. Одна з найпомітніших за відчуттями — і за результатом.",
+    "cs": "Ošetření s enzymatickou maskou, která pleť citelně stahuje a rozproudí krevní tok. Jedno z nejvýraznějších co do vjemů i výsledku.",
+    "en": "A treatment with an enzyme mask that tightens the skin noticeably and gets the blood moving. One of the most sensation-heavy — and most visible — treatments we do.",
+    "es": "Un tratamiento con mascarilla enzimática que tensa la piel de forma notable y activa la circulación. Uno de los más intensos en sensaciones y en resultado."
+   }
+  },
+  {
+   "key": "dmk-cleaning",
+   "was": 2500,
+   "now": 2000,
+   "link": "cosmetology/dmk-cleaning/",
+   "title": {
+    "ru": "Чистка лица по протоколу DMK",
+    "uk": "Чистка обличчя за протоколом DMK",
+    "cs": "Čištění pleti podle protokolu DMK",
+    "en": "DMK protocol facial cleansing",
+    "es": "Limpieza facial con protocolo DMK"
+   },
+   "desc": {
+    "ru": "Чистка в логике DMK: сначала ферменты размягчают содержимое пор и разгоняют кровоток, и только потом косметолог убирает комедоны.",
+    "uk": "Чистка в логіці DMK: спершу ферменти розм’якшують вміст пор і розганяють кровотік, і лише потім косметолог прибирає комедони.",
+    "cs": "Čištění v logice DMK: nejprve enzymy zvláční obsah pórů a rozproudí krevní tok, teprve pak kosmetoložka odstraní komedony.",
+    "en": "Cleansing the DMK way: enzymes first soften what sits in the pores and get the circulation going, and only then does the cosmetologist clear the comedones.",
+    "es": "Limpieza con la lógica DMK: primero las enzimas reblandecen el contenido de los poros y activan la circulación, y solo después la cosmetóloga retira los comedones."
+   }
+  },
+  {
+   "key": "dmk-fire",
+   "was": 3000,
+   "now": 2500,
+   "link": "cosmetology/dmk-fire-and-ice/",
+   "title": {
+    "ru": "«Огонь и лёд» от DMK",
+    "uk": "«Вогонь і лід» від DMK",
+    "cs": "„Oheň a led“ od DMK",
+    "en": "Fire & Ice by DMK",
+    "es": "«Fuego y hielo» de DMK"
+   },
+   "desc": {
+    "ru": "Двухфазная процедура: сначала активная фаза с ощутимым разогревом, затем охлаждающая и восстанавливающая. Отсюда и название.",
+    "uk": "Двофазна процедура: спершу активна фаза з відчутним розігрівом, потім охолоджувальна і відновлювальна. Звідси й назва.",
+    "cs": "Dvoufázové ošetření: nejprve aktivní fáze s výrazným zahřátím, potom chladivá a regenerační. Odtud název.",
+    "en": "A two-phase treatment: an active phase with noticeable heat, then a cooling, restorative one. Hence the name.",
+    "es": "Un tratamiento en dos fases: primero una fase activa con calor notable y después una refrescante y reparadora. De ahí el nombre."
+   }
+  },
+  {
+   "key": "trichology",
+   "was": 2500,
+   "now": 2000,
+   "link": "trichology/trichology-consultation/",
+   "title": {
+    "ru": "Первый приём трихолога: трихоскопия и лечение",
+    "uk": "Перший прийом трихолога: трихоскопія та лікування",
+    "cs": "První návštěva trichologa: trichoskopie a ošetření",
+    "en": "First trichologist visit: trichoscopy and treatment",
+    "es": "Primera visita a tricología: tricoscopia y tratamiento"
+   },
+   "desc": {
+    "ru": "Первый приём: смотрим кожу головы под увеличением, разбираем причины и сразу делаем первую процедуру.",
+    "uk": "Перший прийом: дивимося шкіру голови під збільшенням, розбираємо причини й одразу робимо першу процедуру.",
+    "cs": "První návštěva: pokožku hlavy si prohlédneme pod zvětšením, probereme příčiny a hned uděláme první ošetření.",
+    "en": "The first appointment: we look at the scalp under magnification, work through the causes and carry out the first treatment there and then.",
+    "es": "La primera visita: miramos el cuero cabelludo con aumento, repasamos las causas y hacemos ya el primer tratamiento."
+   }
+  }
+ ],
+ "terms": {
+  "ru": [
+   "Акция действует с 1 по 31 декабря",
+   "Цены указаны за одну процедуру",
+   "Скажите при записи, что вы по новогодней акции"
+  ],
+  "uk": [
+   "Акція діє з 1 до 31 грудня",
+   "Ціни вказані за одну процедуру",
+   "Скажіть під час запису, що ви за новорічною акцією"
+  ],
+  "cs": [
+   "Akce platí od 1. do 31. prosince",
+   "Ceny jsou uvedeny za jedno ošetření",
+   "Při objednání prosím řekněte, že jdete na novoroční akci"
+  ],
+  "en": [
+   "The offer runs from 1 to 31 December",
+   "Prices are per treatment",
+   "Mention the New Year offer when you book"
+  ],
+  "es": [
+   "La oferta es válida del 1 al 31 de diciembre",
+   "Los precios son por sesión",
+   "Menciona la oferta de Año Nuevo al reservar"
+  ]
+ },
+ "background": "/assets/photos/ny-bg.jpg"
+}
