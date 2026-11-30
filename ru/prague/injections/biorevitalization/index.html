@@ -33,10 +33,18 @@
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());gtag('config','AW-18276095826');gtag('config','G-K921K357QH');
 addEventListener('click',function(ev){
+  var c=document.body.dataset.city,g=document.documentElement.lang;
   var a=ev.target.closest('[data-book]');
-  if(a){gtag('event','booking_click',{studio:a.dataset.book||document.body.dataset.city,lang:document.documentElement.lang});return;}
-  var t=ev.target.closest('a[href^="tel:"]');
-  if(t)gtag('event','phone_click',{studio:document.body.dataset.city,lang:document.documentElement.lang});
+  if(a){gtag('event','booking_click',{studio:a.dataset.book||c,lang:g});return;}
+  var l=ev.target.closest('a[href]');if(!l)return;
+  var h=l.getAttribute('href')||'';
+  if(h.indexOf('tel:')===0){gtag('event','phone_click',{studio:c,lang:g});return;}
+  /* мессенджеры: до 01.12.2026 эти клики никуда не считались,
+     а клиники пишут в WhatsApp чаще, чем звонят */
+  var ch=h.indexOf('wa.me')>-1?'whatsapp':h.indexOf('t.me')>-1?'telegram':
+         h.indexOf('m.me')>-1?'messenger':h.indexOf('instagram.com')>-1?'instagram':
+         h.indexOf('sms:')===0?'sms':h.indexOf('mailto:')===0?'email':'';
+  if(ch)gtag('event','contact_click',{channel:ch,studio:c,lang:g});
 },true);
 </script>
 </head>

@@ -36,10 +36,18 @@
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());gtag('config','AW-18276095826');gtag('config','G-K921K357QH');
 addEventListener('click',function(ev){
+  var c=document.body.dataset.city,g=document.documentElement.lang;
   var a=ev.target.closest('[data-book]');
-  if(a){gtag('event','booking_click',{studio:a.dataset.book||document.body.dataset.city,lang:document.documentElement.lang});return;}
-  var t=ev.target.closest('a[href^="tel:"]');
-  if(t)gtag('event','phone_click',{studio:document.body.dataset.city,lang:document.documentElement.lang});
+  if(a){gtag('event','booking_click',{studio:a.dataset.book||c,lang:g});return;}
+  var l=ev.target.closest('a[href]');if(!l)return;
+  var h=l.getAttribute('href')||'';
+  if(h.indexOf('tel:')===0){gtag('event','phone_click',{studio:c,lang:g});return;}
+  /* мессенджеры: до 01.12.2026 эти клики никуда не считались,
+     а клиники пишут в WhatsApp чаще, чем звонят */
+  var ch=h.indexOf('wa.me')>-1?'whatsapp':h.indexOf('t.me')>-1?'telegram':
+         h.indexOf('m.me')>-1?'messenger':h.indexOf('instagram.com')>-1?'instagram':
+         h.indexOf('sms:')===0?'sms':h.indexOf('mailto:')===0?'email':'';
+  if(ch)gtag('event','contact_click',{channel:ch,studio:c,lang:g});
 },true);
 </script>
 </head>
@@ -103,9 +111,9 @@ addEventListener('click',function(ev){
   </div>
   <nav class="foot-nav" aria-label="Odkazy v zápatí"><a href="/cs/valencia/">Domů</a><a href="/cs/valencia/services/">Služby</a><a href="/cs/valencia/training/">Školení</a><a href="/cs/valencia/cosmetics/">Kosmetika</a><a href="/cs/valencia/about/">O nás</a><a href="/cs/valencia/contacts/">Kontakty</a><a href="/cs/valencia/prices/">Ceník</a><a href="/cs/valencia/faq/">Otázky a odpovědi</a></nav>
   
-  <p class="foot-upd">Aktualizováno <time datetime="2026-11-26">26.11.2026</time></p>
+  <p class="foot-upd">Aktualizováno <time datetime="2026-11-30">30.11.2026</time></p>
 </div></footer><div class="sticky"><a class="btn btn-gold" href="/cs/valencia/booking/" data-book>Objednat se</a></div>
-<button class="gotop" type="button" data-gotop aria-label="Nahoru" title="Nahoru"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Hi Sisters Clinic","item":"https://hi-sisters.clinic/cs/valencia/"},{"@type":"ListItem","position":2,"name":"Profesionální kosmetika","item":"https://hi-sisters.clinic/cs/valencia/cosmetics/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://hi-sisters.clinic/cs/valencia/cosmetics/#page","url":"https://hi-sisters.clinic/cs/valencia/cosmetics/","name":"Profesionální kosmetika — Valencie, Hi Sisters Clinic","description":"Profesionální přípravky, se kterými pracujeme na klinice. Vybíráme je po konzultaci, neprodáváme je „pro jistotu“. Studio ve Valencii.","inLanguage":"cs","dateModified":"2026-11-26","isPartOf":{"@type":"WebSite","@id":"https://hi-sisters.clinic/#website","url":"https://hi-sisters.clinic/","name":"Hi Sisters Clinic"},"about":{"@id":"https://hi-sisters.clinic/cs/valencia/#business"}}</script><script>(function(){
+<button class="gotop" type="button" data-gotop aria-label="Nahoru" title="Nahoru"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Hi Sisters Clinic","item":"https://hi-sisters.clinic/cs/valencia/"},{"@type":"ListItem","position":2,"name":"Profesionální kosmetika","item":"https://hi-sisters.clinic/cs/valencia/cosmetics/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://hi-sisters.clinic/cs/valencia/cosmetics/#page","url":"https://hi-sisters.clinic/cs/valencia/cosmetics/","name":"Profesionální kosmetika — Valencie, Hi Sisters Clinic","description":"Profesionální přípravky, se kterými pracujeme na klinice. Vybíráme je po konzultaci, neprodáváme je „pro jistotu“. Studio ve Valencii.","inLanguage":"cs","dateModified":"2026-11-30","isPartOf":{"@type":"WebSite","@id":"https://hi-sisters.clinic/#website","url":"https://hi-sisters.clinic/","name":"Hi Sisters Clinic"},"about":{"@id":"https://hi-sisters.clinic/cs/valencia/#business"}}</script><script>(function(){
   var cars=[].slice.call(document.querySelectorAll('[data-car]'));
   cars.forEach(function(car){
     var track=car.querySelector('.rc-track');

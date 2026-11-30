@@ -36,10 +36,18 @@
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());gtag('config','AW-18276095826');gtag('config','G-K921K357QH');
 addEventListener('click',function(ev){
+  var c=document.body.dataset.city,g=document.documentElement.lang;
   var a=ev.target.closest('[data-book]');
-  if(a){gtag('event','booking_click',{studio:a.dataset.book||document.body.dataset.city,lang:document.documentElement.lang});return;}
-  var t=ev.target.closest('a[href^="tel:"]');
-  if(t)gtag('event','phone_click',{studio:document.body.dataset.city,lang:document.documentElement.lang});
+  if(a){gtag('event','booking_click',{studio:a.dataset.book||c,lang:g});return;}
+  var l=ev.target.closest('a[href]');if(!l)return;
+  var h=l.getAttribute('href')||'';
+  if(h.indexOf('tel:')===0){gtag('event','phone_click',{studio:c,lang:g});return;}
+  /* мессенджеры: до 01.12.2026 эти клики никуда не считались,
+     а клиники пишут в WhatsApp чаще, чем звонят */
+  var ch=h.indexOf('wa.me')>-1?'whatsapp':h.indexOf('t.me')>-1?'telegram':
+         h.indexOf('m.me')>-1?'messenger':h.indexOf('instagram.com')>-1?'instagram':
+         h.indexOf('sms:')===0?'sms':h.indexOf('mailto:')===0?'email':'';
+  if(ch)gtag('event','contact_click',{channel:ch,studio:c,lang:g});
 },true);
 </script>
 </head>
@@ -95,9 +103,9 @@ addEventListener('click',function(ev){
   </div>
   <nav class="foot-nav" aria-label="Footer links"><a href="/en/prague/">Home</a><a href="/en/prague/services/">Services</a><a href="/en/prague/training/">Training</a><a href="/en/prague/cosmetics/">Cosmetics</a><a href="/en/prague/about/">About</a><a href="/en/prague/contacts/">Contacts</a><a href="/en/prague/prices/">Prices</a><a href="/en/prague/faq/">Questions and answers</a></nav>
   <p class="foot-legal">Hi sisters s.r.o., IČO 17522552 · Chlumčanského 497/5, Praha 8-Libeň, 180 00</p>
-  <p class="foot-upd">Updated <time datetime="2026-11-26">26 Nov 2026</time></p>
+  <p class="foot-upd">Updated <time datetime="2026-11-30">30 Nov 2026</time></p>
 </div></footer>
-<button class="gotop" type="button" data-gotop aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://hi-sisters.clinic/en/prague/booking/#page","url":"https://hi-sisters.clinic/en/prague/booking/","name":"Online booking — Prague, Hi Sisters Clinic","description":"Pick a service, a specialist and a time — right here, with no redirects. Studio in Prague.","inLanguage":"en","dateModified":"2026-11-26","isPartOf":{"@type":"WebSite","@id":"https://hi-sisters.clinic/#website","url":"https://hi-sisters.clinic/","name":"Hi Sisters Clinic"},"about":{"@id":"https://hi-sisters.clinic/en/prague/#business"}}</script><script>(function(){
+<button class="gotop" type="button" data-gotop aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://hi-sisters.clinic/en/prague/booking/#page","url":"https://hi-sisters.clinic/en/prague/booking/","name":"Online booking — Prague, Hi Sisters Clinic","description":"Pick a service, a specialist and a time — right here, with no redirects. Studio in Prague.","inLanguage":"en","dateModified":"2026-11-30","isPartOf":{"@type":"WebSite","@id":"https://hi-sisters.clinic/#website","url":"https://hi-sisters.clinic/","name":"Hi Sisters Clinic"},"about":{"@id":"https://hi-sisters.clinic/en/prague/#business"}}</script><script>(function(){
   var cars=[].slice.call(document.querySelectorAll('[data-car]'));
   cars.forEach(function(car){
     var track=car.querySelector('.rc-track');
