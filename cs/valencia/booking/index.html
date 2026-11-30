@@ -29,7 +29,7 @@
 <meta name="google-site-verification" content="w0gr_xIGKVAPVdWsNGRQxfjPjKZGN87bxB6bOTXDnwI"><link rel="preload" as="image" media="(max-width:720px)" href="/assets/photos/hero-bg-m.webp" type="image/webp"><link rel="preload" as="image" media="(min-width:721px)" href="/assets/photos/hero-bg.webp" type="image/webp"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=90c17758">
+<link rel="stylesheet" href="/assets/app.css?v=0acdfd9c">
 <link rel="icon" href="/favicon.svg">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K921K357QH"></script>
 <script>
@@ -74,9 +74,24 @@ addEventListener('click',function(ev){
 <section class="tint"><div class="wrap">
   
   <div class="bookwrap">
-    <iframe class="bookframe" src="https://dikidi.app/en/1743011" title="Formulář online rezervace"
+    <iframe id="bookframe" class="bookframe" src="https://dikidi.app/en/1743011" title="Formulář online rezervace"
             allow="payment" referrerpolicy="no-referrer-when-downgrade"></iframe>
   </div>
+  <script>
+  /* Форма записи живёт на чужом домене, внутрь неё мы не видим. Но когда человек
+     кликает в неё, окно теряет фокус, а активным элементом становится сам iframe —
+     это и есть сигнал «начал заполнять». Дальше воронку видно только в CleverBox. */
+  (function(){
+    var f=document.getElementById('bookframe'), sent=false;
+    if(!f||typeof gtag!=='function') return;
+    addEventListener('blur',function(){
+      if(sent||document.activeElement!==f) return;
+      sent=true;
+      gtag('event','booking_form_start',{studio:document.body.dataset.city,
+                                         lang:document.documentElement.lang});
+    });
+  })();
+  </script>
   <p class="note booknote">Pokud se formulář nenačte, zavolejte nebo napište na Instagram — objednáme vás ručně.
     <a href="tel:+34637024759">+34 637 02 47 59</a>
     · <a href="https://www.instagram.com/hi.sisters_valencia" target="_blank" rel="noopener">@hi.sisters_valencia</a>
