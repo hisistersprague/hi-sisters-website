@@ -92,7 +92,7 @@ shop_items = [dict(it, priceHidden=True)
               for it in shop_items + shop_catalog]
 shop_items = [dict(it, top=_is_top(it)) if _is_top(it) else it for it in shop_items]
 zones = L('zones.json')
-bf = L('blackfriday.json')
+promo = L('promo.json')
 svc_reviews = L('service-reviews.json')
 procs = L('procedures.json')
 PROC_UI, PROC_SUBS, PROC_ITEMS = procs['ui'], procs['subs'], procs['items']
@@ -616,6 +616,11 @@ def zone_for(group, i, city):
         if i in (z['rows'].get(city) or []):
             return zk
     return None
+
+
+def nbsp_num(t):
+    """Неразрывный пробел внутри числа: «180 00» не должно рваться на две строки."""
+    return re.sub(r'(?<=\d) (?=\d)', '\u00a0', t)
 
 
 def row_label(group, i, r, city, lang, link=None):
@@ -1274,7 +1279,7 @@ section{padding:50px 0}
    background-image:linear-gradient(180deg,rgba(248,237,230,.88),rgba(248,237,230,.93)),
      image-set(url(/assets/photos/why-bg.webp) type("image/webp"),
                url(/assets/photos/why-bg.jpg) type("image/jpeg"));
-   background-size:cover,cover;background-position:center,center 22%;
+   background-size:cover,cover;background-position:center,center center;
    background-repeat:no-repeat,no-repeat}
 .rose-photo>.wrap{position:relative;z-index:1}
 .lilac .card,.lilac .ptable,.lilac .studio,.lilac .prod,.lilac .mate,.lilac .svc-card,
@@ -1505,82 +1510,110 @@ section{padding:50px 0}
 .booknote a{color:var(--navy)}
 @media(max-width:720px){.bookframe{height:640px;border-radius:10px}}
 
-/* Black Friday — по макету сторис: индиго, розовые акценты */
-.bf{--bf-pink:#F2B5E8; --bf-lilac:#C9C3EF;
-    background:linear-gradient(170deg,#241680 0%,#190F6B 55%,#150C5E 100%);
-    color:#fff;border:0;overflow:hidden;position:relative}
-.bf .wrap{position:relative;z-index:1}
-/* две ленты крест-накрест, как в сторис */
-.bf-tapes{position:absolute;inset:0;overflow:hidden;
-          pointer-events:none;user-select:none;z-index:2}
-.bf-pair{position:absolute;left:0;right:0;height:132px}
-.bf-tape{position:absolute;left:-10%;width:120%;display:block;white-space:nowrap;
-         font-family:'Jost',sans-serif;font-weight:700;font-size:21px;letter-spacing:.1em;
-         color:#fff;padding:7px 0;text-align:center}
-.bf-tape-dark{top:34px;transform:rotate(-7deg);background:#12121A;
-              box-shadow:0 2px 12px rgba(0,0,0,.35)}
-.bf-tape-pink{top:62px;transform:rotate(7deg);background:var(--bf-pink);color:#fff;
-              box-shadow:0 2px 12px rgba(0,0,0,.2)}
-/* ленты ниже первой — тише, чтобы не спорить с текстом */
-.bf-pair:not(:first-child){opacity:.3}
-.bf-pair:not(:first-child) .bf-tape{font-size:18px}
-.bf .wrap{padding-top:124px;position:relative;z-index:3}
-@media(max-width:720px){
-  .bf-pair{height:112px}
-  .bf-tape{font-size:16px;padding:6px 0}
-  .bf-pair:not(:first-child) .bf-tape{font-size:14px}
-  .bf-tape-dark{top:28px}
-  .bf-tape-pink{top:52px}
-  .bf .wrap{padding-top:104px}
+/* Новый год — ночное небо, снег, синий атлас */
+.ny{--ny-ice:#CFE0F7;--ny-line:rgba(190,215,250,.26);
+    position:relative;overflow:hidden;border:0;color:#fff;padding:58px 0 62px;
+    /* тон подобран под саму фотографию, чтобы её левый край не читался стыком */
+    background:radial-gradient(110% 80% at 88% 0%,rgba(74,106,166,.38) 0%,rgba(30,44,76,0) 62%),
+               linear-gradient(98deg,#070D1A 0%,#0A1426 30%,#101B31 58%,#17213A 100%)}
+/* фотография акции — фоном секции, справа; слева её гасит вуаль, чтобы читался текст */
+.ny-bg{position:absolute;inset:0;z-index:0;background-repeat:no-repeat;
+       background-position:calc(100% + 40px) top;background-size:auto 94%;
+       background-image:url(/assets/photos/ny-bg.jpg);
+       background-image:image-set(url(/assets/photos/ny-bg.webp) type("image/webp"),
+                                  url(/assets/photos/ny-bg.jpg) type("image/jpeg"));
+       /* левый край фотографии растворяем, иначе виден вертикальный срез */
+       -webkit-mask-image:linear-gradient(97deg,transparent 28%,rgba(0,0,0,.4) 40%,
+                                          rgba(0,0,0,.85) 49%,#000 56%);
+       mask-image:linear-gradient(97deg,transparent 28%,rgba(0,0,0,.4) 40%,
+                                  rgba(0,0,0,.85) 49%,#000 56%)}
+.ny-bg::after{content:'';position:absolute;inset:0;background:
+   linear-gradient(94deg,rgba(7,13,26,.92) 0%,rgba(8,16,32,.8) 26%,rgba(10,19,36,.5) 44%,
+                   rgba(10,19,36,.18) 60%,rgba(10,19,36,0) 76%),
+   linear-gradient(180deg,rgba(7,13,26,.4) 0%,rgba(7,13,26,0) 16%,
+                   rgba(7,13,26,0) 54%,#0A1426 96%)}
+@media(max-width:979px){
+  .ny-bg{background-position:right -22% top;background-size:auto 100%}
+  .ny-bg::after{background:linear-gradient(180deg,rgba(10,23,54,.93),rgba(10,23,54,.9))}
 }
-.bf-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:26px}
-.bf-dates{background:var(--bf-pink);color:#2B0F55;font-size:14px;font-weight:500;
-          padding:7px 18px;border-radius:999px;white-space:nowrap}
-.bf-brand{font-style:italic;letter-spacing:.14em;font-size:13px;color:var(--bf-pink)}
-.bf-title{margin-bottom:28px}
-.bf-label{display:block;font-family:'Jost',sans-serif;font-size:13px;letter-spacing:.3em;
-          text-transform:uppercase;color:var(--bf-pink);margin-bottom:10px}
-.bf h2{font-family:'Jost',sans-serif;font-weight:500;text-transform:uppercase;line-height:1.2;
-       font-size:clamp(22px,3.6vw,32px);color:#fff;max-width:20em;letter-spacing:.01em}
-.bf h2::before{display:none}
-.bf-rows{border-top:1px solid var(--accent-30);background:rgba(10,7,56,.62);
-   border-radius:16px;padding:0 18px;backdrop-filter:blur(2px)}
-.bf-row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 24px;
-        padding:20px 0;border-bottom:1px solid var(--accent-30)}
-.bf-main{flex:1 1 300px}
-.bf-row h3{font-family:'Jost',sans-serif;font-weight:500;text-transform:uppercase;font-size:17px;
+/* снег: шесть слоёв точек, каждый со своим шагом — цикл замкнут по размеру слоя */
+.ny-snow{position:absolute;inset:0;z-index:1;pointer-events:none;user-select:none;opacity:.95;
+  background-repeat:repeat;background-size:320px 320px;
+  background-image:
+    radial-gradient(2.1px 2.1px at 28px 34px,#fff,transparent),
+    radial-gradient(1.5px 1.5px at 148px 96px,rgba(255,255,255,.92),transparent),
+    radial-gradient(1.2px 1.2px at 74px 188px,rgba(255,255,255,.8),transparent),
+    radial-gradient(2.4px 2.4px at 236px 52px,rgba(255,255,255,.85),transparent),
+    radial-gradient(1.3px 1.3px at 190px 254px,rgba(255,255,255,.78),transparent),
+    radial-gradient(1.8px 1.8px at 292px 206px,rgba(255,255,255,.7),transparent),
+    radial-gradient(1.1px 1.1px at 118px 290px,rgba(255,255,255,.75),transparent),
+    radial-gradient(1.6px 1.6px at 12px 142px,rgba(255,255,255,.68),transparent),
+    radial-gradient(1.4px 1.4px at 256px 132px,rgba(255,255,255,.6),transparent),
+    radial-gradient(2px 2px at 96px 8px,rgba(255,255,255,.7),transparent);
+  animation:ny-snow 19s linear infinite}
+@keyframes ny-snow{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,320px,0)}}
+@media(prefers-reduced-motion:reduce){.ny-snow{animation:none}}
+.ny-snow{top:-320px;bottom:auto;height:calc(100% + 320px)}
+.ny .wrap{position:relative;z-index:2}
+.ny-in{max-width:760px}
+@media(min-width:980px){.ny-in{max-width:680px}}
+.ny-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:20px}
+.ny-label{font-family:'Jost',sans-serif;font-size:12.5px;letter-spacing:.28em;text-transform:uppercase;
+          font-weight:600;color:#0A1736;padding:7px 16px;border-radius:999px;
+          background:linear-gradient(100deg,#fff,#CFE0F7 55%,#9FC2F0)}
+.ny-dates{font-size:14px;color:var(--ny-ice);border:1px solid var(--ny-line);
+          padding:6px 15px;border-radius:999px;white-space:nowrap}
+.ny-brand{margin-left:auto;font-style:italic;letter-spacing:.14em;font-size:13px;color:var(--ny-ice)}
+.ny h2{font-family:'Jost',sans-serif;font-weight:500;text-transform:uppercase;line-height:1.18;
+       font-size:clamp(23px,3.6vw,34px);letter-spacing:.01em;max-width:17em;color:#F2F7FF;
+       background:linear-gradient(103deg,#fff 0%,#DCE9FB 38%,#9FC2F0 70%,#fff 100%);
+       -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ny h2::before{display:none}
+.ny-lead{margin-top:14px;font-size:15.5px;color:var(--ny-ice);max-width:44em}
+.ny-rows{margin-top:26px;border:1px solid var(--ny-line);border-radius:18px;padding:0 20px;
+         background:rgba(8,18,46,.52);backdrop-filter:blur(3px)}
+.ny-row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;
+        gap:14px 26px;padding:20px 0;border-bottom:1px solid var(--ny-line)}
+.ny-row:last-child{border-bottom:0}
+.ny-main{flex:1 1 250px;min-width:0}
+.ny-row h3{font-family:'Jost',sans-serif;font-weight:500;text-transform:uppercase;font-size:16.5px;
            letter-spacing:.02em;color:#fff;margin-bottom:7px}
-.bf-row p{font-size:14.5px;color:var(--bf-lilac);max-width:46em}
-.bf-list{margin:10px 0 0 16px;padding:0}
-.bf-list li{font-size:13.5px;color:var(--bf-pink);margin-bottom:3px}
-.bf-price{flex:0 0 auto;text-align:right;min-width:150px}
-.bf-price b{display:block;font-family:'Jost',sans-serif;font-weight:600;font-size:clamp(24px,3.4vw,30px);
-            color:var(--bf-pink);line-height:1.1}
-.bf-price s{display:block;font-size:14px;color:rgba(242,181,232,.65);margin-top:2px}
-.bf-save{display:inline-block;margin-top:7px;font-size:12.5px;color:#2B0F55;
-         background:var(--bf-pink);padding:2px 10px;border-radius:999px}
-.bf-terms{margin:22px 0 24px;padding:18px 20px;border:1px solid var(--accent-30);
-          border-radius:12px;background:rgba(255,255,255,.04)}
-.bf-terms h3{font-family:'Jost',sans-serif;font-weight:500;text-transform:uppercase;
-             font-size:13px;letter-spacing:.18em;color:var(--bf-pink);margin-bottom:10px}
-.bf-terms ul{margin:0;padding-left:18px}
-.bf-terms li{font-size:13.5px;color:var(--bf-lilac);margin-bottom:5px}
-.bf-cta{background:var(--bf-pink);border-color:var(--bf-pink);color:#2B0F55}
-.bf-gal-btn{background:transparent;border-color:var(--bf-pink);color:var(--bf-pink);
-            margin-right:12px;margin-bottom:10px}
-.bf-gal-btn:hover{background:var(--accent-10)}
-.bf-gal{border:0;border-radius:14px;padding:0;max-width:min(96vw,1000px);width:100%;
-        background:#150C5E;color:#fff}
-.bf-gal::backdrop{background:rgba(10,7,40,.82)}
-.bf-gal form{display:flex;justify-content:flex-end;padding:12px 12px 0}
-.bf-gal-close{background:var(--bf-pink);color:#2B0F55;border:0;border-radius:999px;
-              padding:7px 16px;font:inherit;font-size:14px;cursor:pointer}
-.bf-gal-strip{display:flex;gap:12px;overflow-x:auto;padding:14px;scroll-snap-type:x mandatory}
-.bf-gal-strip img{flex:0 0 auto;width:min(82vw,420px);border-radius:10px;scroll-snap-align:center}
-.bf-cta:hover{opacity:.9}
+.ny-row h3 a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(207,224,247,.45)}
+.ny-row h3 a:hover{border-bottom-color:#fff}
+.ny-row p{font-size:14.5px;color:var(--ny-ice);max-width:46em}
+.ny-price{flex:0 0 auto;text-align:right;min-width:146px}
+.ny-price b{display:block;font-family:'Jost',sans-serif;font-weight:600;line-height:1.1;color:#fff;
+            font-size:clamp(23px,3.2vw,29px)}
+.ny-price s{display:block;font-size:14px;color:rgba(207,224,247,.72);margin-top:2px}
+.ny-save{display:inline-block;margin-top:7px;font-size:12.5px;font-weight:600;color:#0A1736;
+         background:linear-gradient(100deg,#fff,#CFE0F7 60%,#A9CBF4);padding:2px 11px;border-radius:999px}
+.ny-tiers{flex:1 1 340px;max-width:100%;margin:0;padding:0;list-style:none}
+.ny-tiers li{display:flex;align-items:baseline;justify-content:space-between;gap:14px;
+             padding:8px 0;border-top:1px dashed var(--ny-line)}
+.ny-tiers li:first-child{border-top:0}
+.ny-t-l{font-size:14px;color:var(--ny-ice)}
+.ny-t-p{white-space:nowrap}
+.ny-t-p b{font-family:'Jost',sans-serif;font-weight:600;font-size:18px;color:#fff}
+.ny-t-p s{font-size:13px;color:rgba(207,224,247,.68);margin-left:7px}
+.ny-terms{margin:22px 0;padding:16px 20px;border:1px solid var(--ny-line);border-radius:14px;
+          background:rgba(255,255,255,.05)}
+.ny-terms h3{font-family:'Jost',sans-serif;font-weight:500;text-transform:uppercase;font-size:12.5px;
+             letter-spacing:.18em;color:var(--ny-ice);margin-bottom:9px}
+.ny-terms ul{margin:0;padding-left:18px}
+.ny-terms li{font-size:13.5px;color:var(--ny-ice);margin-bottom:5px}
+.ny-cta{background:linear-gradient(100deg,#fff,#CFE0F7 58%,#A9CBF4);
+        border-color:#CFE0F7;color:#0A1736;font-weight:600}
+.ny-cta:hover{opacity:.9}
 @media(max-width:720px){
-  .bf-row{padding:18px 0}
-  .bf-price{text-align:left;min-width:0}
+  .ny{padding:46px 0 50px}
+  .ny-rows{padding:0 14px}
+  .ny-price{text-align:left;min-width:0}
+}
+/* на узком экране схема и её цена не помещаются в строку — переносим */
+@media(max-width:560px){
+  .ny-tiers li{flex-wrap:wrap;gap:2px 10px}
+  .ny-t-l{flex:1 1 100%}
+  .ny-t-p{margin-left:auto}
 }
 
 /* топ-предложения */
@@ -2265,6 +2298,66 @@ footer a{color:#fff;text-decoration:none}
   .stats b{font-size:34px}
   .where{word-break:break-word}
 }
+
+/* ─── декабрь: главная уходит в холодную гамму, над страницей идёт снег ─── */
+body[data-page="home"] main{
+  --rose:#EDF2FA; --rose-line:rgba(146,176,216,.42); --blush:#EDF2FA;
+  --cream:#F5F8FD; --cream-deep:#E8EFF8;
+  --line:#D9E2F0; --line-gold:rgba(146,176,216,.5);
+  --navy:#101B52; --navy-deep:#080F30; --navy-light:#18275F}
+/* фотоподложки секций собраны на жёстких rgba — на главной остужаем и их */
+body[data-page="home"] .hero{
+  background-image:linear-gradient(168deg,rgba(22,40,120,.62) 0%,rgba(14,26,92,.74) 46%,
+    rgba(8,15,58,.92) 100%),url(/assets/photos/hero-bg.jpg);
+  background-image:linear-gradient(168deg,rgba(22,40,120,.62) 0%,rgba(14,26,92,.74) 46%,
+    rgba(8,15,58,.92) 100%),
+    image-set(url(/assets/photos/hero-bg.webp) type("image/webp"),
+              url(/assets/photos/hero-bg.jpg) type("image/jpeg"))}
+@media(max-width:720px){
+  body[data-page="home"] .hero{
+    background-image:linear-gradient(176deg,rgba(14,26,92,.82) 0%,rgba(14,26,92,.74) 34%,
+      rgba(8,15,58,.56) 72%,rgba(8,15,58,.64) 100%),url(/assets/photos/hero-bg-m.jpg);
+    background-image:linear-gradient(176deg,rgba(14,26,92,.82) 0%,rgba(14,26,92,.74) 34%,
+      rgba(8,15,58,.56) 72%,rgba(8,15,58,.64) 100%),
+      image-set(url(/assets/photos/hero-bg-m.webp) type("image/webp"),
+                url(/assets/photos/hero-bg-m.jpg) type("image/jpeg"))}
+}
+body[data-page="home"] .dark-photo::before{
+  background-image:linear-gradient(170deg,rgba(14,26,92,.86),rgba(8,15,58,.92)),
+    url(/assets/photos/what-bg.jpg);
+  background-image:linear-gradient(170deg,rgba(14,26,92,.86),rgba(8,15,58,.92)),
+    image-set(url(/assets/photos/what-bg.webp) type("image/webp"),
+              url(/assets/photos/what-bg.jpg) type("image/jpeg"))}
+body[data-page="home"] .rose-photo::before{
+  background-image:linear-gradient(180deg,rgba(237,242,250,.88),rgba(237,242,250,.93)),
+    url(/assets/photos/why-bg.jpg);
+  background-image:linear-gradient(180deg,rgba(237,242,250,.88),rgba(237,242,250,.93)),
+    image-set(url(/assets/photos/why-bg.webp) type("image/webp"),
+              url(/assets/photos/why-bg.jpg) type("image/jpeg"))}
+body[data-page="home"] .photo-band::after{
+  background:linear-gradient(104deg,var(--navy-deep) 6%,rgba(8,15,58,.88) 42%,rgba(8,15,58,.30) 100%)}
+/* снег: один тайл 400×400, двигаем transform — браузер считает это на видеокарте.
+   Белые хлопья видно на тёмных секциях, голубые — на светлых. */
+body[data-page="home"]::after{
+  content:'';position:fixed;left:0;right:0;top:-400px;height:calc(100vh + 400px);
+  z-index:9;pointer-events:none;background-repeat:repeat;background-size:400px 400px;
+  background-image:
+    radial-gradient(2px 2px at 36px 48px,rgba(255,255,255,.95),transparent),
+    radial-gradient(1.5px 1.5px at 188px 22px,rgba(150,182,226,.85),transparent),
+    radial-gradient(1.3px 1.3px at 96px 150px,rgba(255,255,255,.85),transparent),
+    radial-gradient(2.2px 2.2px at 300px 96px,rgba(140,174,222,.7),transparent),
+    radial-gradient(1.2px 1.2px at 248px 212px,rgba(255,255,255,.8),transparent),
+    radial-gradient(1.7px 1.7px at 58px 286px,rgba(150,182,226,.75),transparent),
+    radial-gradient(1.4px 1.4px at 352px 330px,rgba(255,255,255,.78),transparent),
+    radial-gradient(1.9px 1.9px at 150px 368px,rgba(140,174,222,.65),transparent),
+    radial-gradient(1.1px 1.1px at 268px 8px,rgba(255,255,255,.7),transparent),
+    radial-gradient(1.6px 1.6px at 14px 198px,rgba(150,182,226,.6),transparent);
+  animation:snowfall 22s linear infinite}
+@keyframes snowfall{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,400px,0)}}
+@media(prefers-reduced-motion:reduce){
+  body[data-page="home"]::after{animation:none}
+  .ny-snow{animation:none}
+}
 """
 
 
@@ -2838,7 +2931,7 @@ def band(lang, city):
     <a class="btn btn-ghost" href="tel:{st['phone'].replace(' ','')}">{e(st['phone'])}</a>
   </div>
   <div class="b-meta">
-    {e(cityname)} · <a href="{st.get('maps','#')}" target="_blank" rel="noopener">{e(st['address'])}</a><br>
+    {e(cityname)} · <a href="{st.get('maps','#')}" target="_blank" rel="noopener">{nbsp_num(e(st['address']))}</a><br>
     {e(hours)}
   </div>
 </div></section>"""
@@ -3156,65 +3249,58 @@ def services_list(lang, city):
 
 
 
-# ─────────────────────────── Black Friday ───────────────────────────
+# ─────────────────────────── Сезонная акция ───────────────────────────
 
-def bf_gallery(lang):
-    """Кнопка и лайтбокс со слайдами акции: до/после и отзывы."""
-    files = bf.get('gallery') or []
-    if not files:
+def _money(n, cur):
+    return '%s %s' % ('{:,}'.format(n).replace(',', '\u202f'), cur)
+
+
+def promo_row(o, lang, city, cur, u):
+    """Строка акции: либо одна цена, либо несколько схем (ботокс)."""
+    title = e(o['title'][lang])
+    if o.get('link'):
+        title = '<a href="/%s/%s/%s">%s</a>' % (lang, city, e(o['link']), title)
+    head = ('<div class="ny-main"><h3>%s</h3><p>%s</p></div>'
+            % (title, e(o['desc'][lang])))
+    tiers = o.get('tiers')
+    if tiers:
+        li = ''.join('<li><span class="ny-t-l">%s</span>'
+                     '<span class="ny-t-p"><b>%s</b><s>%s</s></span></li>'
+                     % (e(t['label'][lang]), e(_money(t['now'], cur)), e(_money(t['was'], cur)))
+                     for t in tiers)
+        return '<article class="ny-row">%s<ul class="ny-tiers">%s</ul></article>' % (head, li)
+    save = o['was'] - o['now']
+    return ('<article class="ny-row">%s<div class="ny-price"><b>%s</b><s>%s</s>'
+            '<span class="ny-save">%s %s</span></div></article>'
+            % (head, e(_money(o['now'], cur)), e(_money(o['was'], cur)),
+               e(u['save']), e(_money(save, cur))))
+
+
+def promo_block(lang, city):
+    """Сезонная акция на главной. Выключается строкой active в promo.json."""
+    if not promo.get('active') or city not in promo.get('cities', []):
         return ''
-    u = bf['ui'][lang]
-    slides = ''.join('<img src="/assets/bf/%s" alt="" loading="lazy">' % e(f) for f in files)
-    return ('<button class="btn bf-gal-btn" type="button" '
-            'onclick="document.getElementById(\'bf-gal\').showModal()">%s</button>'
-            '<dialog id="bf-gal" class="bf-gal">'
-            '<form method="dialog"><button class="bf-gal-close">%s</button></form>'
-            '<div class="bf-gal-strip">%s</div></dialog>'
-            % (e(u.get('gallery', '')), e(u.get('close', '')), slides))
-
-
-def bf_block(lang, city):
-    """Акция на главной. Выключается одной строкой active в blackfriday.json."""
-    if not bf.get('active') or city not in bf.get('cities', []):
-        return ''
-    u = bf['ui'][lang]; cur = bf['currency']
-    rows = ''
-    for o in bf['offers']:
-        if lang not in o.get('langs', LANGS):
-            continue
-        save = o['was'] - o['now']
-        bullets = (o.get('bullets') or {}).get(lang) or []
-        rows += ('<article class="bf-row">'
-                 '<div class="bf-main"><h3>%s</h3><p>%s</p>%s</div>'
-                 '<div class="bf-price"><b>%s %s</b><s>%s %s</s>'
-                 '<span class="bf-save">%s %s %s</span></div>'
-                 '</article>'
-                 % (e(o['title'][lang]), e(o['desc'][lang]),
-                    ('<ul class="bf-list">%s</ul>' % ''.join('<li>%s</li>' % e(b) for b in bullets)) if bullets else '',
-                    e('{:,}'.format(o['now']).replace(',', ' ')), e(cur),
-                    e('{:,}'.format(o['was']).replace(',', ' ')), e(cur),
-                    e(u['save']), e('{:,}'.format(save).replace(',', ' ')), e(cur)))
+    u = promo['ui'][lang]; cur = promo['currency']
+    rows = ''.join(promo_row(o, lang, city, cur, u)
+                   for o in promo['offers'] if lang in o.get('langs', LANGS))
     if not rows:
         return ''
-    run = 'BLACK FRIDAY&nbsp;&nbsp;·&nbsp;&nbsp;' * 16
-    pairs = ''.join('<div class="bf-pair" style="top:%dpx">'
-                    '<span class="bf-tape bf-tape-dark">%s</span>'
-                    '<span class="bf-tape bf-tape-pink">%s</span></div>'
-                    % (n * 430, run, run) for n in range(9))
-    tapes = '<div class="bf-tapes" aria-hidden="true">%s</div>' % pairs
-    return ('<section class="bf">' + tapes + '<div class="wrap">'
-            '<div class="bf-head"><span class="bf-dates">%s</span>'
-            '<span class="bf-brand">HI SISTERS</span></div>'
-            '<div class="bf-title"><span class="bf-label">%s</span><h2>%s</h2></div>'
-            '<div class="bf-rows">%s</div>'
-            '<div class="bf-terms"><h3>%s</h3><ul>%s</ul></div>'
+    terms = (promo.get('terms') or {}).get(lang) or []
+    return ('<section class="ny" role="img" aria-label="%s">'
+            '<div class="ny-bg" aria-hidden="true"></div>'
+            '<div class="ny-snow" aria-hidden="true"></div>'
+            '<div class="wrap"><div class="ny-in">'
+            '<div class="ny-head"><span class="ny-label">%s</span>'
+            '<span class="ny-dates">%s</span><span class="ny-brand">HI SISTERS</span></div>'
+            '<h2>%s</h2><p class="ny-lead">%s</p>'
+            '<div class="ny-rows">%s</div>'
             '%s'
-            '<a class="btn bf-cta" href="%s" data-book>%s</a>'
-            '</div></section>'
-            % (e(u['dates']), e(u['label']), e(u['title']), rows,
-               e(u.get('terms', '')),
-               ''.join('<li>%s</li>' % e(x) for x in (bf.get('terms') or {}).get(lang, [])),
-               bf_gallery(lang),
+            '<a class="btn ny-cta" href="%s" data-book>%s</a>'
+            '</div></div></section>'
+            % (e(u.get('alt', '')), e(u['label']), e(u['dates']), e(u['title']),
+               e(u.get('lead', '')), rows,
+               ('<div class="ny-terms"><h3>%s</h3><ul>%s</ul></div>'
+                % (e(u.get('terms', '')), ''.join('<li>%s</li>' % e(x) for x in terms))) if terms else '',
                book_href(lang, city), e(u['cta'])))
 
 
@@ -3497,7 +3583,7 @@ def build_home(lang, city):
       <div class="proof-years"><b>7+</b> {e(pf['years'])}</div>
     </div>
   </div>
-  <p class="where">{e(cityname)} · <a href="{st.get('maps','#')}" target="_blank" rel="noopener">{e(st['address'])}</a>{' · ' + e(hours) if hours else ''}</p>
+  <p class="where">{e(cityname)} · <a href="{st.get('maps','#')}" target="_blank" rel="noopener">{nbsp_num(e(st['address']))}</a>{' · ' + e(hours) if hours else ''}</p>
 </div>
   <figure class="hero-pic">
     <div class="hero-mark" role="img" aria-label="Hi Sisters Clinic">
@@ -3506,7 +3592,7 @@ def build_home(lang, city):
     <figcaption>{e(studios['prague']['city'].get(lang, 'Praha'))} · {e(studios['valencia']['city'].get(lang, 'Valencia'))}</figcaption>
   </figure>
 </div></div></section>
-{bf_block(lang, city)}
+{promo_block(lang, city)}
 {services_list(lang, city)}
 <section class="rose rose-photo"><div class="wrap">
   <div class="sec-head"><h2>{e(sec['why'])}</h2></div>
