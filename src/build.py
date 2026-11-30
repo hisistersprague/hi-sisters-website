@@ -864,7 +864,21 @@ def sections_html(secs):
             body += '<ul>%s</ul>' % ''.join('<li>%s</li>' % e(x) for x in s_['list'])
         if s_.get('note'):
             body += '<p class="note">%s</p>' % e(s_['note'])
-        return ('<div class="art"><h2>%s</h2>%s</div>' % (e(t_ or ''), body)) if (t_ or body) else ''
+        if not (t_ or body):
+            return ''
+        # у текстового раздела может быть своя иллюстрация — тогда текст и
+        # снимок встают в две колонки, а не картинкой отдельной полосой
+        img = s_.get('img')
+        if img:
+            pic = ('<figure class="art-pic"><picture>'
+                   '<source srcset="%s" type="image/webp">'
+                   '<img src="%s" alt="%s" width="760" height="760" '
+                   'loading="lazy" decoding="async"></picture></figure>'
+                   % (e(img.replace('.jpg', '.webp')), e(img), e(s_.get('imgAlt', ''))))
+            return ('<div class="art art-img"><h2>%s</h2><div class="art-row">'
+                    '<div class="art-tx">%s</div>%s</div></div>'
+                    % (e(t_ or ''), body, pic))
+        return '<div class="art"><h2>%s</h2>%s</div>' % (e(t_ or ''), body)
 
     def steps_sec(s_):
         lead = ('<p class="lead">%s</p>' % e(s_['p'])) if s_.get('p') else ''
@@ -2452,6 +2466,16 @@ body[data-page="home"]::after{
 .flybook.is-on{opacity:1;visibility:visible;transform:none}
 @media(max-width:720px){.flybook{display:none}}
 @media(prefers-reduced-motion:reduce){.flybook{transition:none}}
+
+/* иллюстрация внутри текстового раздела: на широком экране рядом с текстом */
+.art-img .art-row{display:grid;gap:20px}
+@media(min-width:860px){
+  .art-img .art-row{grid-template-columns:minmax(0,1fr) 300px;align-items:start;gap:28px}
+}
+.art-pic{margin:0}
+.art-pic img{display:block;width:100%;height:auto;border-radius:14px;
+             border:1px solid var(--line-gold)}
+@media(max-width:859px){.art-pic{max-width:320px;margin:0 auto}}
 """
 
 
