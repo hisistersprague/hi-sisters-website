@@ -2110,7 +2110,7 @@
    "ru": [
     {
      "label": "Консультация + трихоскоп + лечение",
-     "price": 2000
+     "price": 2500
     },
     {
      "label": "Мезотерапия кожи головы",
@@ -2124,7 +2124,7 @@
    "uk": [
     {
      "label": "Консультація + трихоскоп + лікування",
-     "price": 2000
+     "price": 2500
     },
     {
      "label": "Мезотерапія шкіри голови",
@@ -2138,7 +2138,7 @@
    "en": [
     {
      "label": "Consultation + trichoscope + treatment",
-     "price": 2000
+     "price": 2500
     },
     {
      "label": "Scalp mesotherapy",
@@ -2152,7 +2152,7 @@
    "es": [
     {
      "label": "Consulta + tricoscopio + tratamiento",
-     "price": 2000
+     "price": 2500
     },
     {
      "label": "Mesoterapia del cuero cabelludo",
@@ -2166,7 +2166,7 @@
    "cs": [
     {
      "label": "Konzultace + trichoskop + léčba",
-     "price": 2000
+     "price": 2500
     },
     {
      "label": "Mezoterapie vlasové pokožky",
