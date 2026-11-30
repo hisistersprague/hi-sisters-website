@@ -1373,3 +1373,13 @@ body[data-page="home"]::after{
 .flybook.is-on{opacity:1;visibility:visible;transform:none}
 @media(max-width:720px){.flybook{display:none}}
 @media(prefers-reduced-motion:reduce){.flybook{transition:none}}
+
+/* иллюстрация внутри текстового раздела: на широком экране рядом с текстом */
+.art-img .art-row{display:grid;gap:20px}
+@media(min-width:860px){
+  .art-img .art-row{grid-template-columns:minmax(0,1fr) 300px;align-items:start;gap:28px}
+}
+.art-pic{margin:0}
+.art-pic img{display:block;width:100%;height:auto;border-radius:14px;
+             border:1px solid var(--line-gold)}
+@media(max-width:859px){.art-pic{max-width:320px;margin:0 auto}}
