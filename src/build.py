@@ -963,6 +963,56 @@ def results_block(key, lang):
             % (e(u['title'][lang]), e(note), cards))
 
 
+# Блок бесплатной консультации на странице лазера. Главный аргумент студии:
+# лазер берёт не всякий волос, и честнее сказать это до курса, а не после.
+CONSULT = {
+ 'ru': {'kicker':'Бесплатно', 'h':'Сначала консультация — потом курс',
+        'p':'Лазер быстро снимает тёмный волос. Светлый, седой и пушковый он не берёт — с ним работает электроэпиляция. На консультации смотрим ваш волос и кожу и говорим прямо, каким методом волос уйдёт навсегда, за сколько сеансов и за какие деньги.',
+        'li':['Смотрим тип волоса и кожи, считаем курс под ваши параметры',
+              'Называем число сеансов и точную сумму — до того, как вы что-то оплатите',
+              'Если лазер вам не подойдёт, скажем честно и предложим то, что сработает'],
+        'fly':'Бесплатная консультация'},
+ 'uk': {'kicker':'Безкоштовно', 'h':'Спочатку консультація — потім курс',
+        'p':'Лазер швидко прибирає темне волосся. Світле, сиве й пушкове він не бере — з ним працює електроепіляція. На консультації дивимося ваше волосся і шкіру й кажемо прямо, яким методом волосся піде назавжди, за скільки сеансів і за які гроші.',
+        'li':['Дивимося тип волосся і шкіри, рахуємо курс під ваші параметри',
+              'Називаємо кількість сеансів і точну суму — до того, як ви щось сплатите',
+              'Якщо лазер вам не підійде, скажемо чесно й запропонуємо те, що спрацює'],
+        'fly':'Безкоштовна консультація'},
+ 'cs': {'kicker':'Zdarma', 'h':'Nejdřív konzultace, až potom kúra',
+        'p':'Laser rychle odstraní tmavé chloupky. Na světlé, šedivé a chmýří nestačí — ty řeší elektroepilace. Na konzultaci se podíváme na vaše chloupky i pleť a řekneme na rovinu, kterou metodou chloupky zmizí natrvalo, za kolik sezení a za kolik peněz.',
+        'li':['Posoudíme typ chloupků i pleti a spočítáme kúru podle vašich parametrů',
+              'Řekneme počet sezení a přesnou částku — dřív, než cokoli zaplatíte',
+              'Pokud se pro laser nehodíte, řekneme to na rovinu a nabídneme, co zabere'],
+        'fly':'Konzultace zdarma'},
+ 'en': {'kicker':'Free', 'h':'Consultation first, course second',
+        'p':'Laser clears dark hair fast. It cannot see light, grey or vellus hair — that is what electrolysis is for. At the consultation we look at your hair and skin and tell you straight which method will remove the hair for good, how many sessions it takes and what it costs.',
+        'li':['We assess your hair and skin type and work out the course for your parameters',
+              'We name the number of sessions and the exact sum — before you pay for anything',
+              'If laser is not right for you, we say so and offer what will actually work'],
+        'fly':'Free consultation'},
+ 'es': {'kicker':'Gratis', 'h':'Primero la consulta, después el tratamiento',
+        'p':'El láser retira rápido el vello oscuro. El vello rubio, canoso y fino no lo ve: de eso se ocupa la electrólisis. En la consulta valoramos tu vello y tu piel y te decimos con claridad con qué método el vello se va para siempre, en cuántas sesiones y por cuánto dinero.',
+        'li':['Valoramos el tipo de vello y de piel y calculamos el tratamiento según tus parámetros',
+              'Te damos el número de sesiones y la cifra exacta, antes de que pagues nada',
+              'Si el láser no te conviene, te lo decimos y te proponemos lo que sí funciona'],
+        'fly':'Consulta gratuita'},
+}
+
+
+def consult_block(lang, city):
+    """Заметный блок про бесплатную консультацию: подбираем метод до курса."""
+    c = CONSULT[lang]
+    return ('\n<section class="conscta"><div class="wrap"><div class="cons-in">'
+            '<span class="cons-kicker">%s</span><h2>%s</h2><p>%s</p>'
+            '<ul class="cons-list">%s</ul>'
+            '<div class="cta-row">'
+            '<a class="btn btn-gold" href="%s" data-book>%s</a>%s</div>'
+            '</div></div></section>'
+            % (e(c['kicker']), e(c['h']), e(c['p']),
+               ''.join('<li>%s</li>' % e(x) for x in c['li']),
+               book_href(lang, city), e(CTABAND[lang]['cta']), wa_btn(lang, city)))
+
+
 def gallery_block(svc, lang, alt=''):
     """Несколько кадров услуги в ряд — чтобы страница не была только текстом.
 
@@ -2370,6 +2420,32 @@ body[data-page="home"]::after{
   body[data-page="home"]::after{animation:none}
   .ny-snow{animation:none}
 }
+
+/* бесплатная консультация на странице лазера — главный аргумент, поэтому
+   отдельной карточкой, а не строчкой в тексте */
+.conscta{padding:30px 0}
+.cons-in{border:2px solid var(--gold-ui);border-radius:18px;background:var(--cream);
+         padding:clamp(22px,3.4vw,34px)}
+.cons-kicker{display:inline-block;font-family:'Jost',sans-serif;font-size:12px;font-weight:600;
+   letter-spacing:.22em;text-transform:uppercase;color:var(--cta-ink);background:var(--gold-ui);
+   padding:5px 14px;border-radius:999px;margin-bottom:14px}
+.cons-in h2{font-size:clamp(25px,3.4vw,34px);margin-bottom:12px}
+.cons-in h2::before{display:none}
+.cons-in>p{font-size:16px;max-width:48em;margin-bottom:18px}
+.cons-list{margin:0 0 22px;padding:0;list-style:none;display:grid;gap:9px}
+.cons-list li{position:relative;padding-left:28px;font-size:15px;color:var(--muted)}
+.cons-list li::before{content:'';position:absolute;left:0;top:4px;width:16px;height:16px;
+   background:var(--gold-dark);
+   -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/></svg>") center/15px no-repeat;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/></svg>") center/15px no-repeat}
+/* кнопка записи, всплывающая после прокрутки (на телефоне её заменяет полоса внизу) */
+.flybook{position:fixed;z-index:61;bottom:clamp(18px,3vw,32px);
+   right:calc(clamp(14px,2.4vw,28px) + 58px);
+   box-shadow:0 12px 28px rgba(10,7,56,.34);
+   opacity:0;visibility:hidden;transform:translateY(10px);
+   transition:opacity .22s,transform .22s,visibility .22s}
+.flybook.is-on{opacity:1;visibility:visible;transform:none}
+@media(max-width:720px){.flybook{display:none}}
+@media(prefers-reduced-motion:reduce){.flybook{transition:none}}
 """
 
 
@@ -3067,6 +3143,11 @@ def doc(lang, city, rel, current, title, desc, main, cta=None, other_rel=None,
     label = cta or HERO[lang]['cta']
     sticky = ('<div class="sticky"><a class="btn btn-gold" href="%s" data-book>%s</a></div>'
               % (book_href(lang, city), e(label))) if with_band else ''
+    # На телефоне запись и так висит полосой внизу, на компьютере её не было —
+    # показываем компактную кнопку рядом со стрелкой «наверх», после прокрутки.
+    if with_band:
+        sticky += ('<a class="btn btn-gold flybook" href="%s" data-book data-flycta>%s</a>'
+                   % (book_href(lang, city), e(CONSULT[lang]['fly'])))
     # Google показывает около 60 знаков: длинный хвост с названием клиники только мешает
     if len(title) > 65 and ', Hi Sisters Clinic' in title:
         title = title.replace(', Hi Sisters Clinic', '')
@@ -3968,10 +4049,12 @@ NAV_JS = """(function(){
 })();
 (function(){
   var b=document.querySelector('[data-gotop]'); if(!b) return;
+  var fly=document.querySelector('[data-flycta]');
   var shown=false;
   function sync(){
     var need=(window.pageYOffset||document.documentElement.scrollTop)>600;
-    if(need!==shown){ shown=need; b.classList.toggle('is-on',need); }
+    if(need!==shown){ shown=need; b.classList.toggle('is-on',need);
+                      if(fly) fly.classList.toggle('is-on',need); }
   }
   addEventListener('scroll',sync,{passive:true});
   b.addEventListener('click',function(){
@@ -5373,6 +5456,7 @@ def build_service(lang, city, key):
   </div>
 </div></section>
 {quick_block(svc, lang, price)}
+{consult_block(lang, city) if key == 'laser' else ''}
 {blocks}
 {compare_block(key, lang)}
 {svc_split}
