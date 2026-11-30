@@ -647,11 +647,6 @@
    }
   },
   "heroImage": "/assets/photos/hero-laser.jpg",
-  "gallery": [
-   "/assets/photos/g-laser-1.jpg",
-   "/assets/photos/g-laser-2.jpg",
-   "/assets/photos/g-laser-3.jpg"
-  ],
   "quick": {
    "ru": [
     "Работает по тёмному и густому волосу: лазер действует через меланин.",
