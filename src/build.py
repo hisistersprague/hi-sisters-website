@@ -309,15 +309,25 @@ SECTIONS = {
 # Блок записи в конце каждой страницы. Без выдуманной спешки — только то, что правда.
 CTABAND = {
  'ru': {'h':'Запишитесь сегодня',
-        'p':'Первая консультация бесплатная: до начала курса вы знаете число сеансов, стоимость и результат.'},
+        'p':'Первая консультация бесплатная: до начала курса вы знаете число сеансов, стоимость и результат.',
+        'p2':'На консультации смотрим кожу и волос, считаем курс под ваши параметры и называем точную сумму — до того, как вы что-то оплатите.',
+        'cta':'Записаться на бесплатную консультацию'},
  'uk': {'h':'Запишіться сьогодні',
-        'p':'Перша консультація безкоштовна: до початку курсу ви знаєте кількість сеансів, вартість і результат.'},
+        'p':'Перша консультація безкоштовна: до початку курсу ви знаєте кількість сеансів, вартість і результат.',
+        'p2':'На консультації дивимося шкіру й волосся, рахуємо курс під ваші параметри й називаємо точну суму — до того, як ви щось сплатите.',
+        'cta':'Записатися на безкоштовну консультацію'},
  'cs': {'h':'Objednejte se dnes',
-        'p':'První konzultace je zdarma: ještě před kúrou víte počet sezení, cenu i výsledek.'},
+        'p':'První konzultace je zdarma: ještě před kúrou víte počet sezení, cenu i výsledek.',
+        'p2':'Na konzultaci se podíváme na pleť i chloupky, spočítáme kúru podle vašich parametrů a řekneme přesnou částku — dřív, než cokoli zaplatíte.',
+        'cta':'Objednat se na konzultaci zdarma'},
  'en': {'h':'Book your visit today',
-        'p':'The first consultation is free: before the course starts you know the number of sessions, the price and the result.'},
+        'p':'The first consultation is free: before the course starts you know the number of sessions, the price and the result.',
+        'p2':'At the consultation we look at your skin and hair, work out the course for your parameters and name the exact figure — before you pay for anything.',
+        'cta':'Book a free consultation'},
  'es': {'h':'Reserva hoy mismo',
-        'p':'La primera consulta es gratuita: antes de empezar sabes cuántas sesiones, cuánto cuesta y qué resultado tendrás.'},
+        'p':'La primera consulta es gratuita: antes de empezar sabes cuántas sesiones, cuánto cuesta y qué resultado tendrás.',
+        'p2':'En la consulta valoramos tu piel y tu vello, calculamos el tratamiento según tus parámetros y te damos la cifra exacta, antes de que pagues nada.',
+        'cta':'Reservar consulta gratuita'},
 }
 
 OTHER_CITY = {
@@ -1208,7 +1218,7 @@ textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
         letter-spacing:-.01em;font-size:clamp(27px,4.2vw,40px);margin-bottom:18px;max-width:20em;color:#fff}
 .hero .slogan .g{color:var(--gold-ui)}
 .hero .lead{font-size:clamp(17px,2.4vw,20px);color:#CFC9E6;max-width:32em;margin-bottom:26px}
-.hero .free{color:var(--gold-ui)}
+.hero .free{color:var(--gold-ui);border-color:rgba(232,198,176,.45);background:rgba(255,255,255,.06)}
 .hero .btn-gold{background:var(--gold-ui);border-color:var(--gold-ui);color:var(--navy-deep)}
 .hero .btn-ghost{background:transparent;color:var(--gold-ui);border-color:var(--gold-ui)}
 .hero .btn-ghost:hover{background:rgba(212,184,150,.14)}
@@ -1216,7 +1226,14 @@ textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
       color:var(--ink);border:1px solid var(--line);border-radius:999px;font-size:14.5px}
 .fact b{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:26px}
-.free{font-size:14px;color:var(--muted)}
+/* бесплатная консультация — главный аргумент, поэтому не серая строка, а плашка */
+.free{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--muted);
+      border:1px solid var(--line-gold);border-radius:999px;padding:5px 14px}
+.free::before{content:'';flex:0 0 auto;width:15px;height:15px;border-radius:50%;
+      background:var(--gold-ui);
+      -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/></svg>") center/13px no-repeat;
+      mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/></svg>") center/13px no-repeat}
+.band-p2{color:#CFC9E6;max-width:40em;margin-top:-10px;margin-bottom:22px;font-size:15px}
 .proof{display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px;
        padding-top:22px;border-top:1px solid rgba(212,184,150,.3)}
 .stars{color:#7F6031;letter-spacing:.08em}
@@ -1517,24 +1534,34 @@ section{padding:50px 0}
     background:radial-gradient(110% 80% at 88% 0%,rgba(74,106,166,.38) 0%,rgba(30,44,76,0) 62%),
                linear-gradient(98deg,#070D1A 0%,#0A1426 30%,#101B31 58%,#17213A 100%)}
 /* фотография акции — фоном секции, справа; слева её гасит вуаль, чтобы читался текст */
+/* нижний слой: та же фотография во всю ширину, размытая и притушенная —
+   она и заполняет левую часть, так что справа кадр ни во что не упирается */
+.ny-fill{position:absolute;inset:0;z-index:0;background-repeat:no-repeat;
+         background-size:cover;background-position:38% 12%;
+         transform:scale(1.3);transform-origin:62% 34%;
+         filter:blur(22px) saturate(1) brightness(.92);
+         background-image:url(/assets/photos/ny-bg.jpg);
+         background-image:image-set(url(/assets/photos/ny-bg.webp) type("image/webp"),
+                                    url(/assets/photos/ny-bg.jpg) type("image/jpeg"))}
 .ny-bg{position:absolute;inset:0;z-index:0;background-repeat:no-repeat;
        background-position:calc(100% + 40px) top;background-size:auto 94%;
        background-image:url(/assets/photos/ny-bg.jpg);
        background-image:image-set(url(/assets/photos/ny-bg.webp) type("image/webp"),
                                   url(/assets/photos/ny-bg.jpg) type("image/jpeg"));
        /* левый край фотографии растворяем, иначе виден вертикальный срез */
-       -webkit-mask-image:linear-gradient(97deg,transparent 28%,rgba(0,0,0,.4) 40%,
-                                          rgba(0,0,0,.85) 49%,#000 56%);
-       mask-image:linear-gradient(97deg,transparent 28%,rgba(0,0,0,.4) 40%,
-                                  rgba(0,0,0,.85) 49%,#000 56%)}
+       -webkit-mask-image:linear-gradient(97deg,transparent 20%,rgba(0,0,0,.35) 34%,
+                                          rgba(0,0,0,.8) 46%,#000 55%);
+       mask-image:linear-gradient(97deg,transparent 20%,rgba(0,0,0,.35) 34%,
+                                  rgba(0,0,0,.8) 46%,#000 55%)}
 .ny-bg::after{content:'';position:absolute;inset:0;background:
-   linear-gradient(94deg,rgba(7,13,26,.92) 0%,rgba(8,16,32,.8) 26%,rgba(10,19,36,.5) 44%,
-                   rgba(10,19,36,.18) 60%,rgba(10,19,36,0) 76%),
-   linear-gradient(180deg,rgba(7,13,26,.4) 0%,rgba(7,13,26,0) 16%,
-                   rgba(7,13,26,0) 54%,#0A1426 96%)}
+   linear-gradient(94deg,rgba(7,13,26,.58) 0%,rgba(8,16,32,.46) 28%,rgba(10,19,36,.3) 46%,
+                   rgba(10,19,36,.12) 62%,rgba(10,19,36,0) 78%),
+   linear-gradient(180deg,rgba(7,13,26,.35) 0%,rgba(7,13,26,0) 16%,
+                   rgba(7,13,26,0) 58%,rgba(10,20,38,.92) 96%)}
 @media(max-width:979px){
   .ny-bg{background-position:right -22% top;background-size:auto 100%}
   .ny-bg::after{background:linear-gradient(180deg,rgba(10,23,54,.93),rgba(10,23,54,.9))}
+  .ny-fill{filter:blur(26px) saturate(.9) brightness(.55)}
 }
 /* снег: шесть слоёв точек, каждый со своим шагом — цикл замкнут по размеру слоя */
 .ny-snow{position:absolute;inset:0;z-index:1;pointer-events:none;user-select:none;opacity:.95;
@@ -2934,8 +2961,10 @@ def band(lang, city):
 <section class="band"><div class="wrap">
   <h2>{e(b['h'])}</h2>
   <p>{e(b['p'])}</p>
+  <p class="band-p2">{e(b['p2'])}</p>
   <div class="cta-row">
-    <a class="btn btn-gold" href="{book_href(lang, city)}" data-book>{e(HERO[lang]['cta'])}</a>
+    <a class="btn btn-gold" href="{book_href(lang, city)}" data-book>{e(b['cta'])}</a>
+    {wa_btn(lang, city)}
     <a class="btn btn-ghost" href="tel:{st['phone'].replace(' ','')}">{e(st['phone'])}</a>
   </div>
   <div class="b-meta">
@@ -3295,6 +3324,7 @@ def promo_block(lang, city):
         return ''
     terms = (promo.get('terms') or {}).get(lang) or []
     return ('<section class="ny" role="img" aria-label="%s">'
+            '<div class="ny-fill" aria-hidden="true"></div>'
             '<div class="ny-bg" aria-hidden="true"></div>'
             '<div class="ny-snow" aria-hidden="true"></div>'
             '<div class="wrap"><div class="ny-in">'
@@ -5041,9 +5071,24 @@ def build_booking(lang, city):
 <section class="tint"><div class="wrap">
   {langnote}
   <div class="bookwrap">
-    <iframe class="bookframe" src="{url}" title="{e(bp['frame'])}"
+    <iframe id="bookframe" class="bookframe" src="{url}" title="{e(bp['frame'])}"
             allow="payment" referrerpolicy="no-referrer-when-downgrade"></iframe>
   </div>
+  <script>
+  /* Форма записи живёт на чужом домене, внутрь неё мы не видим. Но когда человек
+     кликает в неё, окно теряет фокус, а активным элементом становится сам iframe —
+     это и есть сигнал «начал заполнять». Дальше воронку видно только в CleverBox. */
+  (function(){{
+    var f=document.getElementById('bookframe'), sent=false;
+    if(!f||typeof gtag!=='function') return;
+    addEventListener('blur',function(){{
+      if(sent||document.activeElement!==f) return;
+      sent=true;
+      gtag('event','booking_form_start',{{studio:document.body.dataset.city,
+                                         lang:document.documentElement.lang}});
+    }});
+  }})();
+  </script>
   <p class="note booknote">{e(bp['fallback'])}
     <a href="tel:{st['phone'].replace(' ','')}">{e(st['phone'])}</a>
     {'· <a href="https://www.instagram.com/' + igs + '" target="_blank" rel="noopener">@' + e(igs) + '</a>' if igs else ''}
