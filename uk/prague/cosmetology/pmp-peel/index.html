@@ -29,7 +29,7 @@
 <meta name="google-site-verification" content="w0gr_xIGKVAPVdWsNGRQxfjPjKZGN87bxB6bOTXDnwI"><link rel="preload" as="image" media="(max-width:720px)" href="/assets/photos/hero-bg-m.webp" type="image/webp"><link rel="preload" as="image" media="(min-width:721px)" href="/assets/photos/hero-bg.webp" type="image/webp"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=5a8f27fc">
+<link rel="stylesheet" href="/assets/app.css?v=f92858e6">
 <link rel="icon" href="/favicon.svg">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K921K357QH"></script>
 <script>
@@ -121,7 +121,7 @@ addEventListener('click',function(ev){
   <nav class="foot-nav" aria-label="Посилання в підвалі"><a href="/uk/prague/">Головна</a><a href="/uk/prague/services/">Послуги</a><a href="/uk/prague/training/">Навчання</a><a href="/uk/prague/cosmetics/">Косметика</a><a href="/uk/prague/about/">Про нас</a><a href="/uk/prague/contacts/">Контакти</a><a href="/uk/prague/prices/">Ціни</a><a href="/uk/prague/faq/">Запитання та відповіді</a></nav>
   <p class="foot-legal">Hi sisters s.r.o., IČO 17522552 · Chlumčanského 497/5, Praha 8-Libeň, 180 00</p>
   <p class="foot-upd">Оновлено <time datetime="2026-11-30">30.11.2026</time></p>
-</div></footer><div class="sticky"><a class="btn btn-gold" href="/uk/prague/booking/" data-book>Записатися</a></div>
+</div></footer><div class="sticky"><a class="btn btn-gold" href="/uk/prague/booking/" data-book>Записатися</a></div><a class="btn btn-gold flybook" href="/uk/prague/booking/" data-book data-flycta>Безкоштовна консультація</a>
 <button class="gotop" type="button" data-gotop aria-label="Нагору" title="Нагору"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Hi Sisters Clinic","item":"https://hi-sisters.clinic/uk/prague/"},{"@type":"ListItem","position":2,"name":"Послуги та ціни","item":"https://hi-sisters.clinic/uk/prague/services/"},{"@type":"ListItem","position":3,"name":"Косметологія","item":"https://hi-sisters.clinic/uk/prague/cosmetology/"},{"@type":"ListItem","position":4,"name":"Пілінг PMP","item":"https://hi-sisters.clinic/uk/prague/cosmetology/pmp-peel/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://hi-sisters.clinic/uk/prague/cosmetology/pmp-peel/#page","url":"https://hi-sisters.clinic/uk/prague/cosmetology/pmp-peel/","name":"Пілінг PMP — Прага, Hi Sisters Clinic","description":"Пілінг для роботи з тоном і щільністю шкіри: підходить, коли однієї поверхневої процедури вже мало. Студія у Празі.","inLanguage":"uk","dateModified":"2026-11-30","isPartOf":{"@type":"WebSite","@id":"https://hi-sisters.clinic/#website","url":"https://hi-sisters.clinic/","name":"Hi Sisters Clinic"},"about":{"@id":"https://hi-sisters.clinic/uk/prague/#business"},"reviewedBy":{"@type":"Person","name":"Марія","jobTitle":"Лікарка-дерматологиня-косметологиня","worksFor":{"@type":"Organization","@id":"https://hi-sisters.clinic/#org","name":"Hi Sisters Clinic","url":"https://hi-sisters.clinic/"},"workLocation":{"@id":"https://hi-sisters.clinic/uk/prague/#business"},"image":"https://hi-sisters.clinic/assets/team/face5.jpg"}}</script><script>(function(){
   var cars=[].slice.call(document.querySelectorAll('[data-car]'));
   cars.forEach(function(car){
@@ -209,10 +209,12 @@ addEventListener('click',function(ev){
 })();
 (function(){
   var b=document.querySelector('[data-gotop]'); if(!b) return;
+  var fly=document.querySelector('[data-flycta]');
   var shown=false;
   function sync(){
     var need=(window.pageYOffset||document.documentElement.scrollTop)>600;
-    if(need!==shown){ shown=need; b.classList.toggle('is-on',need); }
+    if(need!==shown){ shown=need; b.classList.toggle('is-on',need);
+                      if(fly) fly.classList.toggle('is-on',need); }
   }
   addEventListener('scroll',sync,{passive:true});
   b.addEventListener('click',function(){
