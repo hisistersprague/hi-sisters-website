@@ -971,44 +971,50 @@ CONSULT = {
         'li':['Смотрим тип волоса и кожи, считаем курс под ваши параметры',
               'Называем число сеансов и точную сумму — до того, как вы что-то оплатите',
               'Если лазер вам не подойдёт, скажем честно и предложим то, что сработает'],
+        'p_electro':'Электроэпиляция снимает волос любого цвета и типа — светлый, седой, пушковый, которые лазер не видит. Но нужна она не каждой зоне: где-то быстрее и дешевле отработает лазер. На консультации смотрим ваш волос и кожу и говорим прямо, каким методом волос уйдёт навсегда, за сколько сеансов и за какие деньги.',
         'fly':'Бесплатная консультация'},
  'uk': {'kicker':'Безкоштовно', 'h':'Спочатку консультація — потім курс',
         'p':'Лазер швидко прибирає темне волосся. Світле, сиве й пушкове він не бере — з ним працює електроепіляція. На консультації дивимося ваше волосся і шкіру й кажемо прямо, яким методом волосся піде назавжди, за скільки сеансів і за які гроші.',
         'li':['Дивимося тип волосся і шкіри, рахуємо курс під ваші параметри',
               'Називаємо кількість сеансів і точну суму — до того, як ви щось сплатите',
               'Якщо лазер вам не підійде, скажемо чесно й запропонуємо те, що спрацює'],
+        'p_electro':'Електроепіляція прибирає волосся будь-якого кольору й типу — світле, сиве, пушкове, яких лазер не бачить. Але потрібна вона не кожній зоні: десь швидше й дешевше спрацює лазер. На консультації дивимося ваше волосся і шкіру й кажемо прямо, яким методом волосся піде назавжди, за скільки сеансів і за які гроші.',
         'fly':'Безкоштовна консультація'},
  'cs': {'kicker':'Zdarma', 'h':'Nejdřív konzultace, až potom kúra',
         'p':'Laser rychle odstraní tmavé chloupky. Na světlé, šedivé a chmýří nestačí — ty řeší elektroepilace. Na konzultaci se podíváme na vaše chloupky i pleť a řekneme na rovinu, kterou metodou chloupky zmizí natrvalo, za kolik sezení a za kolik peněz.',
         'li':['Posoudíme typ chloupků i pleti a spočítáme kúru podle vašich parametrů',
               'Řekneme počet sezení a přesnou částku — dřív, než cokoli zaplatíte',
               'Pokud se pro laser nehodíte, řekneme to na rovinu a nabídneme, co zabere'],
+        'p_electro':'Elektroepilace odstraní chloupky jakékoli barvy a typu — světlé, šedivé i chmýří, na které laser nestačí. Nepotřebuje ji ale každá partie: někde zabere rychleji a levněji laser. Na konzultaci se podíváme na vaše chloupky i pleť a řekneme na rovinu, kterou metodou chloupky zmizí natrvalo, za kolik sezení a za kolik peněz.',
         'fly':'Konzultace zdarma'},
  'en': {'kicker':'Free', 'h':'Consultation first, course second',
         'p':'Laser clears dark hair fast. It cannot see light, grey or vellus hair — that is what electrolysis is for. At the consultation we look at your hair and skin and tell you straight which method will remove the hair for good, how many sessions it takes and what it costs.',
         'li':['We assess your hair and skin type and work out the course for your parameters',
               'We name the number of sessions and the exact sum — before you pay for anything',
               'If laser is not right for you, we say so and offer what will actually work'],
+        'p_electro':'Electrolysis removes hair of any colour and type — light, grey and vellus hair that laser cannot see. Not every area needs it, though: in some places laser works faster and costs less. At the consultation we look at your hair and skin and tell you straight which method will remove the hair for good, how many sessions it takes and what it costs.',
         'fly':'Free consultation'},
  'es': {'kicker':'Gratis', 'h':'Primero la consulta, después el tratamiento',
         'p':'El láser retira rápido el vello oscuro. El vello rubio, canoso y fino no lo ve: de eso se ocupa la electrólisis. En la consulta valoramos tu vello y tu piel y te decimos con claridad con qué método el vello se va para siempre, en cuántas sesiones y por cuánto dinero.',
         'li':['Valoramos el tipo de vello y de piel y calculamos el tratamiento según tus parámetros',
               'Te damos el número de sesiones y la cifra exacta, antes de que pagues nada',
               'Si el láser no te conviene, te lo decimos y te proponemos lo que sí funciona'],
+        'p_electro':'La electrólisis elimina vello de cualquier color y tipo: rubio, canoso y fino, el que el láser no ve. Pero no todas las zonas la necesitan: en algunas el láser funciona más rápido y sale más barato. En la consulta valoramos tu vello y tu piel y te decimos con claridad con qué método el vello se va para siempre, en cuántas sesiones y por cuánto dinero.',
         'fly':'Consulta gratuita'},
 }
 
 
-def consult_block(lang, city):
+def consult_block(lang, city, key='laser'):
     """Заметный блок про бесплатную консультацию: подбираем метод до курса."""
     c = CONSULT[lang]
+    para = c['p_electro'] if key == 'electro' else c['p']
     return ('\n<section class="conscta"><div class="wrap"><div class="cons-in">'
             '<span class="cons-kicker">%s</span><h2>%s</h2><p>%s</p>'
             '<ul class="cons-list">%s</ul>'
             '<div class="cta-row">'
             '<a class="btn btn-gold" href="%s" data-book>%s</a>%s</div>'
             '</div></div></section>'
-            % (e(c['kicker']), e(c['h']), e(c['p']),
+            % (e(c['kicker']), e(c['h']), e(para),
                ''.join('<li>%s</li>' % e(x) for x in c['li']),
                book_href(lang, city), e(CTABAND[lang]['cta']), wa_btn(lang, city)))
 
@@ -5456,7 +5462,7 @@ def build_service(lang, city, key):
   </div>
 </div></section>
 {quick_block(svc, lang, price)}
-{consult_block(lang, city) if key == 'laser' else ''}
+{consult_block(lang, city, key) if key in ('laser', 'electro') else ''}
 {blocks}
 {compare_block(key, lang)}
 {svc_split}
