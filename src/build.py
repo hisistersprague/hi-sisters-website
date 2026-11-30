@@ -5987,8 +5987,15 @@ def root_redirect():
     # а мета остаётся запасным вариантом для браузеров без JavaScript.
     return ('<!doctype html><html lang="cs"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
-            '<title>Hi Sisters Clinic — Praha a Valencia</title>'
-            '<meta name="robots" content="noindex,follow">'
+            # Заголовок и описание — те же, что у чешской главной: в поиске
+            # именно корень собирает больше всего показов, и пустой сниппет
+            # стоил нам почти всех кликов (1 139 показов, CTR 1,4%).
+            # noindex убран: он спорил с canonical и держал корень в подвешенном
+            # состоянии — Google всё равно показывал эту страницу.
+            '<title>Epilace a kosmetologie Praha — Hi Sisters Clinic</title>'
+            '<meta name="description" content="Chloupky zmiz\u00ed b\u011bhem k\u00fary a nevr\u00e1t\u00ed se. '
+            'P\u00e9\u010di o ple\u0165 vol\u00edme podle jej\u00edho stavu, ne podle cen\u00edku. Od 550 K\u010d za z\u00f3nu. '
+            'Chlum\u010dansk\u00e9ho 497/5, Praha 8-Libe\u0148, 180 00.">'
             '<meta name="google-site-verification" content="w0gr_xIGKVAPVdWsNGRQxfjPjKZGN87bxB6bOTXDnwI">'
             '<link rel="canonical" href="%s/cs/prague/">%s'
             '<link rel="icon" href="/favicon.svg">%s'
