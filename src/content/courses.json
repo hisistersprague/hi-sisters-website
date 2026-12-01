@@ -246,7 +246,54 @@
        "Сертификат европейского образца"
       ]
      ]
-    ]
+    ],
+    "leadBy": {
+     "prague": "Вход в профессию с чистого листа — уверенно и без перегруза. Только чёткая база, без сложных зон: ноги, подмышки, руки, классическое и глубокое бикини.",
+     "valencia": "Полный вход в профессию: 7 дней индивидуально, теория и практика на всех зонах — включая лицо, шею и чувствительные участки."
+    },
+    "groupsBy": {
+     "prague": [
+      [
+       "Курс для вас, если",
+       [
+        "Вы только входите в профессию и хотите понять, ваше это или нет",
+        "Хотите зарабатывать на самых популярных зонах",
+        "Не готовы сразу браться за лицо, шею и гормонозависимые участки"
+       ]
+      ],
+      [
+       "Что включено",
+       [
+        "Индивидуальное офлайн-обучение и работа с моделями",
+        "Методическое пособие и персональная поддержка после курса",
+        "Современные протоколы — без корок и ожогов",
+        "Помощь в подборе оборудования",
+        "Сертификат европейского образца"
+       ]
+      ]
+     ],
+     "valencia": [
+      [
+       "Курс для вас, если",
+       [
+        "Хотите работать со всеми зонами, а не только с популярными",
+        "Готовы брать лицо, шею и гормонозависимые участки",
+        "Нужен навык, который закрывает клиентов, которым лазер не помог"
+       ]
+      ],
+      [
+       "Что включено",
+       [
+        "Индивидуальное офлайн-обучение и работа с моделями на реальных зонах",
+        "Любой тип волоса и любой фототип кожи",
+        "Современные протоколы — без корок и ожогов",
+        "Методическое пособие и персональная поддержка после курса",
+        "Помощь в подборе оборудования",
+        "Европейский диплом и сертификат"
+       ]
+      ]
+     ]
+    }
    },
    "uk": {
     "lead": "Вхід у професію з чистого аркуша — впевнено і без перевантаження. Тільки чітка база, без складних зон: ноги, пахви, руки, класичне та глибоке бікіні.",
@@ -269,7 +316,54 @@
        "Сертифікат європейського зразка"
       ]
      ]
-    ]
+    ],
+    "leadBy": {
+     "prague": "Вхід у професію з чистого аркуша — впевнено і без перевантаження. Тільки чітка база, без складних зон: ноги, пахви, руки, класичне та глибоке бікіні.",
+     "valencia": "Повний вхід у професію: 7 днів індивідуально, теорія і практика на всіх зонах — включно з обличчям, шиєю та чутливими ділянками."
+    },
+    "groupsBy": {
+     "prague": [
+      [
+       "Курс для вас, якщо",
+       [
+        "Ви тільки входите в професію і хочете зрозуміти, ваше це чи ні",
+        "Хочете заробляти на найпопулярніших зонах",
+        "Не готові одразу братися за обличчя, шию і гормонозалежні ділянки"
+       ]
+      ],
+      [
+       "Що включено",
+       [
+        "Індивідуальне офлайн-навчання і робота з моделями",
+        "Методичний посібник і персональна підтримка після курсу",
+        "Сучасні протоколи — без кірочок і опіків",
+        "Допомога в підборі обладнання",
+        "Сертифікат європейського зразка"
+       ]
+      ]
+     ],
+     "valencia": [
+      [
+       "Курс для вас, якщо",
+       [
+        "Хочете працювати з усіма зонами, а не лише з популярними",
+        "Готові брати обличчя, шию та гормонозалежні ділянки",
+        "Потрібна навичка, яка закриває клієнтів, яким лазер не допоміг"
+       ]
+      ],
+      [
+       "Що входить",
+       [
+        "Індивідуальне офлайн-навчання і робота з моделями на реальних зонах",
+        "Будь-який тип волосся і будь-який фототип шкіри",
+        "Сучасні протоколи — без кірочок і опіків",
+        "Методичний посібник і персональна підтримка після курсу",
+        "Допомога в доборі обладнання",
+        "Європейський диплом і сертифікат"
+       ]
+      ]
+     ]
+    }
    },
    "cs": {
     "lead": "Vstup do oboru od nuly — s jistotou a bez přetížení. Jen jasný základ, bez složitých zón: nohy, podpaží, ruce, klasické i hluboké bikini.",
@@ -292,7 +386,54 @@
        "Certifikát evropského typu"
       ]
      ]
-    ]
+    ],
+    "leadBy": {
+     "prague": "Vstup do oboru od nuly — s jistotou a bez přetížení. Jen jasný základ, bez složitých zón: nohy, podpaží, ruce, klasické i hluboké bikini.",
+     "valencia": "Plný vstup do oboru: 7 dní individuálně, teorie i praxe na všech partiích — včetně obličeje, krku a citlivých míst."
+    },
+    "groupsBy": {
+     "prague": [
+      [
+       "Kurz je pro vás, pokud",
+       [
+        "Do oboru teprve vstupujete a chcete zjistit, jestli je to pro vás",
+        "Chcete vydělávat na nejžádanějších zónách",
+        "Nechcete hned začínat obličejem, krkem a hormonálně závislými partiemi"
+       ]
+      ],
+      [
+       "Co je v ceně",
+       [
+        "Individuální prezenční výuka a práce s modelkami",
+        "Skripta a osobní podpora po kurzu",
+        "Moderní protokoly — bez strupů a popálenin",
+        "Pomoc s výběrem přístroje",
+        "Certifikát evropského typu"
+       ]
+      ]
+     ],
+     "valencia": [
+      [
+       "Kurz je pro vás, pokud",
+       [
+        "Chcete pracovat se všemi partiemi, ne jen s těmi populárními",
+        "Jste připravená na obličej, krk a hormonálně závislé oblasti",
+        "Potřebujete dovednost pro klientky, kterým laser nepomohl"
+       ]
+      ],
+      [
+       "Co je v ceně",
+       [
+        "Individuální prezenční výuka a práce s modelkami na reálných partiích",
+        "Jakýkoli typ chloupků a jakýkoli fototyp pleti",
+        "Moderní protokoly — bez stroupků a popálenin",
+        "Metodická příručka a osobní podpora po kurzu",
+        "Pomoc s výběrem přístroje",
+        "Evropský diplom a certifikát"
+       ]
+      ]
+     ]
+    }
    },
    "en": {
     "lead": "A calm start from scratch — confident and without overload. Just a solid base, no difficult areas: legs, underarms, arms, classic and deep bikini.",
@@ -315,7 +456,54 @@
        "A European-style certificate"
       ]
      ]
-    ]
+    ],
+    "leadBy": {
+     "prague": "A calm start from scratch — confident and without overload. Just a solid base, no difficult areas: legs, underarms, arms, classic and deep bikini.",
+     "valencia": "A full entry into the profession: seven days one-to-one, theory and practice on every area — face, neck and sensitive zones included."
+    },
+    "groupsBy": {
+     "prague": [
+      [
+       "This course is for you if",
+       [
+        "You are only entering the profession and want to know whether it suits you",
+        "You want to earn on the most requested areas",
+        "You are not ready to start with the face, neck and hormone-dependent zones"
+       ]
+      ],
+      [
+       "What is included",
+       [
+        "One-to-one in-person training and work with models",
+        "A handbook and personal support after the course",
+        "Modern protocols — no scabs, no burns",
+        "Help choosing your equipment",
+        "A European-style certificate"
+       ]
+      ]
+     ],
+     "valencia": [
+      [
+       "This course is for you if",
+       [
+        "You want to work on every area, not only the popular ones",
+        "You are ready to take on the face, neck and hormone-dependent zones",
+        "You need the skill that serves clients laser could not help"
+       ]
+      ],
+      [
+       "What is included",
+       [
+        "One-to-one in-person training and work with models on real areas",
+        "Any hair type and any skin phototype",
+        "Modern protocols — no scabs, no burns",
+        "A manual and personal support after the course",
+        "Help choosing equipment",
+        "A European diploma and certificate"
+       ]
+      ]
+     ]
+    }
    },
    "es": {
     "lead": "Entrar en la profesión desde cero — con seguridad y sin agobio. Solo una base clara, sin zonas difíciles: piernas, axilas, brazos, bikini clásico y profundo.",
@@ -338,7 +526,54 @@
        "Certificado de modelo europeo"
       ]
      ]
-    ]
+    ],
+    "leadBy": {
+     "prague": "Entrar en la profesión desde cero — con seguridad y sin agobio. Solo una base clara, sin zonas difíciles: piernas, axilas, brazos, bikini clásico y profundo.",
+     "valencia": "Entrada completa a la profesión: 7 días individuales, teoría y práctica en todas las zonas, incluidas cara, cuello y zonas sensibles."
+    },
+    "groupsBy": {
+     "prague": [
+      [
+       "Este curso es para ti si",
+       [
+        "Estás empezando y quieres saber si esta profesión es lo tuyo",
+        "Quieres ganar con las zonas más demandadas",
+        "No te ves aún trabajando cara, cuello o zonas hormonodependientes"
+       ]
+      ],
+      [
+       "Qué incluye",
+       [
+        "Formación presencial individual y trabajo con modelos",
+        "Manual y soporte personal después del curso",
+        "Protocolos modernos — sin costras ni quemaduras",
+        "Ayuda para elegir el equipo",
+        "Certificado de modelo europeo"
+       ]
+      ]
+     ],
+     "valencia": [
+      [
+       "Este curso es para ti si",
+       [
+        "Quieres trabajar todas las zonas, no solo las más populares",
+        "Estás lista para la cara, el cuello y las zonas hormonodependientes",
+        "Necesitas la técnica que resuelve a las clientas a las que el láser no ayudó"
+       ]
+      ],
+      [
+       "Qué incluye",
+       [
+        "Formación presencial individual y práctica con modelos en zonas reales",
+        "Cualquier tipo de vello y cualquier fototipo de piel",
+        "Protocolos modernos: sin costras ni quemaduras",
+        " Manual y apoyo personal después del curso",
+        "Ayuda para elegir el equipo",
+        "Diploma y certificado europeos"
+       ]
+      ]
+     ]
+    }
    }
   },
   "electro-full": {
@@ -581,18 +816,24 @@
    {
     "id": "laser-basic",
     "title": "Лазерная эпиляция — базовый курс",
-    "format": "2 дня очно · Прага или Валенсия",
-    "price": "25 000 Kč / 1 000 €",
+    "format": "4 дня очно · 1 день теории + 3 практики",
     "trainer": "Анна Ничипорук",
-    "desc": "Теория и практика лазерной эпиляции"
+    "desc": "Теория и практика лазерной эпиляции",
+    "priceBy": {
+     "prague": "62 500 Kč / 2 500 €",
+     "valencia": "2 000 € / 50 000 Kč"
+    }
    },
    {
     "id": "laser-adv",
-    "title": "Лазерная эпиляция — продвинутый",
-    "format": "3 дня очно",
-    "price": "35 000 Kč / 1 400 €",
+    "title": "Лазерная эпиляция — повышение квалификации",
+    "format": "1 день · онлайн или очно",
     "trainer": "Анна Ничипорук",
-    "desc": "Сложные зоны, типы кожи, бизнес"
+    "desc": "Сложные зоны, типы кожи, бизнес",
+    "priceBy": {
+     "prague": "37 500 Kč / 1 500 €",
+     "valencia": "1 500 € / 37 500 Kč"
+    }
    },
    {
     "id": "laser-online",
@@ -612,11 +853,20 @@
    },
    {
     "id": "electro-start",
-    "title": "Электроэпиляция — старт",
-    "format": "3 дня очно",
-    "price": "28 000 Kč / 1 100 €",
+    "title": "Электроэпиляция — базовый курс",
     "trainer": "Наталья / Ольга",
-    "desc": "Базовый курс электроэпиляции"
+    "priceBy": {
+     "prague": "75 000 Kč / 3 000 €",
+     "valencia": "2 500 € / 62 500 Kč"
+    },
+    "formatBy": {
+     "prague": "5 дней очно · индивидуально",
+     "valencia": "7 дней очно · индивидуально"
+    },
+    "descBy": {
+     "prague": "Индивидуально или мини-группа до 3 человек со скидкой 10% каждому. При необходимости курс продлевается — 25 000 Kč / 1 000 € за день.",
+     "valencia": "Индивидуально. Теория и практика на всех зонах: лицо, шея, тело, чувствительные участки."
+    }
    },
    {
     "id": "electro-full",
@@ -628,11 +878,14 @@
    },
    {
     "id": "electro-adv",
-    "title": "Электроэпиляция — мастер-класс",
-    "format": "2 дня очно",
-    "price": "22 000 Kč / 880 €",
+    "title": "Электроэпиляция — повышение квалификации",
+    "format": "2 дня · онлайн или очно",
     "trainer": "Наталья / Ольга",
-    "desc": "Сложные случаи"
+    "desc": "Сложные случаи",
+    "priceBy": {
+     "prague": "25 000 Kč / 1 000 €",
+     "valencia": "1 000 € / 25 000 Kč"
+    }
    },
    {
     "id": "hire-course",
@@ -647,18 +900,24 @@
    {
     "id": "laser-basic",
     "title": "Лазерна епіляція — базовий",
-    "format": "2 дні очно",
-    "price": "25 000 Kč / 1 000 €",
+    "format": "4 дні очно · 1 день теорії + 3 практики",
     "trainer": "Анна Ніщипорук",
-    "desc": "Теорія та практика"
+    "desc": "Теорія та практика",
+    "priceBy": {
+     "prague": "62 500 Kč / 2 500 €",
+     "valencia": "2 000 € / 50 000 Kč"
+    }
    },
    {
     "id": "laser-adv",
-    "title": "Лазерна епіляція — просунутий",
-    "format": "3 дні очно",
-    "price": "35 000 Kč / 1 400 €",
+    "title": "Лазерна епіляція — підвищення кваліфікації",
+    "format": "1 день · онлайн або очно",
     "trainer": "Анна Ніщипорук",
-    "desc": "Складні зони та типи шкіри"
+    "desc": "Складні зони та типи шкіри",
+    "priceBy": {
+     "prague": "37 500 Kč / 1 500 €",
+     "valencia": "1 500 € / 37 500 Kč"
+    }
    },
    {
     "id": "laser-online",
@@ -678,11 +937,20 @@
    },
    {
     "id": "electro-start",
-    "title": "Електроепіляція — старт",
-    "format": "3 дні очно",
-    "price": "28 000 Kč / 1 100 €",
+    "title": "Електроепіляція — базовий курс",
     "trainer": "Наталія / Ольга",
-    "desc": "Базовий курс"
+    "priceBy": {
+     "prague": "75 000 Kč / 3 000 €",
+     "valencia": "2 500 € / 62 500 Kč"
+    },
+    "formatBy": {
+     "prague": "5 днів очно · індивідуально",
+     "valencia": "7 днів очно · індивідуально"
+    },
+    "descBy": {
+     "prague": "Індивідуально або міні-група до 3 осіб зі знижкою 10% кожному. За потреби курс продовжується — 25 000 Kč / 1 000 € за день.",
+     "valencia": "Індивідуально. Теорія і практика на всіх зонах: обличчя, шия, тіло, чутливі ділянки."
+    }
    },
    {
     "id": "electro-full",
@@ -694,11 +962,14 @@
    },
    {
     "id": "electro-adv",
-    "title": "Електроепіляція — майстер",
-    "format": "2 дні очно",
-    "price": "22 000 Kč / 880 €",
+    "title": "Електроепіляція — підвищення кваліфікації",
+    "format": "2 дні · онлайн або очно",
     "trainer": "Наталія / Ольга",
-    "desc": "Складні випадки"
+    "desc": "Складні випадки",
+    "priceBy": {
+     "prague": "25 000 Kč / 1 000 €",
+     "valencia": "1 000 € / 25 000 Kč"
+    }
    },
    {
     "id": "hire-course",
@@ -713,18 +984,24 @@
    {
     "id": "laser-basic",
     "title": "Laser Hair Removal — Basic",
-    "format": "2 days in-person · Prague or Valencia",
-    "price": "25 000 Kč / €1 000",
+    "format": "4 days in-person · 1 day theory + 3 practice",
     "trainer": "Anna Nichyporuk",
-    "desc": "Theory and practice of laser hair removal"
+    "desc": "Theory and practice of laser hair removal",
+    "priceBy": {
+     "prague": "62 500 Kč / €2 500",
+     "valencia": "€2 000 / 50 000 Kč"
+    }
    },
    {
     "id": "laser-adv",
-    "title": "Laser Hair Removal — Advanced",
-    "format": "3 days in-person",
-    "price": "35 000 Kč / €1 400",
+    "title": "Laser Hair Removal — Advanced Training",
+    "format": "1 day · online or in-person",
     "trainer": "Anna Nichyporuk",
-    "desc": "Complex zones, skin types, business"
+    "desc": "Complex zones, skin types, business",
+    "priceBy": {
+     "prague": "37 500 Kč / €1 500",
+     "valencia": "€1 500 / 37 500 Kč"
+    }
    },
    {
     "id": "laser-online",
@@ -744,11 +1021,20 @@
    },
    {
     "id": "electro-start",
-    "title": "Electrolysis — Starter",
-    "format": "3 days in-person",
-    "price": "28 000 Kč / €1 100",
+    "title": "Electrolysis — Basic Course",
     "trainer": "Natalie / Olha",
-    "desc": "Basic electrolysis course"
+    "priceBy": {
+     "prague": "75 000 Kč / €3 000",
+     "valencia": "€2 500 / 62 500 Kč"
+    },
+    "formatBy": {
+     "prague": "5 days in-person · one-to-one",
+     "valencia": "7 days in-person · one-to-one"
+    },
+    "descBy": {
+     "prague": "One-to-one or a mini-group of up to three, with a 10% discount each. The course can be extended — 25 000 Kč / €1 000 per day.",
+     "valencia": "One-to-one. Theory and practice on every area: face, neck, body, sensitive zones."
+    }
    },
    {
     "id": "electro-full",
@@ -760,11 +1046,14 @@
    },
    {
     "id": "electro-adv",
-    "title": "Electrolysis — Master Class",
-    "format": "2 days in-person",
-    "price": "22 000 Kč / €880",
+    "title": "Electrolysis — Advanced Training",
+    "format": "2 days · online or in-person",
     "trainer": "Natalie / Olha",
-    "desc": "Complex cases"
+    "desc": "Complex cases",
+    "priceBy": {
+     "prague": "25 000 Kč / €1 000",
+     "valencia": "€1 000 / 25 000 Kč"
+    }
    },
    {
     "id": "hire-course",
@@ -779,18 +1068,24 @@
    {
     "id": "laser-basic",
     "title": "Depilación láser — Básico",
-    "format": "2 días presencial",
-    "price": "25 000 Kč / 1 000 €",
+    "format": "4 días presencial · 1 día de teoría + 3 de práctica",
     "trainer": "Anna Nichyporuk",
-    "desc": "Teoría y práctica de depilación láser"
+    "desc": "Teoría y práctica de depilación láser",
+    "priceBy": {
+     "prague": "62 500 Kč / 2 500 €",
+     "valencia": "2 000 € / 50 000 Kč"
+    }
    },
    {
     "id": "laser-adv",
-    "title": "Depilación láser — Avanzado",
-    "format": "3 días presencial",
-    "price": "35 000 Kč / 1 400 €",
+    "title": "Depilación láser — Perfeccionamiento",
+    "format": "1 día · online o presencial",
     "trainer": "Anna Nichyporuk",
-    "desc": "Zonas complejas, tipos de piel"
+    "desc": "Zonas complejas, tipos de piel",
+    "priceBy": {
+     "prague": "37 500 Kč / 1 500 €",
+     "valencia": "1 500 € / 37 500 Kč"
+    }
    },
    {
     "id": "laser-online",
@@ -810,11 +1105,20 @@
    },
    {
     "id": "electro-start",
-    "title": "Electrólisis — Inicio",
-    "format": "3 días presencial",
-    "price": "28 000 Kč / 1 100 €",
+    "title": "Electrólisis — Curso básico",
     "trainer": "Natalie / Olha",
-    "desc": "Curso básico"
+    "priceBy": {
+     "prague": "75 000 Kč / 3 000 €",
+     "valencia": "2 500 € / 62 500 Kč"
+    },
+    "formatBy": {
+     "prague": "5 días presencial · individual",
+     "valencia": "7 días presencial · individual"
+    },
+    "descBy": {
+     "prague": "Individual o minigrupo de hasta 3 personas con un 10% de descuento para cada una. El curso puede ampliarse: 25 000 Kč / 1 000 € por día.",
+     "valencia": "Individual. Teoría y práctica en todas las zonas: cara, cuello, cuerpo y zonas sensibles."
+    }
    },
    {
     "id": "electro-full",
@@ -826,11 +1130,14 @@
    },
    {
     "id": "electro-adv",
-    "title": "Electrólisis — Master",
-    "format": "2 días presencial",
-    "price": "22 000 Kč / 880 €",
+    "title": "Electrólisis — Perfeccionamiento",
+    "format": "2 días · online o presencial",
     "trainer": "Natalie / Olha",
-    "desc": "Casos complejos"
+    "desc": "Casos complejos",
+    "priceBy": {
+     "prague": "25 000 Kč / 1 000 €",
+     "valencia": "1 000 € / 25 000 Kč"
+    }
    },
    {
     "id": "hire-course",
@@ -845,18 +1152,24 @@
    {
     "id": "laser-basic",
     "title": "Laserová epilace — základní kurz",
-    "format": "2 dny prezenčně · Praha nebo Valencie",
-    "price": "25 000 Kč / 1 000 €",
+    "format": "4 dny prezenčně · 1 den teorie + 3 praxe",
     "trainer": "Anna Nichyporuk",
-    "desc": "Teorie a praxe laserové epilace"
+    "desc": "Teorie a praxe laserové epilace",
+    "priceBy": {
+     "prague": "62 500 Kč / 2 500 €",
+     "valencia": "2 000 € / 50 000 Kč"
+    }
    },
    {
     "id": "laser-adv",
-    "title": "Laserová epilace — pokročilý",
-    "format": "3 dny prezenčně",
-    "price": "35 000 Kč / 1 400 €",
+    "title": "Laserová epilace — zvýšení kvalifikace",
+    "format": "1 den · online nebo prezenčně",
     "trainer": "Anna Nichyporuk",
-    "desc": "Složité zóny, typy pleti, byznys"
+    "desc": "Složité zóny, typy pleti, byznys",
+    "priceBy": {
+     "prague": "37 500 Kč / 1 500 €",
+     "valencia": "1 500 € / 37 500 Kč"
+    }
    },
    {
     "id": "laser-online",
@@ -876,11 +1189,20 @@
    },
    {
     "id": "electro-start",
-    "title": "Elektroepilace — start",
-    "format": "3 dny prezenčně",
-    "price": "28 000 Kč / 1 100 €",
+    "title": "Elektroepilace — základní kurz",
     "trainer": "Natalie / Olha",
-    "desc": "Základní kurz"
+    "priceBy": {
+     "prague": "75 000 Kč / 3 000 €",
+     "valencia": "2 500 € / 62 500 Kč"
+    },
+    "formatBy": {
+     "prague": "5 dní prezenčně · individuálně",
+     "valencia": "7 dní prezenčně · individuálně"
+    },
+    "descBy": {
+     "prague": "Individuálně nebo v miniskupině do 3 osob se slevou 10 % pro každou. V případě potřeby lze kurz prodloužit — 25 000 Kč / 1 000 € za den.",
+     "valencia": "Individuálně. Teorie i praxe na všech partiích: obličej, krk, tělo, citlivá místa."
+    }
    },
    {
     "id": "electro-full",
@@ -892,11 +1214,14 @@
    },
    {
     "id": "electro-adv",
-    "title": "Elektroepilace — mistrovský",
-    "format": "2 dny prezenčně",
-    "price": "22 000 Kč / 880 €",
+    "title": "Elektroepilace — zvýšení kvalifikace",
+    "format": "2 dny · online nebo prezenčně",
     "trainer": "Natalie / Olha",
-    "desc": "Složité případy"
+    "desc": "Složité případy",
+    "priceBy": {
+     "prague": "25 000 Kč / 1 000 €",
+     "valencia": "1 000 € / 25 000 Kč"
+    }
    },
    {
     "id": "hire-course",
@@ -912,7 +1237,6 @@
   "laser-basic",
   "laser-adv",
   "electro-start",
-  "electro-full",
   "electro-adv"
  ],
  "images": {
