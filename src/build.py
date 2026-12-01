@@ -5724,10 +5724,19 @@ def course_detail(cid, lang):
     return d.get(lang) or d.get('ru') or {}
 
 
-def course_price(it, lang):
+def course_field(it, key, city):
+    """Значение поля курса с учётом города: цена и формат у Праги и Валенсии
+    различаются, поэтому рядом с `price` может лежать `priceBy: {город: ...}`."""
+    by = it.get(key + 'By')
+    if isinstance(by, dict) and by.get(city):
+        return by[city]
+    return it.get(key) or ''
+
+
+def course_price(it, lang, city='prague'):
     """Цена курса: со старой ценой, экономией и сроком действия, если они заданы."""
     u = COURSE_UI[lang]
-    now = it.get('now') or it.get('price') or ''
+    now = it.get('now') or course_field(it, 'price', city) or ''
     was = it.get('was')
     out = '<b>%s</b>' % e(now)
     if was:
@@ -5747,15 +5756,17 @@ def course_packages(it, lang):
     for x in pk:
         body = ''.join('<li>%s</li>' % e(y) for y in (x.get('list') or []))
         out += ('<article class="c-pack"><h4>%s</h4><div class="c-meta">%s</div>%s%s</article>'
-                % (e(x.get('title', '')), course_price(x, lang),
+                % (e(x.get('title', '')), course_price(x, lang, city),
                    ('<p>%s</p>' % e(x['desc'])) if x.get('desc') else '',
                    ('<ul>%s</ul>' % body) if body else ''))
     return ('<section class="tint"><div class="wrap"><div class="sec-head"><h2>%s</h2></div>'
             '<div class="c-packs">%s</div></div></section>' % (e(u['options']), out))
 
 
-def course_price(price_str, city):
-    """«25 000 Kč / 1 000 €» → (25000, 'CZK') для Праги, (1000, 'EUR') для Валенсии."""
+def course_price_num(price_str, city):
+    """«25 000 Kč / 1 000 €» → (25000, 'CZK') для Праги, (1000, 'EUR') для Валенсии.
+    Нужна только микроразметке. Раньше называлась course_price и перекрывала
+    одноимённую функцию вывода — на странице печатался кортеж вместо цены."""
     if not price_str:
         return None
     want = 'Kč' if city == 'prague' else '€'
@@ -5772,7 +5783,7 @@ def course_workload(cid):
     одно на все языки, поэтому читаем его из русского описания формата."""
     items = (courses.get('items') or {}).get('ru') or []
     src = next((x for x in items if x.get('id') == cid), None)
-    f = ((src or {}).get('format') or '').lower()
+    f = (course_field(src or {}, 'format', 'prague') or '').lower()
     m = re.search(r'(\d+)\s*час', f)
     if m:
         return 'PT%dH' % int(m.group(1))
@@ -5799,7 +5810,7 @@ def course_schema(lang, city, cid, it, title_, lead):
     if wl:
         inst['courseWorkload'] = wl
     obj['hasCourseInstance'] = inst
-    pr = course_price(it.get('price'), city)
+    pr = course_price_num(course_field(it, 'price', city), city)
     if pr:
         obj['offers'] = {'@type': 'Offer', 'price': str(pr[0]), 'priceCurrency': pr[1],
                          'availability': 'https://schema.org/InStock',
@@ -5814,21 +5825,21 @@ def build_course(lang, city, cid):
     det = course_detail(cid, lang)
     cityname = st['city'].get(lang, st['city']['en'])
     title_ = it.get('title', '')
-    lead = det.get('lead') or it.get('desc', '')
+    lead = course_field(det, 'lead', city) or course_field(it, 'desc', city)
     img = (courses.get('images') or {}).get(cid)
 
     prog = ''
-    for grp in det.get('groups', []):
+    for grp in (course_field(det, 'groups', city) or []):
         if isinstance(grp, list) and len(grp) == 2:
             prog += ('<div class="art"><h2>%s</h2><ul>%s</ul></div>'
                      % (e(grp[0]), ''.join('<li>%s</li>' % e(x) for x in grp[1])))
 
     facts = ''
-    for k, v in (('format', it.get('format')), ('trainer', it.get('trainer'))):
+    for k, v in (('format', course_field(it, 'format', city)), ('trainer', it.get('trainer'))):
         if v:
             facts += '<div class="prow"><span>%s</span><span>%s</span></div>' % (e(u[k]), e(v))
     facts += ('<div class="prow"><span>%s</span><span>%s</span></div>'
-              % (e(u['price']), course_price(it, lang)))
+              % (e(u['price']), course_price(it, lang, city)))
     if it.get('until'):
         facts += ('<div class="prow"><span>%s</span><span>%s</span></div>'
                   % (e(u['until']), e(it['until'])))
@@ -5882,15 +5893,16 @@ def build_training(lang, city):
             continue
         det = (courses['details'].get(cid) or {}).get(lang) or (courses['details'].get(cid) or {}).get('ru') or {}
         prog = ''
-        for grp in det.get('groups', []):
+        for grp in (course_field(det, 'groups', city) or []):
             if isinstance(grp, list) and len(grp) == 2:
                 prog += '<h4>%s</h4><ul>%s</ul>' % (e(grp[0]), ''.join('<li>%s</li>' % e(x) for x in grp[1]))
-        body = (('<p class="c-lead">%s</p>' % e(det['lead'])) if det.get('lead') else '') + prog
+        dlead = course_field(det, 'lead', city)
+        body = (('<p class="c-lead">%s</p>' % e(dlead)) if dlead else '') + prog
         cards += f"""
       <article class="course">
         <h3><a href="/{lang}/{city}/{REL['training']}{cid}/">{e(it.get('title',''))}</a></h3>
-        <div class="c-meta"><span>{e(it.get('format',''))}</span>{course_price(it, lang)}</div>
-        {'<p class="c-desc">' + e(it.get('desc','')) + '</p>' if it.get('desc') else ''}
+        <div class="c-meta"><span>{e(course_field(it, 'format', city))}</span>{course_price(it, lang, city)}</div>
+        {'<p class="c-desc">' + e(course_field(it, 'desc', city)) + '</p>' if course_field(it, 'desc', city) else ''}
         {'<details><summary>' + e(ui_prog) + '</summary><div class="c-prog">' + body + '</div></details>' if body else ''}
         <div class="more-list">
           <a href="{book_href(lang, city)}" data-book>{e(tr['cta'])}</a>
