@@ -32,7 +32,9 @@ jobs:
         run: cd src && python3 build.py
       - name: Подложить картинки и проверить сборку
         run: |
-          rsync -a --exclude 'app.css' assets/ src/site/assets/
+          # app.css и assets/bot генерирует сборка — старые копии из корня
+          # подкладывать нельзя, иначе они затирают только что собранные
+          rsync -a --exclude 'app.css' --exclude 'bot/' assets/ src/site/assets/
           cd src && python3 _check.py
       - name: Разложить страницы в корень сайта
         run: rsync -a src/site/ ./
