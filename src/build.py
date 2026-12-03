@@ -2477,7 +2477,7 @@ body[data-page="home"]::after{
              border:1px solid var(--line-gold)}
 @media(max-width:859px){.art-pic{max-width:320px;margin:0 auto}}
 
-/* окошко «нужна помощь» — слева внизу, чтобы не спорить с кнопкой записи справа */
+/* помощник — слева внизу, чтобы не спорить с кнопкой записи справа */
 .hlp{position:fixed;left:clamp(14px,2.4vw,28px);bottom:clamp(18px,3vw,32px);z-index:62}
 .hlp-open{width:52px;height:52px;border-radius:50%;cursor:pointer;display:grid;place-items:center;
    background:var(--navy);color:var(--gold-ui);border:1px solid var(--line-gold);
@@ -2485,23 +2485,39 @@ body[data-page="home"]::after{
 .hlp-open svg{width:24px;height:24px;display:block}
 .hlp-open:hover{background:var(--navy-light)}
 .hlp.is-open .hlp-open{display:none}
-.hlp-box{position:relative;width:min(84vw,310px);background:#fff;border-radius:16px;
-   border:1px solid var(--line-gold);box-shadow:0 18px 44px rgba(10,7,56,.3);
-   padding:20px 18px 18px}
+.hlp-box{position:relative;width:min(88vw,340px);background:#fff;border-radius:16px;
+   border:1px solid var(--line-gold);box-shadow:0 18px 44px rgba(10,7,56,.3);padding:18px 16px 14px}
 .hlp-box[hidden]{display:none}
 .hlp-x{position:absolute;top:6px;right:8px;width:30px;height:30px;border:0;background:none;
    font-size:24px;line-height:1;color:var(--muted);cursor:pointer;border-radius:50%}
 .hlp-x:hover{background:var(--cream-deep);color:var(--ink)}
 .hlp-h{font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;font-weight:600;
-   line-height:1.2;margin-bottom:7px;padding-right:22px}
-.hlp-p{font-size:13.5px;color:var(--muted);margin-bottom:14px}
-.hlp-b{width:100%;margin-bottom:8px;font-size:14px;padding:11px 14px;text-align:center}
-.hlp-wa{background:#fff;border-color:var(--navy);color:var(--navy)}
-.hlp-link{display:inline-block;font-size:13.5px;color:var(--navy);margin-top:2px}
+   line-height:1.2;margin-bottom:10px;padding-right:22px}
+.hlp-log{max-height:46vh;overflow-y:auto;display:grid;gap:8px;margin-bottom:10px}
+.hlp-log:empty{display:none}
+.hlp-m{font-size:13.5px;line-height:1.5;padding:9px 12px;border-radius:12px}
+.hlp-bot{background:var(--cream);color:var(--ink);border:1px solid var(--line)}
+.hlp-you{background:var(--navy);color:#fff;justify-self:end;max-width:85%}
+.hlp-m a{color:var(--navy);font-weight:500}
+.hlp-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.hlp-chip{font:inherit;font-size:12.5px;padding:6px 11px;border-radius:999px;cursor:pointer;
+   background:#fff;border:1px solid var(--line-gold);color:var(--navy)}
+.hlp-chip:hover{background:var(--cream)}
+.hlp-form{display:flex;gap:6px;margin-bottom:10px}
+.hlp-form input{flex:1;min-width:0;font:inherit;font-size:13.5px;padding:9px 11px;
+   border:1px solid var(--line);border-radius:10px}
+.hlp-form button{font:inherit;font-size:16px;line-height:1;width:40px;border-radius:10px;cursor:pointer;
+   background:var(--navy);color:#fff;border:1px solid var(--navy)}
+.hlp-ppl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:12.5px;
+   padding-top:10px;border-top:1px solid var(--line)}
+.hlp-ppl span{color:var(--muted);flex:1 0 100%}
+.hlp-ppl a{color:var(--navy);font-weight:500}
+.hlp-auto{font-size:11.5px;color:var(--muted);margin-top:8px}
 @media(max-width:720px){
   /* снизу уже висит полоса записи — поднимаем окошко над ней */
   .hlp{bottom:calc(74px + env(safe-area-inset-bottom));left:14px}
   .hlp-open{width:46px;height:46px}
+  .hlp-log{max-height:38vh}
 }
 @media(prefers-reduced-motion:no-preference){
   .hlp-box{animation:hlp-in .18s ease-out}
@@ -3220,12 +3236,14 @@ HELPER = {
 
 
 def helper_widget(lang, city):
-    """Окошко «нужна помощь» в левом нижнем углу: три действия и закрытие."""
-    h = HELPER[lang]
+    """Помощник: отвечает карточками из нашей же базы, непонятное — человеку."""
+    h = HELPER[lang]; b = BOT_UI[lang]
     st = studios[city]
     hours = (st.get('hours') or {}).get(lang, '')
-    wa = '%s?text=%s' % (wa_base(city), quote(h['msg']))
-    return ('\n<div class="hlp" data-hlp>'
+    digits = re.sub(r'[^0-9]', '', st['phone'])
+    chips = ''.join('<button type="button" class="hlp-chip" data-hlp-chip>%s</button>' % e(c)
+                    for c in b['chips'])
+    return ('\n<div class="hlp" data-hlp data-bot="/assets/bot/%s-%s.json">'
             '<button class="hlp-open" type="button" data-hlp-open aria-expanded="false"'
             ' aria-controls="hlp-box" aria-label="%s">'
             '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
@@ -3233,16 +3251,23 @@ def helper_widget(lang, city):
             'c.8.2 1.6.3 2.4.3 5 0 9-3.6 9-8s-4-8-9-8z"/></svg></button>'
             '<div class="hlp-box" id="hlp-box" role="dialog" aria-label="%s" hidden>'
             '<button class="hlp-x" type="button" data-hlp-close aria-label="%s">&times;</button>'
-            '<p class="hlp-h">%s</p><p class="hlp-p">%s</p>'
-            '<a class="btn btn-gold hlp-b" href="%s" data-book data-hlp-act="book">%s</a>'
-            '<a class="btn hlp-b hlp-wa" href="%s" target="_blank" rel="noopener"'
-            ' data-hlp-act="whatsapp">%s</a>'
-            '<a class="hlp-link" href="/%s/%s/%s" data-hlp-act="price">%s</a>'
+            '<p class="hlp-h">%s</p>'
+            '<div class="hlp-log" data-hlp-log aria-live="polite"></div>'
+            '<div class="hlp-chips" data-hlp-chips>%s</div>'
+            '<form class="hlp-form" data-hlp-form>'
+            '<input type="text" data-hlp-input autocomplete="off" placeholder="%s" aria-label="%s">'
+            '<button type="submit" aria-label="%s">&rarr;</button></form>'
+            '<div class="hlp-ppl"><span>%s</span>'
+            '<a href="https://wa.me/%s" target="_blank" rel="noopener" data-hlp-act="whatsapp">WhatsApp</a>'
+            '<a href="viber://chat?number=%%2B%s" data-hlp-act="viber">Viber</a>'
+            '<a href="https://t.me/+%s" target="_blank" rel="noopener" data-hlp-act="telegram">Telegram</a>'
+            '<a href="tel:+%s" data-hlp-act="phone">%s</a></div>'
+            '<p class="hlp-auto">%s%s</p>'
             '</div></div>'
-            % (e(h['open']), e(h['h']), e(h['close']), e(h['h']),
-               e(h['p'] % hours if '%s' in h['p'] else h['p']),
-               book_href(lang, city), e(h['book']), e(wa), e(h['wa']),
-               lang, city, REL['prices'], e(h['price'])))
+            % (lang, city, e(h['open']), e(h['h']), e(h['close']), e(h['h']), chips,
+               e(b['ask']), e(b['ask']), e(b['send']),
+               e(b['human']), digits, digits, digits, digits, e(st['phone']),
+               e(b['auto']), (' · ' + e(hours)) if hours else ''))
 
 
 def gotop_btn(lang):
@@ -3470,6 +3495,207 @@ def services_list(lang, city):
             '<div class="more-list"><a href="/%s/%s/services/">%s</a></div>'
             '</div></section>' % (e(t['h']), rows, lang, city, e(t['all'])))
 
+
+
+
+# ─────────────────────── база знаний помощника ───────────────────────
+# Помощник отвечает ТОЛЬКО кусками нашего же контента: цены из прайса,
+# описания из procedures.json, ответы из FAQ. Ничего не сочиняет — если
+# совпадения нет, отправляет к живому человеку.
+
+BOT_UI = {
+ 'ru': {'ask':'Спросите о процедуре, цене или подготовке',
+        'send':'Спросить', 'more':'Подробнее',
+        'hi':'Отвечаю по нашему прайсу и описаниям процедур. Сложное — лучше живому человеку.',
+        'none':'Такого в моей справке нет. Напишите нам — ответим в рабочие часы:',
+        'human':'Нужен живой человек:', 'auto':'Автоответ по материалам сайта',
+        'chips':['Сколько стоит лазер','Больно ли это','Сколько нужно сеансов','Где вы находитесь']},
+ 'uk': {'ask':'Запитайте про процедуру, ціну або підготовку',
+        'send':'Запитати', 'more':'Докладніше',
+        'hi':'Відповідаю за нашим прайсом і описами процедур. Складне — краще живій людині.',
+        'none':'Такого в моїй довідці немає. Напишіть нам — відповімо в робочі години:',
+        'human':'Потрібна жива людина:', 'auto':'Автовідповідь за матеріалами сайту',
+        'chips':['Скільки коштує лазер','Чи боляче це','Скільки потрібно сеансів','Де ви розташовані']},
+ 'cs': {'ask':'Zeptejte se na ošetření, cenu nebo přípravu',
+        'send':'Zeptat se', 'more':'Více',
+        'hi':'Odpovídám podle našeho ceníku a popisů ošetření. Složitější dotaz radši živému člověku.',
+        'none':'To v mé příručce nemám. Napište nám — odpovíme v otevírací době:',
+        'human':'Potřebujete živého člověka:', 'auto':'Automatická odpověď z obsahu webu',
+        'chips':['Kolik stojí laser','Bolí to','Kolik sezení je potřeba','Kde vás najdu']},
+ 'en': {'ask':'Ask about a treatment, a price or the preparation',
+        'send':'Ask', 'more':'Read more',
+        'hi':'I answer from our price list and treatment descriptions. Anything trickier is better for a human.',
+        'none':'That is not in my notes. Write to us — we reply during opening hours:',
+        'human':'Talk to a human:', 'auto':'Automatic answer from the site content',
+        'chips':['How much is laser','Does it hurt','How many sessions','Where are you']},
+ 'es': {'ask':'Pregunta por un tratamiento, un precio o la preparación',
+        'send':'Preguntar', 'more':'Más detalles',
+        'hi':'Respondo con nuestra tarifa y las descripciones de los tratamientos. Lo complicado, mejor con una persona.',
+        'none':'Eso no lo tengo en mis notas. Escríbenos: respondemos en horario de apertura:',
+        'human':'Hablar con una persona:', 'auto':'Respuesta automática según el contenido del sitio',
+        'chips':['Cuánto cuesta el láser','Duele','Cuántas sesiones hacen falta','Dónde estáis']},
+}
+
+# Слова, по которым человек ищет то же самое другими словами.
+BOT_SYN = {
+ 'ru': {'цена':'стоимость сколько стоит прайс дорого почём',
+        'больно':'боль ощущения терпимо анестезия',
+        'сеанс':'сколько раз процедур курс',
+        'адрес':'где находитесь как доехать метро добраться',
+        'часы':'время работы работаете сколько открыто закрыто график выходной расписание',
+        'запись':'записаться забронировать прийти'},
+ 'uk': {'ціна':'вартість скільки коштує прайс дорого',
+        'боляче':'біль відчуття терпимо анестезія',
+        'сеанс':'скільки разів процедур курс',
+        'адреса':'де розташовані як дістатися метро',
+        'години':'час роботи працюєте скільки відчинено графік вихідний розклад',
+        'запис':'записатися забронювати прийти'},
+ 'cs': {'cena':'kolik stojí ceník drahé',
+        'bolí':'bolest pocity anestezie',
+        'sezení':'kolikrát ošetření kúra',
+        'adresa':'kde jste jak se dostat metro',
+        'hodiny':'otevírací doba kdy otevřeno zavírací rozvrh pracujete kolik',
+        'objednat':'rezervace přijít termín'},
+ 'en': {'price':'cost how much pricing expensive',
+        'hurt':'pain painful anaesthetic feel',
+        'session':'how many sessions course treatments',
+        'address':'where are you how to get metro',
+        'hours':'opening time when open closed schedule what time',
+        'book':'booking appointment come'},
+ 'es': {'precio':'coste cuánto cuesta tarifa caro',
+        'duele':'dolor molesta anestesia',
+        'sesión':'cuántas sesiones tratamiento curso',
+        'dirección':'dónde estáis cómo llegar metro',
+        'horario':'hora cuándo abierto cerrado qué hora horarios',
+        'reservar':'cita venir'},
+}
+
+
+
+# Как люди называют то же самое в быту: «ботокс» вместо «ботулинотерапии».
+BOT_GROUP_ALIAS = {
+ 'botox':          {'ru':'ботокс ботулотоксин морщины уколы красоты','uk':'ботокс ботулотоксин зморшки',
+                    'cs':'botox botulotoxin vrásky','en':'botox botulinum wrinkles','es':'bótox botulínica arrugas'},
+ 'injections':     {'ru':'инъекции уколы филлеры губы биоревитализация мезотерапия',
+                    'uk':'ін’єкції уколи філери губи біоревіталізація','cs':'injekce výplně rty biorevitalizace',
+                    'en':'injectables fillers lips biorevitalisation','es':'inyectables rellenos labios'},
+ 'cosmetologyItems':{'ru':'косметология лицо кожа уход чистка пилинг','uk':'косметологія обличчя шкіра догляд',
+                    'cs':'kosmetologie pleť obličej péče','en':'cosmetology face skin care','es':'cosmetología cara piel'},
+ 'trichologyItems':{'ru':'трихология волосы выпадение кожа головы','uk':'трихологія волосся випадіння',
+                    'cs':'trichologie vlasy vypadávání','en':'trichology hair loss scalp','es':'tricología cabello caída'},
+ 'electroSessions':{'ru':'электроэпиляция электро игла седой светлый волос',
+                    'uk':'електроепіляція голка сиве світле волосся','cs':'elektroepilace jehla šedivé světlé chloupky',
+                    'en':'electrolysis needle grey light hair','es':'electrólisis aguja vello canoso rubio'},
+}
+
+
+def _alias(group, lang):
+    return (BOT_GROUP_ALIAS.get(group) or {}).get(lang, '')
+
+def _kb_add(out, seen, title, text, url='', extra=''):
+    """Одна карточка знаний. Дубли по заголовку отбрасываем."""
+    key = (title or '').strip().lower()
+    if not key or not (text or '').strip() or key in seen:
+        return
+    seen.add(key)
+    out.append({'t': title.strip(), 'a': text.strip(), 'u': url,
+                'k': (' '.join([title, extra])).lower()})
+
+
+def bot_kb(lang, city):
+    """Всё, что помощник умеет отвечать, одним списком."""
+    out, seen = [], set()
+    st = studios[city]
+    syn = BOT_SYN.get(lang, {})
+
+    # 1. Процедуры: описание + цена + ссылка на свою страницу
+    for key, svc in services.items():
+        if city not in (svc.get('cities') or []):
+            continue
+        for it in proc_list(key, city, lang):
+            title = (it.get('title') or {}).get(lang) or ''
+            lead = (it.get('lead') or {}).get(lang) or ''
+            pr = proc_price(it, city, lang)
+            text = ('%s — %s. %s' % (title, pr, lead)) if pr else ('%s. %s' % (title, lead))
+            _kb_add(out, seen, title, text, '/%s/%s/%s' % (lang, city, proc_rel(it)),
+                    _alias(it.get('group', ''), lang) + ' ' + lead)
+
+    # 2. Строки прайса без отдельного описания
+    cur = st['currency']
+    for key, svc in services.items():
+        if city not in (svc.get('cities') or []):
+            continue
+        for g in service_groups(key, city, lang):
+            gt = (PGROUP_TITLE.get(g) or {}).get(lang) or ''
+            rows = prices['groups'][g].get(lang) or prices['groups'][g].get('ru') or []
+            for r in rows:
+                lab = r.get('label') or ''
+                val = _num(r)
+                if not lab or val is None:
+                    continue
+                _kb_add(out, seen, lab, '%s — %d %s.%s' % (lab, val, cur,
+                        (' Раздел: %s.' % gt) if gt and lang == 'ru' else (' %s.' % gt if gt else '')),
+                        '/%s/%s/%s' % (lang, city, REL['prices']), gt + ' ' + _alias(g, lang))
+
+    # 3. Частые вопросы
+    fq = (ui.get('faq') or {}).get(lang) or {}
+    for qa in (fq.get('faq') or []):
+        _kb_add(out, seen, qa.get('q', ''), qa.get('a', ''),
+                '/%s/%s/%s' % (lang, city, REL['faq']), qa.get('a', ''))
+
+    # 4. Услуги целиком
+    for key, svc in services.items():
+        if city not in (svc.get('cities') or []):
+            continue
+        card = (svc.get('card') or {}).get(lang) or {}
+        if card.get('title'):
+            gg = service_groups(key, city, lang)
+            frm = next((x for x in (group_from(g, city, lang) for g in gg) if x), '')
+            kw = ' '.join(_alias(g, lang) for g in gg)
+            _kb_add(out, seen, card['title'],
+                    '%s%s. %s' % (card['title'], (' — ' + frm) if frm else '', card.get('desc', '')),
+                    '/%s/%s/%s/' % (lang, city, key), kw)
+
+    # 5. Обучение
+    for it in (courses['items'].get(lang) or []):
+        if it['id'] not in (courses.get('visible') or []):
+            continue
+        pr = course_field(it, 'price', city)
+        fmt = course_field(it, 'format', city)
+        _kb_add(out, seen, it.get('title', ''),
+                '%s — %s. %s' % (it.get('title', ''), pr, fmt),
+                '/%s/%s/%s%s/' % (lang, city, REL['training'], it['id']))
+
+    # 6. Студия: адрес, часы, телефон
+    hours = (st.get('hours') or {}).get(lang, '')
+    cityname = st['city'].get(lang, st['city']['en'])
+    _kb_add(out, seen, cityname + ' — ' + st['address'],
+            '%s, %s. %s' % (cityname, st['address'], hours),
+            st.get('maps', ''), (syn.get('адрес', '') + ' ' + syn.get('adresa', '')
+                                 + ' ' + syn.get('address', '') + ' ' + syn.get('dirección', '')
+                                 + ' ' + syn.get('адреса', '')))
+    if hours:
+        _kb_add(out, seen, hours, hours, '/%s/%s/%s' % (lang, city, REL['contacts']),
+                (syn.get('часы', '') + ' ' + syn.get('hodiny', '') + ' ' + syn.get('hours', '')
+                 + ' ' + syn.get('horario', '') + ' ' + syn.get('години', '')))
+    _kb_add(out, seen, st['phone'], st['phone'],
+            'tel:' + st['phone'].replace(' ', ''))
+    return out
+
+
+def bot_data(lang, city):
+    """Файл знаний для одного языка и города."""
+    st = studios[city]
+    digits = re.sub(r'[^0-9]', '', st['phone'])
+    u = dict(BOT_UI[lang])
+    u['hours'] = (st.get('hours') or {}).get(lang, '')
+    return {'ui': u,
+            'esc': {'wa': 'https://wa.me/%s' % digits,
+                    'viber': 'viber://chat?number=%%2B%s' % digits,
+                    'tg': 'https://t.me/+%s' % digits,
+                    'tel': 'tel:+%s' % digits,
+                    'book': book_href(lang, city)},
+            'items': bot_kb(lang, city)}
 
 
 # ─────────────────────────── Сезонная акция ───────────────────────────
@@ -4170,10 +4396,70 @@ NAV_JS = """(function(){
 (function(){
   var w=document.querySelector('[data-hlp]'); if(!w) return;
   var box=w.querySelector('.hlp-box'), btn=w.querySelector('[data-hlp-open]');
+  var log=w.querySelector('[data-hlp-log]'), form=w.querySelector('[data-hlp-form]');
+  var inp=w.querySelector('[data-hlp-input]'), chips=w.querySelector('[data-hlp-chips]');
   var ev=(typeof gtag==='function')?gtag:function(){};
+  var db=null, loading=false;
+
+  function stem(x){ return x.length>5?x.slice(0,x.length-2):x; }
+  function toks(x){
+    return (x||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').split(' ')
+      .filter(function(t){return t.length>3;}).map(stem);
+  }
+  function say(who,html){
+    var d=document.createElement('div'); d.className='hlp-m hlp-'+who; d.innerHTML=html;
+    log.appendChild(d); log.scrollTop=log.scrollHeight; return d;
+  }
+  function esc(t){ var d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
+
+  function answer(q){
+    var qt=toks(q); if(!qt.length){ return; }
+    var uniq=qt.filter(function(t,n){return qt.indexOf(t)===n;});
+    var need=uniq.length>1?2:1, best=[];
+    db.items.forEach(function(it){
+      var sc=0, hit=0;
+      uniq.forEach(function(t){
+        var p=function(x){return x.indexOf(t)===0||t.indexOf(x)===0;};
+        if(it._t.some(p)){ sc+=3; hit++; }
+        else if(it._k.some(p)){ sc+=1; hit++; }
+      });
+      if(hit>=need) best.push([sc,it]);
+    });
+    best.sort(function(a,b){return b[0]-a[0];});
+    /* второй ответ показываем, только если он так же уместен, как первый */
+    var top=best.slice(0,1).concat(best.slice(1,2).filter(function(x){return x[0]>=best[0][0];}));
+    if(!best.length) top=[];
+    if(!top.length){
+      say('bot', esc(db.ui.none));
+      ev('event','helper_miss',{q:q.slice(0,80),lang:document.documentElement.lang});
+      return;
+    }
+    top.forEach(function(x){
+      var it=x[1];
+      say('bot', esc(it.a) + (it.u?(' <a href="'+it.u+'">'+esc(db.ui.more)+'</a>'):''));
+    });
+    ev('event','helper_answer',{q:q.slice(0,80),lang:document.documentElement.lang});
+  }
+
+  function ask(q){
+    say('you', esc(q));
+    if(!db){ say('bot','…'); return; }
+    answer(q);
+  }
+
+  function load(){
+    if(db||loading) return; loading=true;
+    fetch(w.dataset.bot).then(function(r){return r.json();}).then(function(j){
+      j.items.forEach(function(it){ it._t=toks(it.t); it._k=toks(it.k); });
+      db=j; loading=false;
+      if(!log.children.length) say('bot', esc(j.ui.hi));
+    }).catch(function(){ loading=false; });
+  }
+
   function open(how){
     if(!box.hidden) return;
     box.hidden=false; w.classList.add('is-open'); btn.setAttribute('aria-expanded','true');
+    load();
     ev('event','helper_open',{how:how,lang:document.documentElement.lang});
   }
   function close(){
@@ -4183,13 +4469,18 @@ NAV_JS = """(function(){
   btn.addEventListener('click',function(){open('button');});
   w.querySelector('[data-hlp-close]').addEventListener('click',close);
   addEventListener('keydown',function(e){ if(e.key==='Escape'&&!box.hidden) close(); });
+  form.addEventListener('submit',function(e){
+    e.preventDefault(); var q=inp.value.trim(); if(!q) return; inp.value=''; ask(q);
+  });
+  chips.addEventListener('click',function(e){
+    var c=e.target.closest('[data-hlp-chip]'); if(!c) return; ask(c.textContent);
+  });
   w.querySelectorAll('[data-hlp-act]').forEach(function(a){
     a.addEventListener('click',function(){
       ev('event','helper_click',{choice:a.dataset.hlpAct,lang:document.documentElement.lang});
       try{sessionStorage.setItem('hs-hlp','off');}catch(e){}
     });
   });
-  /* сам показывается один раз за сеанс: если гость закрыл окно, больше не лезем */
   var off=false; try{off=sessionStorage.getItem('hs-hlp')==='off';}catch(e){}
   if(!off) setTimeout(function(){ open('auto'); }, 25000);
 })();
@@ -6511,6 +6802,13 @@ def write(path, text):
 if __name__ == '__main__':
     os.makedirs(os.path.join(OUT, 'assets'), exist_ok=True)
     io.open(os.path.join(OUT, 'assets', 'app.css'), 'w', encoding='utf-8').write(css())
+    # база знаний помощника: по файлу на язык и город, грузится только при открытии
+    bot_dir = os.path.join(OUT, 'assets', 'bot')
+    os.makedirs(bot_dir, exist_ok=True)
+    for _lg in LANGS:
+        for _ct in studios:
+            io.open(os.path.join(bot_dir, '%s-%s.json' % (_lg, _ct)), 'w', encoding='utf-8').write(
+                json.dumps(bot_data(_lg, _ct), ensure_ascii=False, separators=(',', ':')))
     # картинки живут в assets/ рядом с контентом: site/ можно пересобрать с нуля.
     # В сборке на сервере картинки уже лежат в репозитории — их не копируем.
     src = os.path.join(ROOT, 'assets')
