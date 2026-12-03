@@ -2476,6 +2476,37 @@ body[data-page="home"]::after{
 .art-pic img{display:block;width:100%;height:auto;border-radius:14px;
              border:1px solid var(--line-gold)}
 @media(max-width:859px){.art-pic{max-width:320px;margin:0 auto}}
+
+/* окошко «нужна помощь» — слева внизу, чтобы не спорить с кнопкой записи справа */
+.hlp{position:fixed;left:clamp(14px,2.4vw,28px);bottom:clamp(18px,3vw,32px);z-index:62}
+.hlp-open{width:52px;height:52px;border-radius:50%;cursor:pointer;display:grid;place-items:center;
+   background:var(--navy);color:var(--gold-ui);border:1px solid var(--line-gold);
+   box-shadow:0 10px 26px rgba(10,7,56,.34)}
+.hlp-open svg{width:24px;height:24px;display:block}
+.hlp-open:hover{background:var(--navy-light)}
+.hlp.is-open .hlp-open{display:none}
+.hlp-box{position:relative;width:min(84vw,310px);background:#fff;border-radius:16px;
+   border:1px solid var(--line-gold);box-shadow:0 18px 44px rgba(10,7,56,.3);
+   padding:20px 18px 18px}
+.hlp-box[hidden]{display:none}
+.hlp-x{position:absolute;top:6px;right:8px;width:30px;height:30px;border:0;background:none;
+   font-size:24px;line-height:1;color:var(--muted);cursor:pointer;border-radius:50%}
+.hlp-x:hover{background:var(--cream-deep);color:var(--ink)}
+.hlp-h{font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;font-weight:600;
+   line-height:1.2;margin-bottom:7px;padding-right:22px}
+.hlp-p{font-size:13.5px;color:var(--muted);margin-bottom:14px}
+.hlp-b{width:100%;margin-bottom:8px;font-size:14px;padding:11px 14px;text-align:center}
+.hlp-wa{background:#fff;border-color:var(--navy);color:var(--navy)}
+.hlp-link{display:inline-block;font-size:13.5px;color:var(--navy);margin-top:2px}
+@media(max-width:720px){
+  /* снизу уже висит полоса записи — поднимаем окошко над ней */
+  .hlp{bottom:calc(74px + env(safe-area-inset-bottom));left:14px}
+  .hlp-open{width:46px;height:46px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .hlp-box{animation:hlp-in .18s ease-out}
+  @keyframes hlp-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
 """
 
 
@@ -3156,6 +3187,64 @@ def with_city(title, desc, lang, city):
     return title, desc
 
 
+# Всплывающее окошко «нужна помощь»: не бот с ответами, а короткий выбор,
+# который уводит к живому человеку. Сайт статический, отвечать в чате некому,
+# а обещать ответ робота там, где спрашивают про процедуры и цены, нельзя.
+HELPER = {
+ 'ru': {'open':'Нужна помощь?', 'h':'Нужна помощь?',
+        'p':'Подскажем, какой метод подойдёт и сколько будет стоить курс. Отвечаем в рабочие часы: %s.',
+        'book':'Записаться на бесплатную консультацию', 'wa':'Спросить в WhatsApp',
+        'price':'Посмотреть цены', 'close':'Закрыть',
+        'msg':'Здравствуйте! У меня вопрос по процедурам.'},
+ 'uk': {'open':'Потрібна допомога?', 'h':'Потрібна допомога?',
+        'p':'Підкажемо, який метод підійде і скільки коштуватиме курс. Відповідаємо в робочі години: %s.',
+        'book':'Записатися на безкоштовну консультацію', 'wa':'Запитати у WhatsApp',
+        'price':'Переглянути ціни', 'close':'Закрити',
+        'msg':'Добрий день! У мене питання щодо процедур.'},
+ 'cs': {'open':'Potřebujete poradit?', 'h':'Potřebujete poradit?',
+        'p':'Poradíme, která metoda se hodí a kolik bude kúra stát. Odpovídáme v otevírací době: %s.',
+        'book':'Objednat se na konzultaci zdarma', 'wa':'Zeptat se na WhatsAppu',
+        'price':'Zobrazit ceník', 'close':'Zavřít',
+        'msg':'Dobrý den! Mám dotaz k ošetření.'},
+ 'en': {'open':'Need any help?', 'h':'Need any help?',
+        'p':'We will tell you which method suits you and what the course will cost. We reply during opening hours: %s.',
+        'book':'Book a free consultation', 'wa':'Ask on WhatsApp',
+        'price':'See prices', 'close':'Close',
+        'msg':'Hello! I have a question about your treatments.'},
+ 'es': {'open':'¿Necesitas ayuda?', 'h':'¿Necesitas ayuda?',
+        'p':'Te decimos qué método te conviene y cuánto costará el tratamiento. Respondemos en horario de apertura: %s.',
+        'book':'Reservar consulta gratuita', 'wa':'Preguntar por WhatsApp',
+        'price':'Ver precios', 'close':'Cerrar',
+        'msg':'¡Hola! Tengo una pregunta sobre los tratamientos.'},
+}
+
+
+def helper_widget(lang, city):
+    """Окошко «нужна помощь» в левом нижнем углу: три действия и закрытие."""
+    h = HELPER[lang]
+    st = studios[city]
+    hours = (st.get('hours') or {}).get(lang, '')
+    wa = '%s?text=%s' % (wa_base(city), quote(h['msg']))
+    return ('\n<div class="hlp" data-hlp>'
+            '<button class="hlp-open" type="button" data-hlp-open aria-expanded="false"'
+            ' aria-controls="hlp-box" aria-label="%s">'
+            '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+            '<path fill="currentColor" d="M12 3C7 3 3 6.6 3 11c0 2.3 1.1 4.3 2.9 5.7L5 21l4.6-2.2'
+            'c.8.2 1.6.3 2.4.3 5 0 9-3.6 9-8s-4-8-9-8z"/></svg></button>'
+            '<div class="hlp-box" id="hlp-box" role="dialog" aria-label="%s" hidden>'
+            '<button class="hlp-x" type="button" data-hlp-close aria-label="%s">&times;</button>'
+            '<p class="hlp-h">%s</p><p class="hlp-p">%s</p>'
+            '<a class="btn btn-gold hlp-b" href="%s" data-book data-hlp-act="book">%s</a>'
+            '<a class="btn hlp-b hlp-wa" href="%s" target="_blank" rel="noopener"'
+            ' data-hlp-act="whatsapp">%s</a>'
+            '<a class="hlp-link" href="/%s/%s/%s" data-hlp-act="price">%s</a>'
+            '</div></div>'
+            % (e(h['open']), e(h['h']), e(h['close']), e(h['h']),
+               e(h['p'] % hours if '%s' in h['p'] else h['p']),
+               book_href(lang, city), e(h['book']), e(wa), e(h['wa']),
+               lang, city, REL['prices'], e(h['price'])))
+
+
 def gotop_btn(lang):
     """Кнопка «наверх»: появляется, когда страница прокручена вниз."""
     return ('\n<button class="gotop" type="button" data-gotop aria-label="%s" title="%s">'
@@ -3178,6 +3267,7 @@ def doc(lang, city, rel, current, title, desc, main, cta=None, other_rel=None,
     if with_band:
         sticky += ('<a class="btn btn-gold flybook" href="%s" data-book data-flycta>%s</a>'
                    % (book_href(lang, city), e(CONSULT[lang]['fly'])))
+        sticky += helper_widget(lang, city)
     # Google показывает около 60 знаков: длинный хвост с названием клиники только мешает
     if len(title) > 65 and ', Hi Sisters Clinic' in title:
         title = title.replace(', Hi Sisters Clinic', '')
@@ -4076,6 +4166,32 @@ NAV_JS = """(function(){
     if(el&&el.tagName==='DETAILS'){ el.open=true; }
   });
   openTarget();
+})();
+(function(){
+  var w=document.querySelector('[data-hlp]'); if(!w) return;
+  var box=w.querySelector('.hlp-box'), btn=w.querySelector('[data-hlp-open]');
+  var ev=(typeof gtag==='function')?gtag:function(){};
+  function open(how){
+    if(!box.hidden) return;
+    box.hidden=false; w.classList.add('is-open'); btn.setAttribute('aria-expanded','true');
+    ev('event','helper_open',{how:how,lang:document.documentElement.lang});
+  }
+  function close(){
+    box.hidden=true; w.classList.remove('is-open'); btn.setAttribute('aria-expanded','false');
+    try{sessionStorage.setItem('hs-hlp','off');}catch(e){}
+  }
+  btn.addEventListener('click',function(){open('button');});
+  w.querySelector('[data-hlp-close]').addEventListener('click',close);
+  addEventListener('keydown',function(e){ if(e.key==='Escape'&&!box.hidden) close(); });
+  w.querySelectorAll('[data-hlp-act]').forEach(function(a){
+    a.addEventListener('click',function(){
+      ev('event','helper_click',{choice:a.dataset.hlpAct,lang:document.documentElement.lang});
+      try{sessionStorage.setItem('hs-hlp','off');}catch(e){}
+    });
+  });
+  /* сам показывается один раз за сеанс: если гость закрыл окно, больше не лезем */
+  var off=false; try{off=sessionStorage.getItem('hs-hlp')==='off';}catch(e){}
+  if(!off) setTimeout(function(){ open('auto'); }, 25000);
 })();
 (function(){
   var b=document.querySelector('[data-gotop]'); if(!b) return;
