@@ -97,6 +97,12 @@
    "sessions": 12
   },
   {
+   "service": "electro",
+   "base": "electro-chin-15",
+   "zone": "chin",
+   "sessions": 15
+  },
+  {
    "service": "injections",
    "base": "injections-botox-1",
    "cap": {
