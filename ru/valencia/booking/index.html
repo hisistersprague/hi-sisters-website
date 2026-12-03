@@ -29,7 +29,7 @@
 <meta name="google-site-verification" content="w0gr_xIGKVAPVdWsNGRQxfjPjKZGN87bxB6bOTXDnwI"><link rel="preload" as="image" media="(max-width:720px)" href="/assets/photos/hero-bg-m.webp" type="image/webp"><link rel="preload" as="image" media="(min-width:721px)" href="/assets/photos/hero-bg.webp" type="image/webp"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=9a8e8c26">
+<link rel="stylesheet" href="/assets/app.css?v=ea936000">
 <link rel="icon" href="/favicon.svg">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K921K357QH"></script>
 <script>
@@ -118,9 +118,9 @@ addEventListener('click',function(ev){
   </div>
   <nav class="foot-nav" aria-label="Ссылки в подвале"><a href="/ru/valencia/">Главная</a><a href="/ru/valencia/services/">Услуги</a><a href="/ru/valencia/training/">Обучение</a><a href="/ru/valencia/cosmetics/">Косметика</a><a href="/ru/valencia/about/">О нас</a><a href="/ru/valencia/contacts/">Контакты</a><a href="/ru/valencia/prices/">Цены</a><a href="/ru/valencia/faq/">Вопросы и ответы</a></nav>
   
-  <p class="foot-upd">Обновлено <time datetime="2026-11-30">30.11.2026</time></p>
+  <p class="foot-upd">Обновлено <time datetime="2026-12-03">03.12.2026</time></p>
 </div></footer>
-<button class="gotop" type="button" data-gotop aria-label="Наверх" title="Наверх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://hi-sisters.clinic/ru/valencia/booking/#page","url":"https://hi-sisters.clinic/ru/valencia/booking/","name":"Онлайн-запись — Валенсия, Hi Sisters Clinic","description":"Выберите услугу, специалистку и время — прямо здесь, без перехода на другие сайты. Студия в Валенсии.","inLanguage":"ru","dateModified":"2026-11-30","isPartOf":{"@type":"WebSite","@id":"https://hi-sisters.clinic/#website","url":"https://hi-sisters.clinic/","name":"Hi Sisters Clinic"},"about":{"@id":"https://hi-sisters.clinic/ru/valencia/#business"}}</script><script>(function(){
+<button class="gotop" type="button" data-gotop aria-label="Наверх" title="Наверх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://hi-sisters.clinic/ru/valencia/booking/#page","url":"https://hi-sisters.clinic/ru/valencia/booking/","name":"Онлайн-запись — Валенсия, Hi Sisters Clinic","description":"Выберите услугу, специалистку и время — прямо здесь, без перехода на другие сайты. Студия в Валенсии.","inLanguage":"ru","dateModified":"2026-12-03","isPartOf":{"@type":"WebSite","@id":"https://hi-sisters.clinic/#website","url":"https://hi-sisters.clinic/","name":"Hi Sisters Clinic"},"about":{"@id":"https://hi-sisters.clinic/ru/valencia/#business"}}</script><script>(function(){
   var cars=[].slice.call(document.querySelectorAll('[data-car]'));
   cars.forEach(function(car){
     var track=car.querySelector('.rc-track');
@@ -204,6 +204,32 @@ addEventListener('click',function(ev){
     if(el&&el.tagName==='DETAILS'){ el.open=true; }
   });
   openTarget();
+})();
+(function(){
+  var w=document.querySelector('[data-hlp]'); if(!w) return;
+  var box=w.querySelector('.hlp-box'), btn=w.querySelector('[data-hlp-open]');
+  var ev=(typeof gtag==='function')?gtag:function(){};
+  function open(how){
+    if(!box.hidden) return;
+    box.hidden=false; w.classList.add('is-open'); btn.setAttribute('aria-expanded','true');
+    ev('event','helper_open',{how:how,lang:document.documentElement.lang});
+  }
+  function close(){
+    box.hidden=true; w.classList.remove('is-open'); btn.setAttribute('aria-expanded','false');
+    try{sessionStorage.setItem('hs-hlp','off');}catch(e){}
+  }
+  btn.addEventListener('click',function(){open('button');});
+  w.querySelector('[data-hlp-close]').addEventListener('click',close);
+  addEventListener('keydown',function(e){ if(e.key==='Escape'&&!box.hidden) close(); });
+  w.querySelectorAll('[data-hlp-act]').forEach(function(a){
+    a.addEventListener('click',function(){
+      ev('event','helper_click',{choice:a.dataset.hlpAct,lang:document.documentElement.lang});
+      try{sessionStorage.setItem('hs-hlp','off');}catch(e){}
+    });
+  });
+  /* сам показывается один раз за сеанс: если гость закрыл окно, больше не лезем */
+  var off=false; try{off=sessionStorage.getItem('hs-hlp')==='off';}catch(e){}
+  if(!off) setTimeout(function(){ open('auto'); }, 25000);
 })();
 (function(){
   var b=document.querySelector('[data-gotop]'); if(!b) return;

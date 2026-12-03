@@ -1383,3 +1383,34 @@ body[data-page="home"]::after{
 .art-pic img{display:block;width:100%;height:auto;border-radius:14px;
              border:1px solid var(--line-gold)}
 @media(max-width:859px){.art-pic{max-width:320px;margin:0 auto}}
+
+/* окошко «нужна помощь» — слева внизу, чтобы не спорить с кнопкой записи справа */
+.hlp{position:fixed;left:clamp(14px,2.4vw,28px);bottom:clamp(18px,3vw,32px);z-index:62}
+.hlp-open{width:52px;height:52px;border-radius:50%;cursor:pointer;display:grid;place-items:center;
+   background:var(--navy);color:var(--gold-ui);border:1px solid var(--line-gold);
+   box-shadow:0 10px 26px rgba(10,7,56,.34)}
+.hlp-open svg{width:24px;height:24px;display:block}
+.hlp-open:hover{background:var(--navy-light)}
+.hlp.is-open .hlp-open{display:none}
+.hlp-box{position:relative;width:min(84vw,310px);background:#fff;border-radius:16px;
+   border:1px solid var(--line-gold);box-shadow:0 18px 44px rgba(10,7,56,.3);
+   padding:20px 18px 18px}
+.hlp-box[hidden]{display:none}
+.hlp-x{position:absolute;top:6px;right:8px;width:30px;height:30px;border:0;background:none;
+   font-size:24px;line-height:1;color:var(--muted);cursor:pointer;border-radius:50%}
+.hlp-x:hover{background:var(--cream-deep);color:var(--ink)}
+.hlp-h{font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;font-weight:600;
+   line-height:1.2;margin-bottom:7px;padding-right:22px}
+.hlp-p{font-size:13.5px;color:var(--muted);margin-bottom:14px}
+.hlp-b{width:100%;margin-bottom:8px;font-size:14px;padding:11px 14px;text-align:center}
+.hlp-wa{background:#fff;border-color:var(--navy);color:var(--navy)}
+.hlp-link{display:inline-block;font-size:13.5px;color:var(--navy);margin-top:2px}
+@media(max-width:720px){
+  /* снизу уже висит полоса записи — поднимаем окошко над ней */
+  .hlp{bottom:calc(74px + env(safe-area-inset-bottom));left:14px}
+  .hlp-open{width:46px;height:46px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .hlp-box{animation:hlp-in .18s ease-out}
+  @keyframes hlp-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
