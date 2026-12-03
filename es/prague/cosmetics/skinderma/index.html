@@ -229,9 +229,10 @@ target="_blank" rel="noopener">Pedir</a>
   var db=null, loading=false;
 
   function stem(x){ return x.length>5?x.slice(0,x.length-2):x; }
+  var STOP={};
   function toks(x){
     return (x||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').split(' ')
-      .filter(function(t){return t.length>3;}).map(stem);
+      .filter(function(t){return t.length>2 && !STOP[t];}).map(stem);
   }
   function say(who,html){
     var d=document.createElement('div'); d.className='hlp-m hlp-'+who; d.innerHTML=html;
@@ -239,19 +240,30 @@ target="_blank" rel="noopener">Pedir</a>
   }
   function esc(t){ var d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
 
+  var RED=[];
   function answer(q){
+    var low=' '+q.toLowerCase()+' ';
+    if(RED.some(function(r){return low.indexOf(r)>-1;})){
+      say('bot', esc(db.ui.none));
+      ev('event','helper_medical',{q:q.slice(0,80),lang:document.documentElement.lang});
+      return;
+    }
     var qt=toks(q); if(!qt.length){ return; }
     var uniq=qt.filter(function(t,n){return qt.indexOf(t)===n;});
-    var need=uniq.length>1?2:1, best=[];
+    var need=uniq.length>1?2:1, rows=[], cnt={};
     db.items.forEach(function(it){
-      var sc=0, hit=0;
+      var sc=0, hit=0, got=[];
       uniq.forEach(function(t){
         var p=function(x){return x.indexOf(t)===0||t.indexOf(x)===0;};
-        if(it._t.some(p)){ sc+=3; hit++; }
-        else if(it._k.some(p)){ sc+=1; hit++; }
+        if(it._t.some(p)){ sc+=3; hit++; got.push(t); }
+        else if(it._k.some(p)){ sc+=1; hit++; got.push(t); }
       });
-      if(hit>=need) best.push([sc,it]);
+      if(hit){ rows.push({s:sc,h:hit,g:got,it:it}); got.forEach(function(t){ cnt[t] = (cnt[t]||0)+1; }); }
     });
+    /* редкое слово, встретившееся ровно в одной карточке, считаем за попадание */
+    var best=rows.filter(function(r){
+      return r.h>=need || r.g.some(function(t){return cnt[t]===1;});
+    }).map(function(r){return [r.s + r.h*2, r.it];});
     best.sort(function(a,b){return b[0]-a[0];});
     /* второй ответ показываем, только если он так же уместен, как первый */
     var top=best.slice(0,1).concat(best.slice(1,2).filter(function(x){return x[0]>=best[0][0];}));
@@ -277,6 +289,8 @@ target="_blank" rel="noopener">Pedir</a>
   function load(){
     if(db||loading) return; loading=true;
     fetch(w.dataset.bot).then(function(r){return r.json();}).then(function(j){
+      (j.ui.stop||'').split(' ').forEach(function(t){ if(t) STOP[t]=1; });
+      RED=(j.ui.red||'').split(' ').filter(Boolean);
       j.items.forEach(function(it){ it._t=toks(it.t); it._k=toks(it.k); });
       db=j; loading=false;
       if(!log.children.length) say('bot', esc(j.ui.hi));
