@@ -3537,40 +3537,49 @@ BOT_UI = {
 }
 
 # Слова, по которым человек ищет то же самое другими словами.
+# Ключи одинаковые во всех языках — по ним цепляем группу к нужной карточке.
 BOT_SYN = {
- 'ru': {'цена':'стоимость сколько стоит прайс дорого почём',
-        'больно':'боль ощущения терпимо анестезия',
-        'сеанс':'сколько раз процедур курс',
-        'адрес':'где находитесь как доехать метро добраться',
-        'часы':'время работы работаете сколько открыто закрыто график выходной расписание',
-        'запись':'записаться забронировать прийти'},
- 'uk': {'ціна':'вартість скільки коштує прайс дорого',
-        'боляче':'біль відчуття терпимо анестезія',
-        'сеанс':'скільки разів процедур курс',
-        'адреса':'де розташовані як дістатися метро',
-        'години':'час роботи працюєте скільки відчинено графік вихідний розклад',
-        'запис':'записатися забронювати прийти'},
- 'cs': {'cena':'kolik stojí ceník drahé',
-        'bolí':'bolest pocity anestezie',
-        'sezení':'kolikrát ošetření kúra',
-        'adresa':'kde jste jak se dostat metro',
-        'hodiny':'otevírací doba kdy otevřeno zavírací rozvrh pracujete kolik',
-        'objednat':'rezervace přijít termín'},
- 'en': {'price':'cost how much pricing expensive',
-        'hurt':'pain painful anaesthetic feel',
-        'session':'how many sessions course treatments',
-        'address':'where are you how to get metro',
-        'hours':'opening time when open closed schedule what time',
-        'book':'booking appointment come'},
- 'es': {'precio':'coste cuánto cuesta tarifa caro',
-        'duele':'dolor molesta anestesia',
-        'sesión':'cuántas sesiones tratamiento curso',
-        'dirección':'dónde estáis cómo llegar metro',
-        'horario':'hora cuándo abierto cerrado qué hora horarios',
-        'reservar':'cita venir'},
+ 'ru': {'price':'цена стоимость сколько стоит прайс дорого почём',
+        'pain':'больно боль ощущения терпимо анестезия',
+        'sessions':'сеанс сколько раз процедур курс',
+        'address':'адрес где находитесь как доехать метро добраться',
+        'hours':'часы работаете открыто закрыто график выходной расписание',
+        'book':'запись записаться хочу забронировать прийти свободно место'},
+ 'uk': {'price':'ціна вартість скільки коштує прайс дорого',
+        'pain':'боляче біль відчуття терпимо анестезія',
+        'sessions':'сеанс скільки разів процедур курс',
+        'address':'адреса де розташовані як дістатися метро',
+        'hours':'години працюєте відчинено графік вихідний розклад',
+        'book':'запис записатися хочу забронювати прийти вільно місце'},
+ 'cs': {'price':'cena kolik stojí ceník drahé',
+        'pain':'bolí bolest bolestivá pocity anestezie',
+        'sessions':'sezení kolikrát ošetření kúra',
+        'address':'adresa kde jak se dostat metro najdu',
+        'hours':'hodiny otevírací doba otevřeno zavírací rozvrh pracujete',
+        'book':'objednat rezervace chci přijít termín volno místo'},
+ 'en': {'price':'price cost how much pricing expensive',
+        'pain':'hurt pain painful anaesthetic feel',
+        'sessions':'session sessions course treatments',
+        'address':'address where located how to get metro find',
+        'hours':'hours opening closed schedule',
+        'book':'book booking want appointment come slot free'},
+ 'es': {'price':'precio coste cuánto cuesta tarifa caro',
+        'pain':'duele dolor molesta anestesia',
+        'sessions':'sesión sesiones tratamiento curso',
+        'address':'dirección dónde cómo llegar metro encontrar',
+        'hours':'horario abierto cerrado horarios abrís',
+        'book':'reservar cita quiero venir hueco libre'},
 }
 
 
+# Служебные слова, которые ничего не значат для поиска
+BOT_STOP = {
+ "ru": "это как что такое такая такой такие для при мне нам вам вас они чем так вот или под над без уже еще ещё есть быть был вы ты мы мой моя моё ваш ваша наш наша тут там его её их же ну да нет",
+ "uk": "це як що таке така такий такі для при мені нам вам вас вони чим так або під над без вже ще є бути був ви ти ми мій моя ваш ваша наш наша тут там його її їх же ну так ні",
+ "cs": "takové jaké jaký jaká jste jsem jsou máte mám mít být jako jsme toto tato tento tyto pro při bez nebo také jen ale což aby jak ten ta to vám vás nám nás jsi bude budou",
+ "en": "what such the and for you your are was with have has this that does did can from they there been will would should about them our ours any get got",
+ "es": "qué cual tal que para con los las del una uno por como está estoy tengo tiene hay son mis sus este esta esto cual cuales han ser soy eres"
+}
 
 # Как люди называют то же самое в быту: «ботокс» вместо «ботулинотерапии».
 BOT_GROUP_ALIAS = {
@@ -3588,9 +3597,62 @@ BOT_GROUP_ALIAS = {
                     'en':'electrolysis needle grey light hair','es':'electrólisis aguja vello canoso rubio'},
 }
 
+# Курсы ищут словом «обучение», а в названиях стоит «курс»
+BOT_COURSE_WORDS = {'ru': 'обучение курс учёба научиться выучиться стажировка',
+                    'uk': 'навчання курс навчитися стажування',
+                    'cs': 'školení kurz výuka naučit se stáž',
+                    'en': 'training course learn study internship',
+                    'es': 'formación curso aprender prácticas'}
+
+BOT_PRICE_KEY = 'price'
+
+# «есть ли скидки», «ботокс акция» — слова, которыми спрашивают про акцию
+BOT_PROMO_WORDS = {'ru':'акция акции скидка скидки предложение новогодние декабрьские выгода дешевле',
+                   'uk':'акція акції знижка знижки пропозиція новорічні грудневі вигода',
+                   'cs':'akce sleva slevy nabídka novoroční prosincové výhodně',
+                   'en':'offer discount deal sale december new year',
+                   'es':'oferta descuento rebaja promoción diciembre año nuevo'}
+
+# Слова, при которых помощник молчит и зовёт человека: это медицинские вопросы,
+# отвечать на них справкой с сайта нельзя.
+BOT_RED = {
+ "ru": "беременн кормл грудн онколог рак родинк меланом диабет эпилеп лекарств антибиотик герпес псориаз экзем аллерг тату гормон щитовид давлен кардиостимул варикоз тромб операц шрам келоид изотретиноин роаккутан",
+ "uk": "вагітн годув онколог рак родимк меланом діабет епілеп ліки антибіотик герпес псоріаз екзем алерг тату гормон щитовид тиск варикоз тромб операц шрам келоїд",
+ "cs": "těhot kojen onkolog rakovin znaménk melanom cukrovk diabet epilep lék antibiotik herpes psoriáz ekzém alerg tetov hormon štítn tlak kardiostimul varix trombóz operac jizv keloid isotretinoin",
+ "en": "pregnan breastfeed nursing cancer oncolog mole melanoma diabet epilep medicat antibiotic herpes psorias eczema allerg tattoo hormon thyroid pacemaker varicos thrombos surgery scar keloid isotretinoin accutane",
+ "es": "embaraz lactan cáncer oncolog lunar melanoma diabet epilep medicament antibiótic herpes psorias eccema alerg tatuaj hormon tiroid marcapasos varices trombos cirugía cicatri queloide isotretinoína"
+}
+
+# Слова, которые цепляем прямо к карточкам адреса, часов и записи. В BOT_SYN их
+# не кладём: они слишком частые и тянули бы группу в чужие карточки.
+BOT_INTENT_EXTRA = {
+ 'hours':   {'ru':'сколько время когда','uk':'скільки час коли','cs':'kolik kdy',
+             'en':'what time when','es':'qué hora cuándo'},
+ 'address': {'ru':'куда ехать находитесь','uk':'куди їхати розташовані','cs':'kam jet najdu',
+             'en':'where find located','es':'dónde encontrar'},
+ 'book':    {'ru':'запишите записать','uk':'запишіть записати','cs':'objednejte rezervovat',
+             'en':'sign up reserve','es':'apuntarme reservar'},
+}
+
 
 def _alias(group, lang):
     return (BOT_GROUP_ALIAS.get(group) or {}).get(lang, '')
+
+
+def _kb_expand(out, lang, cur):
+    """Докидываем синонимы: если в карточке есть слово из группы — цепляем группу
+    целиком. Так «bolí» находит «Je epilace bolestivá?», а «kolik stojí» — цену."""
+    syn = BOT_SYN.get(lang) or {}
+    for it in out:
+        blob = (it['k'] + ' ' + it['a']).lower()
+        add = []
+        for k, words in syn.items():
+            if any(w in blob for w in words.split()):
+                add.append(words)
+        if cur.lower() in blob:
+            add.append(syn.get(BOT_PRICE_KEY, ''))
+        it['k'] = ' '.join([it['k'], it['a'].lower()] + add)
+
 
 def _kb_add(out, seen, title, text, url='', extra=''):
     """Одна карточка знаний. Дубли по заголовку отбрасываем."""
@@ -3607,8 +3669,52 @@ def bot_kb(lang, city):
     out, seen = [], set()
     st = studios[city]
     syn = BOT_SYN.get(lang, {})
+    hours = (st.get('hours') or {}).get(lang, '')
+    cityname = st['city'].get(lang, st['city']['en'])
 
-    # 1. Процедуры: описание + цена + ссылка на свою страницу
+    # 0. Адрес, часы, телефон и запись — первыми: при равном счёте
+    #    человеку нужнее они, а не случайная строка прайса
+    _kb_add(out, seen, cityname + ' — ' + st['address'],
+            '%s, %s. %s' % (cityname, st['address'], hours), st.get('maps', ''),
+            syn.get('address', '') + ' ' + BOT_INTENT_EXTRA['address'].get(lang, ''))
+    if hours:
+        _kb_add(out, seen, hours, hours, '/%s/%s/%s' % (lang, city, REL['contacts']),
+                syn.get('hours', '') + ' ' + BOT_INTENT_EXTRA['hours'].get(lang, ''))
+    _kb_add(out, seen, st['phone'], st['phone'], 'tel:' + st['phone'].replace(' ', ''),
+            syn.get('book', '') + ' ' + BOT_INTENT_EXTRA['book'].get(lang, ''))
+    _kb_add(out, seen, HERO[lang]['cta'], '%s %s' % (CTABAND[lang]['p'], CTABAND[lang]['p2']),
+            book_href(lang, city), syn.get('book', ''))
+
+    # 1. Частые вопросы — отвечают на размытые вопросы лучше строк прайса
+    fq = (ui.get('faq') or {}).get(lang) or {}
+    for qa in (fq.get('faq') or []):
+        _kb_add(out, seen, qa.get('q', ''), qa.get('a', ''),
+                '/%s/%s/%s' % (lang, city, REL['faq']), qa.get('a', ''))
+
+    # 2. Действующая акция — раньше прайса, иначе бот назовёт старую цену
+    if promo.get('active') and city in (promo.get('cities') or []):
+        pu = promo['ui'][lang]; pcur = promo['currency']
+        for o in promo['offers']:
+            if lang not in o.get('langs', LANGS):
+                continue
+            t = (o.get('title') or {}).get(lang) or ''
+            if not t:
+                continue
+            tiers = o.get('tiers')
+            if tiers:
+                body = '; '.join('%s — %s (%s %s)'
+                                 % ((x['label'].get(lang) or ''), _money(x['now'], pcur),
+                                    pu['save'], _money(x['was'] - x['now'], pcur))
+                                 for x in tiers)
+            else:
+                body = '%s (%s %s)' % (_money(o['now'], pcur),
+                                       pu['save'], _money(o['was'] - o['now'], pcur))
+            _kb_add(out, seen, '%s — %s' % (t, pu['label']),
+                    '%s: %s. %s %s' % (t, body, pu['dates'], (o.get('desc') or {}).get(lang, '')),
+                    '/%s/%s/' % (lang, city),
+                    ' '.join([t, syn.get('price', ''), BOT_PROMO_WORDS.get(lang, '')]))
+
+    # 3. Процедуры: описание + цена + ссылка на свою страницу
     for key, svc in services.items():
         if city not in (svc.get('cities') or []):
             continue
@@ -3637,12 +3743,6 @@ def bot_kb(lang, city):
                         (' Раздел: %s.' % gt) if gt and lang == 'ru' else (' %s.' % gt if gt else '')),
                         '/%s/%s/%s' % (lang, city, REL['prices']), gt + ' ' + _alias(g, lang))
 
-    # 3. Частые вопросы
-    fq = (ui.get('faq') or {}).get(lang) or {}
-    for qa in (fq.get('faq') or []):
-        _kb_add(out, seen, qa.get('q', ''), qa.get('a', ''),
-                '/%s/%s/%s' % (lang, city, REL['faq']), qa.get('a', ''))
-
     # 4. Услуги целиком
     for key, svc in services.items():
         if city not in (svc.get('cities') or []):
@@ -3664,22 +3764,10 @@ def bot_kb(lang, city):
         fmt = course_field(it, 'format', city)
         _kb_add(out, seen, it.get('title', ''),
                 '%s — %s. %s' % (it.get('title', ''), pr, fmt),
-                '/%s/%s/%s%s/' % (lang, city, REL['training'], it['id']))
+                '/%s/%s/%s%s/' % (lang, city, REL['training'], it['id']),
+                BOT_COURSE_WORDS.get(lang, ''))
 
-    # 6. Студия: адрес, часы, телефон
-    hours = (st.get('hours') or {}).get(lang, '')
-    cityname = st['city'].get(lang, st['city']['en'])
-    _kb_add(out, seen, cityname + ' — ' + st['address'],
-            '%s, %s. %s' % (cityname, st['address'], hours),
-            st.get('maps', ''), (syn.get('адрес', '') + ' ' + syn.get('adresa', '')
-                                 + ' ' + syn.get('address', '') + ' ' + syn.get('dirección', '')
-                                 + ' ' + syn.get('адреса', '')))
-    if hours:
-        _kb_add(out, seen, hours, hours, '/%s/%s/%s' % (lang, city, REL['contacts']),
-                (syn.get('часы', '') + ' ' + syn.get('hodiny', '') + ' ' + syn.get('hours', '')
-                 + ' ' + syn.get('horario', '') + ' ' + syn.get('години', '')))
-    _kb_add(out, seen, st['phone'], st['phone'],
-            'tel:' + st['phone'].replace(' ', ''))
+    _kb_expand(out, lang, cur)
     return out
 
 
@@ -3689,6 +3777,8 @@ def bot_data(lang, city):
     digits = re.sub(r'[^0-9]', '', st['phone'])
     u = dict(BOT_UI[lang])
     u['hours'] = (st.get('hours') or {}).get(lang, '')
+    u['stop'] = BOT_STOP.get(lang, '')
+    u['red'] = BOT_RED.get(lang, '')
     return {'ui': u,
             'esc': {'wa': 'https://wa.me/%s' % digits,
                     'viber': 'viber://chat?number=%%2B%s' % digits,
@@ -4402,9 +4492,10 @@ NAV_JS = """(function(){
   var db=null, loading=false;
 
   function stem(x){ return x.length>5?x.slice(0,x.length-2):x; }
+  var STOP={};
   function toks(x){
     return (x||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').split(' ')
-      .filter(function(t){return t.length>3;}).map(stem);
+      .filter(function(t){return t.length>2 && !STOP[t];}).map(stem);
   }
   function say(who,html){
     var d=document.createElement('div'); d.className='hlp-m hlp-'+who; d.innerHTML=html;
@@ -4412,19 +4503,30 @@ NAV_JS = """(function(){
   }
   function esc(t){ var d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
 
+  var RED=[];
   function answer(q){
+    var low=' '+q.toLowerCase()+' ';
+    if(RED.some(function(r){return low.indexOf(r)>-1;})){
+      say('bot', esc(db.ui.none));
+      ev('event','helper_medical',{q:q.slice(0,80),lang:document.documentElement.lang});
+      return;
+    }
     var qt=toks(q); if(!qt.length){ return; }
     var uniq=qt.filter(function(t,n){return qt.indexOf(t)===n;});
-    var need=uniq.length>1?2:1, best=[];
+    var need=uniq.length>1?2:1, rows=[], cnt={};
     db.items.forEach(function(it){
-      var sc=0, hit=0;
+      var sc=0, hit=0, got=[];
       uniq.forEach(function(t){
         var p=function(x){return x.indexOf(t)===0||t.indexOf(x)===0;};
-        if(it._t.some(p)){ sc+=3; hit++; }
-        else if(it._k.some(p)){ sc+=1; hit++; }
+        if(it._t.some(p)){ sc+=3; hit++; got.push(t); }
+        else if(it._k.some(p)){ sc+=1; hit++; got.push(t); }
       });
-      if(hit>=need) best.push([sc,it]);
+      if(hit){ rows.push({s:sc,h:hit,g:got,it:it}); got.forEach(function(t){ cnt[t] = (cnt[t]||0)+1; }); }
     });
+    /* редкое слово, встретившееся ровно в одной карточке, считаем за попадание */
+    var best=rows.filter(function(r){
+      return r.h>=need || r.g.some(function(t){return cnt[t]===1;});
+    }).map(function(r){return [r.s + r.h*2, r.it];});
     best.sort(function(a,b){return b[0]-a[0];});
     /* второй ответ показываем, только если он так же уместен, как первый */
     var top=best.slice(0,1).concat(best.slice(1,2).filter(function(x){return x[0]>=best[0][0];}));
@@ -4450,6 +4552,8 @@ NAV_JS = """(function(){
   function load(){
     if(db||loading) return; loading=true;
     fetch(w.dataset.bot).then(function(r){return r.json();}).then(function(j){
+      (j.ui.stop||'').split(' ').forEach(function(t){ if(t) STOP[t]=1; });
+      RED=(j.ui.red||'').split(' ').filter(Boolean);
       j.items.forEach(function(it){ it._t=toks(it.t); it._k=toks(it.k); });
       db=j; loading=false;
       if(!log.children.length) say('bot', esc(j.ui.hi));
