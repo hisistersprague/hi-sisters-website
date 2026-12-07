@@ -148,7 +148,8 @@
     ],
     "priceGroups": [],
     "note": "",
-    "seoTitle": "Лазерная эпиляция {in_city} — цены и курс"
+    "seoTitle": "Лазерная эпиляция {in_city} — цены и курс",
+    "seoDesc": "Убираем волос навсегда: подмышки, ноги, лицо, бикини. Александритовый и диодный лазер, прайс по зонам. Бесплатная консультация {in_city} — подберём метод и посчитаем курс."
    },
    "uk": {
     "title": "Лазерна епіляція",
@@ -269,7 +270,8 @@
     ],
     "priceGroups": [],
     "note": "",
-    "seoTitle": "Лазерна епіляція {in_city} — ціни та курс"
+    "seoTitle": "Лазерна епіляція {in_city} — ціни та курс",
+    "seoDesc": "Прибираємо волос назавжди: пахви, ноги, обличчя, бікіні. Александритовий і діодний лазер, прайс по зонах. Безкоштовна консультація {in_city} — підберемо метод і порахуємо курс."
    },
    "en": {
     "title": "Laser epilation",
@@ -390,7 +392,8 @@
     ],
     "priceGroups": [],
     "note": "",
-    "seoTitle": "Laser hair removal {in_city} — prices and course"
+    "seoTitle": "Laser hair removal {in_city} — prices and course",
+    "seoDesc": "Permanent hair removal for armpits, legs, face and bikini. Alexandrite and diode laser, price list by area. Free consultation {in_city}: we choose the method and plan the course."
    },
    "es": {
     "title": "Depilación láser",
@@ -511,7 +514,8 @@
     ],
     "priceGroups": [],
     "note": "",
-    "seoTitle": "Depilación láser {in_city} — precios y pauta"
+    "seoTitle": "Depilación láser {in_city} — precios y pauta",
+    "seoDesc": "Eliminación permanente del vello: axilas, piernas, cara y bikini. Láser de alejandrita y de diodo, precios por zona. Consulta gratuita {in_city}: elegimos el método y calculamos la pauta."
    },
    "cs": {
     "title": "Laserová epilace",
@@ -632,7 +636,8 @@
     ],
     "priceGroups": [],
     "note": "",
-    "seoTitle": "Laserová epilace {city} — ceník a trvalý výsledek"
+    "seoTitle": "Laserová epilace {city} — ceník a trvalý výsledek",
+    "seoDesc": "Trvale odstraníme chloupky — podpaží, nohy, obličej i bikini. Alexandritový a diodový laser, ceník po zónách. Bezplatná konzultace {in_city}: vybereme metodu a spočítáme kúru."
    }
   },
   "video": {
@@ -832,7 +837,8 @@
       "a": "Да, и это частый сценарий: лазером убираем основную массу тёмных волос, электроэпиляцией — светлые, седые и единичные оставшиеся. Порядок подбираем на консультации."
      }
     ],
-    "seoTitle": "Электроэпиляция {in_city} — цена за минуту"
+    "seoTitle": "Электроэпиляция {in_city} — цена за минуту",
+    "seoDesc": "Электроэпиляция убирает светлые, рыжие и седые волосы, на которые лазер не действует. Каждый волос отдельно, цена за минуту. Бесплатная консультация {in_city}."
    },
    "uk": {
     "title": "Електроепіляція",
@@ -961,7 +967,8 @@
       "a": "Так, і це частий сценарій: лазером прибираємо основну масу темного волосся, електроепіляцією — світле, сиве й поодинокі залишки. Порядок добираємо на консультації."
      }
     ],
-    "seoTitle": "Електроепіляція {in_city} — ціна за хвилину"
+    "seoTitle": "Електроепіляція {in_city} — ціна за хвилину",
+    "seoDesc": "Електроепіляція прибирає світле, руде й сиве волосся, на яке лазер не діє. Кожна волосина окремо, ціна за хвилину. Безкоштовна консультація {in_city}."
    },
    "en": {
     "title": "Electrolysis",
@@ -1090,7 +1097,8 @@
       "a": "Yes, and it often is: the laser clears the bulk of the dark hair, electrolysis handles the blond, grey and remaining single hairs. We set the order at the consultation."
      }
     ],
-    "seoTitle": "Electrolysis {in_city} — price per minute"
+    "seoTitle": "Electrolysis {in_city} — price per minute",
+    "seoDesc": "Electrolysis removes the blond, red and grey hair a laser cannot see. Every hair is treated individually, priced per minute. Free consultation {in_city}."
    },
    "es": {
     "title": "Electrólisis",
@@ -1219,7 +1227,8 @@
       "a": "Sí, y es lo habitual: el láser retira el grueso del vello oscuro y la electrólisis se ocupa del rubio, el canoso y los pelos sueltos que quedan. El orden se decide en la consulta."
      }
     ],
-    "seoTitle": "Electrólisis {in_city} — precio por minuto"
+    "seoTitle": "Electrólisis {in_city} — precio por minuto",
+    "seoDesc": "La electrólisis elimina el vello rubio, pelirrojo y canoso al que el láser no llega. Cada pelo por separado, precio por minuto. Consulta gratuita {in_city}."
    },
    "cs": {
     "title": "Elektroepilace",
@@ -1348,7 +1357,8 @@
       "a": "Ano, a je to častý postup: laserem odstraníme hlavní množství tmavých chloupků a elektroepilací světlé, šedivé a jednotlivé zbývající. Pořadí nastavíme na konzultaci."
      }
     ],
-    "seoTitle": "Elektroepilace {city} — cena za minutu, i světlé chloupky"
+    "seoTitle": "Elektroepilace {city} — cena za minutu, i světlé chloupky",
+    "seoDesc": "Elektroepilace odstraní i světlé, zrzavé a šedivé chloupky, na které laser nepůsobí. Každý chloupek zvlášť, cena za minutu. Bezplatná konzultace {in_city}."
    }
   },
   "heroImage": "/assets/photos/hero-electro.jpg",
@@ -2017,7 +2027,8 @@
      }
     ],
     "note": "",
-    "seoTitle": "Трихолог {in_city} — трихоскопия и выпадение волос"
+    "seoTitle": "Трихолог {in_city} — трихоскопия и выпадение волос",
+    "seoDesc": "Трихоскопия кожи головы под увеличением, разбор причин выпадения волос и план ухода {in_city}. Честно говорим, что решает уход, а что — анализы и врач."
    },
    "uk": {
     "title": "Трихологія",
@@ -2098,7 +2109,8 @@
      }
     ],
     "note": "",
-    "seoTitle": "Трихолог {in_city} — трихоскопія та випадіння волосся"
+    "seoTitle": "Трихолог {in_city} — трихоскопія та випадіння волосся",
+    "seoDesc": "Трихоскопія шкіри голови під збільшенням, розбір причин випадіння волосся та план догляду {in_city}. Чесно кажемо, що вирішує догляд, а що — аналізи та лікар."
    },
    "en": {
     "title": "Trichology",
@@ -2179,7 +2191,8 @@
      }
     ],
     "note": "",
-    "seoTitle": "Trichologist {in_city} — trichoscopy and hair loss"
+    "seoTitle": "Trichologist {in_city} — trichoscopy and hair loss",
+    "seoDesc": "Trichoscopy of the scalp under magnification, the causes of hair loss and a care plan {in_city}. We say plainly what cosmetic care can do and what belongs with a doctor."
    },
    "es": {
     "title": "Tricología",
@@ -2260,7 +2273,8 @@
      }
     ],
     "note": "",
-    "seoTitle": "Tricólogo {in_city} — tricoscopia y caída del cabello"
+    "seoTitle": "Tricólogo {in_city} — tricoscopia y caída del cabello",
+    "seoDesc": "Tricoscopia del cuero cabelludo con aumento, causas de la caída y plan de cuidado {in_city}. Decimos con claridad qué resuelve el cuidado estético y qué corresponde al médico."
    },
    "cs": {
     "title": "Trichologie",
@@ -2341,7 +2355,8 @@
      }
     ],
     "note": "",
-    "seoTitle": "Tricholog {city} — trichoskopie a padání vlasů"
+    "seoTitle": "Tricholog {city} — trichoskopie a padání vlasů",
+    "seoDesc": "Trichoskopie pokožky hlavy pod zvětšením, rozbor příčin padání vlasů a plán péče {in_city}. Řekneme otevřeně, co zvládne kosmetická péče a co patří k lékaři."
    }
   },
   "heroImage": "/assets/photos/hero-tricho.jpg",
