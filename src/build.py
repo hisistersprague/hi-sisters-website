@@ -354,6 +354,51 @@ KICKER = {
               'en':'Laser & electrolysis','es':'Depilación láser y eléctrica'},
 }
 
+# Заголовок и описание главной страницы города для выдачи Google.
+#
+# Search Console, 28 дней: на `/` и `/cs/prague/` приходится 2113 показов из 3256,
+# средняя позиция 3,3–3,7 — и CTR 1,6–2%. Люди ищут «laserová epilace praha»,
+# «laserová epilace podpaží», «trvalé odstranění chloupků», а в выдаче видят
+# «Epilace a kosmetologie Praha»: запрос в заголовке не повторяется, подсветки нет,
+# и по нам не кликают. Поэтому заголовок главной собран из тех слов, которые
+# реально набирают, а в описании — зоны, цена и бесплатная консультация.
+HOME_SEO = {
+ 'prague': {
+  'ru': ('Лазерная эпиляция в Праге — навсегда, от 550 Kč',
+         'Подмышки, ноги, лицо, бикини — волос уходит навсегда. Александритовый и диодный лазер '
+         'от 550 Kč за зону. Первая консультация бесплатно. Прага 8-Либень.'),
+  'uk': ('Лазерна епіляція у Празі — назавжди, від 550 Kč',
+         'Пахви, ноги, обличчя, бікіні — волос іде назавжди. Александритовий і діодний лазер '
+         'від 550 Kč за зону. Перша консультація безкоштовно. Прага 8-Лібень.'),
+  'cs': ('Laserová epilace Praha — trvalé odstranění chloupků',
+         'Podpaží, nohy, obličej i bikini — chloupky odstraníme natrvalo. Alexandritový '
+         'a diodový laser od 550 Kč za zónu. První konzultace zdarma. Praha 8-Libeň.'),
+  'en': ('Laser hair removal Prague — permanent, from 550 Kč',
+         'Armpits, legs, face and bikini — the hair is gone for good. Alexandrite and diode '
+         'laser from 550 Kč per area. First consultation free. Prague 8-Libeň.'),
+  'es': ('Depilación láser en Praga — permanente, desde 550 Kč',
+         'Axilas, piernas, cara y bikini: el vello desaparece para siempre. Láser de alejandrita '
+         'y de diodo desde 550 Kč por zona. Primera consulta gratis. Praga 8-Libeň.'),
+ },
+ 'valencia': {
+  'ru': ('Лазерная эпиляция и электроэпиляция в Валенсии',
+         'Подмышки, ноги, лицо, бикини — лазер от 20 € за зону, электроэпиляция от 45 € '
+         'за 30 минут. Первая консультация бесплатно. Валенсия, Carrer de Pere Aleixandre, 34.'),
+  'uk': ('Лазерна епіляція та електроепіляція у Валенсії',
+         'Пахви, ноги, обличчя, бікіні — лазер від 20 € за зону, електроепіляція від 45 € '
+         'за 30 хвилин. Перша консультація безкоштовно. Валенсія, Carrer de Pere Aleixandre, 34.'),
+  'cs': ('Laserová epilace a elektroepilace ve Valencii',
+         'Podpaží, nohy, obličej i bikini — laser od 20 € za zónu, elektroepilace od 45 € '
+         'za 30 minut. První konzultace zdarma. Valencie, Carrer de Pere Aleixandre, 34.'),
+  'en': ('Laser hair removal and electrolysis in Valencia',
+         'Armpits, legs, face and bikini — laser from €20 per area, electrolysis from €45 '
+         'per 30 minutes. First consultation free. Valencia, Carrer de Pere Aleixandre, 34.'),
+  'es': ('Depilación láser y electrólisis en Valencia — precios',
+         'Axilas, piernas, cara y bikini: láser desde 20 € por zona, electrólisis desde 45 € '
+         'por 30 minutos. Primera consulta gratis. Valencia, Carrer de Pere Aleixandre, 34.'),
+ },
+}
+
 PRICE_SOURCE = {'prague': 'laserWomen', 'valencia': 'laserWomenEs'}
 SERVICE_GROUP = {
  'prague': {'laser':'laserWomen','electro':'electroPackages','cosmetology':'cosmetologyItems',
@@ -2503,6 +2548,12 @@ body[data-page="home"]::after{
 .hlp-chip{font:inherit;font-size:12.5px;padding:6px 11px;border-radius:999px;cursor:pointer;
    background:#fff;border:1px solid var(--line-gold);color:var(--navy)}
 .hlp-chip:hover{background:var(--cream)}
+.hlp-cta{flex:1 0 100%;display:block;text-align:center;font:inherit;font-size:13.5px;
+   font-weight:600;line-height:1.3;padding:11px 12px;border-radius:12px;
+   background:var(--cta);color:var(--cta-ink);border:1px solid var(--cta);text-decoration:none}
+.hlp-cta:hover{opacity:.9}
+.hlp-more{margin-top:-4px}
+.hlp-more[hidden]{display:none}
 .hlp-form{display:flex;gap:6px;margin-bottom:10px}
 .hlp-form input{flex:1;min-width:0;font:inherit;font-size:13.5px;padding:9px 11px;
    border:1px solid var(--line);border-radius:10px}
@@ -3207,27 +3258,27 @@ def with_city(title, desc, lang, city):
 # который уводит к живому человеку. Сайт статический, отвечать в чате некому,
 # а обещать ответ робота там, где спрашивают про процедуры и цены, нельзя.
 HELPER = {
- 'ru': {'open':'Нужна помощь?', 'h':'Нужна помощь?',
+ 'ru': {'open':'Чем помочь?', 'h':'Чем помочь?',
         'p':'Подскажем, какой метод подойдёт и сколько будет стоить курс. Отвечаем в рабочие часы: %s.',
         'book':'Записаться на бесплатную консультацию', 'wa':'Спросить в WhatsApp',
         'price':'Посмотреть цены', 'close':'Закрыть',
         'msg':'Здравствуйте! У меня вопрос по процедурам.'},
- 'uk': {'open':'Потрібна допомога?', 'h':'Потрібна допомога?',
+ 'uk': {'open':'Чим допомогти?', 'h':'Чим допомогти?',
         'p':'Підкажемо, який метод підійде і скільки коштуватиме курс. Відповідаємо в робочі години: %s.',
         'book':'Записатися на безкоштовну консультацію', 'wa':'Запитати у WhatsApp',
         'price':'Переглянути ціни', 'close':'Закрити',
         'msg':'Добрий день! У мене питання щодо процедур.'},
- 'cs': {'open':'Potřebujete poradit?', 'h':'Potřebujete poradit?',
+ 'cs': {'open':'S čím poradíme?', 'h':'S čím poradíme?',
         'p':'Poradíme, která metoda se hodí a kolik bude kúra stát. Odpovídáme v otevírací době: %s.',
         'book':'Objednat se na konzultaci zdarma', 'wa':'Zeptat se na WhatsAppu',
         'price':'Zobrazit ceník', 'close':'Zavřít',
         'msg':'Dobrý den! Mám dotaz k ošetření.'},
- 'en': {'open':'Need any help?', 'h':'Need any help?',
+ 'en': {'open':'How can we help?', 'h':'How can we help?',
         'p':'We will tell you which method suits you and what the course will cost. We reply during opening hours: %s.',
         'book':'Book a free consultation', 'wa':'Ask on WhatsApp',
         'price':'See prices', 'close':'Close',
         'msg':'Hello! I have a question about your treatments.'},
- 'es': {'open':'¿Necesitas ayuda?', 'h':'¿Necesitas ayuda?',
+ 'es': {'open':'¿En qué te ayudamos?', 'h':'¿En qué te ayudamos?',
         'p':'Te decimos qué método te conviene y cuánto costará el tratamiento. Respondemos en horario de apertura: %s.',
         'book':'Reservar consulta gratuita', 'wa':'Preguntar por WhatsApp',
         'price':'Ver precios', 'close':'Cerrar',
@@ -3241,8 +3292,16 @@ def helper_widget(lang, city):
     st = studios[city]
     hours = (st.get('hours') or {}).get(lang, '')
     digits = re.sub(r'[^0-9]', '', st['phone'])
-    chips = ''.join('<button type="button" class="hlp-chip" data-hlp-chip>%s</button>' % e(c)
-                    for c in b['chips'])
+    def _chips(key):
+        return ''.join('<button type="button" class="hlp-chip" data-hlp-chip'
+                       ' data-q="%s">%s</button>' % (e(q), e(lab))
+                       for lab, q in b.get(key, []))
+    chips = _chips('chips')
+    more = _chips('chips2')
+    # Запись — первой и самой заметной: окошко открывают 129 человек в неделю,
+    # а спрашивают единицы, значит нажимать им проще, чем печатать.
+    cta = ('<a class="hlp-cta" href="%s" data-book data-hlp-act="book">%s</a>'
+           % (book_href(lang, city), e(h['book'])))
     return ('\n<div class="hlp" data-hlp data-bot="/assets/bot/%s-%s.json">'
             '<button class="hlp-open" type="button" data-hlp-open aria-expanded="false"'
             ' aria-controls="hlp-box" aria-label="%s">'
@@ -3253,7 +3312,8 @@ def helper_widget(lang, city):
             '<button class="hlp-x" type="button" data-hlp-close aria-label="%s">&times;</button>'
             '<p class="hlp-h">%s</p>'
             '<div class="hlp-log" data-hlp-log aria-live="polite"></div>'
-            '<div class="hlp-chips" data-hlp-chips>%s</div>'
+            '<div class="hlp-chips" data-hlp-chips>%s%s</div>'
+            '<div class="hlp-chips hlp-more" data-hlp-more hidden>%s</div>'
             '<form class="hlp-form" data-hlp-form>'
             '<input type="text" data-hlp-input autocomplete="off" placeholder="%s" aria-label="%s">'
             '<button type="submit" aria-label="%s">&rarr;</button></form>'
@@ -3264,7 +3324,8 @@ def helper_widget(lang, city):
             '<a href="tel:+%s" data-hlp-act="phone">%s</a></div>'
             '<p class="hlp-auto">%s%s</p>'
             '</div></div>'
-            % (lang, city, e(h['open']), e(h['h']), e(h['close']), e(h['h']), chips,
+            % (lang, city, e(h['open']), e(h['h']), e(h['close']), e(h['h']),
+               cta, chips, more,
                e(b['ask']), e(b['ask']), e(b['send']),
                e(b['human']), digits, digits, digits, digits, e(st['phone']),
                e(b['auto']), (' · ' + e(hours)) if hours else ''))
@@ -3506,34 +3567,49 @@ def services_list(lang, city):
 BOT_UI = {
  'ru': {'ask':'Спросите о процедуре, цене или подготовке',
         'send':'Спросить', 'more':'Подробнее',
-        'hi':'Отвечаю по нашему прайсу и описаниям процедур. Сложное — лучше живому человеку.',
+        'hi':'Выберите вопрос — отвечу сразу. Или напишите свой.',
         'none':'Такого в моей справке нет. Напишите нам — ответим в рабочие часы:',
         'human':'Нужен живой человек:', 'auto':'Автоответ по материалам сайта',
-        'chips':['Сколько стоит лазер','Больно ли это','Сколько нужно сеансов','Где вы находитесь']},
+        'chips':[('Сколько стоит','Сколько стоит лазерная эпиляция'),
+                 ('Где вы находитесь','Где вы находитесь')],
+        'chips2':[('Больно ли это','Больно ли это'),
+                  ('Сколько нужно сеансов','Сколько процедур нужно')]},
  'uk': {'ask':'Запитайте про процедуру, ціну або підготовку',
         'send':'Запитати', 'more':'Докладніше',
-        'hi':'Відповідаю за нашим прайсом і описами процедур. Складне — краще живій людині.',
+        'hi':'Оберіть питання — відповім одразу. Або напишіть своє.',
         'none':'Такого в моїй довідці немає. Напишіть нам — відповімо в робочі години:',
         'human':'Потрібна жива людина:', 'auto':'Автовідповідь за матеріалами сайту',
-        'chips':['Скільки коштує лазер','Чи боляче це','Скільки потрібно сеансів','Де ви розташовані']},
+        'chips':[('Скільки коштує','Скільки коштує лазерна епіляція'),
+                 ('Де ви розташовані','Де ви розташовані')],
+        'chips2':[('Чи боляче це','Чи боляче це'),
+                  ('Скільки потрібно сеансів','Скільки процедур потрібно')]},
  'cs': {'ask':'Zeptejte se na ošetření, cenu nebo přípravu',
         'send':'Zeptat se', 'more':'Více',
-        'hi':'Odpovídám podle našeho ceníku a popisů ošetření. Složitější dotaz radši živému člověku.',
+        'hi':'Vyberte otázku — odpovím hned. Nebo napište vlastní.',
         'none':'To v mé příručce nemám. Napište nám — odpovíme v otevírací době:',
         'human':'Potřebujete živého člověka:', 'auto':'Automatická odpověď z obsahu webu',
-        'chips':['Kolik stojí laser','Bolí to','Kolik sezení je potřeba','Kde vás najdu']},
+        'chips':[('Kolik to stojí','Kolik stojí laserová epilace'),
+                 ('Kde vás najdu','Kde vás najdu')],
+        'chips2':[('Bolí to','Bolí to'),
+                  ('Kolik sezení je potřeba','Kolik procedur je potřeba')]},
  'en': {'ask':'Ask about a treatment, a price or the preparation',
         'send':'Ask', 'more':'Read more',
-        'hi':'I answer from our price list and treatment descriptions. Anything trickier is better for a human.',
+        'hi':'Pick a question — I answer straight away. Or type your own.',
         'none':'That is not in my notes. Write to us — we reply during opening hours:',
         'human':'Talk to a human:', 'auto':'Automatic answer from the site content',
-        'chips':['How much is laser','Does it hurt','How many sessions','Where are you']},
+        'chips':[('How much is it','How much is laser hair removal'),
+                 ('Where are you','Where are you')],
+        'chips2':[('Does it hurt','Does it hurt'),
+                  ('How many sessions','How many sessions')]},
  'es': {'ask':'Pregunta por un tratamiento, un precio o la preparación',
         'send':'Preguntar', 'more':'Más detalles',
-        'hi':'Respondo con nuestra tarifa y las descripciones de los tratamientos. Lo complicado, mejor con una persona.',
+        'hi':'Elige una pregunta: respondo al momento. O escribe la tuya.',
         'none':'Eso no lo tengo en mis notas. Escríbenos: respondemos en horario de apertura:',
         'human':'Hablar con una persona:', 'auto':'Respuesta automática según el contenido del sitio',
-        'chips':['Cuánto cuesta el láser','Duele','Cuántas sesiones hacen falta','Dónde estáis']},
+        'chips':[('Cuánto cuesta','Cuánto cuesta la depilación láser'),
+                 ('Dónde estáis','dirección')],
+        'chips2':[('Duele','Duele'),
+                  ('Cuántas sesiones','Cuántas sesiones')]},
 }
 
 # Слова, по которым человек ищет то же самое другими словами.
@@ -3654,14 +3730,17 @@ def _kb_expand(out, lang, cur):
         it['k'] = ' '.join([it['k'], it['a'].lower()] + add)
 
 
-def _kb_add(out, seen, title, text, url='', extra=''):
+def _kb_add(out, seen, title, text, url='', extra='', tag=''):
     """Одна карточка знаний. Дубли по заголовку отбрасываем."""
     key = (title or '').strip().lower()
     if not key or not (text or '').strip() or key in seen:
         return
     seen.add(key)
-    out.append({'t': title.strip(), 'a': text.strip(), 'u': url,
-                'k': (' '.join([title, extra])).lower()})
+    card = {'t': title.strip(), 'a': text.strip(), 'u': url,
+            'k': (' '.join([title, extra])).lower()}
+    if tag:
+        card['g'] = tag
+    out.append(card)
 
 
 def bot_kb(lang, city):
@@ -3765,7 +3844,7 @@ def bot_kb(lang, city):
         _kb_add(out, seen, it.get('title', ''),
                 '%s — %s. %s' % (it.get('title', ''), pr, fmt),
                 '/%s/%s/%s%s/' % (lang, city, REL['training'], it['id']),
-                BOT_COURSE_WORDS.get(lang, ''))
+                BOT_COURSE_WORDS.get(lang, ''), tag='course')
 
     _kb_expand(out, lang, cur)
     return out
@@ -3776,9 +3855,11 @@ def bot_data(lang, city):
     st = studios[city]
     digits = re.sub(r'[^0-9]', '', st['phone'])
     u = dict(BOT_UI[lang])
+    u.pop('chips', None); u.pop('chips2', None)
     u['hours'] = (st.get('hours') or {}).get(lang, '')
     u['stop'] = BOT_STOP.get(lang, '')
     u['red'] = BOT_RED.get(lang, '')
+    u['course'] = BOT_COURSE_WORDS.get(lang, '')
     return {'ui': u,
             'esc': {'wa': 'https://wa.me/%s' % digits,
                     'viber': 'viber://chat?number=%%2B%s' % digits,
@@ -4105,10 +4186,14 @@ def build_home(lang, city):
     vals = (pick(ui['about'], lang).get('values') or [])[:3]
     why = icon_cards([(v['title'], v['desc']) for v in vals], ICO_VALUES)
 
-    title = '%s %s — Hi Sisters Clinic' % (KICKER[city][lang], cityname)
     # цена идёт отдельным предложением, поэтому начинаем её с заглавной буквы
     price_s = (price[0].upper() + price[1:] + '. ') if price else ''
-    desc = '%s %s%s.' % (h['lead'], price_s, st['address'])
+    seo = (HOME_SEO.get(city) or {}).get(lang)
+    if seo:
+        title, desc = seo
+    else:
+        title = '%s %s — Hi Sisters Clinic' % (KICKER[city][lang], cityname)
+        desc = '%s %s%s.' % (h['lead'], price_s, st['address'])
 
     main = f"""
 <section class="hero"><div class="wrap"><div class="hero-grid"><div>
@@ -4488,6 +4573,7 @@ NAV_JS = """(function(){
   var box=w.querySelector('.hlp-box'), btn=w.querySelector('[data-hlp-open]');
   var log=w.querySelector('[data-hlp-log]'), form=w.querySelector('[data-hlp-form]');
   var inp=w.querySelector('[data-hlp-input]'), chips=w.querySelector('[data-hlp-chips]');
+  var more=w.querySelector('[data-hlp-more]');
   var ev=(typeof gtag==='function')?gtag:function(){};
   var db=null, loading=false;
 
@@ -4503,7 +4589,7 @@ NAV_JS = """(function(){
   }
   function esc(t){ var d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
 
-  var RED=[];
+  var RED=[], CRS=[];
   function answer(q){
     var low=' '+q.toLowerCase()+' ';
     if(RED.some(function(r){return low.indexOf(r)>-1;})){
@@ -4514,7 +4600,13 @@ NAV_JS = """(function(){
     var qt=toks(q); if(!qt.length){ return; }
     var uniq=qt.filter(function(t,n){return qt.indexOf(t)===n;});
     var need=uniq.length>1?2:1, rows=[], cnt={};
+    /* курс обучения стоит 62 500 Kč — такой ответ на «сколько стоит эпиляция»
+       отпугнёт клиента, поэтому обучение отвечает только на вопрос об обучении */
+    var wantC=CRS.some(function(w){
+      return uniq.some(function(t){return w.indexOf(t)===0||t.indexOf(w)===0;});
+    });
     db.items.forEach(function(it){
+      if(it.g==='course'&&!wantC) return;
       var sc=0, hit=0, got=[];
       uniq.forEach(function(t){
         var p=function(x){return x.indexOf(t)===0||t.indexOf(x)===0;};
@@ -4545,6 +4637,7 @@ NAV_JS = """(function(){
 
   function ask(q){
     say('you', esc(q));
+    if(more&&more.hidden) more.hidden=false;
     if(!db){ say('bot','…'); return; }
     answer(q);
   }
@@ -4554,6 +4647,7 @@ NAV_JS = """(function(){
     fetch(w.dataset.bot).then(function(r){return r.json();}).then(function(j){
       (j.ui.stop||'').split(' ').forEach(function(t){ if(t) STOP[t]=1; });
       RED=(j.ui.red||'').split(' ').filter(Boolean);
+      CRS=toks(j.ui.course||'');
       j.items.forEach(function(it){ it._t=toks(it.t); it._k=toks(it.k); });
       db=j; loading=false;
       if(!log.children.length) say('bot', esc(j.ui.hi));
@@ -4576,9 +4670,12 @@ NAV_JS = """(function(){
   form.addEventListener('submit',function(e){
     e.preventDefault(); var q=inp.value.trim(); if(!q) return; inp.value=''; ask(q);
   });
-  chips.addEventListener('click',function(e){
-    var c=e.target.closest('[data-hlp-chip]'); if(!c) return; ask(c.textContent);
-  });
+  function chipClick(e){
+    var c=e.target.closest('[data-hlp-chip]'); if(!c) return;
+    ask(c.getAttribute('data-q')||c.textContent);
+  }
+  chips.addEventListener('click',chipClick);
+  if(more) more.addEventListener('click',chipClick);
   w.querySelectorAll('[data-hlp-act]').forEach(function(a){
     a.addEventListener('click',function(){
       ev('event','helper_click',{choice:a.dataset.hlpAct,lang:document.documentElement.lang});
@@ -6019,7 +6116,14 @@ def build_service(lang, city, key):
     title = (pg['seoTitle'].replace('{city}', cityname)
                               .replace('{in_city}', IN_CITY[city][lang]) if pg.get('seoTitle')
              else '%s — %s, Hi Sisters Clinic' % (pg.get('title') or card['title'], cityname))
-    desc = (pg.get('intro') or card['desc'])[:300]
+    # intro — это ещё и видимый лид на странице, поэтому под выдачу держим
+    # отдельное seoDesc: там зоны, цена и бесплатная консультация, то есть то,
+    # ради чего в поиске кликают. Нет seoDesc — остаётся прежнее поведение.
+    desc = (pg.get('seoDesc') or pg.get('intro') or card['desc'])[:300]
+    # {in_city}/{city} в seoDesc — чтобы город стоял внутри фразы. Иначе with_city
+    # допишет «Studio v Praze.» в конец и ради места срежет последнее предложение,
+    # а это как раз призыв на бесплатную консультацию.
+    desc = desc.replace('{in_city}', IN_CITY[city][lang]).replace('{city}', cityname)
     nm = pg.get('title') or card['title']
     # ролики на странице: без разметки поиск их не видит
     page_url = '%s/%s/%s/%s/' % (BASE, lang, city, key)
@@ -6188,8 +6292,27 @@ def build_zone(lang, city, key):
 """
     sch = (service_schema(lang, city, 'laser', pmin)
            + faq_schema([{'q': q, 'a': a} for q, a in t['faq']]))
+    # Search Console: по запросам вроде «laserová epilace podpaží» и «laserova epilace
+    # nohou» зонные страницы стоят на 1,5–1,7 и не получают ни одного клика. Заголовок
+    # запрос повторяет, а в описании нет ни цены, ни бесплатной консультации — то есть
+    # нет повода выбрать нас среди соседей по выдаче. Дописываем и то, и другое.
+    zdesc = t['intro'].rstrip()
+    # Google показывает около 160 знаков. Цена и консультация стоят в конце,
+    # поэтому длинный лид режем по границе предложения — иначе в выдаче
+    # обрывается ровно то, ради чего человек и кликает.
+    tail_len = len(CONSULT[lang]['fly']) + len(STUDIO_WORD[lang]) + len(IN_CITY[city][lang]) + 22
+    if len(zdesc) + tail_len > 170:
+        cut = zdesc[:170 - tail_len]
+        end = max(cut.rfind('. '), cut.rfind('! '), cut.rfind('? '))
+        zdesc = cut[:end + 1] if end > 24 else cut.rstrip() + '…'
+    if pmin:
+        # «od 1700 Kč» в выдаче читается хуже, чем «od 1 700 Kč»
+        pf = PRICE_FROM[lang]
+        zdesc += ' %s%s %s %s.' % (pf[0].upper(), pf[1:],
+                                   format(pmin, ',d').replace(',', ' '), st['currency'])
+    zdesc += ' %s — %s %s.' % (CONSULT[lang]['fly'], STUDIO_WORD[lang].lower(), IN_CITY[city][lang])
     return doc(lang, city, 'laser/%s/' % key, 'services',
-               '%s — Hi Sisters Clinic' % title_city, t['intro'], main, schema=sch,
+               '%s — Hi Sisters Clinic' % title_city, zdesc, main, schema=sch,
                crumb=[(SERVICES_PAGE[lang]['h1'], REL['services']),
                       (services['laser']['card'].get(lang, services['laser']['card']['ru'])['title'], 'laser/'),
                       (t['title'], 'laser/%s/' % key)])
@@ -6619,10 +6742,8 @@ def root_redirect():
             # стоил нам почти всех кликов (1 139 показов, CTR 1,4%).
             # noindex убран: он спорил с canonical и держал корень в подвешенном
             # состоянии — Google всё равно показывал эту страницу.
-            '<title>Epilace a kosmetologie Praha — Hi Sisters Clinic</title>'
-            '<meta name="description" content="Chloupky zmiz\u00ed b\u011bhem k\u00fary a nevr\u00e1t\u00ed se. '
-            'P\u00e9\u010di o ple\u0165 vol\u00edme podle jej\u00edho stavu, ne podle cen\u00edku. Od 550 K\u010d za z\u00f3nu. '
-            'Chlum\u010dansk\u00e9ho 497/5, Praha 8-Libe\u0148, 180 00.">'
+            '<title>%s</title>' % HOME_SEO['prague']['cs'][0] +
+            '<meta name="description" content="%s">' % HOME_SEO['prague']['cs'][1] +
             '<meta name="google-site-verification" content="w0gr_xIGKVAPVdWsNGRQxfjPjKZGN87bxB6bOTXDnwI">'
             '<link rel="canonical" href="%s/cs/prague/">%s'
             '<link rel="icon" href="/favicon.svg">%s'
