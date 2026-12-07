@@ -29,7 +29,7 @@
 <meta name="google-site-verification" content="w0gr_xIGKVAPVdWsNGRQxfjPjKZGN87bxB6bOTXDnwI"><link rel="preload" as="image" media="(max-width:720px)" href="/assets/photos/hero-bg-m.webp" type="image/webp"><link rel="preload" as="image" media="(min-width:721px)" href="/assets/photos/hero-bg.webp" type="image/webp"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=212f916a">
+<link rel="stylesheet" href="/assets/app.css?v=c914556f">
 <link rel="icon" href="/favicon.svg">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K921K357QH"></script>
 <script>
@@ -118,9 +118,9 @@ addEventListener('click',function(ev){
   </div>
   <nav class="foot-nav" aria-label="Посилання в підвалі"><a href="/uk/prague/">Головна</a><a href="/uk/prague/services/">Послуги</a><a href="/uk/prague/training/">Навчання</a><a href="/uk/prague/cosmetics/">Косметика</a><a href="/uk/prague/about/">Про нас</a><a href="/uk/prague/contacts/">Контакти</a><a href="/uk/prague/prices/">Ціни</a><a href="/uk/prague/faq/">Запитання та відповіді</a></nav>
   <p class="foot-legal">Hi sisters s.r.o., IČO 17522552 · Chlumčanského 497/5, Praha 8-Libeň, 180 00</p>
-  <p class="foot-upd">Оновлено <time datetime="2026-12-03">03.12.2026</time></p>
+  <p class="foot-upd">Оновлено <time datetime="2026-12-07">07.12.2026</time></p>
 </div></footer>
-<button class="gotop" type="button" data-gotop aria-label="Нагору" title="Нагору"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://hi-sisters.clinic/uk/prague/booking/#page","url":"https://hi-sisters.clinic/uk/prague/booking/","name":"Онлайн-запис — Прага, Hi Sisters Clinic","description":"Оберіть послугу, спеціалістку та час — просто тут, без переходу на інші сайти. Студія у Празі.","inLanguage":"uk","dateModified":"2026-12-03","isPartOf":{"@type":"WebSite","@id":"https://hi-sisters.clinic/#website","url":"https://hi-sisters.clinic/","name":"Hi Sisters Clinic"},"about":{"@id":"https://hi-sisters.clinic/uk/prague/#business"}}</script><script>(function(){
+<button class="gotop" type="button" data-gotop aria-label="Нагору" title="Нагору"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://hi-sisters.clinic/uk/prague/booking/#page","url":"https://hi-sisters.clinic/uk/prague/booking/","name":"Онлайн-запис — Прага, Hi Sisters Clinic","description":"Оберіть послугу, спеціалістку та час — просто тут, без переходу на інші сайти. Студія у Празі.","inLanguage":"uk","dateModified":"2026-12-07","isPartOf":{"@type":"WebSite","@id":"https://hi-sisters.clinic/#website","url":"https://hi-sisters.clinic/","name":"Hi Sisters Clinic"},"about":{"@id":"https://hi-sisters.clinic/uk/prague/#business"}}</script><script>(function(){
   var cars=[].slice.call(document.querySelectorAll('[data-car]'));
   cars.forEach(function(car){
     var track=car.querySelector('.rc-track');
@@ -210,6 +210,7 @@ addEventListener('click',function(ev){
   var box=w.querySelector('.hlp-box'), btn=w.querySelector('[data-hlp-open]');
   var log=w.querySelector('[data-hlp-log]'), form=w.querySelector('[data-hlp-form]');
   var inp=w.querySelector('[data-hlp-input]'), chips=w.querySelector('[data-hlp-chips]');
+  var more=w.querySelector('[data-hlp-more]');
   var ev=(typeof gtag==='function')?gtag:function(){};
   var db=null, loading=false;
 
@@ -225,7 +226,7 @@ addEventListener('click',function(ev){
   }
   function esc(t){ var d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
 
-  var RED=[];
+  var RED=[], CRS=[];
   function answer(q){
     var low=' '+q.toLowerCase()+' ';
     if(RED.some(function(r){return low.indexOf(r)>-1;})){
@@ -236,7 +237,13 @@ addEventListener('click',function(ev){
     var qt=toks(q); if(!qt.length){ return; }
     var uniq=qt.filter(function(t,n){return qt.indexOf(t)===n;});
     var need=uniq.length>1?2:1, rows=[], cnt={};
+    /* курс обучения стоит 62 500 Kč — такой ответ на «сколько стоит эпиляция»
+       отпугнёт клиента, поэтому обучение отвечает только на вопрос об обучении */
+    var wantC=CRS.some(function(w){
+      return uniq.some(function(t){return w.indexOf(t)===0||t.indexOf(w)===0;});
+    });
     db.items.forEach(function(it){
+      if(it.g==='course'&&!wantC) return;
       var sc=0, hit=0, got=[];
       uniq.forEach(function(t){
         var p=function(x){return x.indexOf(t)===0||t.indexOf(x)===0;};
@@ -267,6 +274,7 @@ addEventListener('click',function(ev){
 
   function ask(q){
     say('you', esc(q));
+    if(more&&more.hidden) more.hidden=false;
     if(!db){ say('bot','…'); return; }
     answer(q);
   }
@@ -276,6 +284,7 @@ addEventListener('click',function(ev){
     fetch(w.dataset.bot).then(function(r){return r.json();}).then(function(j){
       (j.ui.stop||'').split(' ').forEach(function(t){ if(t) STOP[t]=1; });
       RED=(j.ui.red||'').split(' ').filter(Boolean);
+      CRS=toks(j.ui.course||'');
       j.items.forEach(function(it){ it._t=toks(it.t); it._k=toks(it.k); });
       db=j; loading=false;
       if(!log.children.length) say('bot', esc(j.ui.hi));
@@ -298,9 +307,12 @@ addEventListener('click',function(ev){
   form.addEventListener('submit',function(e){
     e.preventDefault(); var q=inp.value.trim(); if(!q) return; inp.value=''; ask(q);
   });
-  chips.addEventListener('click',function(e){
-    var c=e.target.closest('[data-hlp-chip]'); if(!c) return; ask(c.textContent);
-  });
+  function chipClick(e){
+    var c=e.target.closest('[data-hlp-chip]'); if(!c) return;
+    ask(c.getAttribute('data-q')||c.textContent);
+  }
+  chips.addEventListener('click',chipClick);
+  if(more) more.addEventListener('click',chipClick);
   w.querySelectorAll('[data-hlp-act]').forEach(function(a){
     a.addEventListener('click',function(){
       ev('event','helper_click',{choice:a.dataset.hlpAct,lang:document.documentElement.lang});
