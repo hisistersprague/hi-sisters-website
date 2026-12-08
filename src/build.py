@@ -402,15 +402,14 @@ HOME_SEO = {
 PRICE_SOURCE = {'prague': 'laserWomen', 'valencia': 'laserWomenEs'}
 SERVICE_GROUP = {
  'prague': {'laser':'laserWomen','electro':'electroPackages','cosmetology':'cosmetologyItems',
-            'injections':'injections',
+            # у инъекций прайса на сайте нет — ни таблицы, ни «от … Kč» в карточке
             'massage':'faceMassageSessions','microcurrent':'microcurrentSessions',
             'trichology':'trichologyItems'},
  'valencia': {'laser':'laserWomenEs','electro':'electroEs'},
 }
 # Полный прайс города: заголовок группы берётся из DIR_TEXT либо из PGROUP
 # что показываем на странице услуги дополнительными таблицами
-SERVICE_EXTRA = {'cosmetology': ['faceMassageSessions', 'microcurrentSessions', 'injections'],
-                 'injections': ['botox']}
+SERVICE_EXTRA = {'cosmetology': ['faceMassageSessions', 'microcurrentSessions']}
 
 PGROUPS = {
  'prague': ['laserWomen','laserMen','complexes','electroPackages','intimateWhitening',
@@ -424,9 +423,14 @@ LANG_SKIP = {'cs': {'injections', 'botox'},
              'en': {'injections', 'botox'},
              'es': {'injections', 'botox'}}
 
+# Цены на инъекции не публикуем ни на одном языке, включая русский и украинский:
+# про сами услуги на странице рассказываем, но без сумм и без названий препаратов.
+# Данные в prices.json остаются — они нужны для сверки с CRM, просто не выводятся.
+PRICE_HIDDEN = {'injections', 'botox'}
+
 
 def pgroups(city, lang):
-    skip = LANG_SKIP.get(lang, set())
+    skip = LANG_SKIP.get(lang, set()) | PRICE_HIDDEN
     return [g for g in PGROUPS[city] if g not in skip]
 PGROUP_TITLE = {
  'intimateWhitening': {'ru':'Отбеливание интимных зон','uk':'Відбілювання інтимних зон','cs':'Bělení intimních partií','en':'Intimate area whitening','es':'Blanqueamiento íntimo'},
@@ -703,6 +707,8 @@ def proc_rel(it):
 
 def proc_price(it, city, lang):
     """Цена процедуры: точная для одной строки, «от» — если строк несколько."""
+    if it['group'] in PRICE_HIDDEN:
+        return None
     g = prices['groups'].get(it['group']) or {}
     rr = g.get(lang) or g.get('ru') or []
     vals = [_num(rr[i]) for i in it['rows'] if i < len(rr) and _num(rr[i]) is not None]
@@ -724,7 +730,9 @@ def proc_list(service, city, lang):
         g = prices['groups'].get(it['group']) or {}
         if not (g.get(lang) or g.get('ru')):
             continue
-        if proc_price(it, city, lang) is None:
+        # у инъекций цены нет по договорённости — но саму процедуру
+        # из списка не убираем, рассказ о ней остаётся
+        if it['group'] not in PRICE_HIDDEN and proc_price(it, city, lang) is None:
             continue
         out.append(it)
     order = {s['key']: n for n, s in enumerate(PROC_SUBS)}
@@ -734,7 +742,7 @@ def proc_list(service, city, lang):
 def service_groups(key, city, lang):
     """Все группы прайса, которые показываем на странице услуги."""
     gg = [SERVICE_GROUP.get(city, {}).get(key, '')] + list(SERVICE_EXTRA.get(key) or [])
-    skip = LANG_SKIP.get(lang, set())
+    skip = LANG_SKIP.get(lang, set()) | PRICE_HIDDEN
     return [g for g in gg if g and g not in skip and prices['groups'].get(g)]
 
 
@@ -828,7 +836,9 @@ def proc_body(it, lang, h='h3'):
                 % (h, e(u['how']), h,
                    ''.join('<li>%s</li>' % e(x) for x in how)))
 
-    prep = (it.get('prep') or {}).get(lang)
+    # Таблицу препаратов по инъекциям на сайте не показываем: названия и составы
+    # остаются в procedures.json для внутренней сверки, но не публикуются.
+    prep = None if it.get('group') in PRICE_HIDDEN else (it.get('prep') or {}).get(lang)
     if prep:
         head = ''.join('<th>%s</th>' % e(x) for x in prep['head'])
         body = ''.join('<tr><th scope="row">%s</th>%s</tr>'
@@ -6164,7 +6174,7 @@ def build_proc(lang, city, it):
     title_ = it['title'][lang]
     lead = (it.get('lead') or {}).get(lang, '')
     rows = ''
-    g = prices['groups'].get(it['group']) or {}
+    g = {} if it['group'] in PRICE_HIDDEN else (prices['groups'].get(it['group']) or {})
     rr = g.get(lang) or g.get('ru') or []
     for i in it['rows']:
         if i < len(rr) and _vis(rr[i]):
