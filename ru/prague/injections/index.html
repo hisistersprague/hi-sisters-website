@@ -26,7 +26,7 @@
 <meta name="google-site-verification" content="w0gr_xIGKVAPVdWsNGRQxfjPjKZGN87bxB6bOTXDnwI"><link rel="preload" as="image" media="(max-width:720px)" href="/assets/photos/hero-bg-m.webp" type="image/webp"><link rel="preload" as="image" media="(min-width:721px)" href="/assets/photos/hero-bg.webp" type="image/webp"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=494bd980">
+<link rel="stylesheet" href="/assets/app.css?v=6e5a923a">
 <link rel="icon" href="/favicon.svg">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K921K357QH"></script>
 <script>
@@ -194,6 +194,20 @@ addEventListener('click',function(ev){
     });
   },{rootMargin:'300px 0px'});
   vs.forEach(function(v){ io.observe(v); });
+})();
+(function(){
+  /* схему фолликулов запускаем, когда она доехала до экрана */
+  var as=[].slice.call(document.querySelectorAll('[data-anim]'));
+  if(!as.length) return;
+  function on(el){ el.classList.add('is-on'); }
+  if(!('IntersectionObserver' in window)){ as.forEach(on); return; }
+  var ao=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(!en.isIntersecting) return;
+      on(en.target); ao.unobserve(en.target);
+    });
+  },{threshold:.35});
+  as.forEach(function(el){ ao.observe(el); });
 })();
 (function(){
   /* ссылка из прайса ведёт к процедуре: раскрываем её и подводим к экрану */

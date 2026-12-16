@@ -1428,6 +1428,104 @@ body[data-page="home"]::after{
              border:1px solid var(--line-gold)}
 @media(max-width:859px){.art-pic{max-width:320px;margin:0 auto}}
 
+.art-anim{margin:0}
+.follicles{display:block;width:100%;height:auto;max-width:300px;margin:0 auto}
+.follicles .skin{fill:none;stroke:var(--ink);stroke-width:1.5}
+.follicles .follicle{fill:rgba(255,255,255,.5);stroke:var(--muted);stroke-width:1.5}
+.follicles .hair{fill:none;stroke:var(--ink);stroke-width:2.8;stroke-linecap:round}
+.follicles .energy{fill:none;stroke:var(--gold-dark);stroke-width:3.2;stroke-linecap:round;
+   stroke-dasharray:14 100;stroke-dashoffset:14;opacity:0;
+   filter:drop-shadow(0 0 3px rgba(214,181,125,.65))}
+.follicles .pulse{fill:none;stroke:var(--gold);stroke-width:2;opacity:0;
+   transform-box:fill-box;transform-origin:center}
+.follicles .hair-g{transform-box:fill-box;transform-origin:50% 100%}
+.follicles .root{fill:var(--gold-dark);opacity:0}
+
+/* манипула лазера: корпус с золотым окном и импульс на всю зону */
+.laser-head{opacity:0;transform-box:view-box}
+.head-body,.head-grip{fill:var(--ink)}
+.head-grip{opacity:.78}
+.head-win{fill:var(--gold)}
+.beam{fill:var(--gold);opacity:0}
+
+/* электроэпиляция: держатель и тонкая игла, у корня — разряд */
+.probe{opacity:0;transform-box:view-box}
+.probe-arm{fill:none;stroke:var(--muted);stroke-width:7;stroke-linecap:round}
+.probe-tip{fill:none;stroke:var(--gold-dark);stroke-width:1.8;stroke-linecap:round}
+.spark{opacity:0}
+.spark path{fill:none;stroke:var(--gold-dark);stroke-width:1.6;stroke-linecap:round}
+
+/* до появления на экране ничего не двигается, иначе всё отыграет без зрителя */
+@media(prefers-reduced-motion:no-preference){
+  .follicles.is-on .energy{animation:fol-energy .55s cubic-bezier(.5,0,.6,1) var(--d) forwards}
+  .follicles.is-on .pulse{animation:fol-pulse .9s ease-out calc(var(--d) + .45s) forwards}
+  .follicles.is-on .hair-g{animation:fol-lift .7s cubic-bezier(.55,0,.75,.4) calc(var(--d) + .7s) forwards}
+  .follicles.is-on .follicle{animation:fol-fade 1s ease calc(var(--d) + .75s) forwards}
+  .follicles.is-on .root{animation:fol-settle .6s ease calc(var(--d) + .55s) forwards}
+  .follicles.is-on .laser-head{animation:fol-head 2.6s cubic-bezier(.3,0,.3,1) forwards}
+  .follicles.is-on .head-win{animation:fol-win 2.6s linear forwards}
+  .follicles.is-on .beam{animation:fol-beam 2.6s linear forwards}
+  .follicles.is-on .probe{animation:fol-probe 5.4s cubic-bezier(.45,0,.4,1) forwards}
+  .follicles.is-on .spark{animation:fol-spark 5.4s linear forwards}
+}
+/* кому анимации выключены — показываем смысл одним кадром */
+@media(prefers-reduced-motion:reduce){
+  .follicles .root{opacity:1}
+  .follicles .laser-head,.follicles .probe{opacity:1}
+}
+@keyframes fol-settle{to{opacity:1}}
+@keyframes fol-energy{0%{opacity:1;stroke-dashoffset:14}100%{opacity:1;stroke-dashoffset:-100}}
+@keyframes fol-pulse{0%{opacity:.95;transform:scale(.25)}100%{opacity:0;transform:scale(1.6)}}
+@keyframes fol-lift{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-56px);opacity:0}}
+@keyframes fol-fade{to{opacity:.75;stroke-dasharray:3 4;fill:transparent}}
+/* манипула подходит к зоне, вспыхивает окно — и импульс уходит в кожу */
+@keyframes fol-head{
+  0%{opacity:0;transform:translate(-26px,-66px)}
+  22%{opacity:1;transform:translate(0,-6px)}
+  32%{transform:translate(0,0)}
+  100%{opacity:1;transform:translate(0,0)}
+}
+@keyframes fol-win{
+  0%,30%{fill:var(--gold)}
+  34%{fill:var(--gold-light)}
+  44%{fill:var(--gold-light)}
+  58%,100%{fill:var(--gold)}
+}
+@keyframes fol-beam{
+  0%,30%{opacity:0}
+  36%{opacity:.34}
+  48%{opacity:.26}
+  62%,100%{opacity:0}
+}
+/* игла идёт от волоска к волоску: по одному, это и есть разница с лазером */
+@keyframes fol-probe{
+  0%{opacity:0;transform:translate(-14px,-74px)}
+  8%{opacity:1;transform:translate(0,-26px)}
+  14%{transform:translate(0,0)}
+  27%{transform:translate(0,0)}
+  32%{transform:translate(22px,-42px)}
+  38%{transform:translate(79px,-32px)}
+  42%{transform:translate(79px,10px)}
+  56%{transform:translate(79px,10px)}
+  61%{transform:translate(104px,-32px)}
+  66%{transform:translate(164px,-44px)}
+  70%{transform:translate(164px,-10px)}
+  86%{opacity:1;transform:translate(164px,-10px)}
+  100%{opacity:0;transform:translate(176px,-96px)}
+}
+@keyframes fol-spark{
+  0%,14%{opacity:0}
+  16%{opacity:1}
+  21%{opacity:0}
+  42%{opacity:0}
+  44%{opacity:1}
+  49%{opacity:0}
+  70%{opacity:0}
+  72%{opacity:1}
+  77%,100%{opacity:0}
+}
+@media(max-width:859px){.follicles{max-width:240px}}
+
 /* помощник — слева внизу, чтобы не спорить с кнопкой записи справа */
 .hlp{position:fixed;left:clamp(14px,2.4vw,28px);bottom:clamp(18px,3vw,32px);z-index:62}
 .hlp-open{width:52px;height:52px;border-radius:50%;cursor:pointer;display:grid;place-items:center;
