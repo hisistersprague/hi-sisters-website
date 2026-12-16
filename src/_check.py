@@ -53,8 +53,10 @@ for fp in sorted(pages):
     if not nav:
         fail('нет навигации', rel)
     else:
-        if len(re.findall(r'<a class="nav-a"', nav.group(1))) != 6:
-            fail('в навигации не 6 кнопок', rel)
+        # Прага продаёт подарочный сертификат, и у неё в меню седьмой пункт
+        want = 7 if '/prague/' in ('/' + rel.strip('/') + '/') else 6
+        if len(re.findall(r'<a class="nav-a"', nav.group(1))) != want:
+            fail('в навигации не %d кнопок' % want, rel)
         cur = len(re.findall(r'aria-current="page"', nav.group(1)))
         # на странице записи своего пункта в шапке нет — подсвечивать нечего
         if cur > 1 or (cur == 0 and '/booking/' not in rel):

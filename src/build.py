@@ -93,6 +93,7 @@ shop_items = [dict(it, priceHidden=True)
 shop_items = [dict(it, top=_is_top(it)) if _is_top(it) else it for it in shop_items]
 zones = L('zones.json')
 promo = L('promo.json')
+gift = L('gift.json')
 svc_reviews = L('service-reviews.json')
 procs = L('procedures.json')
 PROC_UI, PROC_SUBS, PROC_ITEMS = procs['ui'], procs['subs'], procs['items']
@@ -120,7 +121,8 @@ REL = {'home': '', 'services': 'services/', 'training': 'training/',
        'cosmetics': 'cosmetics/', 'about': 'about/', 'contacts': 'contacts/',
        'booking': 'booking/',
        'faq': 'faq/', 'prices': 'prices/',
-       'compare': 'laser-or-electro/'}
+       'compare': 'laser-or-electro/',
+       'gift': 'gift/'}
 NAV_EXTRA = {   # чего нет в старом ui.nav
  'prices': {'ru': 'Цены', 'uk': 'Ціни', 'cs': 'Ceník', 'en': 'Prices', 'es': 'Precios'},
  'cosmetics': {'ru': 'Косметика', 'uk': 'Косметика', 'cs': 'Kosmetika',
@@ -128,7 +130,21 @@ NAV_EXTRA = {   # чего нет в старом ui.nav
  'faq': {'ru': 'Вопросы и ответы', 'uk': 'Запитання та відповіді',
          'cs': 'Otázky a odpovědi', 'en': 'Questions and answers',
          'es': 'Preguntas y respuestas'},
+ 'gift': {l: gift['ui'][l]['nav'] for l in LANGS},
 }
+
+
+def gift_on(city):
+    """Сертификат живёт не везде: города перечислены в gift.json."""
+    return bool(gift.get('active')) and city in (gift.get('cities') or [])
+
+
+def nav_order(city):
+    """Пункт «Сертификат» появляется только там, где он действует."""
+    if not gift_on(city):
+        return NAV_ORDER
+    i = NAV_ORDER.index('cosmetics') + 1
+    return NAV_ORDER[:i] + ['gift'] + NAV_ORDER[i:]
 
 
 def nav_label(key, lang):
@@ -171,10 +187,10 @@ UTM = '&utm_source=website&utm_medium=site&utm_content=online_booking'
 # (проверено на lang/locale/l/language/hl). Пока это так, гостя на другом языке
 # честнее предупредить и сразу дать канал, где ответят на его языке.
 BOOK_LANGNOTE = {
- 'ru': 'Сама форма — на чешском: так настроена программа студии. Если удобнее по-русски, напишите в WhatsApp — запишем вручную.',
- 'uk': 'Сама форма — чеською: так налаштована програма студії. Якщо зручніше українською, напишіть у WhatsApp — запишемо вручну.',
- 'en': 'The form itself is in Czech — that is how the studio system is set up. If you prefer English, message us on WhatsApp and we will book you in.',
- 'es': 'El formulario está en checo: así está configurado el sistema del estudio. Si prefieres español, escríbenos por WhatsApp y te damos cita.',
+ 'ru': 'Сама форма — на чешском: так настроена программа клиники. Если удобнее по-русски, напишите в WhatsApp — запишем вручную.',
+ 'uk': 'Сама форма — чеською: так налаштована програма клініки. Якщо зручніше українською, напишіть у WhatsApp — запишемо вручну.',
+ 'en': 'The form itself is in Czech — that is how the clinic system is set up. If you prefer English, message us on WhatsApp and we will book you in.',
+ 'es': 'El formulario está en checo: así está configurado el sistema de la clínica. Si prefieres español, escríbenos por WhatsApp y te damos cita.',
 }
 
 
@@ -205,8 +221,14 @@ def slogan_html(lang):
 
 
 # Город в предложном падеже — для заголовков «… в Праге».
-STUDIO_WORD = {'ru': 'Студия', 'uk': 'Студія', 'cs': 'Studio',
-               'en': 'Studio', 'es': 'Estudio'}
+# Прага — клиника, Валенсия — студия: так их называет владелица, так они
+# подписаны в Google и в реестрах. Слово зависит от ГОРОДА страницы, не от языка.
+VENUE_WORD = {
+ 'prague':   {'ru': 'Клиника', 'uk': 'Клініка', 'cs': 'Klinika',
+              'en': 'Clinic', 'es': 'Clínica'},
+ 'valencia': {'ru': 'Студия', 'uk': 'Студія', 'cs': 'Studio',
+              'en': 'Studio', 'es': 'Estudio'},
+}
 
 IN_CITY = {
  'prague':   {'ru':'в Праге','uk':'у Празі','cs':'v Praze','en':'in Prague','es':'en Praga'},
@@ -330,14 +352,19 @@ CTABAND = {
         'cta':'Reservar consulta gratuita'},
 }
 
+# Подсказка переключателя называет ТУ точку, куда ведёт ссылка.
 OTHER_CITY = {
- 'ru': {'label':'Мы также в','switch':'Перейти к студии в'},
- 'uk': {'label':'Ми також у','switch':'Перейти до студії в'},
- 'cs': {'label':'Jsme také ve','switch':'Přejít na studio ve'},
- 'en': {'label':'We are also in','switch':'Go to our studio in'},
- 'es': {'label':'También estamos en','switch':'Ir al estudio de'},
+ 'prague': {
+  'ru':'Перейти в клинику в Праге', 'uk':'Перейти до клініки у Празі',
+  'cs':'Přejít na kliniku v Praze', 'en':'Go to our Prague clinic',
+  'es':'Ir a la clínica de Praga'},
+ 'valencia': {
+  'ru':'Перейти в студию в Валенсии', 'uk':'Перейти до студії у Валенсії',
+  'cs':'Přejít na studio ve Valencii', 'en':'Go to our Valencia studio',
+  'es':'Ir al estudio de Valencia'},
 }
-FOOT = {'ru':'Наши студии','uk':'Наші студії','cs':'Naše studia','en':'Our studios','es':'Nuestros estudios'}
+# В подвале перечислены обе точки сразу — одним словом их не назвать.
+FOOT = {'ru':'Наши адреса','uk':'Наші адреси','cs':'Naše adresy','en':'Where we are','es':'Dónde estamos'}
 MORE_LABEL = {'ru':'Подробнее','uk':'Детальніше','cs':'Více','en':'Details','es':'Más info'}
 BACK = {'ru':'На главную','uk':'На головну','cs':'Zpět na hlavní','en':'Back to home','es':'Volver al inicio'}
 UP_LABEL = {'ru':'Наверх','uk':'Нагору','cs':'Nahoru','en':'Back to top','es':'Arriba'}
@@ -463,66 +490,66 @@ PRICE_UNIT = {'ru':'за зону','uk':'за зону','cs':'za zónu','en':'pe
 # ──────────────────────────────── о клинике ────────────────────────────────
 ABOUT = {
  'ru': {'h1':'Мы делаем эпиляцию иначе',
-        'lead':'Две студии, два метода эпиляции и одно правило: курс заканчивается результатом, а не продлением абонемента.',
+        'lead':'Клиника в Праге, студия в Валенсии, два метода эпиляции и одно правило: курс заканчивается результатом, а не продлением абонемента.',
         'paras':[
-          'Hi Sisters начинались в 2019 году как студия эпиляции Анны Ничипорук. Сегодня это две клиники — в Праге и в Валенсии, команда из семи специалистов и больше 8000 клиентов.',
+          'Hi Sisters начинались в 2019 году как студия эпиляции Анны Ничипорук. Сегодня это клиника в Праге и студия в Валенсии, команда из семи специалистов и больше 8000 клиентов.',
           'Мы работаем двумя методами сразу. Лазер быстро снимает основную массу волос, а электроэпиляция закрывает то, что лазер не берёт: светлый, седой и пушковый волос. Именно поэтому курс можно закончить, а не продлевать бесконечно.',
           'На больших и сложных зонах с клиентом работают сразу несколько специалистов — от 4 до 10 рук одновременно. Зона, на которую в одиночку уходит несколько часов, закрывается в разы быстрее.',
           'Кроме приёма мы учим специалистов: курсы лазерной эпиляции и электроэпиляции с практикой на моделях, европейским диплом и поддержкой после обучения.'],
-        'stats':[('7+','лет в эпиляции'),('8000+','клиентов'),('2','студии в Европе')]},
+        'stats':[('7+','лет в эпиляции'),('8000+','клиентов'),('2','адреса в Европе')]},
  'uk': {'h1':'Ми робимо епіляцію інакше',
-        'lead':'Дві студії, два методи епіляції та одне правило: курс завершується результатом, а не продовженням абонемента.',
+        'lead':'Клініка у Празі, студія у Валенсії, два методи епіляції та одне правило: курс завершується результатом, а не продовженням абонемента.',
         'paras':[
-          'Hi Sisters почалися 2019 року як студія епіляції Анни Ничипорук. Сьогодні це дві клініки — у Празі та Валенсії, команда із семи спеціалістів і понад 8000 клієнтів.',
+          'Hi Sisters почалися 2019 року як студія епіляції Анни Ничипорук. Сьогодні це клініка у Празі та студія у Валенсії, команда із семи спеціалістів і понад 8000 клієнтів.',
           'Ми працюємо двома методами одразу. Лазер швидко знімає основну масу волосся, а електроепіляція закриває те, чого лазер не бере: світле, сиве й пушкове волосся. Саме тому курс можна завершити, а не продовжувати безкінечно.',
           'На великих і складних зонах із клієнтом працюють одразу кілька спеціалістів — від 4 до 10 рук одночасно. Зона, на яку поодинці йде кілька годин, закривається значно швидше.',
           'Крім прийому ми навчаємо спеціалістів: курси лазерної епіляції та електроепіляції з практикою на моделях, європейським дипломом і підтримкою після навчання.'],
-        'stats':[('7+','років в епіляції'),('8000+','клієнтів'),('2','студії в Європі')]},
+        'stats':[('7+','років в епіляції'),('8000+','клієнтів'),('2','адреси в Європі')]},
  'cs': {'h1':'Epilaci děláme jinak',
-        'lead':'Dvě studia, dvě metody epilace a jedno pravidlo: kúra končí výsledkem, ne prodloužením předplatného.',
+        'lead':'Klinika v Praze, studio ve Valencii, dvě metody epilace a jedno pravidlo: kúra končí výsledkem, ne prodloužením předplatného.',
         'paras':[
-          'Hi Sisters začaly v roce 2019 jako epilační studio Anny Nichyporuk. Dnes jsou to dvě kliniky — v Praze a ve Valencii, tým sedmi specialistek a více než 8000 klientek.',
+          'Hi Sisters začaly v roce 2019 jako epilační studio Anny Nichyporuk. Dnes je to klinika v Praze a studio ve Valencii, tým sedmi specialistek a více než 8000 klientek.',
           'Pracujeme oběma metodami zároveň. Laser rychle odstraní hlavní množství chloupků, elektroepilace pak dokončí to, na co laser nestačí: světlé, šedivé a jemné chloupky. Právě proto se kúra dá dokončit, a ne jen prodlužovat.',
           'Na velkých a náročných zónách pracuje s klientkou několik specialistek současně — 4 až 10 rukou najednou. Zóna, která by jedné trvala několik hodin, je hotová mnohem rychleji.',
           'Kromě ošetření také školíme: kurzy laserové epilace a elektroepilace s praxí na modelech, evropským diplomem a podporou i po kurzu.'],
-        'stats':[('7+','let v epilaci'),('8000+','klientek'),('2','studia v Evropě')]},
+        'stats':[('7+','let v epilaci'),('8000+','klientek'),('2','adresy v Evropě')]},
  'en': {'h1':'We do hair removal differently',
-        'lead':'Two studios, two hair-removal methods and one rule: a course ends with a result, not with another subscription.',
+        'lead':'A clinic in Prague, a studio in Valencia, two hair-removal methods and one rule: a course ends with a result, not with another subscription.',
         'paras':[
-          'Hi Sisters started in 2019 as Anna Nichyporuk’s hair-removal studio. Today it is two clinics — in Prague and in Valencia, a team of seven specialists and more than 8,000 clients.',
+          'Hi Sisters started in 2019 as Anna Nichyporuk’s hair-removal studio. Today it is a clinic in Prague and a studio in Valencia, a team of seven specialists and more than 8,000 clients.',
           'We use both methods together. The laser quickly clears the bulk of the hair, while electrolysis finishes what the laser cannot take: light, grey and fine hair. That is why a course can actually be completed instead of endlessly extended.',
           'On large and difficult areas several specialists work on you at once — 4 to 10 hands at the same time. An area that takes hours with one specialist is finished far faster.',
           'Besides treatments we also train: laser and electrolysis courses with hands-on practice on models, a European diploma and support after the course.'],
-        'stats':[('7+','years in epilation'),('8,000+','clients'),('2','studios in Europe')]},
+        'stats':[('7+','years in epilation'),('8,000+','clients'),('2','locations in Europe')]},
  'es': {'h1':'Hacemos la depilación de otra manera',
-        'lead':'Dos estudios, dos métodos de depilación y una regla: el curso termina con un resultado, no con otro bono.',
+        'lead':'Una clínica en Praga, un estudio en Valencia, dos métodos de depilación y una regla: el curso termina con un resultado, no con otro bono.',
         'paras':[
-          'Hi Sisters nació en 2019 como el estudio de depilación de Anna Nichyporuk. Hoy son dos clínicas — en Praga y en Valencia, un equipo de siete especialistas y más de 8000 clientas.',
+          'Hi Sisters nació en 2019 como el estudio de depilación de Anna Nichyporuk. Hoy son una clínica en Praga y un estudio en Valencia, un equipo de siete especialistas y más de 8000 clientas.',
           'Trabajamos con los dos métodos a la vez. El láser retira rápido la mayor parte del vello y la electrólisis termina lo que el láser no puede: el vello claro, canoso y fino. Por eso un curso se puede terminar en lugar de alargarlo sin fin.',
           'En las zonas grandes y difíciles trabajan varias especialistas a la vez — de 4 a 10 manos al mismo tiempo. Una zona que con una sola especialista llevaría horas se termina mucho más rápido.',
           'Además de atender, formamos: cursos de depilación láser y electrólisis con práctica en modelos, diploma europeo y apoyo después del curso.'],
-        'stats':[('7+','años en depilación'),('8000+','clientas'),('2','estudios en Europa')]},
+        'stats':[('7+','años en depilación'),('8000+','clientas'),('2','direcciones en Europa')]},
 }
 
 MAIL_LBL = {'ru':'Почта','uk':'Пошта','cs':'E-mail','en':'Email','es':'Correo'}
 
 CONTACTS_PAGE = {
- 'ru': {'h1':'Контакты','lead':'Две студии — в Праге и Валенсии. Записаться можно онлайн, по телефону или в Instagram.',
+ 'ru': {'h1':'Контакты','lead':'Клиника в Праге и студия в Валенсии. Записаться можно онлайн, по телефону или в Instagram.',
         'book':'Записаться онлайн','route':'Проложить маршрут','hours':'Часы работы'},
- 'uk': {'h1':'Контакти','lead':'Дві студії — у Празі та Валенсії. Записатися можна онлайн, телефоном або в Instagram.',
+ 'uk': {'h1':'Контакти','lead':'Клініка у Празі та студія у Валенсії. Записатися можна онлайн, телефоном або в Instagram.',
         'book':'Записатися онлайн','route':'Прокласти маршрут','hours':'Години роботи'},
- 'cs': {'h1':'Kontakty','lead':'Dvě studia — v Praze a ve Valencii. Objednat se můžete online, telefonicky nebo na Instagramu.',
+ 'cs': {'h1':'Kontakty','lead':'Klinika v Praze a studio ve Valencii. Objednat se můžete online, telefonicky nebo na Instagramu.',
         'book':'Objednat se online','route':'Navigovat','hours':'Otevírací doba'},
- 'en': {'h1':'Contacts','lead':'Two studios — in Prague and Valencia. Book online, by phone or on Instagram.',
+ 'en': {'h1':'Contacts','lead':'A clinic in Prague and a studio in Valencia. Book online, by phone or on Instagram.',
         'book':'Book online','route':'Get directions','hours':'Opening hours'},
- 'es': {'h1':'Contacto','lead':'Dos estudios — en Praga y Valencia. Reserva online, por teléfono o por Instagram.',
+ 'es': {'h1':'Contacto','lead':'Una clínica en Praga y un estudio en Valencia. Reserva online, por teléfono o por Instagram.',
         'book':'Reservar online','route':'Cómo llegar','hours':'Horario'},
 }
 
 SERVICES_PAGE = {
- 'ru': {'h1':'Услуги и цены','lead':'Эпиляция, косметология и уход. Ниже — все услуги студии и полный прайс.'},
- 'uk': {'h1':'Послуги та ціни','lead':'Епіляція, косметологія та догляд. Нижче — усі послуги студії та повний прайс.'},
- 'cs': {'h1':'Služby a ceník','lead':'Epilace, kosmetologie a péče. Níže najdete všechny služby studia a celý ceník.'},
+ 'ru': {'h1':'Услуги и цены','lead':'Эпиляция, косметология и уход. Ниже — все наши услуги и полный прайс.'},
+ 'uk': {'h1':'Послуги та ціни','lead':'Епіляція, косметологія та догляд. Нижче — усі наші послуги та повний прайс.'},
+ 'cs': {'h1':'Služby a ceník','lead':'Epilace, kosmetologie a péče. Níže najdete všechny naše služby a celý ceník.'},
  'en': {'h1':'Services & prices','lead':'Hair removal, skincare and treatments. Below are all our services and the full price list.'},
  'es': {'h1':'Servicios y precios','lead':'Depilación, cosmetología y cuidados. Abajo están todos los servicios y la tarifa completa.'},
 }
@@ -1753,6 +1780,50 @@ section{padding:50px 0}
   .ny-t-p{margin-left:auto}
 }
 
+.gift{padding:58px 0 62px;background:var(--cream)}
+.gift-grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);
+   gap:34px;align-items:center}
+.gift-card{position:relative;margin:0;padding:30px 26px 26px;border-radius:16px;
+   background:linear-gradient(145deg,#141C3A,#0A1226 65%);
+   border:1px solid var(--gold-ui);display:flex;flex-direction:column;gap:18px;
+   box-shadow:0 18px 40px rgba(10,18,38,.18)}
+.gift-card::after{content:"";position:absolute;inset:9px;border-radius:10px;
+   border:1px solid rgba(201,168,106,.42);pointer-events:none}
+.gift-card-mark{width:150px;height:71px;flex:none}
+.gift-card-mark .m-top{height:53px}
+.gift-card-mark .m-sub{top:53px;height:18px;-webkit-mask-position:0 -53px;mask-position:0 -53px}
+.gift-card-ttl{font-family:'Cormorant Garamond',serif;font-size:25px;line-height:1.2;
+   color:#fff;margin:0}
+.gift-card-sum{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ui)}
+.gift-col{min-width:0}
+.gift-col h2{font-size:32px;margin:6px 0 12px}
+.gift-lead{color:var(--muted);margin-bottom:18px;max-width:58ch}
+.gift-sums{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0 0 8px}
+.gift-sums li{padding:8px 16px;border:1px solid var(--line-gold);border-radius:999px;
+   background:#fff;font-weight:500;white-space:nowrap}
+.gift-sums-lg li{font-size:19px;padding:11px 22px}
+.gift-any{font-size:14.5px;color:var(--muted);margin-bottom:22px}
+.gift-ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+   gap:18px;margin-bottom:24px}
+.gift-way h3{font-size:18px;margin-bottom:8px}
+.gift-way p{font-size:15px;color:var(--muted)}
+.gift-ways-lg{gap:26px;margin:0}
+.gift-ways-lg .gift-way{padding:26px;background:#fff;border:1px solid var(--line-gold);
+   border-radius:14px}
+.gift-ways-lg .gift-way h3{font-size:21px;margin-bottom:14px}
+.gift-steps{margin:0 0 20px;padding-left:20px;color:var(--muted);font-size:15.5px}
+.gift-steps li{margin-bottom:9px}
+.gift-hours{margin-top:12px;font-size:15px}
+.gift-terms{list-style:none;padding:0;margin:0;display:grid;gap:12px;max-width:72ch}
+.gift-terms li{position:relative;padding-left:26px;color:var(--muted)}
+.gift-terms li::before{content:"\u2713";position:absolute;left:0;color:var(--gold-ui)}
+.gift-more{align-self:center;text-underline-offset:3px}
+@media(max-width:860px){
+  .gift-grid{grid-template-columns:1fr}
+  .gift-card{max-width:340px}
+  .gift-col h2{font-size:27px}
+}
+
 /* топ-предложения */
 .offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:16px}
 .offer{padding:22px;background:#fff;border:1px solid var(--line-gold);border-radius:12px;
@@ -2767,7 +2838,7 @@ def team_schema(lang, city):
 
 REVIEWED_SERVICES = ('cosmetology', 'trichology', 'injections')
 REVIEWER_PHOTO = 'maria'
-TEAM_LBL = {'ru': 'Команда клиники', 'uk': 'Команда клініки', 'cs': 'Tým kliniky',
+TEAM_LBL = {'ru': 'Наша команда', 'uk': 'Наша команда', 'cs': 'Náš tým',
             'en': 'Our team', 'es': 'Nuestro equipo'}
 REVIEWED_LBL = {
  'ru': 'Текст проверила %s, %s.',
@@ -3124,7 +3195,7 @@ def header(lang, city, rel, current, other_rel=None, langs=None):
                     for l in LANGS)
     sub = nav_submenu(lang, city, rel)
     items = ''
-    for k in NAV_ORDER:
+    for k in nav_order(city):
         a = ('<a class="nav-a" href="/%s/%s/%s"%s>%s</a>'
              % (lang, city, REL[k], ' aria-current="page"' if k == current else '',
                 e(nav_label(k, lang))))
@@ -3139,7 +3210,7 @@ def header(lang, city, rel, current, other_rel=None, langs=None):
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="/{lang}/{city}/" aria-label="Hi Sisters Clinic"><span class="brand-top"></span><span class="brand-sub"></span></a>
-    <a class="city-sw" href="/{lang}/{other}/{orel}" title="{e(OTHER_CITY[lang]['switch'])} {e(othername)}">{e(cityname)} <span>· {e(othername)}</span></a>
+    <a class="city-sw" href="/{lang}/{other}/{orel}" title="{e(OTHER_CITY[other][lang])}">{e(cityname)} <span>· {e(othername)}</span></a>
     <span class="top-sp"></span>
     <nav class="langs" aria-label="Language">{langs}</nav>
     <div class="socs">{social_links(city, lang)}</div>
@@ -3199,7 +3270,7 @@ def footer(lang, city):
     othername = studios[other]['city'].get(lang, studios[other]['city']['en'])
     ot = studios[other]
     nav = ''.join('<a href="/%s/%s/%s">%s</a>' % (lang, city, REL[k], e(nav_label(k, lang)))
-                  for k in NAV_ORDER + ['prices', 'faq'])
+                  for k in nav_order(city) + ['prices', 'faq'])
     lg = LEGAL.get(city)
     legal = ('<p class="foot-legal">%s, IČO %s · %s</p>'
              % (e(lg['name']), e(lg['ico']), e(st['address']))) if lg else ''
@@ -3242,7 +3313,7 @@ def with_city(title, desc, lang, city):
     if not any(f in tail for f in forms):
         # город дописываем отдельной фразой: раньше он прилипал к последнему слову
         # («…тепловой энергией Валенсия.») и так же выглядел в выдаче Google
-        add = '%s %s.' % (STUDIO_WORD[lang], IN_CITY[city][lang])
+        add = '%s %s.' % (VENUE_WORD[city][lang], IN_CITY[city][lang])
         room = 168 - len(add) - 1
         base = desc.rstrip()
         if len(base) > room:
@@ -3462,15 +3533,15 @@ def offers_block(city, lang):
 # ─────────────── специалисты и аппараты: короткие блоки на главной ───────────────
 TEAM_MINI = {
  'ru': {'h': 'Наши специалисты', 'p': 'Семь специалистов: эпиляция, косметология, трихология и врач-дерматолог.',
-        'p1': 'В студии в Валенсии приём ведёт основательница клиники.', 'more': 'Подробнее о команде'},
+        'p1': 'В студии в Валенсии приём ведёт основательница Hi Sisters.', 'more': 'Подробнее о команде'},
  'uk': {'h': 'Наші спеціалістки', 'p': 'Сім спеціалісток: епіляція, косметологія, трихологія та лікарка-дерматологиня.',
-        'p1': 'У студії у Валенсії приймає засновниця клініки.', 'more': 'Детальніше про команду'},
+        'p1': 'У студії у Валенсії приймає засновниця Hi Sisters.', 'more': 'Детальніше про команду'},
  'cs': {'h': 'Naše specialistky', 'p': 'Sedm specialistek: epilace, kosmetologie, trichologie a lékařka dermatoložka.',
-        'p1': 'Ve studiu ve Valencii ošetřuje zakladatelka kliniky.', 'more': 'Více o týmu'},
+        'p1': 'Ve studiu ve Valencii ošetřuje zakladatelka Hi Sisters.', 'more': 'Více o týmu'},
  'en': {'h': 'Our specialists', 'p': 'Seven specialists: hair removal, skincare, trichology and a dermatologist.',
-        'p1': 'At the Valencia studio you are seen by the founder of the clinic.', 'more': 'More about the team'},
+        'p1': 'At the Valencia studio you are seen by the founder of Hi Sisters.', 'more': 'More about the team'},
  'es': {'h': 'Nuestras especialistas', 'p': 'Siete especialistas: depilación, cosmetología, tricología y una médica dermatóloga.',
-        'p1': 'En el estudio de Valencia te atiende la fundadora de la clínica.', 'more': 'Más sobre el equipo'},
+        'p1': 'En el estudio de Valencia te atiende la fundadora de Hi Sisters.', 'more': 'Más sobre el equipo'},
 }
 
 
@@ -3711,6 +3782,14 @@ BOT_RED = {
 
 # Слова, которые цепляем прямо к карточкам адреса, часов и записи. В BOT_SYN их
 # не кладём: они слишком частые и тянули бы группу в чужие карточки.
+GIFT_WORDS = {
+ 'ru': 'сертификат подарок подарить подарочный сертификаты ваучер',
+ 'uk': 'сертифікат подарунок подарувати подарунковий ваучер',
+ 'cs': 'poukaz dárek darovat dárkový voucher poukázka',
+ 'en': 'gift certificate voucher present give card',
+ 'es': 'regalo tarjeta regalar vale cheque bono',
+}
+
 BOT_INTENT_EXTRA = {
  'hours':   {'ru':'сколько время когда','uk':'скільки час коли','cs':'kolik kdy',
              'en':'what time when','es':'qué hora cuándo'},
@@ -3802,6 +3881,19 @@ def bot_kb(lang, city):
                     '%s: %s. %s %s' % (t, body, pu['dates'], (o.get('desc') or {}).get(lang, '')),
                     '/%s/%s/' % (lang, city),
                     ' '.join([t, syn.get('price', ''), BOT_PROMO_WORDS.get(lang, '')]))
+
+    # 2б. Подарочный сертификат — спрашивают под праздники, бот должен знать
+    if gift_on(city):
+        gu = gift['ui'][lang]
+        gcur = gift['currency']
+        sums = ', '.join(_money(a, gcur) for a in gift['amounts'])
+        _kb_add(out, seen, gu['h1'],
+                '%s %s: %s — %s. %s %s'
+                % (gu['lead'], gu['amountsTitle'].lower(), sums, gu['anyAmount'],
+                   gu['onlineShort'], gu['offlineShort']),
+                '/%s/%s/%s' % (lang, city, REL['gift']),
+                ' '.join([gu['h1'], gu['nav'], gu['kicker'],
+                          GIFT_WORDS.get(lang, ''), syn.get('price', '')]))
 
     # 3. Процедуры: описание + цена + ссылка на свою страницу
     for key, svc in services.items():
@@ -3938,6 +4030,119 @@ def promo_block(lang, city):
                ('<div class="ny-terms"><h3>%s</h3><ul>%s</ul></div>'
                 % (e(u.get('terms', '')), ''.join('<li>%s</li>' % e(x) for x in terms))) if terms else '',
                book_href(lang, city), e(u['cta'])))
+
+
+def gift_wa(lang, city):
+    """WhatsApp с готовым текстом заявки на сертификат."""
+    return 'https://wa.me/%s?text=%s' % (
+        re.sub(r'[^0-9]', '', studios[city]['phone']),
+        quote(gift['ui'][lang]['wa']))
+
+
+def gift_sums(lang):
+    """Номиналы-подсказки. Сумма всё равно любая — это только ориентир."""
+    cur = gift['currency']
+    return ''.join('<li>%s</li>' % e(_money(a, cur)) for a in gift['amounts'])
+
+
+def gift_card(lang):
+    """Карточка сертификата: рисуем вёрсткой, отдельная картинка не нужна."""
+    g = gift['ui'][lang]
+    cur = gift['currency']
+    lo, hi = gift['amounts'][0], gift['amounts'][-1]
+    return ('<figure class="gift-card" role="img" aria-label="%s">'
+            '<span class="hero-mark gift-card-mark" aria-hidden="true">'
+            '<span class="m-top"></span><span class="m-sub"></span></span>'
+            '<figcaption class="gift-card-ttl">%s</figcaption>'
+            '<span class="gift-card-sum">%s \u2013 %s</span>'
+            '</figure>'
+            % (e(g['alt']), e(g['h1']), e(_money(lo, cur)), e(_money(hi, cur))))
+
+
+def gift_block(lang, city):
+    """Короткий блок на главной. Выключается строкой active в gift.json."""
+    if not gift_on(city):
+        return ''
+    g = gift['ui'][lang]
+    addr = studios[city]['address']
+    return ('<section class="gift"><div class="wrap"><div class="gift-grid">'
+            '%s'
+            '<div class="gift-col">'
+            '<span class="kicker">%s</span>'
+            '<h2>%s</h2>'
+            '<p class="gift-lead">%s</p>'
+            '<ul class="gift-sums">%s</ul>'
+            '<p class="gift-any">%s</p>'
+            '<div class="gift-ways">'
+            '<div class="gift-way"><h3>%s</h3><p>%s</p></div>'
+            '<div class="gift-way"><h3>%s</h3><p>%s</p></div>'
+            '</div>'
+            '<div class="cta-row">'
+            '<a class="btn btn-gold" href="%s" target="_blank" rel="noopener" data-wa>%s</a>'
+            '<a class="gift-more" href="/%s/%s/%s">%s</a>'
+            '</div></div></div></div></section>'
+            % (gift_card(lang), e(g['kicker']), e(g['homeTitle']), e(g['lead']),
+               gift_sums(lang), e(g['anyAmount']),
+               e(g['onlineTitle']), e(g['onlineShort']),
+               e(g['offlineTitle']), e(g['offlineShort']),
+               gift_wa(lang, city), e(g['cta']),
+               lang, city, REL['gift'], e(g['more'])))
+
+
+def build_gift(lang, city):
+    """Страница сертификата: номиналы, два способа купить, условия."""
+    if not gift_on(city):
+        return None
+    g = gift['ui'][lang]
+    st = studios[city]
+    cityname = st['city'].get(lang, st['city']['en'])
+    steps = ''.join('<li>%s</li>' % e(s) for s in g['onlineSteps'])
+    terms = ''.join('<li>%s</li>' % e(x) for x in g['terms'])
+    offline = g['offlineText'].replace('{address}', st['address'])
+    main = f"""
+<section class="hero hero-sm"><div class="wrap">
+  <div class="kicker">{e(g['kicker'])} \u00b7 {e(cityname)}</div>
+  <h1>{e(g['h1'])}</h1>
+  <p class="lead">{e(g['lead'])}</p>
+  <div class="cta-row">
+    <a class="btn btn-gold" href="{gift_wa(lang, city)}" target="_blank" rel="noopener" data-wa>{e(g['cta'])}</a>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="gift-grid">
+    {gift_card(lang)}
+    <div class="gift-col">
+      <div class="sec-head"><h2>{e(g['amountsTitle'])}</h2></div>
+      <ul class="gift-sums gift-sums-lg">{gift_sums(lang)}</ul>
+      <p class="gift-any">{e(g['anyAmount'])}</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="gift-ways gift-ways-lg">
+    <div class="gift-way">
+      <h3>{e(g['onlineTitle'])}</h3>
+      <ol class="gift-steps">{steps}</ol>
+      <a class="btn btn-gold" href="{gift_wa(lang, city)}" target="_blank" rel="noopener" data-wa>{e(g['cta'])}</a>
+    </div>
+    <div class="gift-way">
+      <h3>{e(g['offlineTitle'])}</h3>
+      <p>{e(offline)}</p>
+      <p class="gift-hours"><a href="{st.get('maps', '#')}" target="_blank" rel="noopener">{nbsp_num(e(st['address']))}</a></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="sec-head"><h2>{e(g['termsTitle'])}</h2></div>
+  <ul class="gift-terms">{terms}</ul>
+</div></section>
+"""
+    sch = crumbs(lang, city, [(g['h1'], REL['gift'])])
+    return doc(lang, city, REL['gift'], 'gift', g['seoTitle'], g['seoDesc'], main,
+               cta=g['cta'], schema=sch, add_city=False, other_rel='')
 
 
 DIR_LINK = {'epil': 'laser', 'cosm': 'cosmetology', 'electro': 'electro'}
@@ -4080,7 +4285,7 @@ def split_block(img, alt, head_, paras, points=(), sec_class='alt', rev=False):
 # Тексты к фотографиям: по блоку на «О нас», обучение и косметологию.
 SPLIT_ABOUT = {
  'ru': ('Мы работаем с кожей, а не с прайсом',
-        ['Hi Sisters — это две студии: в Праге и в Валенсии. Начинали мы с эпиляции и остались в ней '
+        ['Hi Sisters — это клиника в Праге и студия в Валенсии. Начинали мы с эпиляции и остались в ней '
          'главными, а рядом выросли косметология, трихология и уход за кожей головы.',
          'Нам важно, чтобы человек уходил с планом, а не с абонементом: сколько сеансов нужно именно '
          'вам, через какие промежутки и что происходит между ними.'],
@@ -4088,7 +4293,7 @@ SPLIT_ABOUT = {
          'Параметры подбираем на каждом сеансе заново',
          'Консультация перед первой процедурой — бесплатно']),
  'uk': ('Ми працюємо зі шкірою, а не з прайсом',
-        ['Hi Sisters — це дві студії: у Празі та у Валенсії. Починали ми з епіляції й лишилися в ній '
+        ['Hi Sisters — це клініка у Празі та студія у Валенсії. Починали ми з епіляції й лишилися в ній '
          'головними, а поруч виросли косметологія, трихологія та догляд за шкірою голови.',
          'Нам важливо, щоб людина йшла з планом, а не з абонементом: скільки сеансів потрібно саме вам, '
          'через які проміжки і що відбувається між ними.'],
@@ -4096,7 +4301,7 @@ SPLIT_ABOUT = {
          'Параметри добираємо на кожному сеансі заново',
          'Консультація перед першою процедурою — безкоштовно']),
  'cs': ('Pracujeme s pletí, ne s ceníkem',
-        ['Hi Sisters jsou dvě studia: v Praze a ve Valencii. Začínali jsme epilací a ta zůstala naší '
+        ['Hi Sisters jsou klinika v Praze a studio ve Valencii. Začínali jsme epilací a ta zůstala naší '
          'hlavní službou, vedle ní vyrostla kosmetologie, trichologie a péče o pokožku hlavy.',
          'Záleží nám na tom, aby klientka odcházela s plánem, ne s předplatným: kolik sezení potřebuje '
          'právě ona, v jakých rozestupech a co se děje mezi nimi.'],
@@ -4104,7 +4309,7 @@ SPLIT_ABOUT = {
          'Parametry nastavujeme znovu při každém sezení',
          'Konzultace před první procedurou je zdarma']),
  'en': ('We work with your skin, not with a price list',
-        ['Hi Sisters is two studios: in Prague and in Valencia. We started with hair removal and it is '
+        ['Hi Sisters is a clinic in Prague and a studio in Valencia. We started with hair removal and it is '
          'still what we are known for, with skincare, trichology and scalp care growing alongside it.',
          'What matters to us is that you leave with a plan rather than a subscription: how many sessions '
          'you personally need, how far apart, and what happens in between.'],
@@ -4112,7 +4317,7 @@ SPLIT_ABOUT = {
          'Settings are chosen afresh at every session',
          'The consultation before your first treatment is free']),
  'es': ('Trabajamos con tu piel, no con una lista de precios',
-        ['Hi Sisters son dos estudios: en Praga y en Valencia. Empezamos con la depilación y sigue siendo '
+        ['Hi Sisters son una clínica en Praga y un estudio en Valencia. Empezamos con la depilación y sigue siendo '
          'lo nuestro; junto a ella crecieron la cosmetología, la tricología y el cuidado del cuero cabelludo.',
          'Nos importa que salgas con un plan y no con un bono: cuántas sesiones necesitas tú, con qué '
          'intervalos y qué ocurre entre una y otra.'],
@@ -4122,24 +4327,24 @@ SPLIT_ABOUT = {
 }
 
 SPLIT_TRAIN = {
- 'ru': ('Учат те, кто каждый день работает в клинике',
+ 'ru': ('Учат те, кто каждый день работает с клиентами',
         ['Курсы ведут мастера Hi Sisters — на тех же аппаратах и по тем же протоколам, что и с клиентами. '
          'Поэтому разговор идёт не про идеальные случаи из учебника, а про то, что реально приходит в кабинет.',
          'Программа каждого курса расписана ниже: видно, что разбираем в теории и что отрабатываем руками.']),
- 'uk': ('Навчають ті, хто щодня працює в клініці',
+ 'uk': ('Навчають ті, хто щодня працює з клієнтами',
         ['Курси ведуть майстрині Hi Sisters — на тих самих апаратах і за тими самими протоколами, що й з '
          'клієнтами. Тому мова йде не про ідеальні випадки з підручника, а про те, що реально приходить у кабінет.',
          'Програма кожного курсу розписана нижче: видно, що розбираємо в теорії і що відпрацьовуємо руками.']),
- 'cs': ('Učí ty, které v klinice pracují každý den',
+ 'cs': ('Učí ty, které s klientkami pracují každý den',
         ['Kurzy vedou specialistky Hi Sisters — na stejných přístrojích a podle stejných protokolů jako '
          's klientkami. Nejde tedy o ideální případy z učebnice, ale o to, co do ordinace opravdu chodí.',
          'Program každého kurzu je rozepsaný níže: je vidět, co probíráme v teorii a co si osaháte rukama.']),
- 'en': ('Taught by the people who work in the clinic every day',
+ 'en': ('Taught by the people who work with clients every day',
         ['The courses are run by Hi Sisters specialists, on the same machines and the same protocols they '
          'use with clients. So the conversation is about what actually walks into the room, not textbook cases.',
          'The programme of every course is listed below: you can see what we cover in theory and what you '
          'practise with your own hands.']),
- 'es': ('Enseñan quienes trabajan en la clínica cada día',
+ 'es': ('Enseñan quienes trabajan con clientas cada día',
         ['Los cursos los imparten las especialistas de Hi Sisters, con los mismos equipos y protocolos que '
          'usan con las clientas. Por eso hablamos de lo que llega de verdad a la cabina, no de casos de manual.',
          'El programa de cada curso está detallado abajo: se ve qué vemos en teoría y qué se practica a mano.']),
@@ -4233,6 +4438,7 @@ def build_home(lang, city):
   </figure>
 </div></div></section>
 {promo_block(lang, city)}
+{gift_block(lang, city)}
 {services_list(lang, city)}
 <section class="rose rose-photo"><div class="wrap">
   <div class="sec-head"><h2>{e(sec['why'])}</h2></div>
@@ -5430,17 +5636,17 @@ def seo_title(key, city, lang, fallback):
 
 PRICES_PAGE = {
  'ru': {'h1': 'Цены', 'kicker': 'Прайс',
-        'lead': 'Весь прайс студии на одной странице: эпиляция, уход за кожей, трихология и курсы. '
+        'lead': 'Весь наш прайс на одной странице: эпиляция, уход за кожей, трихология и курсы. '
                 'Цены указаны за один сеанс, если рядом не написано иное.',
         'note': 'Точную стоимость курса называем на бесплатной консультации — после осмотра '
                 'зоны и подбора параметров.'},
  'uk': {'h1': 'Ціни', 'kicker': 'Прайс',
-        'lead': 'Увесь прайс студії на одній сторінці: епіляція, догляд за шкірою, трихологія та курси. '
+        'lead': 'Увесь наш прайс на одній сторінці: епіляція, догляд за шкірою, трихологія та курси. '
                 'Ціни вказані за один сеанс, якщо поруч не написано інше.',
         'note': 'Точну вартість курсу називаємо на безкоштовній консультації — після огляду '
                 'зони та підбору параметрів.'},
  'cs': {'h1': 'Ceník', 'kicker': 'Ceník',
-        'lead': 'Celý ceník studia na jedné stránce: epilace, péče o pleť, trichologie a kurzy. '
+        'lead': 'Celý náš ceník na jedné stránce: epilace, péče o pleť, trichologie a kurzy. '
                 'Ceny jsou za jedno ošetření, pokud není uvedeno jinak.',
         'note': 'Přesnou cenu kúry řekneme na bezplatné konzultaci — po prohlídce zóny '
                 'a nastavení parametrů.'},
@@ -5450,7 +5656,7 @@ PRICES_PAGE = {
         'note': 'The exact price of a course is given at the free consultation, after we look '
                 'at the area and set the parameters.'},
  'es': {'h1': 'Precios', 'kicker': 'Tarifas',
-        'lead': 'Todas las tarifas del estudio en una página: depilación, cuidado de la piel, '
+        'lead': 'Todas nuestras tarifas en una página: depilación, cuidado de la piel, '
                 'tricología y formación. Los precios son por sesión salvo que se indique otra cosa.',
         'note': 'El precio exacto de la pauta se dice en la consulta gratuita, después de ver '
                 'la zona y ajustar los parámetros.'},
@@ -5951,19 +6157,19 @@ QUICK_TRAIN = {
 }
 
 QUICK_SHOP = {
- 'ru': ['Профессиональные средства, которыми мы работаем в клинике: уход для кожи и для волос.',
+ 'ru': ['Профессиональные средства, которыми мы работаем на приёме: уход для кожи и для волос.',
         'Подбираем после консультации, а не продаём «на всякий случай».',
         'Что есть в наличии — помечено в карточке; остальное привозим под заказ.'],
- 'uk': ['Професійні засоби, якими ми працюємо в клініці: догляд для шкіри та для волосся.',
+ 'uk': ['Професійні засоби, якими ми працюємо на прийомі: догляд для шкіри та для волосся.',
         'Добираємо після консультації, а не продаємо «про всяк випадок».',
         'Що є в наявності — позначено в картці; решту привозимо на замовлення.'],
- 'cs': ['Profesionální přípravky, se kterými pracujeme na klinice: péče o pleť i o vlasy.',
+ 'cs': ['Profesionální přípravky, se kterými pracujeme při ošetření: péče o pleť i o vlasy.',
         'Vybíráme po konzultaci, neprodáváme „pro jistotu“.',
         'Co je skladem, je označené v kartě; ostatní vozíme na objednávku.'],
- 'en': ['The professional products we use at the clinic: skin care and hair care.',
+ 'en': ['The professional products we use in treatments: skin care and hair care.',
         'We choose them after a consultation, we do not sell “just in case”.',
         'What is in stock is marked on the card; the rest we bring to order.'],
- 'es': ['Los productos profesionales que usamos en la clínica: cuidado de la piel y del cabello.',
+ 'es': ['Los productos profesionales que usamos en los tratamientos: cuidado de la piel y del cabello.',
         'Los elegimos tras una consulta, no vendemos «por si acaso».',
         'Lo que hay en stock está marcado en la ficha; el resto lo traemos por encargo.'],
 }
@@ -6310,7 +6516,7 @@ def build_zone(lang, city, key):
     # Google показывает около 160 знаков. Цена и консультация стоят в конце,
     # поэтому длинный лид режем по границе предложения — иначе в выдаче
     # обрывается ровно то, ради чего человек и кликает.
-    tail_len = len(CONSULT[lang]['fly']) + len(STUDIO_WORD[lang]) + len(IN_CITY[city][lang]) + 22
+    tail_len = len(CONSULT[lang]['fly']) + len(VENUE_WORD[city][lang]) + len(IN_CITY[city][lang]) + 22
     if len(zdesc) + tail_len > 170:
         cut = zdesc[:170 - tail_len]
         end = max(cut.rfind('. '), cut.rfind('! '), cut.rfind('? '))
@@ -6320,7 +6526,7 @@ def build_zone(lang, city, key):
         pf = PRICE_FROM[lang]
         zdesc += ' %s%s %s %s.' % (pf[0].upper(), pf[1:],
                                    format(pmin, ',d').replace(',', ' '), st['currency'])
-    zdesc += ' %s — %s %s.' % (CONSULT[lang]['fly'], STUDIO_WORD[lang].lower(), IN_CITY[city][lang])
+    zdesc += ' %s — %s %s.' % (CONSULT[lang]['fly'], VENUE_WORD[city][lang].lower(), IN_CITY[city][lang])
     return doc(lang, city, 'laser/%s/' % key, 'services',
                '%s — Hi Sisters Clinic' % title_city, zdesc, main, schema=sch,
                crumb=[(SERVICES_PAGE[lang]['h1'], REL['services']),
@@ -6792,7 +6998,7 @@ def llms_txt():
 
     A('# Hi Sisters Clinic')
     A('')
-    A('> Hair removal and skin care clinic with two studios: Prague (Czech Republic) and '
+    A('> Hair removal and skin care: a clinic in Prague (Czech Republic) and a studio in '
       'Valencia (Spain). Laser hair removal, electrolysis, cosmetology, trichology, '
       'injectables, professional cosmetics and courses for specialists. Founded in 2019 by '
       'Anna Nichyporuk, seven specialists, more than 8000 clients. The site is published in '
@@ -6800,7 +7006,7 @@ def llms_txt():
     A('')
 
     A('## Facts')
-    A('- Prague studio: %s. Phone %s. %s.'
+    A('- Prague clinic: %s. Phone %s. %s.'
       % (pr['address'], pr['phone'], (pr.get('hours') or {}).get('en', '')))
     A('- Valencia studio: %s. Phone %s. %s.'
       % (va['address'], va['phone'], (va.get('hours') or {}).get('en', '')))
@@ -6810,7 +7016,7 @@ def llms_txt():
     A('- The first consultation is free; the whole price list is published on the site.')
     A('- Two methods are used side by side. Laser removes dark hair quickly; electrolysis '
       "removes light, red, grey and vellus hair, and it is the method used on a woman's face.")
-    A('- A laser course is usually 6-10 sessions, with the interval growing from 4 to 8 weeks.')
+    A('- A laser course is usually 6-10 sessions, with the interval growing from 2 to 6 months.')
     A('- On large or difficult areas several specialists work at once, from 4 to 10 hands, '
       'so an area that takes hours alone is finished far faster.')
     A('- Prague also does cosmetology, trichology and injectables; Valencia does hair removal, '
@@ -6899,7 +7105,7 @@ def llms_txt():
         if b and b not in brands:
             brands.append(b)
     if brands:
-        A('## Professional cosmetics sold in the Prague studio')
+        A('## Professional cosmetics sold in the Prague clinic')
         for b in sorted(brands, key=lambda x: x.lower()):
             A('- [%s](%s/en/prague/%s%s/)' % (b, BASE, REL['cosmetics'], brand_slug(b)))
         A('')
@@ -7090,6 +7296,11 @@ if __name__ == '__main__':
                 write(os.path.join(d, 'laser-or-electro', 'index.html'), cmp_html)
                 pages.append('/%s/%s/%s' % (lang, city, REL['compare']))
                 seo_pages.append((lang, city, REL['compare']))
+            gift_html = build_gift(lang, city)
+            if gift_html:
+                write(os.path.join(d, 'gift', 'index.html'), gift_html)
+                pages.append('/%s/%s/%s' % (lang, city, REL['gift']))
+                seo_pages.append((lang, city, REL['gift']))
             prices_html = build_prices_page(lang, city)
             if prices_html:
                 write(os.path.join(d, 'prices', 'index.html'), prices_html)
