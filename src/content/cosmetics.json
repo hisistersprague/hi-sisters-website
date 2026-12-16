@@ -2,23 +2,23 @@
  "head": {
   "ru": {
    "h1": "Профессиональная косметика",
-   "lead": "Профессиональные средства, которыми мы работаем в клинике. Подбираем после консультации, а не продаём «на всякий случай»."
+   "lead": "Профессиональные средства, которыми мы работаем на приёме. Подбираем после консультации, а не продаём «на всякий случай»."
   },
   "uk": {
    "h1": "Професійна косметика",
-   "lead": "Професійні засоби, якими ми працюємо в клініці. Підбираємо після консультації, а не продаємо «про запас»."
+   "lead": "Професійні засоби, якими ми працюємо на прийомі. Підбираємо після консультації, а не продаємо «про запас»."
   },
   "cs": {
    "h1": "Profesionální kosmetika",
-   "lead": "Profesionální přípravky, se kterými pracujeme na klinice. Vybíráme je po konzultaci, neprodáváme je „pro jistotu“."
+   "lead": "Profesionální přípravky, se kterými pracujeme při ošetření. Vybíráme je po konzultaci, neprodáváme je „pro jistotu“."
   },
   "en": {
    "h1": "Professional cosmetics",
-   "lead": "The professional products we use at the clinic. Chosen for you at a consultation — never sold just in case."
+   "lead": "The professional products we use in treatments. Chosen for you at a consultation — never sold just in case."
   },
   "es": {
    "h1": "Cosmética profesional",
-   "lead": "Los productos profesionales con los que trabajamos en la clínica. Se eligen en la consulta, no se venden «por si acaso»."
+   "lead": "Los productos profesionales con los que trabajamos en los tratamientos. Se eligen en la consulta, no se venden «por si acaso»."
   }
  },
  "ui": {

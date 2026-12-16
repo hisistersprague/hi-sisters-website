@@ -77,11 +77,11 @@
   "ru": {
    "eyebrow": "О НАС",
    "title": "Мы делаем эпиляцию иначе",
-   "text1": "Hi Sisters — студия нового поколения.",
+   "text1": "Hi Sisters — клиника и студия нового поколения.",
    "text2": "Наша команда — сертифицированные специалисты.",
    "stat1": "лет в эпиляции",
    "stat2": "клиентов",
-   "stat3": "студии",
+   "stat3": "адреса",
    "valuesTitle": "Наши принципы",
    "teamTitle": "Наша команда",
    "values": [
@@ -102,11 +102,11 @@
   "uk": {
    "eyebrow": "ПРО НАС",
    "title": "Ми робимо епіляцію інакше",
-   "text1": "Hi Sisters — студія нового покоління.",
+   "text1": "Hi Sisters — клініка і студія нового покоління.",
    "text2": "Наша команда — сертифіковані спеціалісти.",
    "stat1": "років в епіляції",
    "stat2": "клієнтів",
-   "stat3": "студії",
+   "stat3": "адреси",
    "valuesTitle": "Наші цінності",
    "teamTitle": "Наша команда",
    "values": [
@@ -127,11 +127,11 @@
   "en": {
    "eyebrow": "ABOUT US",
    "title": "We do epilation differently",
-   "text1": "Hi Sisters is a new-generation epilation studio.",
+   "text1": "Hi Sisters is a new-generation clinic and studio.",
    "text2": "Our team consists of certified specialists.",
    "stat1": "years in epilation",
    "stat2": "happy clients",
-   "stat3": "studios",
+   "stat3": "locations",
    "valuesTitle": "Our values",
    "teamTitle": "Our team",
    "values": [
@@ -152,11 +152,11 @@
   "es": {
    "eyebrow": "NOSOTRAS",
    "title": "Hacemos la depilación de otra manera",
-   "text1": "Hi Sisters es un estudio de nueva generación.",
+   "text1": "Hi Sisters es una clínica y un estudio de nueva generación.",
    "text2": "Nuestro equipo son especialistas certificadas.",
    "stat1": "años en depilación",
    "stat2": "clientas",
-   "stat3": "estudios",
+   "stat3": "direcciones",
    "valuesTitle": "Nuestros valores",
    "teamTitle": "Nuestro equipo",
    "values": [
@@ -177,11 +177,11 @@
   "cs": {
    "eyebrow": "O NÁS",
    "title": "Děláme epilaci jinak",
-   "text1": "Hi Sisters je studio nové generace.",
+   "text1": "Hi Sisters je klinika a studio nové generace.",
    "text2": "Náš tým jsou certifikované specialistky.",
    "stat1": "let v epilaci",
    "stat2": "spokojených klientů",
-   "stat3": "studia",
+   "stat3": "adresy",
    "valuesTitle": "Naše hodnoty",
    "teamTitle": "Náš tým",
    "values": [
@@ -203,7 +203,7 @@
  "contacts": {
   "ru": {
    "eyebrow": "КОНТАКТЫ",
-   "title": "Выберите удобную студию",
+   "title": "Выберите удобный адрес",
    "subtitle": "Приходите — будем рады",
    "bookOnlineBtn": "Записаться онлайн",
    "addressLabel": "Адрес",
@@ -213,7 +213,7 @@
   },
   "uk": {
    "eyebrow": "КОНТАКТИ",
-   "title": "Оберіть студію",
+   "title": "Оберіть зручну адресу",
    "subtitle": "Приходьте — будемо раді",
    "bookOnlineBtn": "Записатися онлайн",
    "addressLabel": "Адреса",
@@ -223,7 +223,7 @@
   },
   "en": {
    "eyebrow": "CONTACTS",
-   "title": "Choose your studio",
+   "title": "Choose where to come",
    "subtitle": "Come in — we’d love to welcome you",
    "bookOnlineBtn": "Book online",
    "addressLabel": "Address",
@@ -233,7 +233,7 @@
   },
   "es": {
    "eyebrow": "CONTACTO",
-   "title": "Elige tu estudio",
+   "title": "Elige dónde venir",
    "subtitle": "Ven — te esperamos",
    "bookOnlineBtn": "Reservar online",
    "addressLabel": "Dirección",
@@ -243,7 +243,7 @@
   },
   "cs": {
    "eyebrow": "KONTAKTY",
-   "title": "Vyberte si studio",
+   "title": "Vyberte si adresu",
    "subtitle": "Přijďte — rádi vás přivítáme",
    "bookOnlineBtn": "Rezervovat online",
    "addressLabel": "Adresa",
@@ -254,7 +254,7 @@
  },
  "footer": {
   "ru": {
-   "countriesTitle": "Наши студии",
+   "countriesTitle": "Наши адреса",
    "valencia": {
     "label": "Валенсия, Испания",
     "note": "Лазер · Электро · Пилинги · Косметика"
@@ -267,7 +267,7 @@
    "rights": "© 2025 Hi Sisters Clinic"
   },
   "uk": {
-   "countriesTitle": "Наші студії",
+   "countriesTitle": "Наші адреси",
    "valencia": {
     "label": "Валенсія, Іспанія",
     "note": "Лазер · Електро · Пілінги · Косметика"
@@ -280,7 +280,7 @@
    "rights": "© 2025 Hi Sisters Clinic"
   },
   "en": {
-   "countriesTitle": "Our studios",
+   "countriesTitle": "Where we are",
    "valencia": {
     "label": "Valencia, Spain",
     "note": "Laser · Electro · Peelings · Cosmetics"
@@ -293,7 +293,7 @@
    "rights": "© 2025 Hi Sisters Clinic"
   },
   "es": {
-   "countriesTitle": "Nuestros estudios",
+   "countriesTitle": "Dónde estamos",
    "valencia": {
     "label": "Valencia, España",
     "note": "Láser · Electro · Peelings · Cosmética"
@@ -306,7 +306,7 @@
    "rights": "© 2025 Hi Sisters Clinic"
   },
   "cs": {
-   "countriesTitle": "Naše studia",
+   "countriesTitle": "Naše adresy",
    "valencia": {
     "label": "Valencie, Španělsko",
     "note": "Laser · Elektro · Peelingy · Kosmetika"
@@ -1128,7 +1128,7 @@
     },
     {
      "q": "Сколько процедур?",
-     "a": "Обычно 6–10 сеансов лазера каждые 4–8 недель."
+     "a": "Обычно 6–10 сеансов лазера с интервалом около 2 месяцев."
     },
     {
      "q": "Можно при загаре?",
@@ -1157,7 +1157,7 @@
     },
     {
      "q": "Скільки процедур?",
-     "a": "Зазвичай 6–10 сеансів лазера кожні 4–8 тижнів."
+     "a": "Зазвичай 6–10 сеансів лазера з інтервалом близько 2 місяців."
     },
     {
      "q": "Чи можна із засмагою?",
@@ -1186,7 +1186,7 @@
     },
     {
      "q": "How many sessions?",
-     "a": "Usually 6–10 laser sessions every 4–8 weeks."
+     "a": "Usually 6–10 laser sessions about 2 months apart."
     },
     {
      "q": "Can I epilate with a tan?",
@@ -1215,7 +1215,7 @@
     },
     {
      "q": "¿Cuántas sesiones?",
-     "a": "6–10 sesiones láser cada 4–8 semanas."
+     "a": "6–10 sesiones láser cada 2 meses aproximadamente."
     },
     {
      "q": "¿Puedo depilarme bronceada?",
@@ -1244,7 +1244,7 @@
     },
     {
      "q": "Kolik procedur je potřeba?",
-     "a": "Pro laser: obvykle 6–10 sezení každé 4–8 týdnů."
+     "a": "Pro laser: obvykle 6–10 sezení s odstupem zhruba 2 měsíců."
     },
     {
      "q": "Lze epilovat při opalování?",

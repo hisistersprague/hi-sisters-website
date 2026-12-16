@@ -1,0 +1,170 @@
+{
+ "active": true,
+ "cities": [
+  "prague"
+ ],
+ "currency": "Kč",
+ "amounts": [
+  2000,
+  3000,
+  5000
+ ],
+ "validMonths": 6,
+ "ui": {
+  "ru": {
+   "nav": "Сертификат",
+   "kicker": "Подарок",
+   "h1": "Подарочный сертификат",
+   "homeTitle": "Подарочный сертификат",
+   "lead": "Когда хочется подарить что-то настоящее, а угадать с процедурой сложно. Сумму выбираете вы, услугу — она сама.",
+   "amountsTitle": "Популярные номиналы",
+   "anyAmount": "или любая другая сумма, какую назовёте",
+   "onlineTitle": "Онлайн — обычно в течение часа",
+   "onlineSteps": [
+    "Напишите в WhatsApp: номинал и на чьё имя сертификат",
+    "Выставим счёт — оплата картой или переводом",
+    "Пришлём PDF на почту: распечатать или переслать в мессенджере"
+   ],
+   "offlineTitle": "Офлайн — в клинике",
+   "offlineText": "Приходите на {address} — оформим при вас и отдадим на фирменной карточке.",
+   "termsTitle": "Условия",
+   "terms": [
+    "Действует 6 месяцев с даты покупки.",
+    "На любые услуги пражской клиники: эпиляцию, уход за лицом и трихологию.",
+    "Не обменивается на деньги."
+   ],
+   "cta": "Заказать сертификат",
+   "more": "Подробнее о сертификате",
+   "wa": "Здравствуйте! Хочу подарочный сертификат Hi Sisters. Номинал:",
+   "seoTitle": "Подарочный сертификат на эпиляцию и уход — Прага",
+   "seoDesc": "Сертификат на лазерную эпиляцию, уход за лицом и трихологию. Любая сумма, популярные — 2000, 3000 и 5000 Kč. Онлайн в течение часа или сразу в клинике. Действует 6 месяцев.",
+   "alt": "Подарочный сертификат Hi Sisters Clinic",
+   "onlineShort": "Заявка в WhatsApp, счёт на оплату, PDF на почту.",
+   "offlineShort": "Оформим при вас и отдадим на фирменной карточке."
+  },
+  "uk": {
+   "nav": "Сертифікат",
+   "kicker": "Подарунок",
+   "h1": "Подарунковий сертифікат",
+   "homeTitle": "Подарунковий сертифікат",
+   "lead": "Коли хочеться подарувати щось справжнє, а вгадати з процедурою складно. Суму обираєте ви, послугу — вона сама.",
+   "amountsTitle": "Популярні номінали",
+   "anyAmount": "або будь-яка інша сума, яку назвете",
+   "onlineTitle": "Онлайн — зазвичай протягом години",
+   "onlineSteps": [
+    "Напишіть у WhatsApp: номінал і на чиє ім’я сертифікат",
+    "Виставимо рахунок — оплата карткою або переказом",
+    "Надішлемо PDF на пошту: роздрукувати або переслати в месенджері"
+   ],
+   "offlineTitle": "Офлайн — у клініці",
+   "offlineText": "Приходьте на {address} — оформимо при вас і віддамо на фірмовій картці.",
+   "termsTitle": "Умови",
+   "terms": [
+    "Діє 6 місяців від дати купівлі.",
+    "На будь-які послуги празької клініки: епіляцію, догляд за обличчям і трихологію.",
+    "Не обмінюється на гроші."
+   ],
+   "cta": "Замовити сертифікат",
+   "more": "Докладніше про сертифікат",
+   "wa": "Добрий день! Хочу подарунковий сертифікат Hi Sisters. Номінал:",
+   "seoTitle": "Подарунковий сертифікат на епіляцію та догляд — Прага",
+   "seoDesc": "Сертифікат на лазерну епіляцію, догляд за обличчям і трихологію. Будь-яка сума, популярні — 2000, 3000 і 5000 Kč. Онлайн протягом години або одразу в клініці. Діє 6 місяців.",
+   "alt": "Подарунковий сертифікат Hi Sisters Clinic",
+   "onlineShort": "Заявка у WhatsApp, рахунок, PDF на пошту.",
+   "offlineShort": "Оформимо при вас і віддамо на фірмовій картці."
+  },
+  "cs": {
+   "nav": "Poukaz",
+   "kicker": "Dárek",
+   "h1": "Dárkový poukaz",
+   "homeTitle": "Dárkový poukaz",
+   "lead": "Když chcete darovat něco opravdového, ale trefit se do konkrétního ošetření je těžké. Částku vyberete vy, ošetření si vybere ona.",
+   "amountsTitle": "Oblíbené hodnoty",
+   "anyAmount": "nebo jakákoli jiná částka, kterou řeknete",
+   "onlineTitle": "Online — obvykle do hodiny",
+   "onlineSteps": [
+    "Napište na WhatsApp hodnotu poukazu a jméno obdarované",
+    "Vystavíme fakturu — platba kartou nebo převodem",
+    "Pošleme PDF na e-mail: vytisknout nebo přeposlat ve zprávách"
+   ],
+   "offlineTitle": "Osobně — na klinice",
+   "offlineText": "Přijďte na {address} — poukaz vystavíme na počkání a předáme ho na firemní kartičce.",
+   "termsTitle": "Podmínky",
+   "terms": [
+    "Platí 6 měsíců od data nákupu.",
+    "Na jakékoli služby pražské kliniky: epilaci, péči o pleť i trichologii.",
+    "Poukaz nelze směnit za peníze."
+   ],
+   "cta": "Objednat poukaz",
+   "more": "Více o poukazu",
+   "wa": "Dobrý den! Chtěla bych dárkový poukaz Hi Sisters. Hodnota:",
+   "seoTitle": "Dárkový poukaz na epilaci a kosmetiku — Praha",
+   "seoDesc": "Poukaz na laserovou epilaci, péči o pleť a trichologii. Libovolná částka, oblíbené 2000, 3000 a 5000 Kč. Online do hodiny nebo osobně na klinice. Platí 6 měsíců.",
+   "alt": "Dárkový poukaz Hi Sisters Clinic",
+   "onlineShort": "Žádost na WhatsAppu, faktura, PDF na e-mail.",
+   "offlineShort": "Vystavíme na počkání a předáme na firemní kartičce."
+  },
+  "en": {
+   "nav": "Gift card",
+   "kicker": "A present",
+   "h1": "Gift certificate",
+   "homeTitle": "Gift certificate",
+   "lead": "For when you want to give something real but guessing the right treatment is hard. You choose the amount; she chooses what to spend it on.",
+   "amountsTitle": "Popular amounts",
+   "anyAmount": "or any other amount you name",
+   "onlineTitle": "Online — usually within an hour",
+   "onlineSteps": [
+    "Message us on WhatsApp with the amount and the recipient’s name",
+    "We send an invoice — pay by card or bank transfer",
+    "We email you a PDF: print it or forward it in a messenger"
+   ],
+   "offlineTitle": "In person — at the clinic",
+   "offlineText": "Come to {address} — we issue it while you wait and hand it over on a printed card.",
+   "termsTitle": "Terms",
+   "terms": [
+    "Valid for 6 months from the date of purchase.",
+    "Covers any service at the Prague clinic: hair removal, facial care and trichology.",
+    "Cannot be exchanged for cash."
+   ],
+   "cta": "Order a gift certificate",
+   "more": "More about the gift certificate",
+   "wa": "Hello! I would like a Hi Sisters gift certificate. Amount:",
+   "seoTitle": "Gift certificate for hair removal and skincare — Prague",
+   "seoDesc": "A certificate for laser hair removal, facial care and trichology. Any amount; popular ones are 2000, 3000 and 5000 Kč. Online within an hour or in person at the clinic. Valid for 6 months.",
+   "alt": "Hi Sisters Clinic gift certificate",
+   "onlineShort": "A WhatsApp request, an invoice, a PDF in your inbox.",
+   "offlineShort": "Issued while you wait, on a printed card."
+  },
+  "es": {
+   "nav": "Tarjeta regalo",
+   "kicker": "Un regalo",
+   "h1": "Tarjeta regalo",
+   "homeTitle": "Tarjeta regalo",
+   "lead": "Para cuando quieres regalar algo de verdad y acertar con el tratamiento es difícil. Tú eliges el importe; ella elige en qué gastarlo.",
+   "amountsTitle": "Importes habituales",
+   "anyAmount": "o cualquier otro importe que nos digas",
+   "onlineTitle": "Online — normalmente en una hora",
+   "onlineSteps": [
+    "Escríbenos por WhatsApp con el importe y el nombre de quien la recibe",
+    "Te enviamos la factura — pago con tarjeta o transferencia",
+    "Te mandamos el PDF por correo: para imprimir o reenviar por mensajería"
+   ],
+   "offlineTitle": "En persona — en la clínica",
+   "offlineText": "Ven a {address} — la emitimos en el momento y te la entregamos en una tarjeta impresa.",
+   "termsTitle": "Condiciones",
+   "terms": [
+    "Válida 6 meses desde la fecha de compra.",
+    "Para cualquier servicio de la clínica de Praga: depilación, cuidado facial y tricología.",
+    "No se canjea por dinero."
+   ],
+   "cta": "Pedir la tarjeta regalo",
+   "more": "Más sobre la tarjeta regalo",
+   "wa": "¡Hola! Quiero una tarjeta regalo de Hi Sisters. Importe:",
+   "seoTitle": "Tarjeta regalo de depilación y cuidado facial — Praga",
+   "seoDesc": "Tarjeta para depilación láser, cuidado facial y tricología. Cualquier importe; los habituales son 2000, 3000 y 5000 Kč. Online en una hora o en persona en la clínica. Válida 6 meses.",
+   "alt": "Tarjeta regalo de Hi Sisters Clinic",
+   "onlineShort": "Solicitud por WhatsApp, factura y PDF en tu correo.",
+   "offlineShort": "La emitimos en el momento, en tarjeta impresa."
+  }
+ }
+}
