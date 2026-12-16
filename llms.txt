@@ -1,15 +1,15 @@
 # Hi Sisters Clinic
 
-> Hair removal and skin care clinic with two studios: Prague (Czech Republic) and Valencia (Spain). Laser hair removal, electrolysis, cosmetology, trichology, injectables, professional cosmetics and courses for specialists. Founded in 2019 by Anna Nichyporuk, seven specialists, more than 8000 clients. The site is published in Russian, Ukrainian, Czech, English and Spanish.
+> Hair removal and skin care: a clinic in Prague (Czech Republic) and a studio in Valencia (Spain). Laser hair removal, electrolysis, cosmetology, trichology, injectables, professional cosmetics and courses for specialists. Founded in 2019 by Anna Nichyporuk, seven specialists, more than 8000 clients. The site is published in Russian, Ukrainian, Czech, English and Spanish.
 
 ## Facts
-- Prague studio: Chlumčanského 497/5, Praha 8-Libeň, 180 00. Phone +420 702 192 946. Daily 10:00–19:00.
+- Prague clinic: Chlumčanského 497/5, Praha 8-Libeň, 180 00. Phone +420 702 192 946. Daily 10:00–19:00.
 - Valencia studio: Carrer de Pere Aleixandre, 34, 46004 València. Phone +34 637 02 47 59. Mon–Sat 10:00–20:00.
 - Google rating: Prague 5,0 (211 reviews), Valencia 4,8 (24 reviews).
 - Staff speak Russian, Ukrainian, Czech, English and Spanish.
 - The first consultation is free; the whole price list is published on the site.
 - Two methods are used side by side. Laser removes dark hair quickly; electrolysis removes light, red, grey and vellus hair, and it is the method used on a woman's face.
-- A laser course is usually 6-10 sessions, with the interval growing from 4 to 8 weeks.
+- A laser course is usually 6-10 sessions, with the interval growing from 2 to 6 months.
 - On large or difficult areas several specialists work at once, from 4 to 10 hands, so an area that takes hours alone is finished far faster.
 - Prague also does cosmetology, trichology and injectables; Valencia does hair removal, intimate peels and courses.
 - Laser hair removal in Prague: from 550 CZK for a single session on one area.
@@ -253,7 +253,7 @@
 - [Electrolysis — Advanced Training](https://hi-sisters.clinic/en/prague/training/electro-adv/) — 2 days · online or in-person; Natalie / Olha
 - Internship at Hi Sisters — Individual; On request; Hi Sisters Team
 
-## Professional cosmetics sold in the Prague studio
+## Professional cosmetics sold in the Prague clinic
 - [AlphaScience](https://hi-sisters.clinic/en/prague/cosmetics/alphascience/)
 - [Bao-Med](https://hi-sisters.clinic/en/prague/cosmetics/bao-med/)
 - [DMK](https://hi-sisters.clinic/en/prague/cosmetics/dmk/)

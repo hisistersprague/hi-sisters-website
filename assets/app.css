@@ -598,6 +598,50 @@ section{padding:50px 0}
   .ny-t-p{margin-left:auto}
 }
 
+.gift{padding:58px 0 62px;background:var(--cream)}
+.gift-grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);
+   gap:34px;align-items:center}
+.gift-card{position:relative;margin:0;padding:30px 26px 26px;border-radius:16px;
+   background:linear-gradient(145deg,#141C3A,#0A1226 65%);
+   border:1px solid var(--gold-ui);display:flex;flex-direction:column;gap:18px;
+   box-shadow:0 18px 40px rgba(10,18,38,.18)}
+.gift-card::after{content:"";position:absolute;inset:9px;border-radius:10px;
+   border:1px solid rgba(201,168,106,.42);pointer-events:none}
+.gift-card-mark{width:150px;height:71px;flex:none}
+.gift-card-mark .m-top{height:53px}
+.gift-card-mark .m-sub{top:53px;height:18px;-webkit-mask-position:0 -53px;mask-position:0 -53px}
+.gift-card-ttl{font-family:'Cormorant Garamond',serif;font-size:25px;line-height:1.2;
+   color:#fff;margin:0}
+.gift-card-sum{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ui)}
+.gift-col{min-width:0}
+.gift-col h2{font-size:32px;margin:6px 0 12px}
+.gift-lead{color:var(--muted);margin-bottom:18px;max-width:58ch}
+.gift-sums{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0 0 8px}
+.gift-sums li{padding:8px 16px;border:1px solid var(--line-gold);border-radius:999px;
+   background:#fff;font-weight:500;white-space:nowrap}
+.gift-sums-lg li{font-size:19px;padding:11px 22px}
+.gift-any{font-size:14.5px;color:var(--muted);margin-bottom:22px}
+.gift-ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+   gap:18px;margin-bottom:24px}
+.gift-way h3{font-size:18px;margin-bottom:8px}
+.gift-way p{font-size:15px;color:var(--muted)}
+.gift-ways-lg{gap:26px;margin:0}
+.gift-ways-lg .gift-way{padding:26px;background:#fff;border:1px solid var(--line-gold);
+   border-radius:14px}
+.gift-ways-lg .gift-way h3{font-size:21px;margin-bottom:14px}
+.gift-steps{margin:0 0 20px;padding-left:20px;color:var(--muted);font-size:15.5px}
+.gift-steps li{margin-bottom:9px}
+.gift-hours{margin-top:12px;font-size:15px}
+.gift-terms{list-style:none;padding:0;margin:0;display:grid;gap:12px;max-width:72ch}
+.gift-terms li{position:relative;padding-left:26px;color:var(--muted)}
+.gift-terms li::before{content:"✓";position:absolute;left:0;color:var(--gold-ui)}
+.gift-more{align-self:center;text-underline-offset:3px}
+@media(max-width:860px){
+  .gift-grid{grid-template-columns:1fr}
+  .gift-card{max-width:340px}
+  .gift-col h2{font-size:27px}
+}
+
 /* топ-предложения */
 .offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:16px}
 .offer{padding:22px;background:#fff;border:1px solid var(--line-gold);border-radius:12px;
