@@ -941,84 +941,87 @@ FOLLICLE_ALT = {
   'es': 'Esquema: el cabezal del láser pasa sobre la piel, el impulso llega a la raíz del vello en fase activa de crecimiento y el vello se elimina junto con el folículo.',
  },
  'electro': {
-  'ru': 'Схема: тонкая игла входит в фолликул вдоль волоса, разряд разрушает корень, волос вынимают пинцетом — и так с каждым волоском по очереди.',
-  'uk': 'Схема: тонка голка входить у фолікул уздовж волосини, розряд руйнує корінь, волосину виймають пінцетом — і так із кожною по черзі.',
-  'cs': 'Schéma: tenká jehla vstoupí do folikulu podél chloupku, výboj zničí kořen a chloupek se vyjme pinzetou — a tak postupně s každým chloupkem.',
-  'en': 'Diagram: a fine needle enters the follicle alongside the hair, a discharge destroys the root and the hair is lifted out with tweezers — one hair at a time.',
-  'es': 'Esquema: una aguja fina entra en el folículo junto al vello, la descarga destruye la raíz y el vello se retira con pinzas — uno por uno.',
+  'ru': 'Схема: тонкая игла входит в фолликул вдоль волоса, разряд разрушает корень, волос выходит — и так с каждым волоском по очереди.',
+  'uk': 'Схема: тонка голка входить у фолікул уздовж волосини, розряд руйнує корінь, волосина виходить — і так із кожною по черзі.',
+  'cs': 'Schéma: tenká jehla vstoupí do folikulu podél chloupku, výboj zničí kořen a chloupek vyjde ven — a tak postupně s každým chloupkem.',
+  'en': 'Diagram: a fine needle enters the follicle alongside the hair, a discharge destroys the root and the hair comes out — one hair at a time.',
+  'es': 'Esquema: una aguja fina entra en el folículo junto al vello, la descarga destruye la raíz y el vello sale — uno por uno.',
  },
 }
 
-# Геометрия у обеих схем одна: та же кожа и те же три фолликула.
-# Отличается то, чем работают: лазер бьёт по всей зоне, игла — по одному волоску.
+# Наш срез кожи: фолликулы наклонные, как они и растут, волоски лежат в одну
+# сторону, и их четыре — у соседей по рынку картинка другая, и пусть будет другая.
+SKIN_D = 'M0 150 C 60 143, 110 158, 170 151 C 230 144, 300 157, 360 150'
 FOLLICLE_UNITS = (
-  ('M98 251 C 96 285, 92 312, 95 330 C 98 346, 110 346, 113 330 C 116 312, 112 285, 110 251',
-   'M104 332 C 104 300, 104 268, 105 250 C 108 205, 96 160, 70 118',
-   'M70 118 C 96 160, 108 205, 105 250 C 104 268, 104 300, 104 332', 104, 330, 14),
-  ('M176 252 C 174 290, 170 320, 173 340 C 176 357, 190 357, 193 340 C 196 320, 192 290, 190 252',
-   'M183 342 C 183 305, 183 272, 184 252 C 188 196, 206 140, 246 84',
-   'M246 84 C 206 140, 188 196, 184 252 C 183 272, 183 305, 183 342', 183, 340, 16),
-  ('M262 250 C 260 280, 257 304, 260 320 C 263 334, 273 334, 276 320 C 279 304, 276 280, 274 250',
-   'M268 322 C 268 294, 268 266, 268 250 C 270 214, 286 186, 312 160',
-   'M312 160 C 286 186, 270 214, 268 250 C 268 266, 268 294, 268 322', 268, 320, 13),
+  ('M72 151 C 66 177, 60 204, 57 223 C 55 238, 73 238, 71 223 C 70 204, 78 177, 88 151',
+   'M64 229 C 66 204, 72 178, 80 151 C 88 132, 104 114, 128 100',
+   'M128 100 C 104 114, 88 132, 80 151 C 72 178, 66 204, 64 229', 64, 229, 13),
+  ('M142 150 C 136 180, 128 211, 125 237 C 123 253, 141 253, 139 237 C 138 211, 148 180, 158 150',
+   'M132 243 C 134 214, 140 181, 150 150 C 159 130, 178 110, 206 96',
+   'M206 96 C 178 110, 159 130, 150 150 C 140 181, 134 214, 132 243', 132, 243, 15),
+  ('M214 151 C 209 173, 203 193, 201 209 C 199 223, 215 223, 213 209 C 212 193, 220 173, 230 151',
+   'M208 214 C 210 194, 215 172, 222 151 C 229 134, 243 118, 262 108',
+   'M262 108 C 243 118, 229 134, 222 151 C 215 172, 210 194, 208 214', 208, 214, 12),
+  ('M284 150 C 278 177, 271 205, 268 227 C 266 242, 284 242, 282 227 C 281 205, 290 177, 300 150',
+   'M276 234 C 278 208, 284 179, 292 150 C 300 129, 316 111, 338 100',
+   'M338 100 C 316 111, 300 129, 292 150 C 284 179, 278 208, 276 234', 276, 234, 14),
 )
-SKIN_D = 'M0 250 C 90 243, 170 257, 250 249 S 330 246, 360 250'
-# лазер проходит зону целиком — волоски отзываются почти разом
-LASER_DELAYS = ('.85s', '1.05s', '1.25s')
+# лазер накрывает зону целиком — волоски отзываются почти разом
+LASER_DELAYS = ('.95s', '1.05s', '1.15s', '1.25s')
 # игла идёт по одному волоску: каждый ждёт своей очереди
-ELECTRO_DELAYS = ('.75s', '2.25s', '3.75s')
+ELECTRO_DELAYS = ('.85s', '2.05s', '3.25s', '4.45s')
 
 _follicle_n = [0]
 
 
 def follicles_svg(lang, mode='laser'):
-    """Три волоска под лазером или под иглой — чистый SVG и CSS.
+    """Срез кожи: волосок в фолликуле, импульс к корню, волос выходит.
 
-    Без библиотек и без расчётов на каждый кадр: двигаются только opacity,
-    transform и stroke-dashoffset. Старт не при загрузке, а когда блок доехал
-    до экрана (класс is-on) — раздел лежит в середине страницы, иначе бы всё
-    отыгралось без зрителя.
+    Чистый SVG и CSS, без библиотек и без расчётов на каждый кадр: двигаются
+    только opacity, transform и stroke-dashoffset. Старт не при загрузке, а
+    когда блок доехал до экрана (класс is-on) — схемы лежат в середине
+    страницы, иначе бы всё отыгралось без зрителя.
     """
     _follicle_n[0] += 1
-    uid = 'derm%d' % _follicle_n[0]
+    uid = 'hs-derm%d' % _follicle_n[0]
     delays = LASER_DELAYS if mode == 'laser' else ELECTRO_DELAYS
     gs = ''
     for (foll, hair, energy, cx, cy, r), d in zip(FOLLICLE_UNITS, delays):
         gs += ('<g class="unit" style="--d:%s">'
                '<path class="follicle" d="%s"/>'
+               '<circle class="bloom" cx="%d" cy="%d" r="%d"/>'
                '<g class="hair-g"><path class="hair" d="%s"/></g>'
                '<path class="energy" d="%s" pathLength="100"/>'
-               '<circle class="pulse" cx="%d" cy="%d" r="%d"/>'
-               '<circle class="root" cx="%d" cy="%d" r="3.5"/>'
-               '</g>' % (d, foll, hair, energy, cx, cy, r, cx, cy))
+               '<circle class="root" cx="%d" cy="%d" r="3.2"/>'
+               '</g>' % (d, foll, cx, cy, r, hair, energy, cx, cy))
 
     if mode == 'laser':
-        # манипула: корпус с золотым окном, из него на кожу падает импульс
+        # манипула: корпус с золотым окном, из него на всю зону падает импульс
         tool = ('<g class="laser-head">'
-                '<path class="beam" d="M150 150 L232 150 L262 246 L120 246 Z"/>'
-                '<rect class="head-body" x="146" y="86" width="90" height="56" rx="13"/>'
-                '<rect class="head-grip" x="166" y="52" width="50" height="40" rx="11"/>'
-                '<rect class="head-win" x="158" y="130" width="66" height="13" rx="6"/>'
+                '<path class="beam" d="M170 79 L222 79 L296 147 L76 147 Z"/>'
+                '<rect class="head-grip" x="176" y="10" width="40" height="28" rx="9"/>'
+                '<rect class="head-body" x="156" y="34" width="80" height="44" rx="12"/>'
+                '<rect class="head-win" x="168" y="68" width="56" height="11" rx="5.5"/>'
                 '</g>')
     else:
         # игла входит в фолликул вдоль волоса, у корня — разряд
         tool = ('<g class="probe">'
-                '<path class="probe-arm" d="M150 74 L116 292"/>'
-                '<path class="probe-tip" d="M118 278 L110 326"/>'
+                '<path class="probe-arm" d="M146 36 L82 192"/>'
+                '<path class="probe-tip" d="M84 185 L66 226"/>'
                 '<g class="spark">'
-                '<path d="M104 330 L104 314"/><path d="M104 330 L104 346"/>'
-                '<path d="M104 330 L90 330"/><path d="M104 330 L118 330"/>'
-                '<path d="M104 330 L94 320"/><path d="M104 330 L114 340"/>'
-                '<path d="M104 330 L114 320"/><path d="M104 330 L94 340"/>'
+                '<path d="M64 229 L64 214"/><path d="M64 229 L64 244"/>'
+                '<path d="M64 229 L51 229"/><path d="M64 229 L77 229"/>'
+                '<path d="M64 229 L55 220"/><path d="M64 229 L73 238"/>'
+                '<path d="M64 229 L73 220"/><path d="M64 229 L55 238"/>'
                 '</g></g>')
 
-    return ('<figure class="art-anim"><svg class="follicles fol-%s" viewBox="44 24 300 350" '
+    return ('<figure class="art-anim"><svg class="follicles fol-%s" viewBox="40 6 312 262" '
             'role="img" aria-label="%s" data-anim>'
             '<defs><linearGradient id="%s" x1="0" y1="0" x2="0" y2="1">'
             '<stop offset="0" stop-color="var(--cream-deep)"/>'
             '<stop offset="1" stop-color="var(--cream-deep)" stop-opacity="0"/>'
             '</linearGradient></defs>'
-            '<path d="%s L 360 420 L 0 420 Z" fill="url(#%s)"/>'
+            '<path d="%s L 360 300 L 0 300 Z" fill="url(#%s)"/>'
             '<path class="skin" d="%s"/>%s%s</svg></figure>'
             % (mode, e(FOLLICLE_ALT[mode].get(lang) or FOLLICLE_ALT[mode]['en']),
                uid, SKIN_D, uid, SKIN_D, tool, gs))
@@ -2706,102 +2709,110 @@ body[data-page="home"]::after{
 @media(max-width:859px){.art-pic{max-width:320px;margin:0 auto}}
 
 .art-anim{margin:0}
-.follicles{display:block;width:100%;height:auto;max-width:300px;margin:0 auto}
-.follicles .skin{fill:none;stroke:var(--ink);stroke-width:1.5}
-.follicles .follicle{fill:rgba(255,255,255,.5);stroke:var(--muted);stroke-width:1.5}
-.follicles .hair{fill:none;stroke:var(--ink);stroke-width:2.8;stroke-linecap:round}
-.follicles .energy{fill:none;stroke:var(--gold-dark);stroke-width:3.2;stroke-linecap:round;
-   stroke-dasharray:14 100;stroke-dashoffset:14;opacity:0;
-   filter:drop-shadow(0 0 3px rgba(214,181,125,.65))}
-.follicles .pulse{fill:none;stroke:var(--gold);stroke-width:2;opacity:0;
-   transform-box:fill-box;transform-origin:center}
+.follicles{display:block;width:100%;height:auto;max-width:310px;margin:0 auto}
+.follicles .skin{fill:none;stroke:var(--ink);stroke-width:1.6}
+.follicles .follicle{fill:rgba(255,255,255,.55);stroke:var(--muted);stroke-width:1.4}
+.follicles .hair{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}
+.follicles .energy{fill:none;stroke:var(--gold-dark);stroke-width:3;stroke-linecap:round;
+   stroke-dasharray:18 220;stroke-dashoffset:18;opacity:0;
+   filter:drop-shadow(0 0 3px rgba(214,181,125,.6))}
+/* у нас не расходящееся кольцо, а тёплая вспышка самой луковицы */
+.follicles .bloom{fill:var(--gold);opacity:0;transform-box:fill-box;transform-origin:center}
 .follicles .hair-g{transform-box:fill-box;transform-origin:50% 100%}
 .follicles .root{fill:var(--gold-dark);opacity:0}
 
 /* манипула лазера: корпус с золотым окном и импульс на всю зону */
 .laser-head{opacity:0;transform-box:view-box}
 .head-body,.head-grip{fill:var(--ink)}
-.head-grip{opacity:.78}
+.head-grip{opacity:.72}
 .head-win{fill:var(--gold)}
 .beam{fill:var(--gold);opacity:0}
 
 /* электроэпиляция: держатель и тонкая игла, у корня — разряд */
 .probe{opacity:0;transform-box:view-box}
-.probe-arm{fill:none;stroke:var(--muted);stroke-width:7;stroke-linecap:round}
-.probe-tip{fill:none;stroke:var(--gold-dark);stroke-width:1.8;stroke-linecap:round}
+.probe-arm{fill:none;stroke:var(--muted);stroke-width:6.5;stroke-linecap:round}
+.probe-tip{fill:none;stroke:var(--gold-dark);stroke-width:1.7;stroke-linecap:round}
 .spark{opacity:0}
-.spark path{fill:none;stroke:var(--gold-dark);stroke-width:1.6;stroke-linecap:round}
+.spark path{fill:none;stroke:var(--gold-dark);stroke-width:1.5;stroke-linecap:round}
 
 /* до появления на экране ничего не двигается, иначе всё отыграет без зрителя */
 @media(prefers-reduced-motion:no-preference){
-  .follicles.is-on .energy{animation:fol-energy .55s cubic-bezier(.5,0,.6,1) var(--d) forwards}
-  .follicles.is-on .pulse{animation:fol-pulse .9s ease-out calc(var(--d) + .45s) forwards}
-  .follicles.is-on .hair-g{animation:fol-lift .7s cubic-bezier(.55,0,.75,.4) calc(var(--d) + .7s) forwards}
-  .follicles.is-on .follicle{animation:fol-fade 1s ease calc(var(--d) + .75s) forwards}
-  .follicles.is-on .root{animation:fol-settle .6s ease calc(var(--d) + .55s) forwards}
-  .follicles.is-on .laser-head{animation:fol-head 2.6s cubic-bezier(.3,0,.3,1) forwards}
-  .follicles.is-on .head-win{animation:fol-win 2.6s linear forwards}
-  .follicles.is-on .beam{animation:fol-beam 2.6s linear forwards}
-  .follicles.is-on .probe{animation:fol-probe 5.4s cubic-bezier(.45,0,.4,1) forwards}
-  .follicles.is-on .spark{animation:fol-spark 5.4s linear forwards}
+  .follicles.is-on .energy{animation:hs-energy .62s cubic-bezier(.45,0,.55,1) var(--d) forwards}
+  .follicles.is-on .bloom{animation:hs-bloom .75s ease-out calc(var(--d) + .5s) forwards}
+  .follicles.is-on .hair-g{animation:hs-lift .8s cubic-bezier(.6,0,.8,.35) calc(var(--d) + .72s) forwards}
+  .follicles.is-on .follicle{animation:hs-fade 1.1s ease calc(var(--d) + .78s) forwards}
+  .follicles.is-on .root{animation:hs-settle .5s ease calc(var(--d) + .6s) forwards}
+  .follicles.is-on .laser-head{animation:hs-head 2.8s cubic-bezier(.3,0,.3,1) forwards}
+  .follicles.is-on .head-win{animation:hs-win 2.8s linear forwards}
+  .follicles.is-on .beam{animation:hs-beam 2.8s linear forwards}
+  .follicles.is-on .probe{animation:hs-probe 6.2s cubic-bezier(.45,0,.4,1) forwards}
+  .follicles.is-on .spark{animation:hs-spark 6.2s linear forwards}
 }
 /* кому анимации выключены — показываем смысл одним кадром */
 @media(prefers-reduced-motion:reduce){
   .follicles .root{opacity:1}
   .follicles .laser-head,.follicles .probe{opacity:1}
 }
-@keyframes fol-settle{to{opacity:1}}
-@keyframes fol-energy{0%{opacity:1;stroke-dashoffset:14}100%{opacity:1;stroke-dashoffset:-100}}
-@keyframes fol-pulse{0%{opacity:.95;transform:scale(.25)}100%{opacity:0;transform:scale(1.6)}}
-@keyframes fol-lift{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-56px);opacity:0}}
-@keyframes fol-fade{to{opacity:.75;stroke-dasharray:3 4;fill:transparent}}
+@keyframes hs-settle{to{opacity:1}}
+@keyframes hs-energy{0%{opacity:1;stroke-dashoffset:18}100%{opacity:1;stroke-dashoffset:-102}}
+@keyframes hs-bloom{0%{opacity:0;transform:scale(.3)}35%{opacity:.72}100%{opacity:0;transform:scale(1.15)}}
+/* волос выходит не вертикально, а вдоль себя — так его и вынимают */
+@keyframes hs-lift{0%{transform:translate(0,0);opacity:1}100%{transform:translate(13px,-42px);opacity:0}}
+@keyframes hs-fade{to{opacity:.4;stroke-width:1}}
 /* манипула подходит к зоне, вспыхивает окно — и импульс уходит в кожу */
-@keyframes fol-head{
-  0%{opacity:0;transform:translate(-26px,-66px)}
-  22%{opacity:1;transform:translate(0,-6px)}
-  32%{transform:translate(0,0)}
+@keyframes hs-head{
+  0%{opacity:0;transform:translate(-22px,-54px)}
+  20%{opacity:1;transform:translate(0,-5px)}
+  30%{transform:translate(0,0)}
   100%{opacity:1;transform:translate(0,0)}
 }
-@keyframes fol-win{
-  0%,30%{fill:var(--gold)}
-  34%{fill:var(--gold-light)}
-  44%{fill:var(--gold-light)}
-  58%,100%{fill:var(--gold)}
+@keyframes hs-win{
+  0%,28%{fill:var(--gold)}
+  32%,42%{fill:var(--gold-light)}
+  56%,100%{fill:var(--gold)}
 }
-@keyframes fol-beam{
-  0%,30%{opacity:0}
-  36%{opacity:.34}
-  48%{opacity:.26}
-  62%,100%{opacity:0}
+@keyframes hs-beam{
+  0%,28%{opacity:0}
+  34%{opacity:.3}
+  46%{opacity:.22}
+  60%,100%{opacity:0}
 }
 /* игла идёт от волоска к волоску: по одному, это и есть разница с лазером */
-@keyframes fol-probe{
-  0%{opacity:0;transform:translate(-14px,-74px)}
-  8%{opacity:1;transform:translate(0,-26px)}
-  14%{transform:translate(0,0)}
-  27%{transform:translate(0,0)}
-  32%{transform:translate(22px,-42px)}
-  38%{transform:translate(79px,-32px)}
-  42%{transform:translate(79px,10px)}
-  56%{transform:translate(79px,10px)}
-  61%{transform:translate(104px,-32px)}
-  66%{transform:translate(164px,-44px)}
-  70%{transform:translate(164px,-10px)}
-  86%{opacity:1;transform:translate(164px,-10px)}
-  100%{opacity:0;transform:translate(176px,-96px)}
+@keyframes hs-probe{
+  0%{opacity:0;transform:translate(-16px,-70px)}
+  7%{opacity:1;transform:translate(0,-24px)}
+  13%{transform:translate(0,0)}
+  23%{transform:translate(0,0)}
+  27%{transform:translate(16px,-40px)}
+  31%{transform:translate(68px,-28px)}
+  34%{transform:translate(68px,14px)}
+  44%{transform:translate(68px,14px)}
+  48%{transform:translate(90px,-30px)}
+  51%{transform:translate(144px,-44px)}
+  53%{transform:translate(144px,-15px)}
+  63%{transform:translate(144px,-15px)}
+  67%{transform:translate(165px,-36px)}
+  70%{transform:translate(212px,-30px)}
+  72%{transform:translate(212px,5px)}
+  85%{opacity:1;transform:translate(212px,5px)}
+  93%{opacity:1;transform:translate(222px,-54px)}
+  100%{opacity:0;transform:translate(230px,-96px)}
 }
-@keyframes fol-spark{
-  0%,14%{opacity:0}
-  16%{opacity:1}
-  21%{opacity:0}
-  42%{opacity:0}
-  44%{opacity:1}
-  49%{opacity:0}
-  70%{opacity:0}
-  72%{opacity:1}
-  77%,100%{opacity:0}
+@keyframes hs-spark{
+  0%,13%{opacity:0}
+  15%{opacity:1}
+  20%{opacity:0}
+  34%{opacity:0}
+  36%{opacity:1}
+  41%{opacity:0}
+  53%{opacity:0}
+  55%{opacity:1}
+  60%{opacity:0}
+  72%{opacity:0}
+  74%{opacity:1}
+  79%,100%{opacity:0}
 }
-@media(max-width:859px){.follicles{max-width:240px}}
+@media(max-width:859px){.follicles{max-width:250px}}
 
 /* помощник — слева внизу, чтобы не спорить с кнопкой записи справа */
 .hlp{position:fixed;left:clamp(14px,2.4vw,28px);bottom:clamp(18px,3vw,32px);z-index:62}
