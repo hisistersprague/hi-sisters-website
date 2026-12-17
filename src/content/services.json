@@ -39,7 +39,8 @@
        "Лазерный луч поглощается меланином — пигментом внутри волоса. Энергия превращается в тепло и повреждает волосяной фолликул. Чем темнее и толще волос, тем больше в нём меланина и тем лучше работает метод.",
        "Важная деталь, от которой зависит весь курс: лазер действует только на волосы в активной фазе роста. В любой момент времени в такой фазе находится лишь часть волос в зоне — остальные «спят» и на этом сеансе не отреагируют. Поэтому одной процедурой задача не решается в принципе, и дело не в аппарате."
       ],
-      "kind": "text"
+      "kind": "text",
+      "art": "follicles"
      },
      {
       "title": "Кому подходит",
@@ -161,7 +162,8 @@
        "Лазерний промінь поглинається меланіном — пігментом усередині волосини. Енергія перетворюється на тепло і пошкоджує волосяний фолікул. Чим темніша і товща волосина, тим більше в ній меланіну і тим краще працює метод.",
        "Важлива деталь, від якої залежить увесь курс: лазер діє лише на волосся в активній фазі росту. У будь-який момент у такій фазі перебуває лише частина волосся в зоні — решта «спить» і на цьому сеансі не відреагує. Тому однією процедурою задача не вирішується в принципі, і річ не в апараті."
       ],
-      "kind": "text"
+      "kind": "text",
+      "art": "follicles"
      },
      {
       "title": "Кому підходить",
@@ -283,7 +285,8 @@
        "The laser beam is absorbed by melanin, the pigment inside the hair. That energy turns into heat and damages the follicle. The darker and thicker the hair, the more melanin it holds and the better the method works.",
        "One detail shapes the whole course: the laser only acts on hairs in the active growth phase. At any given moment only part of the hair in an area is in that phase — the rest is dormant and will not respond at that session. So a single treatment cannot solve the task in principle, and that has nothing to do with the device."
       ],
-      "kind": "text"
+      "kind": "text",
+      "art": "follicles"
      },
      {
       "title": "Who it suits",
@@ -405,7 +408,8 @@
        "El haz del láser lo absorbe la melanina, el pigmento del interior del vello. Esa energía se convierte en calor y daña el folículo. Cuanto más oscuro y grueso es el vello, más melanina tiene y mejor funciona el método.",
        "Un detalle marca toda la pauta: el láser solo actúa sobre el vello en fase activa de crecimiento. En cada momento solo una parte del vello de la zona está en esa fase; el resto está en reposo y no responderá ese día. Por eso una sola sesión no resuelve el problema, y no es cuestión del aparato."
       ],
-      "kind": "text"
+      "kind": "text",
+      "art": "follicles"
      },
      {
       "title": "Para quién es",
@@ -527,7 +531,8 @@
        "Laserový paprsek pohlcuje melanin — pigment uvnitř chloupku. Energie se mění v teplo a poškodí vlasový folikul. Čím tmavší a silnější chloupek je, tím víc melaninu obsahuje a tím lépe metoda funguje.",
        "Důležitý detail, na kterém stojí celá kúra: laser působí jen na chloupky v aktivní fázi růstu. V každém okamžiku je v této fázi jen část chloupků v dané zóně — zbytek „spí“ a na tomto sezení nezareaguje. Jedním ošetřením se tedy úkol v principu vyřešit nedá, a není to otázka přístroje."
       ],
-      "kind": "text"
+      "kind": "text",
+      "art": "follicles"
      },
      {
       "title": "Pro koho je vhodná",
@@ -722,7 +727,8 @@
       ],
       "kind": "text",
       "img": "/assets/photos/g-electro-apilus.jpg",
-      "imgAlt": "Аппарат для электроэпиляции Apilus"
+      "imgAlt": "Аппарат для электроэпиляции Apilus",
+      "art": "follicles-electro"
      },
      {
       "title": "Индивидуальный подбор параметров",
@@ -852,7 +858,8 @@
       ],
       "kind": "text",
       "img": "/assets/photos/g-electro-apilus.jpg",
-      "imgAlt": "Апарат для електроепіляції Apilus"
+      "imgAlt": "Апарат для електроепіляції Apilus",
+      "art": "follicles-electro"
      },
      {
       "title": "Індивідуальний підбір параметрів",
@@ -982,7 +989,8 @@
       ],
       "kind": "text",
       "img": "/assets/photos/g-electro-apilus.jpg",
-      "imgAlt": "Apilus electrolysis device"
+      "imgAlt": "Apilus electrolysis device",
+      "art": "follicles-electro"
      },
      {
       "title": "Parameters chosen for you",
@@ -1112,7 +1120,8 @@
       ],
       "kind": "text",
       "img": "/assets/photos/g-electro-apilus.jpg",
-      "imgAlt": "Equipo de electrólisis Apilus"
+      "imgAlt": "Equipo de electrólisis Apilus",
+      "art": "follicles-electro"
      },
      {
       "title": "Parámetros ajustados a ti",
@@ -1242,7 +1251,8 @@
       ],
       "kind": "text",
       "img": "/assets/photos/g-electro-apilus.jpg",
-      "imgAlt": "Přístroj pro elektroepilaci Apilus"
+      "imgAlt": "Přístroj pro elektroepilaci Apilus",
+      "art": "follicles-electro"
      },
      {
       "title": "Individuální nastavení parametrů",
