@@ -40,7 +40,7 @@
        "Важная деталь, от которой зависит весь курс: лазер действует только на волосы в активной фазе роста. В любой момент времени в такой фазе находится лишь часть волос в зоне — остальные «спят» и на этом сеансе не отреагируют. Поэтому одной процедурой задача не решается в принципе, и дело не в аппарате."
       ],
       "kind": "text",
-      "art": "follicles"
+      "art": "laser"
      },
      {
       "title": "Кому подходит",
@@ -163,7 +163,7 @@
        "Важлива деталь, від якої залежить увесь курс: лазер діє лише на волосся в активній фазі росту. У будь-який момент у такій фазі перебуває лише частина волосся в зоні — решта «спить» і на цьому сеансі не відреагує. Тому однією процедурою задача не вирішується в принципі, і річ не в апараті."
       ],
       "kind": "text",
-      "art": "follicles"
+      "art": "laser"
      },
      {
       "title": "Кому підходить",
@@ -286,7 +286,7 @@
        "One detail shapes the whole course: the laser only acts on hairs in the active growth phase. At any given moment only part of the hair in an area is in that phase — the rest is dormant and will not respond at that session. So a single treatment cannot solve the task in principle, and that has nothing to do with the device."
       ],
       "kind": "text",
-      "art": "follicles"
+      "art": "laser"
      },
      {
       "title": "Who it suits",
@@ -409,7 +409,7 @@
        "Un detalle marca toda la pauta: el láser solo actúa sobre el vello en fase activa de crecimiento. En cada momento solo una parte del vello de la zona está en esa fase; el resto está en reposo y no responderá ese día. Por eso una sola sesión no resuelve el problema, y no es cuestión del aparato."
       ],
       "kind": "text",
-      "art": "follicles"
+      "art": "laser"
      },
      {
       "title": "Para quién es",
@@ -532,7 +532,7 @@
        "Důležitý detail, na kterém stojí celá kúra: laser působí jen na chloupky v aktivní fázi růstu. V každém okamžiku je v této fázi jen část chloupků v dané zóně — zbytek „spí“ a na tomto sezení nezareaguje. Jedním ošetřením se tedy úkol v principu vyřešit nedá, a není to otázka přístroje."
       ],
       "kind": "text",
-      "art": "follicles"
+      "art": "laser"
      },
      {
       "title": "Pro koho je vhodná",
@@ -728,7 +728,7 @@
       "kind": "text",
       "img": "/assets/photos/g-electro-apilus.jpg",
       "imgAlt": "Аппарат для электроэпиляции Apilus",
-      "art": "follicles-electro"
+      "art": "electro"
      },
      {
       "title": "Индивидуальный подбор параметров",
@@ -859,7 +859,7 @@
       "kind": "text",
       "img": "/assets/photos/g-electro-apilus.jpg",
       "imgAlt": "Апарат для електроепіляції Apilus",
-      "art": "follicles-electro"
+      "art": "electro"
      },
      {
       "title": "Індивідуальний підбір параметрів",
@@ -990,7 +990,7 @@
       "kind": "text",
       "img": "/assets/photos/g-electro-apilus.jpg",
       "imgAlt": "Apilus electrolysis device",
-      "art": "follicles-electro"
+      "art": "electro"
      },
      {
       "title": "Parameters chosen for you",
@@ -1121,7 +1121,7 @@
       "kind": "text",
       "img": "/assets/photos/g-electro-apilus.jpg",
       "imgAlt": "Equipo de electrólisis Apilus",
-      "art": "follicles-electro"
+      "art": "electro"
      },
      {
       "title": "Parámetros ajustados a ti",
@@ -1252,7 +1252,7 @@
       "kind": "text",
       "img": "/assets/photos/g-electro-apilus.jpg",
       "imgAlt": "Přístroj pro elektroepilaci Apilus",
-      "art": "follicles-electro"
+      "art": "electro"
      },
      {
       "title": "Individuální nastavení parametrů",
@@ -1625,7 +1625,8 @@
      {
       "h": "Что предлагаем?",
       "p": "Механическая и комбинированная чистка лица, химический пилинг, карбокситерапия, консультация и подбор домашнего ухода.",
-      "kind": "text"
+      "kind": "text",
+      "art": "renew"
      },
      {
       "h": "Кому подходит?",
@@ -1666,7 +1667,8 @@
      {
       "h": "Що пропонуємо?",
       "p": "Механічне та комбіноване очищення, хімічний пілінг, карбокситерапія.",
-      "kind": "text"
+      "kind": "text",
+      "art": "renew"
      },
      {
       "h": "Кому підходить?",
@@ -1711,7 +1713,8 @@
      {
       "h": "What we offer",
       "p": "Mechanical and combined facial cleansing, chemical peel, carboxytherapy, consultation and home-care selection.",
-      "kind": "text"
+      "kind": "text",
+      "art": "renew"
      },
      {
       "h": "Who is it for?",
@@ -1766,7 +1769,8 @@
      {
       "h": "¿Qué ofrecemos?",
       "p": "Limpieza mecánica y combinada, peeling químico, carboxiterapia, consulta y selección de cuidado en casa.",
-      "kind": "text"
+      "kind": "text",
+      "art": "renew"
      },
      {
       "h": "¿Para quién?",
@@ -1815,7 +1819,8 @@
      {
       "h": "Co nabízíme?",
       "p": "Mechanické a kombinované čištění pleti, chemický peeling, karboxyterapie, konzultace a výběr domácí péče.",
-      "kind": "text"
+      "kind": "text",
+      "art": "renew"
      },
      {
       "h": "Pro koho?",
@@ -1996,7 +2001,8 @@
      {
       "title": "План ухода",
       "p": "После осмотра составляем план: какие процедуры и с каким интервалом, что поменять в домашнем уходе, когда прийти на контроль. Результат оценивается по трихоскопии через 2–3 месяца — раньше судить нельзя: волос растёт медленно, и любые изменения становятся видны только через цикл.",
-      "kind": "text"
+      "kind": "text",
+      "art": "growth"
      }
     ],
     "equipment": [],
@@ -2078,7 +2084,8 @@
      {
       "title": "План догляду",
       "p": "Після огляду складаємо план: які процедури і з яким інтервалом, що змінити в домашньому догляді, коли прийти на контроль. Результат оцінюється за трихоскопією через 2–3 місяці — раніше судити не можна: волосина росте повільно, і будь-які зміни стають видно лише через цикл.",
-      "kind": "text"
+      "kind": "text",
+      "art": "growth"
      }
     ],
     "equipment": [],
@@ -2160,7 +2167,8 @@
      {
       "title": "The care plan",
       "p": "After the assessment we set out a plan: which treatments and how far apart, what to change at home, when to come back for a review. Results are judged on trichoscopy after 2–3 months — earlier is not meaningful: hair grows slowly, and change only becomes visible over a full cycle.",
-      "kind": "text"
+      "kind": "text",
+      "art": "growth"
      }
     ],
     "equipment": [],
@@ -2242,7 +2250,8 @@
      {
       "title": "El plan de cuidado",
       "p": "Tras la valoración fijamos un plan: qué tratamientos y con qué intervalos, qué cambiar en casa y cuándo volver a revisión. El resultado se evalúa con tricoscopia a los 2–3 meses; antes no tiene sentido juzgar: el pelo crece despacio y los cambios solo se ven a lo largo de un ciclo completo.",
-      "kind": "text"
+      "kind": "text",
+      "art": "growth"
      }
     ],
     "equipment": [],
@@ -2324,7 +2333,8 @@
      {
       "title": "Plán péče",
       "p": "Po vyšetření sestavíme plán: která ošetření a v jakých intervalech, co změnit v domácí péči a kdy přijít na kontrolu. Výsledek hodnotíme podle trichoskopie za 2–3 měsíce — dřív to posoudit nelze: vlas roste pomalu a změny jsou vidět až po celém cyklu.",
-      "kind": "text"
+      "kind": "text",
+      "art": "growth"
      }
     ],
     "equipment": [],
@@ -2594,7 +2604,8 @@
        "Контурная пластика губ",
        "Растворение ранее введённого филлера — частичное или полное"
       ],
-      "kind": "text"
+      "kind": "text",
+      "art": "volume"
      },
      {
       "h": "Почему у врача",
@@ -2639,7 +2650,8 @@
        "Контурна пластика губ",
        "Розчинення раніше введеного філера — часткове або повне"
       ],
-      "kind": "text"
+      "kind": "text",
+      "art": "volume"
      },
      {
       "h": "Чому в лікарки",
