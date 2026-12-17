@@ -969,7 +969,7 @@ FOLLICLE_UNITS = (
 # лазер накрывает зону целиком — волоски отзываются почти разом
 LASER_DELAYS = ('.95s', '1.05s', '1.15s', '1.25s')
 # игла идёт по одному волоску: каждый ждёт своей очереди
-ELECTRO_DELAYS = ('.85s', '2.05s', '3.25s', '4.45s')
+ELECTRO_DELAYS = ('.7s', '1.85s', '3s', '4.15s')
 
 SKIN_ALT = {
  'renew': {
@@ -997,15 +997,15 @@ SKIN_ALT = {
 
 # косметология: чешуйки на поверхности, которые сходят
 RENEW_FLAKES = (
-  ('M62 140 l9 -3 l3 4 l-8 4 z', '.5s'),
-  ('M92 144 l8 -4 l4 3 l-7 5 z', '.62s'),
-  ('M122 147 l10 -2 l2 4 l-9 3 z', '.74s'),
-  ('M152 146 l8 -4 l4 4 l-8 4 z', '.86s'),
-  ('M182 144 l9 -3 l3 4 l-8 4 z', '.98s'),
-  ('M212 142 l8 -3 l4 4 l-8 4 z', '1.1s'),
-  ('M242 143 l10 -3 l2 4 l-9 3 z', '1.22s'),
-  ('M272 146 l8 -4 l4 4 l-8 4 z', '1.34s'),
-  ('M302 147 l9 -3 l3 4 l-8 4 z', '1.46s'),
+  ('M62 140 l9 -3 l3 4 l-8 4 z', '.92s'),
+  ('M92 144 l8 -4 l4 3 l-7 5 z', '1.11s'),
+  ('M122 147 l10 -2 l2 4 l-9 3 z', '1.3s'),
+  ('M152 146 l8 -4 l4 4 l-8 4 z', '1.48s'),
+  ('M182 144 l9 -3 l3 4 l-8 4 z', '1.67s'),
+  ('M212 142 l8 -3 l4 4 l-8 4 z', '1.86s'),
+  ('M242 143 l10 -3 l2 4 l-9 3 z', '2.05s'),
+  ('M272 146 l8 -4 l4 4 l-8 4 z', '2.24s'),
+  ('M302 147 l9 -3 l3 4 l-8 4 z', '2.43s'),
 )
 RENEW_DEW = ((95, 174, 2.6), (150, 182, 2.1), (215, 171, 2.6), (275, 180, 2.1))
 # трихология: волосы отрастают не разом, а по очереди и долго
@@ -2804,172 +2804,87 @@ body[data-page="home"]::after{
 .follicles .skin{fill:none;stroke:var(--ink);stroke-width:1.6}
 .follicles .follicle{fill:rgba(255,255,255,.55);stroke:var(--muted);stroke-width:1.4}
 .follicles .hair{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}
-.follicles .energy{fill:none;stroke:var(--gold-dark);stroke-width:3;stroke-linecap:round;
-   stroke-dasharray:18 220;stroke-dashoffset:18;opacity:0;
-   filter:drop-shadow(0 0 3px rgba(214,181,125,.6))}
-/* у нас не расходящееся кольцо, а тёплая вспышка самой луковицы */
+.follicles .energy{fill:none;stroke:var(--gold-dark);stroke-width:3;stroke-linecap:round;stroke-dasharray:18 220;stroke-dashoffset:18;opacity:0;filter:drop-shadow(0 0 3px rgba(214,181,125,.6))}
 .follicles .bloom{fill:var(--gold);opacity:0;transform-box:fill-box;transform-origin:center}
 .follicles .hair-g{transform-box:fill-box;transform-origin:50% 100%}
 .follicles .root{fill:var(--gold-dark);opacity:0}
-
-/* манипула лазера: корпус с золотым окном и импульс на всю зону */
 .laser-head{opacity:0;transform-box:view-box}
 .head-body,.head-grip{fill:var(--ink)}
 .head-grip{opacity:.72}
 .head-win{fill:var(--gold)}
 .beam{fill:var(--gold);opacity:0}
-
-/* электроэпиляция: держатель и тонкая игла, у корня — разряд */
 .probe{opacity:0;transform-box:view-box}
 .probe-arm{fill:none;stroke:var(--muted);stroke-width:6.5;stroke-linecap:round}
 .probe-tip{fill:none;stroke:var(--gold-dark);stroke-width:1.7;stroke-linecap:round}
 .spark{opacity:0}
 .spark path{fill:none;stroke:var(--gold-dark);stroke-width:1.5;stroke-linecap:round}
-
-/* до появления на экране ничего не двигается, иначе всё отыграет без зрителя */
-@media(prefers-reduced-motion:no-preference){
-  .follicles.is-on .energy{animation:hs-energy .62s cubic-bezier(.45,0,.55,1) var(--d) forwards}
-  .follicles.is-on .bloom{animation:hs-bloom .75s ease-out calc(var(--d) + .5s) forwards}
-  .follicles.is-on .hair-g{animation:hs-lift .8s cubic-bezier(.6,0,.8,.35) calc(var(--d) + .72s) forwards}
-  .follicles.is-on .follicle{animation:hs-fade 1.1s ease calc(var(--d) + .78s) forwards}
-  .follicles.is-on .root{animation:hs-settle .5s ease calc(var(--d) + .6s) forwards}
-  .follicles.is-on .laser-head{animation:hs-head 2.8s cubic-bezier(.3,0,.3,1) forwards}
-  .follicles.is-on .head-win{animation:hs-win 2.8s linear forwards}
-  .follicles.is-on .beam{animation:hs-beam 2.8s linear forwards}
-  .follicles.is-on .probe{animation:hs-probe 6.2s cubic-bezier(.45,0,.4,1) forwards}
-  .follicles.is-on .spark{animation:hs-spark 6.2s linear forwards}
-}
-/* кому анимации выключены — показываем смысл одним кадром */
-@media(prefers-reduced-motion:reduce){
-  .follicles .root{opacity:1}
-  .follicles .laser-head,.follicles .probe{opacity:1}
-}
-@keyframes hs-settle{to{opacity:1}}
-@keyframes hs-energy{0%{opacity:1;stroke-dashoffset:18}100%{opacity:1;stroke-dashoffset:-102}}
-@keyframes hs-bloom{0%{opacity:0;transform:scale(.3)}35%{opacity:.72}100%{opacity:0;transform:scale(1.15)}}
-/* волос выходит не вертикально, а вдоль себя — так его и вынимают */
-@keyframes hs-lift{0%{transform:translate(0,0);opacity:1}100%{transform:translate(13px,-42px);opacity:0}}
-@keyframes hs-fade{to{opacity:.4;stroke-width:1}}
-/* манипула подходит к зоне, вспыхивает окно — и импульс уходит в кожу */
-@keyframes hs-head{
-  0%{opacity:0;transform:translate(-22px,-54px)}
-  20%{opacity:1;transform:translate(0,-5px)}
-  30%{transform:translate(0,0)}
-  100%{opacity:1;transform:translate(0,0)}
-}
-@keyframes hs-win{
-  0%,28%{fill:var(--gold)}
-  32%,42%{fill:var(--gold-light)}
-  56%,100%{fill:var(--gold)}
-}
-@keyframes hs-beam{
-  0%,28%{opacity:0}
-  34%{opacity:.3}
-  46%{opacity:.22}
-  60%,100%{opacity:0}
-}
-/* игла идёт от волоска к волоску: по одному, это и есть разница с лазером */
-@keyframes hs-probe{
-  0%{opacity:0;transform:translate(-16px,-70px)}
-  7%{opacity:1;transform:translate(0,-24px)}
-  13%{transform:translate(0,0)}
-  23%{transform:translate(0,0)}
-  27%{transform:translate(16px,-40px)}
-  31%{transform:translate(68px,-28px)}
-  34%{transform:translate(68px,14px)}
-  44%{transform:translate(68px,14px)}
-  48%{transform:translate(90px,-30px)}
-  51%{transform:translate(144px,-44px)}
-  53%{transform:translate(144px,-15px)}
-  63%{transform:translate(144px,-15px)}
-  67%{transform:translate(165px,-36px)}
-  70%{transform:translate(212px,-30px)}
-  72%{transform:translate(212px,5px)}
-  85%{opacity:1;transform:translate(212px,5px)}
-  93%{opacity:1;transform:translate(222px,-54px)}
-  100%{opacity:0;transform:translate(230px,-96px)}
-}
-@keyframes hs-spark{
-  0%,13%{opacity:0}
-  15%{opacity:1}
-  20%{opacity:0}
-  34%{opacity:0}
-  36%{opacity:1}
-  41%{opacity:0}
-  53%{opacity:0}
-  55%{opacity:1}
-  60%{opacity:0}
-  72%{opacity:0}
-  74%{opacity:1}
-  79%,100%{opacity:0}
-}
 /* косметология: чешуйки сходят, рельеф выравнивается, влага остаётся */
 .wave{opacity:0}
 .flake{fill:var(--muted);opacity:.55}
 .dew{fill:var(--gold);opacity:0}
-.fol-renew .skin{stroke-width:1.6}
-
 /* трихология: волосы отрастают — рисуются от корня вверх и толстеют */
-.sprout{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-width:1.1;
-   stroke-dasharray:100 240;stroke-dashoffset:100}
+.sprout{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-width:1.1;stroke-dasharray:100 240;stroke-dashoffset:100}
 .feed{fill:var(--gold);opacity:0;transform-box:fill-box;transform-origin:center}
-
 /* инъекции: складка до и после, объём под ней */
 .crease,.smooth{fill:none;stroke:var(--ink);stroke-width:1.6}
 .smooth{opacity:0}
 .fill-vol{fill:var(--gold);opacity:0;transform-box:fill-box;transform-origin:center}
 .syringe{opacity:0;transform-box:view-box}
 
+/* Схемы крутятся по кругу без конца: один проход — 6 секунд, в конце пауза,
+   дальше заново. Длительность у всех частей одна и та же: сдвиг между ними
+   задаётся только задержкой, поэтому за сотню кругов они не разъедутся.
+   Пока схема за экраном, круг стоит на паузе — не гоняем её впустую. */
 @media(prefers-reduced-motion:no-preference){
-  .follicles.is-on .wave{animation:hs-wave 2.6s linear forwards}
-  .follicles.is-on .flake{animation:hs-flake .8s cubic-bezier(.4,0,.7,.4) var(--d) forwards}
-  .follicles.is-on .dew{animation:hs-dew .7s ease var(--d) forwards}
-  .follicles.is-on .sprout{animation:hs-sprout 1.7s cubic-bezier(.3,0,.4,1) var(--d) forwards}
-  .follicles.is-on .feed{animation:hs-feed .8s ease-out calc(var(--d) - .3s) forwards}
-  .follicles.is-on .syringe{animation:hs-syringe 3.2s cubic-bezier(.4,0,.4,1) forwards}
-  .follicles.is-on .fill-vol{animation:hs-vol 3.2s ease-out forwards}
-  .follicles.is-on .crease{animation:hs-crease 3.2s ease forwards}
-  .follicles.is-on .smooth{animation:hs-smooth 3.2s ease forwards}
+  .follicles.is-on .energy{animation:hs-energy 6s cubic-bezier(.45,0,.55,1) var(--d) infinite}
+  .follicles.is-on .bloom{animation:hs-bloom 6s ease-out var(--d) infinite}
+  .follicles.is-on .hair-g{animation:hs-lift 6s cubic-bezier(.6,0,.8,.35) var(--d) infinite}
+  .follicles.fol-laser.is-on .follicle,
+  .follicles.fol-electro.is-on .follicle{animation:hs-fade 6s ease var(--d) infinite}
+  .follicles.is-on .root{animation:hs-settle 6s ease var(--d) infinite}
+  .follicles.is-on .laser-head{animation:hs-head 6s cubic-bezier(.3,0,.3,1) infinite}
+  .follicles.is-on .head-win{animation:hs-win 6s linear infinite}
+  .follicles.is-on .beam{animation:hs-beam 6s linear infinite}
+  .follicles.is-on .probe{animation:hs-probe 6s cubic-bezier(.45,0,.4,1) infinite}
+  .follicles.is-on .spark{animation:hs-spark 6s linear infinite}
+  .follicles.is-on .wave{animation:hs-wave 6s linear infinite}
+  .follicles.is-on .flake{animation:hs-flake 6s cubic-bezier(.4,0,.7,.4) var(--d) infinite}
+  .follicles.is-on .dew{animation:hs-dew 6s ease var(--d) infinite}
+  .follicles.is-on .sprout{animation:hs-sprout 6s cubic-bezier(.3,0,.4,1) var(--d) infinite}
+  .follicles.is-on .feed{animation:hs-feed 6s ease-out calc(var(--d) - .3s) infinite}
+  .follicles.is-on .syringe{animation:hs-syringe 6s cubic-bezier(.4,0,.4,1) infinite}
+  .follicles.is-on .fill-vol{animation:hs-vol 6s ease-out infinite}
+  .follicles.is-on .crease{animation:hs-crease 6s ease infinite}
+  .follicles.is-on .smooth{animation:hs-smooth 6s ease infinite}
+  .follicles.is-idle *{animation-play-state:paused}
 }
-/* кому анимации выключены — показываем конечный кадр, а не пустоту */
+/* кому анимации выключены — показываем осмысленный кадр, а не пустоту */
 @media(prefers-reduced-motion:reduce){
+  .follicles .root{opacity:1}
+  .follicles .laser-head,.follicles .probe{opacity:1}
   .follicles .dew{opacity:.8}
   .follicles .sprout{stroke-dashoffset:0;stroke-width:2.5}
   .follicles .syringe{opacity:1}
 }
-@keyframes hs-wave{
-  0%{opacity:0;transform:translateX(0)}
-  10%{opacity:1}
-  85%{opacity:1}
-  100%{opacity:0;transform:translateX(420px)}
-}
-@keyframes hs-flake{
-  0%{opacity:.55;transform:translate(0,0) rotate(0)}
-  100%{opacity:0;transform:translate(16px,-30px) rotate(22deg)}
-}
-@keyframes hs-dew{to{opacity:.8}}
-@keyframes hs-sprout{
-  0%{stroke-dashoffset:100;stroke-width:1.1}
-  100%{stroke-dashoffset:0;stroke-width:2.5}
-}
-@keyframes hs-feed{0%{opacity:0;transform:scale(.3)}40%{opacity:.7}100%{opacity:0;transform:scale(1.2)}}
-/* игла подходит, вводит препарат и уходит — складка разглаживается после неё */
-@keyframes hs-syringe{
-  0%{opacity:0;transform:translate(-30px,16px)}
-  14%{opacity:1;transform:translate(-8px,4px)}
-  24%{transform:translate(0,0)}
-  48%{opacity:1;transform:translate(0,0)}
-  66%{opacity:1;transform:translate(-26px,14px)}
-  76%,100%{opacity:0;transform:translate(-40px,22px)}
-}
-@keyframes hs-vol{
-  0%,26%{opacity:0;transform:scale(.25)}
-  52%{opacity:.5;transform:scale(1)}
-  76%{opacity:.3;transform:scale(1)}
-  100%{opacity:.16;transform:scale(1)}
-}
-@keyframes hs-crease{0%,52%{opacity:1}74%,100%{opacity:0}}
-@keyframes hs-smooth{0%,52%{opacity:0}74%,100%{opacity:1}}
+@keyframes hs-energy{0%{opacity:1;stroke-dashoffset:18}10%{opacity:1;stroke-dashoffset:-102}11%,100%{opacity:0;stroke-dashoffset:-102}}
+@keyframes hs-bloom{0%,8%{opacity:0;transform:scale(.3)}12%{opacity:.72;transform:scale(.7)}21%{opacity:0;transform:scale(1.15)}100%{opacity:0;transform:scale(.3)}}
+@keyframes hs-lift{0%,12%{opacity:1;transform:translate(0,0)}25%{opacity:0;transform:translate(13px,-42px)}26%,90%{opacity:0;transform:translate(0,0)}100%{opacity:1;transform:translate(0,0)}}
+@keyframes hs-fade{0%,13%{opacity:1;stroke-width:1.4}31%,90%{opacity:.4;stroke-width:1}100%{opacity:1;stroke-width:1.4}}
+@keyframes hs-settle{0%,10%{opacity:0}18%,90%{opacity:1}100%{opacity:0}}
+@keyframes hs-head{0%{opacity:0;transform:translate(-22px,-54px)}12%{opacity:1;transform:translate(0,-5px)}17%,55%{opacity:1;transform:translate(0,0)}70%{opacity:0;transform:translate(-14px,-40px)}71%,100%{opacity:0;transform:translate(-22px,-54px)}}
+@keyframes hs-win{0%,14%{fill:var(--gold)}17%,22%{fill:var(--gold-light)}30%,100%{fill:var(--gold)}}
+@keyframes hs-beam{0%,14%{opacity:0}18%{opacity:.3}24%{opacity:.22}32%,100%{opacity:0}}
+@keyframes hs-probe{0%{opacity:0;transform:translate(-16px,-70px)}6%{opacity:1;transform:translate(0,-24px)}11%,19%{transform:translate(0,0)}23%{transform:translate(16px,-40px)}27%{transform:translate(68px,-28px)}30%,38%{transform:translate(68px,14px)}42%{transform:translate(90px,-30px)}46%{transform:translate(144px,-44px)}49%,57%{transform:translate(144px,-15px)}61%{transform:translate(165px,-36px)}65%{transform:translate(212px,-30px)}68%,78%{opacity:1;transform:translate(212px,5px)}86%{opacity:1;transform:translate(222px,-54px)}92%{opacity:0;transform:translate(230px,-96px)}93%,100%{opacity:0;transform:translate(-16px,-70px)}}
+@keyframes hs-spark{0%,10%{opacity:0}12%{opacity:1}17%,29%{opacity:0}31%{opacity:1}36%,48%{opacity:0}50%{opacity:1}55%,67%{opacity:0}69%{opacity:1}74%,100%{opacity:0}}
+@keyframes hs-wave{0%{opacity:0;transform:translateX(0)}5%,38%{opacity:1}44%,100%{opacity:0;transform:translateX(420px)}}
+@keyframes hs-flake{0%{opacity:.55;transform:translate(0,0) rotate(0)}13%{opacity:0;transform:translate(16px,-30px) rotate(22deg)}14%,88%{opacity:0;transform:translate(0,0) rotate(0)}100%{opacity:.55;transform:translate(0,0) rotate(0)}}
+@keyframes hs-dew{0%{opacity:0}12%,72%{opacity:.8}85%,100%{opacity:0}}
+@keyframes hs-sprout{0%{stroke-dashoffset:100;stroke-width:1.1}28%,78%{stroke-dashoffset:0;stroke-width:2.5}92%,100%{stroke-dashoffset:100;stroke-width:1.1}}
+@keyframes hs-feed{0%{opacity:0;transform:scale(.3)}5%{opacity:.7;transform:scale(.8)}13%,100%{opacity:0;transform:scale(1.2)}}
+@keyframes hs-syringe{0%{opacity:0;transform:translate(-30px,16px)}10%{opacity:1;transform:translate(-8px,4px)}18%,40%{opacity:1;transform:translate(0,0)}52%{opacity:1;transform:translate(-26px,14px)}60%{opacity:0;transform:translate(-40px,22px)}61%,100%{opacity:0;transform:translate(-30px,16px)}}
+@keyframes hs-vol{0%,20%{opacity:0;transform:scale(.25)}38%{opacity:.5;transform:scale(1)}72%{opacity:.3;transform:scale(1)}86%{opacity:0;transform:scale(1)}100%{opacity:0;transform:scale(.25)}}
+@keyframes hs-crease{0%,34%{opacity:1}48%,80%{opacity:0}92%,100%{opacity:1}}
+@keyframes hs-smooth{0%,34%{opacity:0}48%,80%{opacity:1}92%,100%{opacity:0}}
 @media(max-width:859px){.follicles{max-width:250px}}
 
 /* помощник — слева внизу, чтобы не спорить с кнопкой записи справа */
@@ -5133,17 +5048,17 @@ NAV_JS = """(function(){
   vs.forEach(function(v){ io.observe(v); });
 })();
 (function(){
-  /* схему фолликулов запускаем, когда она доехала до экрана */
+  /* схему крутим, пока она на экране, и ставим на паузу, когда ушла */
   var as=[].slice.call(document.querySelectorAll('[data-anim]'));
   if(!as.length) return;
-  function on(el){ el.classList.add('is-on'); }
+  function on(el){ el.classList.add('is-on'); el.classList.remove('is-idle'); }
   if(!('IntersectionObserver' in window)){ as.forEach(on); return; }
   var ao=new IntersectionObserver(function(es){
     es.forEach(function(en){
-      if(!en.isIntersecting) return;
-      on(en.target); ao.unobserve(en.target);
+      if(en.intersectionRatio>=.3){ on(en.target); }
+      else if(!en.isIntersecting){ en.target.classList.add('is-idle'); }
     });
-  },{threshold:.35});
+  },{threshold:[0,.3]});
   as.forEach(function(el){ ao.observe(el); });
 })();
 (function(){
