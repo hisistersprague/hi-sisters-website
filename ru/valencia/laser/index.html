@@ -29,7 +29,7 @@
 <meta name="google-site-verification" content="w0gr_xIGKVAPVdWsNGRQxfjPjKZGN87bxB6bOTXDnwI"><link rel="preload" as="image" media="(max-width:720px)" href="/assets/photos/hero-bg-m.webp" type="image/webp"><link rel="preload" as="image" media="(min-width:721px)" href="/assets/photos/hero-bg.webp" type="image/webp"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=03aa0254">
+<link rel="stylesheet" href="/assets/app.css?v=8ec1def9">
 <link rel="icon" href="/favicon.svg">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K921K357QH"></script>
 <script>
@@ -205,17 +205,17 @@ addEventListener('click',function(ev){
   vs.forEach(function(v){ io.observe(v); });
 })();
 (function(){
-  /* схему фолликулов запускаем, когда она доехала до экрана */
+  /* схему крутим, пока она на экране, и ставим на паузу, когда ушла */
   var as=[].slice.call(document.querySelectorAll('[data-anim]'));
   if(!as.length) return;
-  function on(el){ el.classList.add('is-on'); }
+  function on(el){ el.classList.add('is-on'); el.classList.remove('is-idle'); }
   if(!('IntersectionObserver' in window)){ as.forEach(on); return; }
   var ao=new IntersectionObserver(function(es){
     es.forEach(function(en){
-      if(!en.isIntersecting) return;
-      on(en.target); ao.unobserve(en.target);
+      if(en.intersectionRatio>=.3){ on(en.target); }
+      else if(!en.isIntersecting){ en.target.classList.add('is-idle'); }
     });
-  },{threshold:.35});
+  },{threshold:[0,.3]});
   as.forEach(function(el){ ao.observe(el); });
 })();
 (function(){
