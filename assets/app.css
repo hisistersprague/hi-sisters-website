@@ -1532,6 +1532,73 @@ body[data-page="home"]::after{
   74%{opacity:1}
   79%,100%{opacity:0}
 }
+/* косметология: чешуйки сходят, рельеф выравнивается, влага остаётся */
+.wave{opacity:0}
+.flake{fill:var(--muted);opacity:.55}
+.dew{fill:var(--gold);opacity:0}
+.fol-renew .skin{stroke-width:1.6}
+
+/* трихология: волосы отрастают — рисуются от корня вверх и толстеют */
+.sprout{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-width:1.1;
+   stroke-dasharray:100 240;stroke-dashoffset:100}
+.feed{fill:var(--gold);opacity:0;transform-box:fill-box;transform-origin:center}
+
+/* инъекции: складка до и после, объём под ней */
+.crease,.smooth{fill:none;stroke:var(--ink);stroke-width:1.6}
+.smooth{opacity:0}
+.fill-vol{fill:var(--gold);opacity:0;transform-box:fill-box;transform-origin:center}
+.syringe{opacity:0;transform-box:view-box}
+
+@media(prefers-reduced-motion:no-preference){
+  .follicles.is-on .wave{animation:hs-wave 2.6s linear forwards}
+  .follicles.is-on .flake{animation:hs-flake .8s cubic-bezier(.4,0,.7,.4) var(--d) forwards}
+  .follicles.is-on .dew{animation:hs-dew .7s ease var(--d) forwards}
+  .follicles.is-on .sprout{animation:hs-sprout 1.7s cubic-bezier(.3,0,.4,1) var(--d) forwards}
+  .follicles.is-on .feed{animation:hs-feed .8s ease-out calc(var(--d) - .3s) forwards}
+  .follicles.is-on .syringe{animation:hs-syringe 3.2s cubic-bezier(.4,0,.4,1) forwards}
+  .follicles.is-on .fill-vol{animation:hs-vol 3.2s ease-out forwards}
+  .follicles.is-on .crease{animation:hs-crease 3.2s ease forwards}
+  .follicles.is-on .smooth{animation:hs-smooth 3.2s ease forwards}
+}
+/* кому анимации выключены — показываем конечный кадр, а не пустоту */
+@media(prefers-reduced-motion:reduce){
+  .follicles .dew{opacity:.8}
+  .follicles .sprout{stroke-dashoffset:0;stroke-width:2.5}
+  .follicles .syringe{opacity:1}
+}
+@keyframes hs-wave{
+  0%{opacity:0;transform:translateX(0)}
+  10%{opacity:1}
+  85%{opacity:1}
+  100%{opacity:0;transform:translateX(420px)}
+}
+@keyframes hs-flake{
+  0%{opacity:.55;transform:translate(0,0) rotate(0)}
+  100%{opacity:0;transform:translate(16px,-30px) rotate(22deg)}
+}
+@keyframes hs-dew{to{opacity:.8}}
+@keyframes hs-sprout{
+  0%{stroke-dashoffset:100;stroke-width:1.1}
+  100%{stroke-dashoffset:0;stroke-width:2.5}
+}
+@keyframes hs-feed{0%{opacity:0;transform:scale(.3)}40%{opacity:.7}100%{opacity:0;transform:scale(1.2)}}
+/* игла подходит, вводит препарат и уходит — складка разглаживается после неё */
+@keyframes hs-syringe{
+  0%{opacity:0;transform:translate(-30px,16px)}
+  14%{opacity:1;transform:translate(-8px,4px)}
+  24%{transform:translate(0,0)}
+  48%{opacity:1;transform:translate(0,0)}
+  66%{opacity:1;transform:translate(-26px,14px)}
+  76%,100%{opacity:0;transform:translate(-40px,22px)}
+}
+@keyframes hs-vol{
+  0%,26%{opacity:0;transform:scale(.25)}
+  52%{opacity:.5;transform:scale(1)}
+  76%{opacity:.3;transform:scale(1)}
+  100%{opacity:.16;transform:scale(1)}
+}
+@keyframes hs-crease{0%,52%{opacity:1}74%,100%{opacity:0}}
+@keyframes hs-smooth{0%,52%{opacity:0}74%,100%{opacity:1}}
 @media(max-width:859px){.follicles{max-width:250px}}
 
 /* помощник — слева внизу, чтобы не спорить с кнопкой записи справа */
