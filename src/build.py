@@ -971,6 +971,81 @@ LASER_DELAYS = ('.95s', '1.05s', '1.15s', '1.25s')
 # игла идёт по одному волоску: каждый ждёт своей очереди
 ELECTRO_DELAYS = ('.85s', '2.05s', '3.25s', '4.45s')
 
+SKIN_ALT = {
+ 'renew': {
+  'ru': 'Схема: отмершие чешуйки сходят с поверхности, рельеф выравнивается, кожа удерживает влагу.',
+  'uk': 'Схема: відмерлі лусочки сходять із поверхні, рельєф вирівнюється, шкіра утримує вологу.',
+  'cs': 'Schéma: odumřelé šupinky odcházejí z povrchu, reliéf se vyrovnává a pleť drží vláhu.',
+  'en': 'Diagram: dead cells come away from the surface, the texture evens out and the skin holds moisture.',
+  'es': 'Esquema: las células muertas se desprenden, la textura se iguala y la piel retiene la humedad.',
+ },
+ 'growth': {
+  'ru': 'Схема: питание доходит до луковиц, спящие фолликулы просыпаются, волосы отрастают и становятся толще — на это уходят месяцы.',
+  'uk': 'Схема: живлення доходить до цибулин, сплячі фолікули прокидаються, волосся відростає й товщає — на це йдуть місяці.',
+  'cs': 'Schéma: výživa dojde ke kořínkům, spící folikuly se probouzejí a vlasy dorůstají a sílí — trvá to měsíce.',
+  'en': 'Diagram: nutrients reach the bulbs, dormant follicles wake up and hairs grow back thicker — it takes months.',
+  'es': 'Esquema: los nutrientes llegan a los bulbos, los folículos dormidos despiertan y el pelo crece más grueso — lleva meses.',
+ },
+ 'volume': {
+  'ru': 'Схема: тонкая игла вводит препарат в глубокий слой кожи под складкой, объём восполняется, складка разглаживается.',
+  'uk': 'Схема: тонка голка вводить препарат у глибокий шар шкіри під складкою, об’єм відновлюється, складка розгладжується.',
+  'cs': 'Schéma: tenká jehla zavede přípravek do hluboké vrstvy kůže pod vráskou, objem se doplní a vráska se vyhladí.',
+  'en': 'Diagram: a fine needle places the product in the deep layer of skin under the crease, volume is restored and the crease smooths out.',
+  'es': 'Esquema: una aguja fina coloca el producto en la capa profunda bajo el pliegue, se repone el volumen y el pliegue se alisa.',
+ },
+}
+
+# косметология: чешуйки на поверхности, которые сходят
+RENEW_FLAKES = (
+  ('M62 140 l9 -3 l3 4 l-8 4 z', '.5s'),
+  ('M92 144 l8 -4 l4 3 l-7 5 z', '.62s'),
+  ('M122 147 l10 -2 l2 4 l-9 3 z', '.74s'),
+  ('M152 146 l8 -4 l4 4 l-8 4 z', '.86s'),
+  ('M182 144 l9 -3 l3 4 l-8 4 z', '.98s'),
+  ('M212 142 l8 -3 l4 4 l-8 4 z', '1.1s'),
+  ('M242 143 l10 -3 l2 4 l-9 3 z', '1.22s'),
+  ('M272 146 l8 -4 l4 4 l-8 4 z', '1.34s'),
+  ('M302 147 l9 -3 l3 4 l-8 4 z', '1.46s'),
+)
+RENEW_DEW = ((95, 174, 2.6), (150, 182, 2.1), (215, 171, 2.6), (275, 180, 2.1))
+# трихология: волосы отрастают не разом, а по очереди и долго
+GROWTH_DELAYS = ('.6s', '1.1s', '1.6s', '2.1s')
+# инъекции: складка до и после
+VOLUME_CREASE = ('M0 150 C 60 146, 120 150, 160 152 C 172 153, 176 169, 182 169 '
+                 'C 188 169, 192 153, 204 152 C 250 150, 310 153, 360 150')
+VOLUME_SMOOTH = 'M0 150 C 60 146, 120 151, 180 152 C 240 153, 310 152, 360 150'
+
+
+def _renew_art(uid):
+    flakes = ''.join('<path class="flake" style="--d:%s" d="%s"/>' % (d, p)
+                     for p, d in RENEW_FLAKES)
+    dew = ''.join('<circle class="dew" style="--d:%ss" cx="%d" cy="%d" r="%s"/>'
+                  % (1.9 + i * .12, x, y, r) for i, (x, y, r) in enumerate(RENEW_DEW))
+    return ('<rect class="wave" x="-150" y="94" width="132" height="132" fill="url(#%sw)"/>'
+            '%s%s' % (uid, flakes, dew))
+
+
+def _growth_art():
+    gs = ''
+    for (foll, hair, _en, cx, cy, _r), d in zip(FOLLICLE_UNITS, GROWTH_DELAYS):
+        gs += ('<g class="unit" style="--d:%s">'
+               '<path class="follicle" d="%s"/>'
+               '<circle class="feed" cx="%d" cy="%d" r="9"/>'
+               '<path class="sprout" d="%s" pathLength="100"/>'
+               '</g>' % (d, foll, cx, cy, hair))
+    return gs
+
+
+def _volume_art():
+    return ('<path class="crease" d="%s"/>'
+            '<path class="smooth" d="%s"/>'
+            '<ellipse class="fill-vol" cx="182" cy="161" rx="27" ry="11"/>'
+            '<g class="syringe">'
+            '<path class="probe-arm" d="M56 199 L162 170"/>'
+            '<path class="probe-tip" d="M160 170 L181 164"/>'
+            '</g>' % (VOLUME_CREASE, VOLUME_SMOOTH))
+
+
 _follicle_n = [0]
 
 
@@ -985,8 +1060,9 @@ def follicles_svg(lang, mode='laser'):
     _follicle_n[0] += 1
     uid = 'hs-derm%d' % _follicle_n[0]
     delays = LASER_DELAYS if mode == 'laser' else ELECTRO_DELAYS
-    gs = ''
-    for (foll, hair, energy, cx, cy, r), d in zip(FOLLICLE_UNITS, delays):
+    tool, gs = '', ''
+    for (foll, hair, energy, cx, cy, r), d in (
+            zip(FOLLICLE_UNITS, delays) if mode in ('laser', 'electro') else ()):
         gs += ('<g class="unit" style="--d:%s">'
                '<path class="follicle" d="%s"/>'
                '<circle class="bloom" cx="%d" cy="%d" r="%d"/>'
@@ -1003,7 +1079,7 @@ def follicles_svg(lang, mode='laser'):
                 '<rect class="head-body" x="156" y="34" width="80" height="44" rx="12"/>'
                 '<rect class="head-win" x="168" y="68" width="56" height="11" rx="5.5"/>'
                 '</g>')
-    else:
+    elif mode == 'electro':
         # игла входит в фолликул вдоль волоса, у корня — разряд
         tool = ('<g class="probe">'
                 '<path class="probe-arm" d="M146 36 L82 192"/>'
@@ -1014,17 +1090,32 @@ def follicles_svg(lang, mode='laser'):
                 '<path d="M64 229 L55 220"/><path d="M64 229 L73 238"/>'
                 '<path d="M64 229 L73 220"/><path d="M64 229 L55 238"/>'
                 '</g></g>')
+    elif mode == 'renew':
+        tool, gs = _renew_art(uid), ''
+    elif mode == 'growth':
+        tool, gs = '', _growth_art()
+    elif mode == 'volume':
+        tool, gs = _volume_art(), ''
 
-    return ('<figure class="art-anim"><svg class="follicles fol-%s" viewBox="40 6 312 262" '
+    alt = (FOLLICLE_ALT.get(mode) or SKIN_ALT.get(mode) or {})
+    box = {'renew': '40 98 312 122', 'volume': '16 116 348 122'}.get(mode, '40 6 312 262')
+    # у режима с объёмом своя линия кожи: она со складкой и разглаживается
+    skin = '' if mode == 'volume' else '<path class="skin" d="%s"/>' % SKIN_D
+    wave = ('<linearGradient id="%sw" x1="0" y1="0" x2="1" y2="0">'
+            '<stop offset="0" stop-color="var(--gold)" stop-opacity="0"/>'
+            '<stop offset=".5" stop-color="var(--gold)" stop-opacity=".3"/>'
+            '<stop offset="1" stop-color="var(--gold)" stop-opacity="0"/>'
+            '</linearGradient>' % uid) if mode == 'renew' else ''
+    return ('<figure class="art-anim"><svg class="follicles fol-%s" viewBox="%s" '
             'role="img" aria-label="%s" data-anim>'
             '<defs><linearGradient id="%s" x1="0" y1="0" x2="0" y2="1">'
             '<stop offset="0" stop-color="var(--cream-deep)"/>'
             '<stop offset="1" stop-color="var(--cream-deep)" stop-opacity="0"/>'
-            '</linearGradient></defs>'
+            '</linearGradient>%s</defs>'
             '<path d="%s L 360 300 L 0 300 Z" fill="url(#%s)"/>'
-            '<path class="skin" d="%s"/>%s%s</svg></figure>'
-            % (mode, e(FOLLICLE_ALT[mode].get(lang) or FOLLICLE_ALT[mode]['en']),
-               uid, SKIN_D, uid, SKIN_D, tool, gs))
+            '%s%s%s</svg></figure>'
+            % (mode, box, e(alt.get(lang) or alt.get('en') or ''),
+               uid, wave, SKIN_D, uid, skin, tool, gs))
 
 
 _sec_lang = ['ru']
@@ -1050,8 +1141,8 @@ def sections_html(secs, lang='ru'):
         # у текстового раздела может быть своя иллюстрация — тогда текст и
         # снимок встают в две колонки, а не картинкой отдельной полосой
         art_kind = s_.get('art')
-        if art_kind in ('follicles', 'follicles-electro'):
-            mode = 'electro' if art_kind.endswith('electro') else 'laser'
+        if art_kind in ('laser', 'electro', 'renew', 'growth', 'volume'):
+            mode = art_kind
             return ('<div class="art art-img"><h2>%s</h2><div class="art-row">'
                     '<div class="art-tx">%s</div>%s</div></div>'
                     % (e(t_ or ''), body, follicles_svg(_sec_lang[0], mode)))
@@ -2812,6 +2903,73 @@ body[data-page="home"]::after{
   74%{opacity:1}
   79%,100%{opacity:0}
 }
+/* косметология: чешуйки сходят, рельеф выравнивается, влага остаётся */
+.wave{opacity:0}
+.flake{fill:var(--muted);opacity:.55}
+.dew{fill:var(--gold);opacity:0}
+.fol-renew .skin{stroke-width:1.6}
+
+/* трихология: волосы отрастают — рисуются от корня вверх и толстеют */
+.sprout{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-width:1.1;
+   stroke-dasharray:100 240;stroke-dashoffset:100}
+.feed{fill:var(--gold);opacity:0;transform-box:fill-box;transform-origin:center}
+
+/* инъекции: складка до и после, объём под ней */
+.crease,.smooth{fill:none;stroke:var(--ink);stroke-width:1.6}
+.smooth{opacity:0}
+.fill-vol{fill:var(--gold);opacity:0;transform-box:fill-box;transform-origin:center}
+.syringe{opacity:0;transform-box:view-box}
+
+@media(prefers-reduced-motion:no-preference){
+  .follicles.is-on .wave{animation:hs-wave 2.6s linear forwards}
+  .follicles.is-on .flake{animation:hs-flake .8s cubic-bezier(.4,0,.7,.4) var(--d) forwards}
+  .follicles.is-on .dew{animation:hs-dew .7s ease var(--d) forwards}
+  .follicles.is-on .sprout{animation:hs-sprout 1.7s cubic-bezier(.3,0,.4,1) var(--d) forwards}
+  .follicles.is-on .feed{animation:hs-feed .8s ease-out calc(var(--d) - .3s) forwards}
+  .follicles.is-on .syringe{animation:hs-syringe 3.2s cubic-bezier(.4,0,.4,1) forwards}
+  .follicles.is-on .fill-vol{animation:hs-vol 3.2s ease-out forwards}
+  .follicles.is-on .crease{animation:hs-crease 3.2s ease forwards}
+  .follicles.is-on .smooth{animation:hs-smooth 3.2s ease forwards}
+}
+/* кому анимации выключены — показываем конечный кадр, а не пустоту */
+@media(prefers-reduced-motion:reduce){
+  .follicles .dew{opacity:.8}
+  .follicles .sprout{stroke-dashoffset:0;stroke-width:2.5}
+  .follicles .syringe{opacity:1}
+}
+@keyframes hs-wave{
+  0%{opacity:0;transform:translateX(0)}
+  10%{opacity:1}
+  85%{opacity:1}
+  100%{opacity:0;transform:translateX(420px)}
+}
+@keyframes hs-flake{
+  0%{opacity:.55;transform:translate(0,0) rotate(0)}
+  100%{opacity:0;transform:translate(16px,-30px) rotate(22deg)}
+}
+@keyframes hs-dew{to{opacity:.8}}
+@keyframes hs-sprout{
+  0%{stroke-dashoffset:100;stroke-width:1.1}
+  100%{stroke-dashoffset:0;stroke-width:2.5}
+}
+@keyframes hs-feed{0%{opacity:0;transform:scale(.3)}40%{opacity:.7}100%{opacity:0;transform:scale(1.2)}}
+/* игла подходит, вводит препарат и уходит — складка разглаживается после неё */
+@keyframes hs-syringe{
+  0%{opacity:0;transform:translate(-30px,16px)}
+  14%{opacity:1;transform:translate(-8px,4px)}
+  24%{transform:translate(0,0)}
+  48%{opacity:1;transform:translate(0,0)}
+  66%{opacity:1;transform:translate(-26px,14px)}
+  76%,100%{opacity:0;transform:translate(-40px,22px)}
+}
+@keyframes hs-vol{
+  0%,26%{opacity:0;transform:scale(.25)}
+  52%{opacity:.5;transform:scale(1)}
+  76%{opacity:.3;transform:scale(1)}
+  100%{opacity:.16;transform:scale(1)}
+}
+@keyframes hs-crease{0%,52%{opacity:1}74%,100%{opacity:0}}
+@keyframes hs-smooth{0%,52%{opacity:0}74%,100%{opacity:1}}
 @media(max-width:859px){.follicles{max-width:250px}}
 
 /* помощник — слева внизу, чтобы не спорить с кнопкой записи справа */
