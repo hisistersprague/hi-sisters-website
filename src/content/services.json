@@ -71,7 +71,7 @@
        "Увеличение интервала — не затягивание курса, а его логика: чем меньше волос остаётся, тем дольше нужно ждать, пока оставшиеся войдут в активную фазу. Приходить раньше смысла нет: сеанс будет почти вхолостую.",
        "У большинства заметное прореживание начинается после 2–3 процедур, а весь курс занимает обычно 6–10 сеансов и больше — это зависит от зоны, гормонального фона, плотности и цвета волос. Поэтому мы не называем фиксированное число сеансов заранее. Но если лазерная эпиляция вам подходит, результат мы гарантируем и доводим курс до конца: на консультации косметолог прямо скажет, подходит метод или нет, и если нет — предложит электроэпиляцию, а не продаст курс наугад."
       ],
-      "note": "После курса у части клиенток волосы возвращаются частично — обычно на фоне гормональных изменений: беременности, отмены или начала приёма препаратов, заболеваний щитовидной железы. Это не ошибка курса, а свойство организма; в таких случаях нужны единичные поддерживающие сеансы.",
+      "note": "После курса у части клиенток волосы возвращаются частично — обычно на фоне гормональных изменений: беременности, отмены или начала приёма препаратов, заболеваний щитовидной железы. Это не ошибка курса, а свойство организма: обработанные фолликулы не вернулись, просто гормоны включили новые. Поддерживающих процедур мы не делаем — такие единичные волосы снимаются отдельно и по факту.",
       "kind": "text"
      },
      {
@@ -132,7 +132,7 @@
      },
      {
       "q": "Результат навсегда?",
-      "a": "Обработанный фолликул не восстанавливается. Но в коже есть фолликулы, которые на момент курса были неактивны, и их может «включить» гормональный фон — беременность, щитовидная железа, препараты. Тогда нужны единичные поддерживающие сеансы, а не новый курс."
+      "a": "Обработанный фолликул не восстанавливается. Но в коже есть фолликулы, которые на момент курса были неактивны, и их может «включить» гормональный фон — беременность, щитовидная железа, препараты. Это новые волосы, а не возврат старых: снимаем их отдельным коротким сеансом. На поддерживающие процедуры мы никого не подписываем."
      },
      {
       "q": "Делаете ли вы лазерную эпиляцию женского лица?",
@@ -194,7 +194,7 @@
        "Збільшення інтервалу — не затягування курсу, а його логіка: чим менше волосся залишається, тим довше треба чекати, поки решта увійде в активну фазу. Приходити раніше сенсу немає: сеанс буде майже вхолосту.",
        "У більшості помітне прорідження починається після 2–3 процедур, а весь курс триває зазвичай 6–10 сеансів і більше — це залежить від зони, гормонального фону, щільності й кольору волосся. Тому ми не називаємо фіксовану кількість сеансів наперед. Але якщо лазерна епіляція вам підходить, результат ми гарантуємо і доводимо курс до кінця: на консультації косметолог прямо скаже, підходить метод чи ні, і якщо ні — запропонує електроепіляцію, а не продасть курс навмання."
       ],
-      "note": "Після курсу в частини клієнток волосся повертається частково — зазвичай на тлі гормональних змін: вагітності, відміни чи початку прийому препаратів, захворювань щитоподібної залози. Це не помилка курсу, а властивість організму; у таких випадках потрібні поодинокі підтримувальні сеанси.",
+      "note": "Після курсу в частини клієнток волосся повертається частково — зазвичай на тлі гормональних змін: вагітності, відміни чи початку прийому препаратів, захворювань щитоподібної залози. Це не помилка курсу, а властивість організму: оброблені фолікули не повернулися, просто гормони увімкнули нові. Підтримувальних процедур ми не робимо — такі поодинокі волоски знімаються окремо і за фактом.",
       "kind": "text"
      },
      {
@@ -255,7 +255,7 @@
      },
      {
       "q": "Результат назавжди?",
-      "a": "Оброблений фолікул не відновлюється. Але в шкірі є фолікули, які на момент курсу були неактивні, і їх може «увімкнути» гормональний фон — вагітність, щитоподібна залоза, препарати. Тоді потрібні поодинокі підтримувальні сеанси, а не новий курс."
+      "a": "Оброблений фолікул не відновлюється. Але в шкірі є фолікули, які на момент курсу були неактивні, і їх може «увімкнути» гормональний фон — вагітність, щитоподібна залоза, препарати. Це нові волосини, а не повернення старих: знімаємо їх окремим коротким сеансом. На підтримувальні процедури ми нікого не підписуємо."
      },
      {
       "q": "Чи робите ви лазерну епіляцію жіночого обличчя?",
@@ -317,7 +317,7 @@
        "A longer interval is not us stretching the course; it is the logic of it. The fewer hairs remain, the longer it takes for the rest to enter the active phase. Coming earlier is pointless: the session would largely be wasted.",
        "Most people see clear thinning after 2–3 sessions, and a full course usually runs 6–10 sessions or more, depending on the area, hormones, hair density and colour. That is why we do not quote a fixed number of sessions in advance. But if laser hair removal is right for you, we guarantee the result and see the course through: at the consultation the specialist will tell you plainly whether the method suits you, and if it does not, she will offer electrolysis rather than sell a course on spec."
       ],
-      "note": "After a course some clients see hair partly return, usually alongside hormonal change: pregnancy, starting or stopping medication, thyroid conditions. That is not a failure of the course but how the body works; in those cases single maintenance sessions are enough.",
+      "note": "After a course some clients see hair partly return, usually alongside hormonal change: pregnancy, starting or stopping medication, thyroid conditions. That is not a failure of the course but how the body works: the treated follicles did not come back, hormones simply switched on new ones. We do not do maintenance sessions — those single hairs are dealt with separately, as and when they appear.",
       "kind": "text"
      },
      {
@@ -378,7 +378,7 @@
      },
      {
       "q": "Is the result permanent?",
-      "a": "A treated follicle does not recover. But the skin holds follicles that were dormant during the course, and hormones can switch them on — pregnancy, thyroid, medication. Then single maintenance sessions are enough, not a new course."
+      "a": "A treated follicle does not recover. But the skin holds follicles that were dormant during the course, and hormones can switch them on — pregnancy, thyroid, medication. Those are new hairs, not old ones returning: we clear them in a single short session. We do not sign anyone up for maintenance."
      },
      {
       "q": "Do you treat a woman’s face with laser?",
@@ -440,7 +440,7 @@
        "Alargar el intervalo no es estirar la pauta, es su lógica: cuanto menos vello queda, más tiempo hace falta para que el restante entre en fase activa. Venir antes no sirve: la sesión sería casi en balde.",
        "En la mayoría se ve un aclarado claro tras 2–3 sesiones y la pauta completa suele llevar 6–10 sesiones o más, según la zona, las hormonas, la densidad y el color del vello. Por eso no damos un número cerrado de sesiones por adelantado. Pero si la depilación láser es adecuada para ti, garantizamos el resultado y llevamos la pauta hasta el final: en la consulta te diremos con claridad si el método te conviene y, si no, te propondremos electrólisis en lugar de venderte una pauta a ciegas."
       ],
-      "note": "Después de la pauta, a algunas clientas el vello les vuelve en parte, normalmente junto con cambios hormonales: embarazo, empezar o dejar una medicación, problemas de tiroides. No es un fallo de la pauta sino cómo funciona el cuerpo; en esos casos bastan sesiones sueltas de mantenimiento.",
+      "note": "Después de la pauta, a algunas clientas el vello les vuelve en parte, normalmente junto con cambios hormonales: embarazo, empezar o dejar una medicación, problemas de tiroides. No es un fallo de la pauta sino cómo funciona el cuerpo: los folículos tratados no han vuelto, son las hormonas las que han activado otros nuevos. No hacemos sesiones de mantenimiento: esos pelos sueltos se tratan aparte y solo cuando aparecen.",
       "kind": "text"
      },
      {
@@ -501,7 +501,7 @@
      },
      {
       "q": "¿El resultado es para siempre?",
-      "a": "Un folículo tratado no se recupera. Pero en la piel hay folículos que estaban inactivos durante la pauta y las hormonas pueden activarlos: embarazo, tiroides, medicación. Entonces bastan sesiones sueltas de mantenimiento, no una pauta nueva."
+      "a": "Un folículo tratado no se recupera. Pero en la piel hay folículos que estaban inactivos durante la pauta y las hormonas pueden activarlos: embarazo, tiroides, medicación. Son pelos nuevos, no los antiguos que vuelven: los quitamos en una sesión corta aparte. No apuntamos a nadie a un mantenimiento."
      },
      {
       "q": "¿Hacéis láser en el rostro femenino?",
@@ -563,7 +563,7 @@
        "Prodlužování intervalu není natahování kúry, ale její logika: čím méně chloupků zbývá, tím déle trvá, než ty zbylé vstoupí do aktivní fáze. Přijít dřív nemá smysl: sezení proběhne skoro naprázdno.",
        "U většiny je patrné prořídnutí po 2–3 ošetřeních a celá kúra obvykle zabere 6–10 sezení i více — podle zóny, hormonů, hustoty a barvy chloupků. Proto dopředu neuvádíme pevný počet sezení. Pokud je ale laserová epilace pro vás vhodná, výsledek garantujeme a kúru dotáhneme do konce: na konzultaci kosmetička na rovinu řekne, zda je metoda vhodná, a pokud ne, nabídne elektroepilaci místo toho, aby prodala kúru naslepo."
       ],
-      "note": "Po kúře se u části klientek chloupky částečně vracejí — obvykle při hormonálních změnách: v těhotenství, při nasazení nebo vysazení léků, při onemocnění štítné žlázy. Není to chyba kúry, ale vlastnost organismu; v takovém případě stačí jednotlivá udržovací sezení.",
+      "note": "Po kúře se u části klientek chloupky částečně vracejí — obvykle při hormonálních změnách: v těhotenství, při nasazení nebo vysazení léků, při onemocnění štítné žlázy. Není to chyba kúry, ale vlastnost organismu: ošetřené folikuly se nevrátily, hormony jen zapnuly nové. Udržovací ošetření neděláme — tyhle jednotlivé chloupky řešíme zvlášť a až když se objeví.",
       "kind": "text"
      },
      {
@@ -624,7 +624,7 @@
      },
      {
       "q": "Je výsledek trvalý?",
-      "a": "Ošetřený folikul se neobnoví. V kůži ale jsou folikuly, které byly během kúry neaktivní, a může je „zapnout“ hormonální situace — těhotenství, štítná žláza, léky. Pak stačí jednotlivá udržovací sezení, ne nová kúra."
+      "a": "Ošetřený folikul se neobnoví. V kůži ale jsou folikuly, které byly během kúry neaktivní, a může je „zapnout“ hormonální situace — těhotenství, štítná žláza, léky. Jsou to nové chloupky, ne návrat těch starých: vyřešíme je jedním krátkým sezením. Na udržovací ošetření nikoho neupisujeme."
      },
      {
       "q": "Děláte laserovou epilaci ženského obličeje?",
