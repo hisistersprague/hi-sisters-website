@@ -24,7 +24,7 @@
    "es": "Todos los días 10:00–19:00"
   },
   "rating": "5,0",
-  "reviews": 211,
+  "reviews": 215,
   "trial": {
    "price": 500,
    "minutes": 30
@@ -70,7 +70,7 @@
    "en": "Mon–Sat 10:00–20:00",
    "es": "Lun–Sáb 10:00–20:00"
   },
-  "maps": "https://www.google.com/maps/search/Carrer+de+Pere+Aleixandre,+34,+46004+Val%C3%A8ncia",
+  "maps": "https://www.google.com/maps?cid=12196225549290505087",
   "rating": "4,8",
   "reviews": 24,
   "lat": 39.4600337,
