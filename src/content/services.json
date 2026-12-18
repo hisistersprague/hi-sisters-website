@@ -150,7 +150,7 @@
     "priceGroups": [],
     "note": "",
     "seoTitle": "Лазерная эпиляция {in_city} — цены и курс",
-    "seoDesc": "Убираем волос навсегда: подмышки, ноги, лицо, бикини. Александритовый и диодный лазер, прайс по зонам. Бесплатная консультация {in_city} — подберём метод и посчитаем курс."
+    "seoDesc": "Убираем волос навсегда: подмышки, ноги, лицо, бикини. Прайс по зонам. Бесплатная консультация {in_city} — подберём метод и посчитаем курс."
    },
    "uk": {
     "title": "Лазерна епіляція",
@@ -273,7 +273,7 @@
     "priceGroups": [],
     "note": "",
     "seoTitle": "Лазерна епіляція {in_city} — ціни та курс",
-    "seoDesc": "Прибираємо волос назавжди: пахви, ноги, обличчя, бікіні. Александритовий і діодний лазер, прайс по зонах. Безкоштовна консультація {in_city} — підберемо метод і порахуємо курс."
+    "seoDesc": "Прибираємо волос назавжди: пахви, ноги, обличчя, бікіні. Прайс по зонах. Безкоштовна консультація {in_city} — підберемо метод і порахуємо курс."
    },
    "en": {
     "title": "Laser epilation",
@@ -396,7 +396,7 @@
     "priceGroups": [],
     "note": "",
     "seoTitle": "Laser hair removal {in_city} — prices and course",
-    "seoDesc": "Permanent hair removal for armpits, legs, face and bikini. Alexandrite and diode laser, price list by area. Free consultation {in_city}: we choose the method and plan the course."
+    "seoDesc": "Permanent hair removal for armpits, legs, face and bikini. Price list by area. Free consultation {in_city}: we choose the method and plan the course."
    },
    "es": {
     "title": "Depilación láser",
@@ -519,7 +519,7 @@
     "priceGroups": [],
     "note": "",
     "seoTitle": "Depilación láser {in_city} — precios y pauta",
-    "seoDesc": "Eliminación permanente del vello: axilas, piernas, cara y bikini. Láser de alejandrita y de diodo, precios por zona. Consulta gratuita {in_city}: elegimos el método y calculamos la pauta."
+    "seoDesc": "Depilación permanente: axilas, piernas, cara y bikini. Precios por zona. Consulta gratuita {in_city}: elegimos el método y calculamos la pauta."
    },
    "cs": {
     "title": "Laserová epilace",
@@ -642,7 +642,7 @@
     "priceGroups": [],
     "note": "",
     "seoTitle": "Laserová epilace {city} — ceník a trvalý výsledek",
-    "seoDesc": "Trvale odstraníme chloupky — podpaží, nohy, obličej i bikini. Alexandritový a diodový laser, ceník po zónách. Bezplatná konzultace {in_city}: vybereme metodu a spočítáme kúru."
+    "seoDesc": "Trvale odstraníme chloupky — podpaží, nohy, obličej i bikini. Ceník po zónách. Bezplatná konzultace {in_city}: vybereme metodu a spočítáme kúru."
    }
   },
   "video": {
@@ -2210,7 +2210,7 @@
     ],
     "note": "",
     "seoTitle": "Trichologist {in_city} — trichoscopy and hair loss",
-    "seoDesc": "Trichoscopy of the scalp under magnification, the causes of hair loss and a care plan {in_city}. We say plainly what cosmetic care can do and what belongs with a doctor."
+    "seoDesc": "Trichoscopy of the scalp under magnification, the causes of hair loss and a care plan {in_city}. We say plainly what care can do and what needs a doctor."
    },
    "es": {
     "title": "Tricología",
@@ -2293,7 +2293,7 @@
     ],
     "note": "",
     "seoTitle": "Tricólogo {in_city} — tricoscopia y caída del cabello",
-    "seoDesc": "Tricoscopia del cuero cabelludo con aumento, causas de la caída y plan de cuidado {in_city}. Decimos con claridad qué resuelve el cuidado estético y qué corresponde al médico."
+    "seoDesc": "Tricoscopia del cuero cabelludo con aumento, causas de la caída y plan de cuidado {in_city}. Decimos claramente qué resuelve el cuidado y qué toca al médico."
    },
    "cs": {
     "title": "Trichologie",
