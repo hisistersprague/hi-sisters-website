@@ -996,6 +996,602 @@
      }
     ]
    }
+  },
+  {
+   "slug": "skolko-stoit-kurs-celikom",
+   "cities": [
+    "prague",
+    "valencia"
+   ],
+   "date": "2026-12-18",
+   "ru": {
+    "title": "Сколько стоит курс целиком, а не один сеанс",
+    "seoTitle": "Сколько стоит курс лазерной эпиляции целиком",
+    "seoDesc": "Цена одного сеанса почти ничего не говорит о том, сколько вы заплатите. Как посчитать стоимость всего курса и честно сравнить две клиники.",
+    "lead": "Почти все сравнивают клиники по цене одного сеанса. Это самое бесполезное число из всех: платить вы будете за курс, а в курсе может быть шесть сеансов, а может пятнадцать.",
+    "sections": [
+     {
+      "h": "Арифметика, которую стоит сделать до записи",
+      "p": [
+       "Возьмите цену вашей зоны из прайса и умножьте на число сеансов, которое вам назвали. Всё. Это и есть сумма, которую имеет смысл сравнивать.",
+       "Сеанс за 700 при курсе из пятнадцати процедур — это больше десяти тысяч. Сеанс за 1200 при курсе из восьми — меньше десяти. Дешевле оказывается второй вариант, хотя в рекламе дешевле выглядит первый."
+      ]
+     },
+     {
+      "h": "Почему дешёвый сеанс часто выходит дороже",
+      "p": [
+       "Низкая цена сеанса чаще всего означает одно из двух: либо параметры подобраны осторожнее, и тогда сеансов понадобится больше, либо вас зовут ходить чаще, чем нужно биологически. И то и другое увеличивает число визитов, а значит и итоговую сумму.",
+       "Поэтому вопрос «сколько у вас стоит подмышки» почти ничего не выясняет. Вопрос «во сколько мне обойдётся закрыть эту зону» выясняет всё."
+      ]
+     },
+     {
+      "h": "Что ещё входит в сумму",
+      "p": [
+       "Консультация. У нас она бесплатная, в некоторых местах — платная и не вычитается из курса.",
+       "Поддерживающие сеансы после курса. Они бывают нужны не всем, но заложить один-два в расчёт честнее, чем делать вид, что их не будет.",
+       "Вторая методика, если зона смешанная. Если часть волос светлая, лазер их не закроет, и к сумме добавится электроэпиляция. Лучше узнать это на консультации, чем после шестого сеанса."
+      ]
+     },
+     {
+      "h": "Как смотреть на пакеты и абонементы",
+      "p": [
+       "Пакет — это обычно нормально, но проверьте три вещи: сколько сеансов входит, сколько пакет действует по времени и что будет, если сеансов не хватит. Доплата за дополнительные процедуры по полной цене съедает всю выгоду пакета.",
+       "И отдельно: срок действия. Интервал между сеансами к концу курса доходит до полугода. Пакет с коротким сроком под такой график просто не подходит."
+      ]
+     },
+     {
+      "h": "Как сравнить две клиники честно",
+      "p": [
+       "Спросите в обеих одно и то же: сколько сеансов на мою зону, какой интервал, сколько выйдет весь курс. Сравнивайте три полученных числа, а не цены из прайса.",
+       "Если в одной клинике называют число и сумму, а в другой уходят от ответа — это уже и есть результат сравнения."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Почему нельзя назвать точную сумму по телефону?",
+      "a": "Потому что число сеансов зависит от типа и плотности волос, а их надо увидеть. Назвать диапазон по телефону можно, точную сумму — нет. Но на консультации число и сумма должны прозвучать до того, как вы что-то платите."
+     },
+     {
+      "q": "Бывает ли, что курса не хватило?",
+      "a": "Да, и это стоит обсудить заранее. Спросите, что происходит в таком случае: доплата по полной цене, по льготной или сеансы входят в оговорённую сумму."
+     },
+     {
+      "q": "Стоит ли платить за весь курс сразу?",
+      "a": "Это ваше решение, но перед оплатой вперёд стоит узнать срок действия и условия возврата, если вы решите прекратить. Хорошая клиника отвечает на этот вопрос спокойно."
+     }
+    ]
+   },
+   "uk": {
+    "title": "Скільки коштує курс цілком, а не один сеанс",
+    "seoTitle": "Скільки коштує курс лазерної епіляції цілком",
+    "seoDesc": "Ціна одного сеансу майже нічого не говорить про те, скільки ви заплатите. Як порахувати вартість усього курсу і чесно порівняти дві клініки.",
+    "lead": "Майже всі порівнюють клініки за ціною одного сеансу. Це найбезкорисніше число з усіх: платити ви будете за курс, а в курсі може бути шість сеансів, а може п'ятнадцять.",
+    "sections": [
+     {
+      "h": "Арифметика, яку варто зробити до запису",
+      "p": [
+       "Візьміть ціну вашої зони з прайсу і помножте на кількість сеансів, яку вам назвали. Усе. Це і є сума, яку має сенс порівнювати.",
+       "Сеанс за 700 при курсі з п'ятнадцяти процедур — це понад десять тисяч. Сеанс за 1200 при курсі з восьми — менше десяти. Дешевшим виявляється другий варіант, хоча в рекламі дешевшим виглядає перший."
+      ]
+     },
+     {
+      "h": "Чому дешевий сеанс часто виходить дорожче",
+      "p": [
+       "Низька ціна сеансу найчастіше означає одне з двох: або параметри підібрані обережніше, і тоді сеансів знадобиться більше, або вас кличуть ходити частіше, ніж потрібно біологічно. І те, і те збільшує кількість візитів, а отже й підсумкову суму.",
+       "Тому запитання «скільки у вас коштують пахви» майже нічого не з'ясовує. Запитання «у скільки мені обійдеться закрити цю зону» з'ясовує все."
+      ]
+     },
+     {
+      "h": "Що ще входить у суму",
+      "p": [
+       "Консультація. У нас вона безкоштовна, подекуди — платна і не вираховується з курсу.",
+       "Підтримувальні сеанси після курсу. Вони потрібні не всім, але закласти один-два в розрахунок чесніше, ніж вдавати, що їх не буде.",
+       "Друга методика, якщо зона змішана. Якщо частина волосся світла, лазер її не закриє, і до суми додасться електроепіляція. Краще дізнатися це на консультації, ніж після шостого сеансу."
+      ]
+     },
+     {
+      "h": "Як дивитися на пакети й абонементи",
+      "p": [
+       "Пакет — це зазвичай нормально, але перевірте три речі: скільки сеансів входить, скільки пакет діє за часом і що буде, якщо сеансів не вистачить. Доплата за додаткові процедури за повною ціною з'їдає всю вигоду пакета.",
+       "І окремо: строк дії. Інтервал між сеансами під кінець курсу сягає пів року. Пакет із коротким строком під такий графік просто не підходить."
+      ]
+     },
+     {
+      "h": "Як порівняти дві клініки чесно",
+      "p": [
+       "Запитайте в обох одне й те саме: скільки сеансів на мою зону, який інтервал, скільки вийде весь курс. Порівнюйте три отримані числа, а не ціни з прайсу.",
+       "Якщо в одній клініці називають число й суму, а в іншій уникають відповіді — це вже і є результат порівняння."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Чому не можна назвати точну суму по телефону?",
+      "a": "Бо кількість сеансів залежить від типу й щільності волосся, а його треба побачити. Назвати діапазон по телефону можна, точну суму — ні. Але на консультації кількість і сума мають прозвучати до того, як ви щось платите."
+     },
+     {
+      "q": "Чи буває, що курсу не вистачило?",
+      "a": "Так, і це варто обговорити заздалегідь. Запитайте, що відбувається в такому разі: доплата за повною ціною, за пільговою, чи сеанси входять в обумовлену суму."
+     },
+     {
+      "q": "Чи варто платити за весь курс одразу?",
+      "a": "Це ваше рішення, але перед оплатою наперед варто дізнатися строк дії та умови повернення, якщо ви вирішите припинити. Хороша клініка відповідає на це запитання спокійно."
+     }
+    ]
+   },
+   "cs": {
+    "title": "Kolik stojí celý kurz, ne jedno ošetření",
+    "seoTitle": "Kolik stojí celý kurz laserové epilace",
+    "seoDesc": "Cena jednoho ošetření o výsledné částce neřekne skoro nic. Jak spočítat cenu celého kurzu a poctivě porovnat dvě kliniky.",
+    "lead": "Skoro všichni porovnávají kliniky podle ceny jednoho ošetření. Je to to nejméně užitečné číslo ze všech: platit budete za kurz, a v kurzu může být šest ošetření, nebo taky patnáct.",
+    "sections": [
+     {
+      "h": "Počet, který se vyplatí udělat před objednáním",
+      "p": [
+       "Vezměte cenu své zóny z ceníku a vynásobte ji počtem ošetření, který vám řekli. To je celé. Tohle je částka, kterou má smysl porovnávat.",
+       "Ošetření za 700 při kurzu o patnácti návštěvách je přes deset tisíc. Ošetření za 1200 při kurzu o osmi je pod deset tisíc. Levnější vyjde druhá varianta, i když v reklamě vypadá levněji ta první."
+      ]
+     },
+     {
+      "h": "Proč levné ošetření často vyjde dráž",
+      "p": [
+       "Nízká cena ošetření obvykle znamená jedno ze dvou: buď jsou parametry nastavené opatrněji, a pak bude ošetření potřeba víc, nebo vás zvou chodit častěji, než je biologicky nutné. Obojí zvyšuje počet návštěv, a tím i konečnou částku.",
+       "Otázka „kolik u vás stojí podpaží“ proto nezjistí skoro nic. Otázka „na kolik mě vyjde tuhle zónu dodělat“ zjistí všechno."
+      ]
+     },
+     {
+      "h": "Co ještě do částky patří",
+      "p": [
+       "Konzultace. U nás je zdarma, někde je placená a z kurzu se neodečítá.",
+       "Udržovací ošetření po kurzu. Nepotřebuje je každý, ale počítat s jedním dvěma je poctivější než dělat, že nebudou.",
+       "Druhá metoda, pokud je zóna smíšená. Když je část chloupků světlá, laser je nedodělá a k částce přibude elektroepilace. Je lepší se to dozvědět na konzultaci než po šestém ošetření."
+      ]
+     },
+     {
+      "h": "Jak se dívat na balíčky a permanentky",
+      "p": [
+       "Balíček bývá v pořádku, ale ověřte si tři věci: kolik ošetření obsahuje, jak dlouho platí a co se stane, když ošetření nestačí. Doplatek za další návštěvy v plné ceně sežere celou výhodu balíčku.",
+       "A zvlášť platnost. Interval mezi ošetřeními ke konci kurzu dosahuje půl roku. Balíček s krátkou platností se na takový rozvrh prostě nehodí."
+      ]
+     },
+     {
+      "h": "Jak dvě kliniky porovnat poctivě",
+      "p": [
+       "Zeptejte se na obou místech na totéž: kolik ošetření na mou zónu, jaký interval, kolik vyjde celý kurz. Porovnávejte ta tři čísla, ne ceny z ceníku.",
+       "Když na jedné klinice číslo a částku řeknou a na druhé odpovědi uhýbají, máte výsledek porovnání."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Proč nejde říct přesnou částku po telefonu?",
+      "a": "Protože počet ošetření závisí na typu a hustotě chloupků, a ty je potřeba vidět. Rozmezí po telefonu říct jde, přesnou částku ne. Na konzultaci ale počet i částka zaznít mají dřív, než cokoli zaplatíte."
+     },
+     {
+      "q": "Stává se, že kurz nestačí?",
+      "a": "Ano, a vyplatí se to probrat předem. Zeptejte se, co se v takovém případě děje: doplatek v plné ceně, ve zvýhodněné, nebo jsou ošetření v dohodnuté částce."
+     },
+     {
+      "q": "Vyplatí se zaplatit celý kurz dopředu?",
+      "a": "To je na vás, ale před platbou dopředu si zjistěte platnost a podmínky vrácení, kdybyste se rozhodli přestat. Dobrá klinika na tuhle otázku odpovídá v klidu."
+     }
+    ]
+   },
+   "en": {
+    "title": "What the whole course costs, not one session",
+    "seoTitle": "What a full course of laser hair removal costs",
+    "seoDesc": "The price of a single session tells you almost nothing about what you will pay. How to work out the cost of a whole course and compare two clinics honestly.",
+    "lead": "Almost everyone compares clinics by the price of one session. It is the least useful number there is: what you pay for is a course, and a course may be six sessions or fifteen.",
+    "sections": [
+     {
+      "h": "The sum worth doing before you book",
+      "p": [
+       "Take the price of your area from the price list and multiply it by the number of sessions you were quoted. That is it. That is the figure worth comparing.",
+       "A session at 700 over a fifteen-visit course is more than ten thousand. A session at 1200 over eight is less than ten. The second works out cheaper, even though the first looks cheaper in the advertising."
+      ]
+     },
+     {
+      "h": "Why a cheap session often costs more",
+      "p": [
+       "A low session price usually means one of two things: either the settings are more cautious, in which case more sessions will be needed, or you are being asked to come more often than biology requires. Both raise the number of visits, and with it the final sum.",
+       "So \"how much are underarms with you\" settles almost nothing. \"What will it cost me to finish this area\" settles everything."
+      ]
+     },
+     {
+      "h": "What else is in the sum",
+      "p": [
+       "The consultation. Ours is free; in some places it is paid and is not deducted from the course.",
+       "Maintenance sessions after the course. Not everyone needs them, but allowing for one or two is more honest than pretending they will not happen.",
+       "A second method, if the area is mixed. If some of the hair is light, a laser will not finish it, and electrolysis is added to the sum. Better to learn that at the consultation than after the sixth session."
+      ]
+     },
+     {
+      "h": "How to look at packages",
+      "p": [
+       "A package is usually fine, but check three things: how many sessions it includes, how long it is valid, and what happens if the sessions run out. Paying full price for extra visits eats the whole saving.",
+       "And validity separately. By the end of a course the interval between sessions reaches six months. A package with a short validity simply does not fit that schedule."
+      ]
+     },
+     {
+      "h": "How to compare two clinics honestly",
+      "p": [
+       "Ask both the same thing: how many sessions for my area, what interval, what the whole course comes to. Compare those three numbers, not the prices on the list.",
+       "If one clinic gives you a number and a sum and the other avoids the question, you already have your comparison."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Why can't an exact sum be given over the phone?",
+      "a": "Because the number of sessions depends on hair type and density, and that has to be seen. A range over the phone is possible, an exact sum is not. But at the consultation the number and the sum should be said out loud before you pay anything."
+     },
+     {
+      "q": "Does a course ever turn out not to be enough?",
+      "a": "Yes, and it is worth discussing in advance. Ask what happens then: full price for extra sessions, a reduced price, or whether they are included in the agreed sum."
+     },
+     {
+      "q": "Is it worth paying for the whole course up front?",
+      "a": "That is your call, but before paying ahead find out the validity and the refund terms if you decide to stop. A good clinic answers that question calmly."
+     }
+    ]
+   },
+   "es": {
+    "title": "Cuánto cuesta el curso entero, no una sesión",
+    "seoTitle": "Cuánto cuesta un curso completo de depilación láser",
+    "seoDesc": "El precio de una sesión no dice casi nada de lo que vas a pagar. Cómo calcular el coste del curso entero y comparar dos clínicas con honestidad.",
+    "lead": "Casi todo el mundo compara clínicas por el precio de una sesión. Es la cifra menos útil de todas: lo que pagas es un curso, y un curso puede ser de seis sesiones o de quince.",
+    "sections": [
+     {
+      "h": "La cuenta que conviene hacer antes de reservar",
+      "p": [
+       "Coge el precio de tu zona en la tarifa y multiplícalo por el número de sesiones que te han dicho. Ya está. Esa es la cifra que tiene sentido comparar.",
+       "Una sesión a 20 en un curso de quince visitas son trescientos. Una sesión a 35 en un curso de ocho son doscientos ochenta. Sale más barata la segunda opción, aunque en la publicidad parezca más barata la primera."
+      ]
+     },
+     {
+      "h": "Por qué una sesión barata suele salir más cara",
+      "p": [
+       "Un precio bajo por sesión suele significar una de dos cosas: o los parámetros son más prudentes, y entonces harán falta más sesiones, o te invitan a venir más a menudo de lo que la biología pide. Las dos cosas suben el número de visitas, y con él el importe final.",
+       "Por eso «cuánto cuestan las axilas» no aclara casi nada. «Cuánto me va a costar terminar esta zona» lo aclara todo."
+      ]
+     },
+     {
+      "h": "Qué más entra en el importe",
+      "p": [
+       "La consulta. La nuestra es gratuita; en algunos sitios se paga y no se descuenta del curso.",
+       "Sesiones de mantenimiento después del curso. No todo el mundo las necesita, pero contar con una o dos es más honesto que fingir que no existirán.",
+       "Un segundo método, si la zona es mixta. Si parte del pelo es claro, el láser no lo va a terminar y al importe se suma la electrólisis. Mejor saberlo en la consulta que después de la sexta sesión."
+      ]
+     },
+     {
+      "h": "Cómo mirar los packs y bonos",
+      "p": [
+       "Un pack suele estar bien, pero comprueba tres cosas: cuántas sesiones incluye, cuánto tiempo vale y qué pasa si las sesiones no bastan. Pagar las visitas extra a precio completo se come toda la ventaja del pack.",
+       "Y la validez aparte. Al final del curso el intervalo entre sesiones llega a los seis meses. Un pack con validez corta sencillamente no encaja con ese calendario."
+      ]
+     },
+     {
+      "h": "Cómo comparar dos clínicas con honestidad",
+      "p": [
+       "Pregunta lo mismo en las dos: cuántas sesiones para mi zona, qué intervalo, cuánto sale el curso entero. Compara esas tres cifras, no los precios de la tarifa.",
+       "Si en una clínica te dan un número y un importe y en la otra esquivan la respuesta, ya tienes el resultado de la comparación."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "¿Por qué no se puede dar el importe exacto por teléfono?",
+      "a": "Porque el número de sesiones depende del tipo y la densidad del pelo, y eso hay que verlo. Un rango por teléfono sí, un importe exacto no. Pero en la consulta el número y el importe deben decirse antes de que pagues nada."
+     },
+     {
+      "q": "¿Pasa que el curso no basta?",
+      "a": "Sí, y conviene hablarlo de antemano. Pregunta qué ocurre en ese caso: pagar las sesiones extra a precio completo, a precio reducido, o si entran en el importe acordado."
+     },
+     {
+      "q": "¿Conviene pagar el curso entero por adelantado?",
+      "a": "Es decisión tuya, pero antes de pagar por adelantado averigua la validez y las condiciones de devolución si decides parar. Una buena clínica responde a eso con tranquilidad."
+     }
+    ]
+   }
+  },
+  {
+   "slug": "epilyaciya-dlya-muzhchin",
+   "cities": [
+    "prague",
+    "valencia"
+   ],
+   "date": "2026-12-18",
+   "ru": {
+    "title": "Эпиляция для мужчин: что спрашивают чаще всего",
+    "seoTitle": "Лазерная эпиляция для мужчин: спина, грудь, шея, лицо",
+    "seoDesc": "Мужские зоны, число сеансов, что делать со спиной и линией бороды. Отвечаем на вопросы, которые чаще всего задают на консультации мужчины.",
+    "lead": "Мужчины доходят до консультации реже, чем женщины, и почти всегда с одними и теми же вопросами. Собрали их вместе — чтобы не пришлось спрашивать.",
+    "sections": [
+     {
+      "h": "С чем приходят чаще всего",
+      "p": [
+       "Спина и поясница — первая по популярности зона, и обычно по простой причине: до неё невозможно дотянуться самому. Дальше идут грудь, плечи, задняя часть шеи и живот.",
+       "Отдельная история — лицо: межбровье, линия лба, бакенбарды, нижняя челюсть. Это почти всегда не «убрать всё», а поправить линию, чтобы не приходилось выбривать её каждые два дня."
+      ]
+     },
+     {
+      "h": "Толстый волос — это хорошо или плохо?",
+      "p": [
+       "Для лазера хорошо: чем темнее и толще волос, тем больше в нём пигмента и тем лучше он поглощает свет. Мужские зоны в этом смысле отзываются уверенно.",
+       "Но есть обратная сторона. Волос гуще, зоны крупнее, и ощущения на груди и спине заметнее, чем на ногах. Честно: терпимо, но «ничего не почувствуете» вам обещать не станем."
+      ]
+     },
+     {
+      "h": "Сколько сеансов",
+      "p": [
+       "Столько же, сколько у женщин: обычно 6–10, с интервалом, который растёт примерно с двух месяцев до шести. Плотный волос не значит «быстрее» — лазер по-прежнему работает только с теми волосами, что сейчас в активной фазе роста.",
+       "На плечах и спине у мужчин волос часто растёт и после курса — это нормально и решается поддерживающими сеансами, а не бесконечным продлением курса."
+      ]
+     },
+     {
+      "h": "Линия бороды: это не удаление",
+      "p": [
+       "Самый частый страх — «уберут лишнее, и борода будет выглядеть странно». Поэтому работа по лицу у мужчин — это про границу: шея под бородой, скулы выше линии, межбровье. То, что растёт за пределами формы, которую вы носите.",
+       "Такое решение принимается на консультации и с карандашом по лицу, а не на ходу во время процедуры. Если вы не уверены в форме — лучше начать с шеи, её потом точно не захочется вернуть."
+      ]
+     },
+     {
+      "h": "Что сделать до первого визита",
+      "p": [
+       "Побрить зону накануне или утром — именно побрить, не выщипывать и не воском. Лазеру нужен волос с корнем на месте.",
+       "Не загорать и не ходить в солярий пару недель до. Загорелая кожа меняет расклад: приходится снижать параметры, а значит сеанс отработает слабее.",
+       "И ещё: приходить к нам с вопросом «а это вообще для мужчин?» не нужно — прайс по мужским зонам у нас отдельный и открытый."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Можно ли убрать волосы только частично, не догола?",
+      "a": "Да, и на груди с животом так просят чаще, чем полное удаление. Проредить плотность или убрать конкретный участок — обычная задача, её обсуждают на консультации."
+     },
+     {
+      "q": "Будет ли видно, что я что-то делал?",
+      "a": "Волос уходит постепенно, от сеанса к сеансу, а не разом. Резкой границы, по которой что-то заметно, не возникает."
+     },
+     {
+      "q": "А спину вообще реально сделать?",
+      "a": "Да, это одна из самых частых мужских зон. Зона большая, поэтому сеанс дольше, но технически ничего особенного в ней нет."
+     }
+    ]
+   },
+   "uk": {
+    "title": "Епіляція для чоловіків: що запитують найчастіше",
+    "seoTitle": "Лазерна епіляція для чоловіків: спина, груди, шия, обличчя",
+    "seoDesc": "Чоловічі зони, кількість сеансів, що робити зі спиною та лінією бороди. Відповідаємо на запитання, які найчастіше ставлять на консультації чоловіки.",
+    "lead": "Чоловіки доходять до консультації рідше за жінок і майже завжди з тими самими запитаннями. Зібрали їх разом — щоб не довелося питати.",
+    "sections": [
+     {
+      "h": "З чим приходять найчастіше",
+      "p": [
+       "Спина й поперек — перша за популярністю зона, і зазвичай із простої причини: до неї неможливо дотягнутися самому. Далі йдуть груди, плечі, задня частина шиї та живіт.",
+       "Окрема історія — обличчя: міжбрів'я, лінія лоба, бакенбарди, нижня щелепа. Це майже завжди не «прибрати все», а поправити лінію, щоб не доводилося вибривати її кожні два дні."
+      ]
+     },
+     {
+      "h": "Товсте волосся — це добре чи погано?",
+      "p": [
+       "Для лазера добре: що темніше й товще волосся, то більше в ньому пігменту і то краще воно поглинає світло. Чоловічі зони в цьому сенсі відгукуються впевнено.",
+       "Але є зворотний бік. Волосся густіше, зони більші, і відчуття на грудях і спині помітніші, ніж на ногах. Чесно: терпимо, але «нічого не відчуєте» вам обіцяти не станемо."
+      ]
+     },
+     {
+      "h": "Скільки сеансів",
+      "p": [
+       "Стільки ж, скільки в жінок: зазвичай 6–10, з інтервалом, що зростає приблизно з двох місяців до шести. Щільне волосся не означає «швидше» — лазер і далі працює лише з тим волоссям, що зараз в активній фазі росту.",
+       "На плечах і спині в чоловіків волосся часто росте й після курсу — це нормально і вирішується підтримувальними сеансами, а не нескінченним продовженням курсу."
+      ]
+     },
+     {
+      "h": "Лінія бороди: це не видалення",
+      "p": [
+       "Найчастіший страх — «приберуть зайве, і борода виглядатиме дивно». Тому робота по обличчю в чоловіків — це про межу: шия під бородою, вилиці вище лінії, міжбрів'я. Те, що росте за межами форми, яку ви носите.",
+       "Таке рішення ухвалюється на консультації і з олівцем по обличчю, а не на ходу під час процедури. Якщо ви не впевнені у формі — краще почати з шиї, її потім точно не захочеться повернути."
+      ]
+     },
+     {
+      "h": "Що зробити до першого візиту",
+      "p": [
+       "Поголити зону напередодні або зранку — саме поголити, не висмикувати й не воском. Лазеру потрібне волосся з коренем на місці.",
+       "Не засмагати й не ходити в солярій пару тижнів до. Засмагла шкіра змінює розклад: доводиться знижувати параметри, а отже сеанс відпрацює слабше.",
+       "І ще: приходити до нас із запитанням «а це взагалі для чоловіків?» не треба — прайс по чоловічих зонах у нас окремий і відкритий."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Чи можна прибрати волосся лише частково, не повністю?",
+      "a": "Так, і на грудях із животом так просять частіше, ніж повне видалення. Проріділи щільність або прибрати конкретну ділянку — звичайне завдання, його обговорюють на консультації."
+     },
+     {
+      "q": "Чи буде видно, що я щось робив?",
+      "a": "Волосся йде поступово, від сеансу до сеансу, а не разом. Різкої межі, по якій щось помітно, не виникає."
+     },
+     {
+      "q": "А спину взагалі реально зробити?",
+      "a": "Так, це одна з найчастіших чоловічих зон. Зона велика, тому сеанс довший, але технічно нічого особливого в ній немає."
+     }
+    ]
+   },
+   "cs": {
+    "title": "Epilace pro muže: na co se ptají nejčastěji",
+    "seoTitle": "Laserová epilace pro muže: záda, hrudník, krk, obličej",
+    "seoDesc": "Mužské zóny, počet ošetření, co se zády a s linií vousů. Odpovídáme na otázky, které muži na konzultaci kladou nejčastěji.",
+    "lead": "Muži se na konzultaci dostanou méně často než ženy a skoro vždycky se stejnými otázkami. Dali jsme je dohromady — ať se ptát nemusíte.",
+    "sections": [
+     {
+      "h": "S čím přicházejí nejčastěji",
+      "p": [
+       "Záda a bedra jsou nejoblíbenější zóna, a obvykle z prostého důvodu: sám na ně nedosáhnete. Pak následují hrudník, ramena, zadní část krku a břicho.",
+       "Zvláštní kapitolou je obličej: mezi obočím, linie čela, kotlety, dolní čelist. Skoro nikdy nejde o „odstranit všechno“, ale o srovnání linie, aby se nemusela každé dva dny vyholovat."
+      ]
+     },
+     {
+      "h": "Je silný chloupek dobře, nebo špatně?",
+      "p": [
+       "Pro laser dobře: čím tmavší a silnější chloupek, tím víc má pigmentu a tím lépe pohlcuje světlo. Mužské zóny v tomhle ohledu reagují spolehlivě.",
+       "Má to ale i druhou stranu. Chloupky jsou hustší, zóny větší a pocity na hrudníku a zádech jsou výraznější než na nohou. Poctivě: snesitelné, ale „nic neucítíte“ vám slibovat nebudeme."
+      ]
+     },
+     {
+      "h": "Kolik ošetření",
+      "p": [
+       "Stejně jako u žen: obvykle 6–10, s intervalem, který roste zhruba ze dvou měsíců na šest. Hustý chloupek neznamená „rychleji“ — laser pořád pracuje jen s chloupky, které jsou právě v aktivní fázi růstu.",
+       "Na ramenou a zádech chloupky mužům často dorůstají i po kurzu — je to normální a řeší se udržovacími ošetřeními, ne nekonečným prodlužováním kurzu."
+      ]
+     },
+     {
+      "h": "Linie vousů: tohle není odstraňování",
+      "p": [
+       "Nejčastější obava zní: „odstraní toho moc a vousy budou vypadat divně“. Práce na mužském obličeji je proto o hranici: krk pod vousy, lícní kosti nad linií, mezi obočím. To, co roste mimo tvar, který nosíte.",
+       "Takové rozhodnutí padá na konzultaci a s tužkou u obličeje, ne za pochodu během ošetření. Pokud si tvarem nejste jistí, začněte krkem — ten zpátky chtít rozhodně nebudete."
+      ]
+     },
+     {
+      "h": "Co udělat před první návštěvou",
+      "p": [
+       "Zónu den předem nebo ráno oholit — právě oholit, ne vytrhat ani voskem. Laser potřebuje chloupek s kořínkem na místě.",
+       "Pár týdnů předtím se neopalovat a nechodit do solária. Opálená pleť mění zadání: parametry se musí snížit, a ošetření tím pádem odpracuje slaběji.",
+       "A ještě jedna věc: chodit se ptát „je tohle vůbec pro muže?“ není potřeba — ceník mužských zón máme samostatný a zveřejněný."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Jde chloupky odstranit jen částečně, ne úplně?",
+      "a": "Ano, a na hrudníku a břiše se o to žádá častěji než o úplné odstranění. Prořídit hustotu nebo odstranit konkrétní místo je běžné zadání, probírá se na konzultaci."
+     },
+     {
+      "q": "Bude poznat, že jsem něco podstoupil?",
+      "a": "Chloupky mizí postupně, ošetření po ošetření, ne naráz. Ostrá hranice, na které by to bylo vidět, nevznikne."
+     },
+     {
+      "q": "Dají se záda vůbec udělat?",
+      "a": "Ano, je to jedna z nejčastějších mužských zón. Zóna je velká, takže ošetření trvá déle, ale technicky na ní nic zvláštního není."
+     }
+    ]
+   },
+   "en": {
+    "title": "Hair removal for men: the questions that come up most",
+    "seoTitle": "Laser hair removal for men: back, chest, neck, face",
+    "seoDesc": "Men's areas, how many sessions, what to do about the back and the beard line. Answers to the questions men ask most often at a consultation.",
+    "lead": "Men reach a consultation less often than women, and almost always with the same questions. We have put them together — so you do not have to ask.",
+    "sections": [
+     {
+      "h": "What men come in for",
+      "p": [
+       "The back and lower back are the most popular area, usually for a simple reason: you cannot reach it yourself. After that come the chest, shoulders, the back of the neck and the stomach.",
+       "The face is its own story: between the brows, the hairline, sideburns, the jaw. It is almost never \"take it all off\" but tidying a line so it does not need shaving every other day."
+      ]
+     },
+     {
+      "h": "Is thick hair good or bad?",
+      "p": [
+       "For a laser, good: the darker and thicker the hair, the more pigment it holds and the better it absorbs light. Men's areas respond dependably in that sense.",
+       "There is a flip side. The hair is denser, the areas larger, and the sensation on the chest and back is more noticeable than on legs. Honestly: bearable, but we are not going to promise you will feel nothing."
+      ]
+     },
+     {
+      "h": "How many sessions",
+      "p": [
+       "The same as for women: usually 6–10, with an interval growing from about two months to six. Dense hair does not mean faster — the laser still works only on hair that is currently in the active growth phase.",
+       "On men's shoulders and back, hair often keeps coming after the course. That is normal and is handled with maintenance sessions, not by extending the course indefinitely."
+      ]
+     },
+     {
+      "h": "The beard line: this is not removal",
+      "p": [
+       "The commonest worry is \"they will take too much and the beard will look odd\". So work on a man's face is about the boundary: the neck below the beard, the cheekbones above the line, between the brows. What grows outside the shape you actually wear.",
+       "That decision is made at the consultation, with a pencil against the face, not on the fly during the treatment. If you are unsure about the shape, start with the neck — you will certainly not want that back."
+      ]
+     },
+     {
+      "h": "What to do before the first visit",
+      "p": [
+       "Shave the area the night before or that morning — shave it, do not pluck or wax. The laser needs the hair with its root in place.",
+       "No sunbathing or sunbeds for a couple of weeks beforehand. Tanned skin changes the brief: the settings have to come down, and the session does less.",
+       "And one more thing: there is no need to arrive asking whether this is even for men — our men's price list is separate and published."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Can hair be removed only partly, rather than completely?",
+      "a": "Yes, and on the chest and stomach that is asked for more often than full removal. Thinning the density or clearing a specific patch is an ordinary request, discussed at the consultation."
+     },
+     {
+      "q": "Will it be obvious I have had something done?",
+      "a": "Hair goes gradually, session by session, not all at once. No sharp edge appears that would give it away."
+     },
+     {
+      "q": "Is the back actually doable?",
+      "a": "Yes, it is one of the most common men's areas. It is large, so the session takes longer, but technically there is nothing unusual about it."
+     }
+    ]
+   },
+   "es": {
+    "title": "Depilación para hombres: lo que más se pregunta",
+    "seoTitle": "Depilación láser para hombres: espalda, pecho, cuello, cara",
+    "seoDesc": "Zonas masculinas, número de sesiones, qué hacer con la espalda y la línea de la barba. Respondemos a lo que más preguntan los hombres en consulta.",
+    "lead": "Los hombres llegan a la consulta menos que las mujeres y casi siempre con las mismas preguntas. Las hemos reunido aquí, para que no haga falta preguntarlas.",
+    "sections": [
+     {
+      "h": "A qué vienen más a menudo",
+      "p": [
+       "La espalda y la zona lumbar son la zona más pedida, normalmente por una razón sencilla: uno no se llega solo. Después vienen el pecho, los hombros, la nuca y el abdomen.",
+       "La cara es capítulo aparte: entrecejo, línea de la frente, patillas, mandíbula. Casi nunca se trata de «quitarlo todo», sino de corregir una línea para no tener que afeitarla cada dos días."
+      ]
+     },
+     {
+      "h": "¿El pelo grueso es bueno o malo?",
+      "p": [
+       "Para el láser, bueno: cuanto más oscuro y grueso es el pelo, más pigmento tiene y mejor absorbe la luz. Las zonas masculinas responden con fiabilidad en ese sentido.",
+       "Tiene su contrapartida. El pelo es más denso, las zonas más grandes, y la sensación en pecho y espalda se nota más que en las piernas. Con honestidad: llevadero, pero no te vamos a prometer que no sientas nada."
+      ]
+     },
+     {
+      "h": "Cuántas sesiones",
+      "p": [
+       "Las mismas que en mujeres: normalmente de 6 a 10, con un intervalo que crece de unos dos meses a seis. Pelo denso no significa más rápido: el láser sigue actuando solo sobre el pelo que está en fase activa de crecimiento.",
+       "En hombros y espalda el pelo masculino suele seguir saliendo después del curso. Es normal y se resuelve con sesiones de mantenimiento, no alargando el curso sin fin."
+      ]
+     },
+     {
+      "h": "La línea de la barba: esto no es depilar",
+      "p": [
+       "El miedo más común es «me van a quitar de más y la barba quedará rara». Por eso el trabajo en la cara masculina va de la frontera: el cuello bajo la barba, los pómulos por encima de la línea, el entrecejo. Lo que crece fuera de la forma que llevas.",
+       "Esa decisión se toma en la consulta y con un lápiz sobre la cara, no sobre la marcha durante la sesión. Si no tienes clara la forma, empieza por el cuello: ese no lo vas a querer de vuelta."
+      ]
+     },
+     {
+      "h": "Qué hacer antes de la primera visita",
+      "p": [
+       "Afeitar la zona la víspera o esa mañana: afeitar, no arrancar con pinzas ni cera. El láser necesita el pelo con la raíz en su sitio.",
+       "Nada de sol ni cabina un par de semanas antes. La piel bronceada cambia el planteamiento: hay que bajar los parámetros y la sesión rinde menos.",
+       "Y una cosa más: no hace falta venir preguntando si esto es para hombres — nuestra tarifa de zonas masculinas es aparte y está publicada."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "¿Se puede quitar el pelo solo en parte, no del todo?",
+      "a": "Sí, y en pecho y abdomen se pide más eso que la eliminación completa. Rebajar densidad o despejar una zona concreta es un encargo habitual, se habla en la consulta."
+     },
+     {
+      "q": "¿Se notará que me he hecho algo?",
+      "a": "El pelo se va poco a poco, sesión a sesión, no de golpe. No aparece un borde marcado que lo delate."
+     },
+     {
+      "q": "¿La espalda se puede hacer de verdad?",
+      "a": "Sí, es una de las zonas masculinas más frecuentes. Es grande, así que la sesión dura más, pero técnicamente no tiene nada especial."
+     }
+    ]
+   }
   }
  ]
 }
