@@ -1,0 +1,1001 @@
+{
+ "_": "Разъяснительные статьи. Отдельные страницы /<lang>/<city>/journal/<slug>/, в отличие от articles.json — тот даёт вставки внутрь страниц услуг. Каждая статья отвечает на один живой вопрос; оборудование не называем, обещаний не даём. Медицинские формулировки — только после проверки Анной.",
+ "ui": {
+  "ru": {
+   "nav": "Статьи",
+   "h1": "Статьи",
+   "lead": "Отвечаем на вопросы, которые чаще всего задают на консультации. Без обещаний и без маркетинга — так, как есть.",
+   "seoTitle": "Статьи об эпиляции и уходе за кожей",
+   "seoDesc": "Честные ответы на вопросы об эпиляции: сколько сеансов, какие волосы берёт лазер, что чувствуется. Клиника Hi Sisters.",
+   "all": "Все статьи",
+   "back": "Ко всем статьям",
+   "readMore": "Читать",
+   "updated": "Обновлено"
+  },
+  "uk": {
+   "nav": "Статті",
+   "h1": "Статті",
+   "lead": "Відповідаємо на запитання, які найчастіше ставлять на консультації. Без обіцянок і без маркетингу — так, як є.",
+   "seoTitle": "Статті про епіляцію та догляд за шкірою",
+   "seoDesc": "Чесні відповіді на запитання про епіляцію: скільки сеансів, яке волосся бере лазер, що відчувається. Клініка Hi Sisters.",
+   "all": "Усі статті",
+   "back": "До всіх статей",
+   "readMore": "Читати",
+   "updated": "Оновлено"
+  },
+  "cs": {
+   "nav": "Články",
+   "h1": "Články",
+   "lead": "Odpovídáme na otázky, které na konzultaci slýcháme nejčastěji. Bez slibů a bez marketingu — tak, jak to je.",
+   "seoTitle": "Články o epilaci a péči o pleť",
+   "seoDesc": "Poctivé odpovědi na otázky o epilaci: kolik sezení, které chloupky laser odstraní, co se cítí. Klinika Hi Sisters.",
+   "all": "Všechny články",
+   "back": "Na všechny články",
+   "readMore": "Číst",
+   "updated": "Aktualizováno"
+  },
+  "en": {
+   "nav": "Articles",
+   "h1": "Articles",
+   "lead": "Answers to the questions we hear most often at a consultation. No promises and no marketing — just how it is.",
+   "seoTitle": "Articles on hair removal and skin care",
+   "seoDesc": "Honest answers about hair removal: how many sessions, which hair the laser works on, what it feels like. Hi Sisters Clinic.",
+   "all": "All articles",
+   "back": "All articles",
+   "readMore": "Read",
+   "updated": "Updated"
+  },
+  "es": {
+   "nav": "Artículos",
+   "h1": "Artículos",
+   "lead": "Respondemos a las preguntas que más nos hacen en la consulta. Sin promesas y sin marketing — tal como es.",
+   "seoTitle": "Artículos sobre depilación y cuidado de la piel",
+   "seoDesc": "Respuestas honestas sobre depilación: cuántas sesiones, qué pelo quita el láser, qué se siente. Hi Sisters Clinic.",
+   "all": "Todos los artículos",
+   "back": "Todos los artículos",
+   "readMore": "Leer",
+   "updated": "Actualizado"
+  }
+ },
+ "articles": [
+  {
+   "slug": "svetlye-sedye-ryzhie-volosy",
+   "cities": [
+    "prague",
+    "valencia"
+   ],
+   "date": "2026-12-18",
+   "ru": {
+    "title": "Светлые, седые и рыжие волосы: почему лазер их не берёт",
+    "seoTitle": "Лазер не берёт светлые и седые волосы — почему и что делать",
+    "seoDesc": "Лазер работает через меланин, поэтому на светлых, седых и рыжих волосах он бессилен. Объясняем, почему так, и что помогает вместо него.",
+    "lead": "Короткий ответ: лазер находит волос по меланину — тёмному пигменту внутри. Если пигмента мало или его нет совсем, лазеру не за что зацепиться. Это не вопрос мощности аппарата и не вопрос количества сеансов.",
+    "sections": [
+     {
+      "h": "Как лазер вообще находит волос",
+      "p": [
+       "Лазерный луч поглощается меланином — тем самым пигментом, который делает волос тёмным. Энергия превращается в тепло, тепло повреждает фолликул, волос перестаёт расти. Чем темнее и толще волос, тем больше в нём меланина и тем лучше работает метод.",
+       "Отсюда следует и обратное. В седом волосе меланина нет вообще. В светлом его очень мало. В рыжем пигмент другого типа, и лазер его почти не видит. Пушковые волосы слишком тонкие — даже если пигмент есть, его слишком мало, чтобы нагреть фолликул."
+      ]
+     },
+     {
+      "h": "Почему больше сеансов не поможет",
+      "p": [
+       "Это главное, что стоит понять до того, как платить за курс. Если волос не поглощает свет, он не поглотит его ни на третьем сеансе, ни на десятом. Курс не «дожмёт» светлый волос — он просто не начнёт работать.",
+       "Поэтому мы честно говорим на консультации, если видим, что на зоне лазер результата не даст. Лучше сказать это сразу, чем взять деньги за курс, который не может сработать."
+      ]
+     },
+     {
+      "h": "Что работает вместо лазера",
+      "p": [
+       "Электроэпиляция. Она устроена иначе: тонкая игла вводится вдоль волоса в фолликул, и разряд разрушает зону роста. Пигмент здесь не нужен вообще — метод одинаково работает на светлых, седых, рыжих и пушковых волосах.",
+       "Цена этой универсальности — время. Волосы обрабатываются по одному, поэтому электроэпиляция медленнее лазера. На небольшой зоне вроде подбородка это не проблема. На большой площади разница ощутимая."
+      ]
+     },
+     {
+      "h": "Где это важнее всего",
+      "p": [
+       "Лицо у женщин. Волосы на лице чаще светлые, тонкие и смешанные по типу — именно поэтому мы работаем там электроэпиляцией, а не лазером.",
+       "После курса лазера. Бывает, что тёмные волосы ушли, а светлые остались — их лазер и не трогал. Это не «лазер не сработал», это нормальный остаток, который доводится электроэпиляцией.",
+       "При повышенном оволосении на фоне гормональных причин. Здесь волосы часто смешанные, и одна методика редко закрывает вопрос целиком."
+      ]
+     },
+     {
+      "h": "Что спросить на консультации",
+      "p": [
+       "Посмотрите, что вам ответят на простой вопрос: какие именно волосы в моей зоне лазер уберёт, а какие нет. Ответ «всё уберём» — повод насторожиться.",
+       "Хороший ответ звучит скучнее: вот эти тёмные уйдут за курс, вот эти светлые лазер не возьмёт, их можно добрать иглой, и займёт это столько-то. Первая консультация у нас бесплатная — именно чтобы такой разбор сделать до оплаты."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "А если волосы темнеют после бритья — лазер сработает?",
+      "a": "Нет. После бритья волос кажется темнее и жёстче из-за среза, но пигмента в нём не прибавляется. Лазер видит ровно то же, что видел раньше."
+     },
+     {
+      "q": "Сколько занимает электроэпиляция лица?",
+      "a": "Зависит от плотности волос. Обычно это несколько коротких визитов, а не один долгий. Точнее скажем на консультации, когда посмотрим зону."
+     },
+     {
+      "q": "Можно ли совмещать лазер и электроэпиляцию?",
+      "a": "Да, и часто это самый разумный путь: лазером быстро снять тёмную часть, а остаток добрать иглой."
+     }
+    ]
+   },
+   "uk": {
+    "title": "Світле, сиве та руде волосся: чому лазер його не бере",
+    "seoTitle": "Лазер не бере світле та сиве волосся — чому і що робити",
+    "seoDesc": "Лазер працює через меланін, тому на світлому, сивому та рудому волоссі він безсилий. Пояснюємо, чому так, і що допомагає замість нього.",
+    "lead": "Коротка відповідь: лазер знаходить волосся за меланіном — темним пігментом усередині. Якщо пігменту мало або його немає зовсім, лазеру немає за що зачепитися. Це не питання потужності апарата і не питання кількості сеансів.",
+    "sections": [
+     {
+      "h": "Як лазер взагалі знаходить волосся",
+      "p": [
+       "Лазерний промінь поглинається меланіном — тим самим пігментом, який робить волосся темним. Енергія перетворюється на тепло, тепло пошкоджує фолікул, волосся перестає рости. Що темніше й товще волосся, то більше в ньому меланіну і то краще працює метод.",
+       "Звідси випливає і зворотне. У сивому волоссі меланіну немає взагалі. У світлому його дуже мало. У рудому пігмент іншого типу, і лазер його майже не бачить. Пушкове волосся занадто тонке — навіть якщо пігмент є, його замало, щоб нагріти фолікул."
+      ]
+     },
+     {
+      "h": "Чому більше сеансів не допоможе",
+      "p": [
+       "Це головне, що варто зрозуміти до того, як платити за курс. Якщо волосся не поглинає світло, воно не поглине його ні на третьому сеансі, ні на десятому. Курс не «дотисне» світле волосся — він просто не почне працювати.",
+       "Тому ми чесно кажемо на консультації, якщо бачимо, що на зоні лазер результату не дасть. Краще сказати це одразу, ніж узяти гроші за курс, який не може спрацювати."
+      ]
+     },
+     {
+      "h": "Що працює замість лазера",
+      "p": [
+       "Електроепіляція. Вона влаштована інакше: тонка голка вводиться вздовж волосся у фолікул, і розряд руйнує зону росту. Пігмент тут не потрібен узагалі — метод однаково працює на світлому, сивому, рудому та пушковому волоссі.",
+       "Ціна цієї універсальності — час. Волосся обробляється по одному, тому електроепіляція повільніша за лазер. На невеликій зоні на кшталт підборіддя це не проблема. На великій площі різниця відчутна."
+      ]
+     },
+     {
+      "h": "Де це найважливіше",
+      "p": [
+       "Обличчя в жінок. Волосся на обличчі частіше світле, тонке й змішане за типом — саме тому ми працюємо там електроепіляцією, а не лазером.",
+       "Після курсу лазера. Буває, що темне волосся пішло, а світле лишилося — його лазер і не чіпав. Це не «лазер не спрацював», це нормальний залишок, який доводиться електроепіляцією.",
+       "При підвищеному оволосінні на тлі гормональних причин. Тут волосся часто змішане, і одна методика рідко закриває питання повністю."
+      ]
+     },
+     {
+      "h": "Що запитати на консультації",
+      "p": [
+       "Подивіться, що вам дадуть у відповідь на просте запитання: яке саме волосся в моїй зоні лазер прибере, а яке ні. Відповідь «усе приберемо» — привід насторожитися.",
+       "Хороша відповідь звучить нудніше: ось це темне піде за курс, ось це світле лазер не візьме, його можна добрати голкою, і займе це стільки-то. Перша консультація в нас безкоштовна — саме щоб такий розбір зробити до оплати."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "А якщо волосся темнішає після гоління — лазер спрацює?",
+      "a": "Ні. Після гоління волосся здається темнішим і жорсткішим через зріз, але пігменту в ньому не додається. Лазер бачить рівно те саме, що бачив раніше."
+     },
+     {
+      "q": "Скільки займає електроепіляція обличчя?",
+      "a": "Залежить від щільності волосся. Зазвичай це кілька коротких візитів, а не один довгий. Точніше скажемо на консультації, коли подивимося зону."
+     },
+     {
+      "q": "Чи можна поєднувати лазер та електроепіляцію?",
+      "a": "Так, і часто це найрозумніший шлях: лазером швидко зняти темну частину, а залишок добрати голкою."
+     }
+    ]
+   },
+   "cs": {
+    "title": "Světlé, šedivé a zrzavé chloupky: proč je laser neodstraní",
+    "seoTitle": "Laser neodstraní světlé a šedivé chloupky — proč a co s tím",
+    "seoDesc": "Laser pracuje přes melanin, proto si se světlými, šedivými a zrzavými chloupky neporadí. Vysvětlujeme proč a co pomáhá místo něj.",
+    "lead": "Krátká odpověď: laser najde chloupek podle melaninu — tmavého pigmentu uvnitř. Když je pigmentu málo nebo není vůbec, laser se nemá čeho chytit. Není to otázka výkonu přístroje ani počtu ošetření.",
+    "sections": [
+     {
+      "h": "Jak laser chloupek vůbec najde",
+      "p": [
+       "Laserový paprsek pohlcuje melanin — tentýž pigment, který dělá chloupek tmavým. Energie se mění na teplo, teplo poškodí folikul a chloupek přestane růst. Čím tmavší a silnější chloupek, tím víc má melaninu a tím lépe metoda funguje.",
+       "Z toho plyne i opak. V šedivém chloupku melanin není vůbec. Ve světlém ho je velmi málo. Ve zrzavém je pigment jiného typu a laser ho skoro nevidí. Jemné chloupky jsou příliš tenké — i když pigment mají, je ho málo na to, aby folikul zahřál."
+      ]
+     },
+     {
+      "h": "Proč víc ošetření nepomůže",
+      "p": [
+       "Tohle je hlavní věc, kterou je dobré pochopit dřív, než zaplatíte kurz. Když chloupek světlo nepohltí, nepohltí ho ani při třetím ošetření, ani při desátém. Kurz světlý chloupek nedotlačí — prostě nezačne fungovat.",
+       "Proto na konzultaci poctivě řekneme, když vidíme, že na dané zóně laser výsledek nepřinese. Lepší to říct hned než vzít peníze za kurz, který fungovat nemůže."
+      ]
+     },
+     {
+      "h": "Co funguje místo laseru",
+      "p": [
+       "Elektroepilace. Je postavená jinak: tenká sonda se zavede podél chloupku do folikulu a výboj zničí růstovou zónu. Pigment tu není potřeba vůbec — metoda funguje stejně na světlých, šedivých, zrzavých i jemných chloupcích.",
+       "Cenou za tuhle univerzálnost je čas. Chloupky se odstraňují jeden po druhém, takže elektroepilace je pomalejší než laser. Na malé zóně, jako je brada, to problém není. Na velké ploše je rozdíl znát."
+      ]
+     },
+     {
+      "h": "Kde to hraje největší roli",
+      "p": [
+       "Obličej u žen. Chloupky na obličeji bývají častěji světlé, tenké a typově smíšené — právě proto tam pracujeme elektroepilací, a ne laserem.",
+       "Po kurzu laseru. Stává se, že tmavé chloupky zmizely a světlé zůstaly — těch se laser ani nedotkl. Není to „laser nefungoval“, je to normální zbytek, který se dobere jehlou.",
+       "Při zvýšeném ochlupení z hormonálních příčin. Tady bývají chloupky smíšené a jedna metoda otázku málokdy uzavře celou."
+      ]
+     },
+     {
+      "h": "Na co se zeptat na konzultaci",
+      "p": [
+       "Všimněte si, co vám odpoví na jednoduchou otázku: které chloupky v mé zóně laser odstraní a které ne. Odpověď „odstraníme všechno“ je důvod zbystřit.",
+       "Dobrá odpověď zní nudněji: tyhle tmavé za kurz odejdou, tyhle světlé laser nevezme, ty se dají dobrat jehlou a zabere to tolik a tolik. První konzultace je u nás zdarma — právě proto, aby se tenhle rozbor udělal před platbou."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "A když chloupky po holení tmavnou — zabere laser?",
+      "a": "Ne. Po holení chloupek vypadá tmavší a tvrdší kvůli řezu, ale pigmentu v něm nepřibude. Laser vidí přesně totéž co předtím."
+     },
+     {
+      "q": "Jak dlouho trvá elektroepilace obličeje?",
+      "a": "Záleží na hustotě chloupků. Obvykle je to několik kratších návštěv, ne jedna dlouhá. Přesněji řekneme na konzultaci, až se na zónu podíváme."
+     },
+     {
+      "q": "Dá se laser a elektroepilace kombinovat?",
+      "a": "Ano, a často je to nejrozumnější cesta: laserem rychle sundat tmavou část a zbytek dobrat jehlou."
+     }
+    ]
+   },
+   "en": {
+    "title": "Light, grey and red hair: why the laser does not remove it",
+    "seoTitle": "Laser does not work on light or grey hair — why, and what does",
+    "seoDesc": "A laser works through melanin, so it cannot act on light, grey or red hair. We explain why, and what works instead.",
+    "lead": "The short answer: a laser finds hair by its melanin — the dark pigment inside. If there is little pigment, or none at all, the laser has nothing to catch. This is not about the power of the machine, and not about the number of sessions.",
+    "sections": [
+     {
+      "h": "How a laser finds hair at all",
+      "p": [
+       "The laser beam is absorbed by melanin — the same pigment that makes hair dark. The energy turns into heat, the heat damages the follicle, and the hair stops growing. The darker and thicker the hair, the more melanin it holds and the better the method works.",
+       "The reverse follows from this. Grey hair has no melanin at all. Light hair has very little. Red hair carries a different kind of pigment, and the laser barely sees it. Vellus hair is too fine — even where pigment is present, there is not enough of it to heat the follicle."
+      ]
+     },
+     {
+      "h": "Why more sessions will not help",
+      "p": [
+       "This is the main thing worth understanding before paying for a course. If hair does not absorb the light, it will not absorb it at the third session either, or the tenth. A course does not gradually force light hair out — it simply never starts working.",
+       "So at a consultation we say plainly when we can see that a laser will not produce a result on an area. Better to say it straight away than take money for a course that cannot work."
+      ]
+     },
+     {
+      "h": "What works instead",
+      "p": [
+       "Electrolysis. It is built differently: a fine probe goes in alongside the hair into the follicle, and a discharge destroys the growth zone. Pigment is not needed at all — the method works equally on light, grey, red and vellus hair.",
+       "The price of that universality is time. Hairs are treated one at a time, so electrolysis is slower than a laser. On a small area such as the chin that is not a problem. Over a large area the difference is noticeable."
+      ]
+     },
+     {
+      "h": "Where this matters most",
+      "p": [
+       "A woman's face. Facial hair is more often light, fine and mixed in type — which is exactly why we work there with electrolysis rather than a laser.",
+       "After a course of laser. It happens that the dark hair has gone and the light hair has stayed — the laser never touched it. This is not the laser failing; it is a normal remainder, finished off with the needle.",
+       "With increased hair growth from hormonal causes. Here the hair is often mixed, and one method rarely closes the question on its own."
+      ]
+     },
+     {
+      "h": "What to ask at a consultation",
+      "p": [
+       "Notice what you are told in answer to a simple question: which hairs in my area will the laser remove, and which will it not. An answer of \"we will remove everything\" is a reason to pause.",
+       "A good answer sounds duller: these dark ones will go over the course, these light ones the laser will not take, they can be finished with the needle, and that will take about this long. Our first consultation is free — precisely so this can be worked out before you pay."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "What if hair gets darker after shaving — will the laser work then?",
+      "a": "No. After shaving, hair looks darker and coarser because of the cut end, but it gains no pigment. The laser sees exactly what it saw before."
+     },
+     {
+      "q": "How long does electrolysis on the face take?",
+      "a": "It depends on how dense the hair is. Usually it is several shorter visits rather than one long one. We can say more precisely at a consultation, once we have looked at the area."
+     },
+     {
+      "q": "Can laser and electrolysis be combined?",
+      "a": "Yes, and it is often the most sensible route: take the dark part off quickly with the laser, then finish the remainder with the needle."
+     }
+    ]
+   },
+   "es": {
+    "title": "Pelo claro, canoso y pelirrojo: por qué el láser no lo quita",
+    "seoTitle": "El láser no quita el pelo claro ni canoso — por qué y qué sí funciona",
+    "seoDesc": "El láser trabaja a través de la melanina, por eso no actúa sobre el pelo claro, canoso o pelirrojo. Explicamos por qué y qué funciona en su lugar.",
+    "lead": "La respuesta corta: el láser encuentra el pelo por su melanina, el pigmento oscuro del interior. Si hay poco pigmento, o ninguno, el láser no tiene de qué agarrarse. No es cuestión de la potencia del equipo ni del número de sesiones.",
+    "sections": [
+     {
+      "h": "Cómo encuentra el láser el pelo",
+      "p": [
+       "El haz del láser lo absorbe la melanina, el mismo pigmento que oscurece el pelo. La energía se convierte en calor, el calor daña el folículo y el pelo deja de crecer. Cuanto más oscuro y grueso es el pelo, más melanina tiene y mejor funciona el método.",
+       "De ahí se deduce lo contrario. El pelo canoso no tiene melanina en absoluto. El claro tiene muy poca. El pelirrojo lleva un pigmento de otro tipo y el láser apenas lo ve. El vello es demasiado fino: aunque tenga pigmento, no es suficiente para calentar el folículo."
+      ]
+     },
+     {
+      "h": "Por qué más sesiones no ayudan",
+      "p": [
+       "Esto es lo principal que conviene entender antes de pagar un curso. Si el pelo no absorbe la luz, no la absorberá ni en la tercera sesión ni en la décima. El curso no acaba forzando al pelo claro: simplemente nunca empieza a funcionar.",
+       "Por eso en la consulta decimos con claridad cuando vemos que en una zona el láser no va a dar resultado. Es mejor decirlo de entrada que cobrar un curso que no puede funcionar."
+      ]
+     },
+     {
+      "h": "Qué funciona en su lugar",
+      "p": [
+       "La electrólisis. Está planteada de otra manera: una sonda fina entra junto al pelo hasta el folículo y una descarga destruye la zona de crecimiento. Aquí el pigmento no hace falta: el método funciona igual en pelo claro, canoso, pelirrojo y en vello.",
+       "El precio de esa universalidad es el tiempo. Los pelos se tratan de uno en uno, así que la electrólisis es más lenta que el láser. En una zona pequeña como el mentón eso no es problema. En una superficie grande la diferencia se nota."
+      ]
+     },
+     {
+      "h": "Dónde importa más",
+      "p": [
+       "La cara en mujeres. El vello facial suele ser más claro, fino y mixto — justamente por eso allí trabajamos con electrólisis y no con láser.",
+       "Después de un curso de láser. Pasa que el pelo oscuro se ha ido y el claro sigue ahí: el láser nunca lo tocó. No es que el láser fallara; es un resto normal que se termina con la aguja.",
+       "Con aumento del vello por causas hormonales. Aquí el pelo suele ser mixto y un solo método rara vez cierra el tema entero."
+      ]
+     },
+     {
+      "h": "Qué preguntar en la consulta",
+      "p": [
+       "Fíjate en qué te responden a una pregunta sencilla: qué pelos de mi zona quitará el láser y cuáles no. Una respuesta del tipo «lo quitamos todo» es motivo para desconfiar.",
+       "Una buena respuesta suena más aburrida: estos oscuros se irán con el curso, estos claros el láser no los coge, se pueden terminar con la aguja y llevará tanto tiempo. Nuestra primera consulta es gratuita, precisamente para hacer ese análisis antes de pagar."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "¿Y si el pelo se oscurece tras afeitarse, funcionará el láser?",
+      "a": "No. Después del afeitado el pelo parece más oscuro y áspero por el corte, pero no gana pigmento. El láser ve exactamente lo mismo que antes."
+     },
+     {
+      "q": "¿Cuánto dura la electrólisis en la cara?",
+      "a": "Depende de la densidad del vello. Suelen ser varias visitas cortas, no una larga. Lo diremos con más precisión en la consulta, cuando veamos la zona."
+     },
+     {
+      "q": "¿Se pueden combinar láser y electrólisis?",
+      "a": "Sí, y a menudo es el camino más sensato: quitar rápido la parte oscura con láser y terminar el resto con la aguja."
+     }
+    ]
+   }
+  },
+  {
+   "slug": "skolko-seansov-i-interval",
+   "cities": [
+    "prague",
+    "valencia"
+   ],
+   "date": "2026-12-18",
+   "ru": {
+    "title": "Сколько сеансов нужно на самом деле и почему интервал растёт",
+    "seoTitle": "Сколько сеансов лазерной эпиляции нужно и какой интервал",
+    "seoDesc": "Курс лазера обычно 6–10 сеансов, а интервал между ними растёт примерно с двух месяцев до шести. Объясняем, откуда эти числа и почему точное число нельзя назвать заранее.",
+    "lead": "Курс лазера обычно занимает 6–10 сеансов, а интервал между ними растёт — примерно с двух месяцев до шести. Точное число заранее не назовёт никто, и это не уловка: оно зависит от того, как поведут себя ваши волосы.",
+    "sections": [
+     {
+      "h": "Почему за один сеанс нельзя",
+      "p": [
+       "Лазер действует только на волосы в активной фазе роста. В любой момент времени в такой фазе находится лишь часть волос в зоне — остальные спят и на сеанс не отреагируют. Поэтому одной процедурой задача не решается в принципе, и дело здесь не в аппарате.",
+       "Из этого следует неприятное, но нормальное: через пару недель после первого сеанса часть волос покажется снова. Это не значит, что не сработало. Это проснулись те, что в прошлый раз спали."
+      ]
+     },
+     {
+      "h": "Откуда берётся интервал",
+      "p": [
+       "Смысл интервала — дождаться, когда спавшие волосы выйдут в активную фазу. Раньше срока идти бессмысленно: лазер отработает по пустому месту, а вы заплатите за сеанс.",
+       "Поэтому интервал и растёт. В начале курса волос много и новые подходят быстро — хватает примерно двух месяцев. К концу курса остаётся мало волос, и ждать их приходится дольше: три, четыре, до шести месяцев.",
+       "Если вам предлагают ходить раз в четыре-шесть недель весь курс — это чаще про выручку, чем про результат."
+      ]
+     },
+     {
+      "h": "От чего зависит именно ваше число",
+      "p": [
+       "Зона. На ногах и подмышках волос обычно отзывается лучше и предсказуемее, чем на лице или животе.",
+       "Тип волос. Чем темнее и толще, тем лучше. Светлые, седые и рыжие лазер не берёт вовсе — для них нужна электроэпиляция, и про это у нас есть отдельная статья.",
+       "Гормональный фон. При повышенном оволосении волосы могут подрастать заново, и тогда разговор идёт не только про курс.",
+       "Чем вы удаляли волосы раньше. После выщипывания и воска фолликул может быть деформирован, и волос ведёт себя иначе."
+      ]
+     },
+     {
+      "h": "Что значит «курс закончен»",
+      "p": [
+       "Не «волос больше не будет никогда». Честнее так: зона становится чистой, а дальше раз в сколько-то месяцев возможен поддерживающий сеанс — у кого-то раз в полгода, у кого-то реже, у кого-то он вообще не нужен.",
+       "Обещание «навсегда с гарантией» — повод спросить, что именно гарантируют и что будет, если волос вернётся."
+      ]
+     },
+     {
+      "h": "Что спросить до оплаты",
+      "p": [
+       "Сколько сеансов вы закладываете на мою зону и из чего это число. Какой интервал и почему именно такой. Сколько стоит весь курс целиком, а не один сеанс. Что делаете, если курса не хватило.",
+       "Первая консультация у нас бесплатная, и считаем мы именно так: смотрим зону, называем количество сеансов и сумму за курс — до того, как вы что-то платите."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Почему нельзя прийти раньше, если волосы уже видно?",
+      "a": "Видимые волосы — это чаще те, что отросли после прошлого сеанса, а не новые проснувшиеся фолликулы. Лазеру нужен именно фолликул в активной фазе. Прийти раньше можно, но эффективность сеанса будет ниже."
+     },
+     {
+      "q": "А если после курса волосы вернулись?",
+      "a": "Частичный возврат — обычное дело, особенно на лице и при гормональных причинах. Обычно это решается поддерживающими сеансами, а не новым полным курсом."
+     },
+     {
+      "q": "Между сеансами можно бриться?",
+      "a": "Да, бритьё не мешает. А вот выщипывать, делать воск и шугаринг между сеансами не стоит — они удаляют волос с корнем, и лазеру будет не на что действовать."
+     }
+    ]
+   },
+   "uk": {
+    "title": "Скільки сеансів потрібно насправді та чому інтервал зростає",
+    "seoTitle": "Скільки сеансів лазерної епіляції потрібно і який інтервал",
+    "seoDesc": "Курс лазера зазвичай 6–10 сеансів, а інтервал між ними зростає приблизно з двох місяців до шести. Пояснюємо, звідки ці числа.",
+    "lead": "Курс лазера зазвичай займає 6–10 сеансів, а інтервал між ними зростає — приблизно з двох місяців до шести. Точне число заздалегідь не назве ніхто, і це не виверт: воно залежить від того, як поведеться ваше волосся.",
+    "sections": [
+     {
+      "h": "Чому за один сеанс не можна",
+      "p": [
+       "Лазер діє лише на волосся в активній фазі росту. У будь-який момент у такій фазі перебуває лише частина волосся в зоні — решта спить і на сеанс не відреагує. Тому однією процедурою завдання не вирішується в принципі, і справа тут не в апараті.",
+       "Із цього випливає неприємне, але нормальне: за пару тижнів після першого сеансу частина волосся з'явиться знову. Це не означає, що не спрацювало. Це прокинулися ті, що минулого разу спали."
+      ]
+     },
+     {
+      "h": "Звідки береться інтервал",
+      "p": [
+       "Сенс інтервалу — дочекатися, коли сплячі волоски вийдуть в активну фазу. Раніше строку йти немає сенсу: лазер відпрацює по порожньому місцю, а ви заплатите за сеанс.",
+       "Тому інтервал і зростає. На початку курсу волосся багато і нове підходить швидко — вистачає приблизно двох місяців. Під кінець курсу лишається мало волосся, і чекати доводиться довше: три, чотири, до шести місяців.",
+       "Якщо вам пропонують ходити раз на чотири-шість тижнів увесь курс — це частіше про виручку, ніж про результат."
+      ]
+     },
+     {
+      "h": "Від чого залежить саме ваше число",
+      "p": [
+       "Зона. На ногах і в пахвах волосся зазвичай відгукується краще й передбачуваніше, ніж на обличчі чи животі.",
+       "Тип волосся. Що темніше й товще, то краще. Світле, сиве та руде лазер не бере взагалі — для них потрібна електроепіляція, і про це в нас є окрема стаття.",
+       "Гормональний фон. При підвищеному оволосінні волосся може підростати заново, і тоді розмова йде не лише про курс.",
+       "Чим ви видаляли волосся раніше. Після висмикування та воску фолікул може бути деформований, і волосся поводиться інакше."
+      ]
+     },
+     {
+      "h": "Що означає «курс закінчено»",
+      "p": [
+       "Не «волосся більше не буде ніколи». Чесніше так: зона стає чистою, а далі раз на кілька місяців можливий підтримувальний сеанс — у когось раз на пів року, у когось рідше, у когось він узагалі не потрібен.",
+       "Обіцянка «назавжди з гарантією» — привід запитати, що саме гарантують і що буде, якщо волосся повернеться."
+      ]
+     },
+     {
+      "h": "Що запитати до оплати",
+      "p": [
+       "Скільки сеансів ви закладаєте на мою зону і з чого це число. Який інтервал і чому саме такий. Скільки коштує весь курс цілком, а не один сеанс. Що робите, якщо курсу не вистачило.",
+       "Перша консультація в нас безкоштовна, і рахуємо ми саме так: дивимося зону, називаємо кількість сеансів і суму за курс — до того, як ви щось платите."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Чому не можна прийти раніше, якщо волосся вже видно?",
+      "a": "Видиме волосся — це частіше те, що відросло після минулого сеансу, а не нові фолікули, що прокинулися. Лазеру потрібен саме фолікул в активній фазі. Прийти раніше можна, але ефективність сеансу буде нижчою."
+     },
+     {
+      "q": "А якщо після курсу волосся повернулося?",
+      "a": "Часткове повернення — звичайна річ, особливо на обличчі та за гормональних причин. Зазвичай це вирішується підтримувальними сеансами, а не новим повним курсом."
+     },
+     {
+      "q": "Між сеансами можна голитися?",
+      "a": "Так, гоління не заважає. А от висмикувати, робити віск і шугаринг між сеансами не варто — вони видаляють волосся з коренем, і лазеру не буде на що діяти."
+     }
+    ]
+   },
+   "cs": {
+    "title": "Kolik ošetření je opravdu potřeba a proč interval roste",
+    "seoTitle": "Kolik ošetření laserové epilace je potřeba a jaký interval",
+    "seoDesc": "Kurz laseru bývá 6–10 ošetření a interval mezi nimi roste zhruba ze dvou měsíců na šest. Vysvětlujeme, odkud se ta čísla berou.",
+    "lead": "Kurz laseru bývá 6–10 ošetření a interval mezi nimi roste — zhruba ze dvou měsíců na šest. Přesné číslo vám dopředu nikdo neřekne, a není to výmluva: závisí na tom, jak se zachovají vaše chloupky.",
+    "sections": [
+     {
+      "h": "Proč to nejde jedním ošetřením",
+      "p": [
+       "Laser působí jen na chloupky v aktivní fázi růstu. V kterémkoli okamžiku je v téhle fázi jen část chloupků v zóně — zbytek spí a na ošetření nezareaguje. Jedním ošetřením se tedy úkol vyřešit nedá v principu, a není to o přístroji.",
+       "Z toho plyne nepříjemné, ale normální: pár týdnů po prvním ošetření se část chloupků objeví znovu. Neznamená to, že to nefungovalo. Probudily se ty, které minule spaly."
+      ]
+     },
+     {
+      "h": "Odkud se bere interval",
+      "p": [
+       "Smysl intervalu je počkat, až spící chloupky přejdou do aktivní fáze. Jít dřív nemá smysl: laser odpracuje naprázdno a vy zaplatíte za ošetření.",
+       "Proto interval roste. Na začátku kurzu je chloupků hodně a nové nastupují rychle — stačí zhruba dva měsíce. Ke konci kurzu jich zbývá málo a čekat se musí déle: tři, čtyři, až šest měsíců.",
+       "Když vám nabízejí chodit po celý kurz jednou za čtyři až šest týdnů, bývá to spíš o tržbách než o výsledku."
+      ]
+     },
+     {
+      "h": "Na čem závisí právě vaše číslo",
+      "p": [
+       "Zóna. Na nohou a v podpaží chloupky obvykle reagují lépe a předvídatelněji než na obličeji nebo břiše.",
+       "Typ chloupků. Čím tmavší a silnější, tím lépe. Světlé, šedivé a zrzavé laser nevezme vůbec — na ty je potřeba elektroepilace, a máme o tom samostatný článek.",
+       "Hormonální pozadí. Při zvýšeném ochlupení mohou chloupky dorůstat znovu a pak nejde jen o kurz.",
+       "Čím jste chloupky odstraňovali dřív. Po vytrhávání a vosku může být folikul deformovaný a chloupek se chová jinak."
+      ]
+     },
+     {
+      "h": "Co znamená „kurz je hotový“",
+      "p": [
+       "Ne „chloupky už nikdy nebudou“. Poctivěji: zóna se vyčistí a dál je jednou za několik měsíců možné udržovací ošetření — u někoho jednou za půl roku, u někoho méně často, u někoho vůbec.",
+       "Slib „navždy a se zárukou“ je důvod zeptat se, co přesně se garantuje a co se stane, když se chloupek vrátí."
+      ]
+     },
+     {
+      "h": "Na co se zeptat před platbou",
+      "p": [
+       "Kolik ošetření počítáte na mou zónu a z čeho to číslo vychází. Jaký interval a proč zrovna takový. Kolik stojí celý kurz, ne jedno ošetření. Co děláte, když kurz nestačí.",
+       "První konzultace je u nás zdarma a počítáme to přesně takhle: podíváme se na zónu, řekneme počet ošetření a částku za kurz — dřív, než cokoli zaplatíte."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Proč nemůžu přijít dřív, když už chloupky vidím?",
+      "a": "Viditelné chloupky bývají spíš ty, které dorostly po minulém ošetření, ne nově probuzené folikuly. Laser potřebuje folikul v aktivní fázi. Přijít dřív jde, ale účinnost ošetření bude nižší."
+     },
+     {
+      "q": "A když se chloupky po kurzu vrátily?",
+      "a": "Částečný návrat je běžný, hlavně na obličeji a při hormonálních příčinách. Obvykle se řeší udržovacími ošetřeními, ne novým celým kurzem."
+     },
+     {
+      "q": "Můžu se mezi ošetřeními holit?",
+      "a": "Ano, holení nevadí. Vytrhávat, dělat vosk nebo cukrovou pastu mezi ošetřeními ale není dobré — odstraňují chloupek i s kořínkem a laser pak nemá na co působit."
+     }
+    ]
+   },
+   "en": {
+    "title": "How many sessions you really need, and why the interval grows",
+    "seoTitle": "How many laser hair removal sessions, and what interval",
+    "seoDesc": "A laser course is usually 6–10 sessions, and the gap between them grows from about two months to six. We explain where those numbers come from.",
+    "lead": "A laser course usually runs to 6–10 sessions, and the gap between them grows — from about two months to six. Nobody can give you the exact number in advance, and that is not a dodge: it depends on how your hair behaves.",
+    "sections": [
+     {
+      "h": "Why one session cannot do it",
+      "p": [
+       "A laser only acts on hair in the active growth phase. At any given moment only part of the hair in an area is in that phase — the rest is dormant and will not respond. So one treatment cannot settle the matter in principle, and this has nothing to do with the machine.",
+       "From that follows something unwelcome but normal: a couple of weeks after the first session, some hair will appear again. It does not mean it failed. Those are the ones that were asleep last time."
+      ]
+     },
+     {
+      "h": "Where the interval comes from",
+      "p": [
+       "The point of the interval is to wait until dormant hair moves into the active phase. Coming earlier is pointless: the laser works on empty ground and you pay for the session.",
+       "That is why the interval grows. Early in the course there is plenty of hair and new hair comes up quickly — about two months is enough. By the end, little hair is left and the wait is longer: three months, four, up to six.",
+       "If you are offered a visit every four to six weeks for the whole course, that is more often about revenue than about results."
+      ]
+     },
+     {
+      "h": "What your own number depends on",
+      "p": [
+       "The area. On legs and underarms hair usually responds better and more predictably than on the face or stomach.",
+       "Hair type. The darker and thicker, the better. Light, grey and red hair a laser will not take at all — those need electrolysis, and we have a separate article on it.",
+       "Hormones. With increased hair growth, hair can come back, and then the conversation is about more than a course.",
+       "How you removed hair before. After plucking and waxing a follicle can be distorted, and the hair behaves differently."
+      ]
+     },
+     {
+      "h": "What \"the course is finished\" means",
+      "p": [
+       "Not \"there will never be hair again\". More honestly: the area becomes clear, and after that a maintenance session every few months is possible — for some once in six months, for some less often, for some not at all.",
+       "A promise of \"permanent, guaranteed\" is a reason to ask what exactly is guaranteed and what happens if hair returns."
+      ]
+     },
+     {
+      "h": "What to ask before paying",
+      "p": [
+       "How many sessions you are planning for my area and where that number comes from. What interval and why that one. What the whole course costs, not a single session. What you do if the course is not enough.",
+       "Our first consultation is free, and this is exactly how we work it out: we look at the area, give the number of sessions and the sum for the course — before you pay anything."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Why can't I come sooner if I can already see hair?",
+      "a": "Visible hair is usually hair that grew back after the last session, not newly woken follicles. The laser needs a follicle in the active phase. You can come sooner, but the session will be less effective."
+     },
+     {
+      "q": "What if hair came back after the course?",
+      "a": "Partial return is ordinary, especially on the face and with hormonal causes. It is usually handled with maintenance sessions, not a whole new course."
+     },
+     {
+      "q": "Can I shave between sessions?",
+      "a": "Yes, shaving is fine. Plucking, waxing and sugaring between sessions are not — they remove the hair with its root, and the laser then has nothing to act on."
+     }
+    ]
+   },
+   "es": {
+    "title": "Cuántas sesiones hacen falta de verdad y por qué el intervalo crece",
+    "seoTitle": "Cuántas sesiones de depilación láser y con qué intervalo",
+    "seoDesc": "Un curso de láser suele ser de 6 a 10 sesiones, y el intervalo entre ellas crece de unos dos meses a seis. Explicamos de dónde salen esas cifras.",
+    "lead": "Un curso de láser suele ocupar entre 6 y 10 sesiones, y el intervalo entre ellas crece: de unos dos meses a seis. Nadie puede darte la cifra exacta por adelantado, y no es una excusa: depende de cómo se comporte tu pelo.",
+    "sections": [
+     {
+      "h": "Por qué no basta una sesión",
+      "p": [
+       "El láser solo actúa sobre el pelo en fase activa de crecimiento. En cualquier momento dado solo una parte del pelo de la zona está en esa fase; el resto duerme y no responderá. Por eso una sola sesión no resuelve el asunto en principio, y no tiene que ver con el equipo.",
+       "De ahí se sigue algo incómodo pero normal: un par de semanas después de la primera sesión parte del pelo volverá a aparecer. No significa que no funcionara. Son los que la vez anterior dormían."
+      ]
+     },
+     {
+      "h": "De dónde sale el intervalo",
+      "p": [
+       "El sentido del intervalo es esperar a que el pelo dormido pase a fase activa. Ir antes no sirve: el láser trabaja en vacío y tú pagas la sesión.",
+       "Por eso el intervalo crece. Al principio del curso hay mucho pelo y el nuevo sale rápido: bastan unos dos meses. Al final queda poco pelo y hay que esperar más: tres meses, cuatro, hasta seis.",
+       "Si te proponen venir cada cuatro o seis semanas durante todo el curso, suele ser más por facturación que por resultado."
+      ]
+     },
+     {
+      "h": "De qué depende tu número",
+      "p": [
+       "La zona. En piernas y axilas el pelo suele responder mejor y de forma más previsible que en la cara o el abdomen.",
+       "El tipo de pelo. Cuanto más oscuro y grueso, mejor. El pelo claro, canoso y pelirrojo el láser no lo coge en absoluto: para eso hace falta electrólisis, y tenemos un artículo aparte sobre ello.",
+       "El perfil hormonal. Con aumento del vello el pelo puede volver a crecer, y entonces no se trata solo de un curso.",
+       "Cómo te depilabas antes. Tras pinzas y cera el folículo puede quedar deformado y el pelo se comporta de otra manera."
+      ]
+     },
+     {
+      "h": "Qué significa «el curso ha terminado»",
+      "p": [
+       "No «ya nunca habrá pelo». Más honesto: la zona queda limpia y después es posible una sesión de mantenimiento cada varios meses — a unas una vez al semestre, a otras menos, a algunas ninguna.",
+       "La promesa de «para siempre y con garantía» es motivo para preguntar qué se garantiza exactamente y qué pasa si el pelo vuelve."
+      ]
+     },
+     {
+      "h": "Qué preguntar antes de pagar",
+      "p": [
+       "Cuántas sesiones calculáis para mi zona y de dónde sale esa cifra. Qué intervalo y por qué ese. Cuánto cuesta el curso entero, no una sesión. Qué hacéis si el curso no basta.",
+       "Nuestra primera consulta es gratuita, y lo calculamos justo así: miramos la zona, damos el número de sesiones y el importe del curso — antes de que pagues nada."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "¿Por qué no puedo venir antes si ya veo pelo?",
+      "a": "El pelo visible suele ser el que ha vuelto a crecer tras la última sesión, no folículos recién despertados. El láser necesita el folículo en fase activa. Puedes venir antes, pero la sesión será menos eficaz."
+     },
+     {
+      "q": "¿Y si el pelo volvió tras el curso?",
+      "a": "Una vuelta parcial es normal, sobre todo en la cara y con causas hormonales. Suele resolverse con sesiones de mantenimiento, no con un curso entero nuevo."
+     },
+     {
+      "q": "¿Puedo afeitarme entre sesiones?",
+      "a": "Sí, el afeitado no molesta. Pinzas, cera y azúcar entre sesiones no: arrancan el pelo de raíz y entonces el láser no tiene sobre qué actuar."
+     }
+    ]
+   }
+  },
+  {
+   "slug": "kak-vybrat-kliniku-epilyacii",
+   "cities": [
+    "prague",
+    "valencia"
+   ],
+   "date": "2026-12-18",
+   "ru": {
+    "title": "Как выбрать клинику эпиляции: семь вопросов до оплаты",
+    "seoTitle": "Как выбрать клинику лазерной эпиляции — семь вопросов",
+    "seoDesc": "Семь вопросов, которые стоит задать до оплаты курса эпиляции, и какие ответы должны насторожить. Без рекламы — просто чек-лист.",
+    "lead": "Сайты клиник выглядят одинаково, и сравнить их по рекламе невозможно. Зато можно сравнить по ответам. Вот семь вопросов и то, как звучит хороший ответ на каждый.",
+    "sections": [
+     {
+      "h": "1. Какие волосы в моей зоне уйдут, а какие нет",
+      "p": [
+       "Хороший ответ разделяет: вот эти тёмные уйдут, вот эти светлые лазер не возьмёт. Ответ «уберём всё» — повод насторожиться: лазер физически не работает на седых, светлых и рыжих волосах."
+      ]
+     },
+     {
+      "h": "2. Сколько сеансов и с каким интервалом",
+      "p": [
+       "Хороший ответ — диапазон и объяснение, откуда он. Интервал при этом должен расти по ходу курса, а не стоять на месте. Предложение ходить раз в четыре-шесть недель весь курс — чаще про выручку."
+      ]
+     },
+     {
+      "h": "3. Сколько стоит весь курс, а не один сеанс",
+      "p": [
+       "Цена сеанса сама по себе ничего не значит: дешёвый сеанс при курсе из пятнадцати процедур выйдет дороже. Просите посчитать курс целиком — и сравнивайте именно эти числа."
+      ]
+     },
+     {
+      "h": "4. Что делаете, если лазер на зоне не работает",
+      "p": [
+       "Клиника с одной методикой вынуждена предлагать её всем. Если есть вторая — например, электроэпиляция, — вам честно скажут, где заканчивается возможность первой. Это самый показательный вопрос из семи."
+      ]
+     },
+     {
+      "h": "5. Кто проводит процедуру и что будет при реакции",
+      "p": [
+       "Спросите, кто именно работает, и что делают, если появилось раздражение или ожог. Внятный ответ про порядок действий говорит о клинике больше, чем марка аппарата."
+      ]
+     },
+     {
+      "h": "6. Можно ли увидеть весь прайс до записи",
+      "p": [
+       "Открытый прайс целиком, по всем зонам, — простой признак того, что сумму не будут достраивать по ходу. Если цены «только по телефону», это тоже ответ."
+      ]
+     },
+     {
+      "h": "7. Что вам обещают",
+      "p": [
+       "Два слова, после которых стоит задать уточняющий вопрос: «безболезненно» и «навсегда». Ощущения бывают разные и зависят от зоны; а «навсегда» требует уточнить, что именно гарантируют и что будет, если волос вернётся.",
+       "Скучный, подробный и местами неудобный ответ — обычно хороший признак. Мы стараемся отвечать именно так, и первая консультация у нас бесплатная как раз ради этого разговора."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Важна ли марка аппарата?",
+      "a": "Меньше, чем принято думать. Гораздо важнее, правильно ли подобраны параметры под ваш тип волос и кожи и честно ли вам сказали, чего ждать. Клиника, которая продаёт название аппарата, часто обходит эти два вопроса."
+     },
+     {
+      "q": "Стоит ли брать курс по акции?",
+      "a": "Смотрите, что входит: число сеансов, срок действия и что будет, если понадобится больше. Акция на один сеанс о стоимости курса не говорит ничего."
+     },
+     {
+      "q": "Что должно быть на первой консультации?",
+      "a": "Осмотр зоны, разбор противопоказаний, названное число сеансов и сумма за курс. Если консультация сводится к записи на процедуру, это не консультация."
+     }
+    ]
+   },
+   "uk": {
+    "title": "Як обрати клініку епіляції: сім запитань до оплати",
+    "seoTitle": "Як обрати клініку лазерної епіляції — сім запитань",
+    "seoDesc": "Сім запитань, які варто поставити до оплати курсу епіляції, і які відповіді мають насторожити. Без реклами — просто чек-лист.",
+    "lead": "Сайти клінік виглядають однаково, і порівняти їх за рекламою неможливо. Зате можна порівняти за відповідями. Ось сім запитань і те, як звучить хороша відповідь на кожне.",
+    "sections": [
+     {
+      "h": "1. Яке волосся в моїй зоні піде, а яке ні",
+      "p": [
+       "Хороша відповідь розділяє: ось це темне піде, ось це світле лазер не візьме. Відповідь «приберемо все» — привід насторожитися: лазер фізично не працює на сивому, світлому та рудому волоссі."
+      ]
+     },
+     {
+      "h": "2. Скільки сеансів і з яким інтервалом",
+      "p": [
+       "Хороша відповідь — діапазон і пояснення, звідки він. Інтервал при цьому має зростати по ходу курсу, а не стояти на місці. Пропозиція ходити раз на чотири-шість тижнів увесь курс — частіше про виручку."
+      ]
+     },
+     {
+      "h": "3. Скільки коштує весь курс, а не один сеанс",
+      "p": [
+       "Ціна сеансу сама по собі нічого не значить: дешевий сеанс при курсі з п'ятнадцяти процедур вийде дорожче. Просіть порахувати курс цілком — і порівнюйте саме ці числа."
+      ]
+     },
+     {
+      "h": "4. Що робите, якщо лазер на зоні не працює",
+      "p": [
+       "Клініка з однією методикою змушена пропонувати її всім. Якщо є друга — наприклад, електроепіляція, — вам чесно скажуть, де закінчується можливість першої. Це найпоказовіше запитання із семи."
+      ]
+     },
+     {
+      "h": "5. Хто проводить процедуру і що буде при реакції",
+      "p": [
+       "Запитайте, хто саме працює, і що роблять, якщо з'явилося подразнення чи опік. Зрозуміла відповідь про порядок дій говорить про клініку більше, ніж марка апарата."
+      ]
+     },
+     {
+      "h": "6. Чи можна побачити весь прайс до запису",
+      "p": [
+       "Відкритий прайс цілком, по всіх зонах, — проста ознака того, що суму не добудовуватимуть по ходу. Якщо ціни «тільки по телефону», це теж відповідь."
+      ]
+     },
+     {
+      "h": "7. Що вам обіцяють",
+      "p": [
+       "Два слова, після яких варто поставити уточнювальне запитання: «безболісно» і «назавжди». Відчуття бувають різні й залежать від зони; а «назавжди» потребує уточнити, що саме гарантують і що буде, якщо волосся повернеться.",
+       "Нудна, докладна і подекуди незручна відповідь — зазвичай хороша ознака. Ми намагаємося відповідати саме так, і перша консультація в нас безкоштовна саме заради цієї розмови."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Чи важлива марка апарата?",
+      "a": "Менше, ніж заведено думати. Набагато важливіше, чи правильно підібрані параметри під ваш тип волосся й шкіри і чи чесно вам сказали, чого чекати. Клініка, яка продає назву апарата, часто обходить ці два питання."
+     },
+     {
+      "q": "Чи варто брати курс за акцією?",
+      "a": "Дивіться, що входить: кількість сеансів, строк дії і що буде, якщо знадобиться більше. Акція на один сеанс про вартість курсу не говорить нічого."
+     },
+     {
+      "q": "Що має бути на першій консультації?",
+      "a": "Огляд зони, розбір протипоказань, названа кількість сеансів і сума за курс. Якщо консультація зводиться до запису на процедуру, це не консультація."
+     }
+    ]
+   },
+   "cs": {
+    "title": "Jak si vybrat kliniku na epilaci: sedm otázek před platbou",
+    "seoTitle": "Jak vybrat kliniku laserové epilace — sedm otázek",
+    "seoDesc": "Sedm otázek, které se vyplatí položit před zaplacením kurzu epilace, a které odpovědi mají zbystřit pozornost. Bez reklamy — prostě seznam.",
+    "lead": "Weby klinik vypadají stejně a podle reklamy se porovnat nedají. Podle odpovědí ano. Tady je sedm otázek a to, jak zní dobrá odpověď na každou z nich.",
+    "sections": [
+     {
+      "h": "1. Které chloupky v mé zóně odejdou a které ne",
+      "p": [
+       "Dobrá odpověď rozlišuje: tyhle tmavé odejdou, tyhle světlé laser nevezme. Odpověď „odstraníme všechno“ je důvod zbystřit: laser fyzicky nefunguje na šedivých, světlých a zrzavých chloupcích."
+      ]
+     },
+     {
+      "h": "2. Kolik ošetření a v jakém intervalu",
+      "p": [
+       "Dobrá odpověď je rozmezí a vysvětlení, odkud se bere. Interval má přitom v průběhu kurzu růst, ne stát na místě. Nabídka chodit po celý kurz jednou za čtyři až šest týdnů bývá spíš o tržbách."
+      ]
+     },
+     {
+      "h": "3. Kolik stojí celý kurz, ne jedno ošetření",
+      "p": [
+       "Cena jednoho ošetření sama o sobě neznamená nic: levné ošetření při kurzu o patnácti návštěvách vyjde dráž. Nechte si spočítat celý kurz — a porovnávejte právě tahle čísla."
+      ]
+     },
+     {
+      "h": "4. Co děláte, když laser v té zóně nefunguje",
+      "p": [
+       "Klinika s jednou metodou ji musí nabízet všem. Když má druhou — třeba elektroepilaci — poctivě vám řekne, kde možnosti té první končí. Tohle je z celé sedmičky nejvýmluvnější otázka."
+      ]
+     },
+     {
+      "h": "5. Kdo ošetření provádí a co se stane při reakci",
+      "p": [
+       "Zeptejte se, kdo přesně pracuje a co se dělá, když se objeví podráždění nebo popálenina. Srozumitelná odpověď o postupu říká o klinice víc než značka přístroje."
+      ]
+     },
+     {
+      "h": "6. Můžu vidět celý ceník před objednáním",
+      "p": [
+       "Zveřejněný ceník celý, pro všechny zóny, je jednoduchá známka toho, že se částka nebude cestou dostavovat. Když jsou ceny „jen po telefonu“, je to taky odpověď."
+      ]
+     },
+     {
+      "h": "7. Co vám slibují",
+      "p": [
+       "Dvě slova, po kterých se vyplatí položit doplňující otázku: „bezbolestné“ a „navždy“. Pocity bývají různé a závisí na zóně; a u „navždy“ je potřeba upřesnit, co přesně se garantuje a co se stane, když se chloupek vrátí.",
+       "Nudná, podrobná a místy nepohodlná odpověď bývá dobré znamení. Snažíme se odpovídat přesně takhle a první konzultace je u nás zdarma právě kvůli tomuhle rozhovoru."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Hraje značka přístroje roli?",
+      "a": "Menší, než se běžně soudí. Mnohem důležitější je, jestli jsou parametry správně nastavené na váš typ chloupků a pleti a jestli vám poctivě řekli, co čekat. Klinika, která prodává název přístroje, tyhle dvě otázky často obchází."
+     },
+     {
+      "q": "Vyplatí se vzít kurz v akci?",
+      "a": "Dívejte se, co je v ceně: počet ošetření, platnost a co se stane, když jich bude potřeba víc. Akce na jedno ošetření o ceně kurzu neříká nic."
+     },
+     {
+      "q": "Co má být na první konzultaci?",
+      "a": "Prohlídka zóny, probrání kontraindikací, řečený počet ošetření a částka za kurz. Když se konzultace scvrkne na objednání termínu, není to konzultace."
+     }
+    ]
+   },
+   "en": {
+    "title": "How to choose a hair removal clinic: seven questions before you pay",
+    "seoTitle": "How to choose a laser hair removal clinic — seven questions",
+    "seoDesc": "Seven questions worth asking before paying for a hair removal course, and which answers should give you pause. No advertising — just a checklist.",
+    "lead": "Clinic websites all look alike, and you cannot compare them by their advertising. You can compare them by their answers. Here are seven questions, and what a good answer to each sounds like.",
+    "sections": [
+     {
+      "h": "1. Which hair in my area will go, and which will not",
+      "p": [
+       "A good answer separates the two: these dark ones will go, these light ones the laser will not take. An answer of \"we will remove everything\" is a reason to pause: a laser physically does not work on grey, light or red hair."
+      ]
+     },
+     {
+      "h": "2. How many sessions, and at what interval",
+      "p": [
+       "A good answer is a range plus an explanation of where it comes from. The interval should grow as the course goes on, not stay fixed. An offer to come every four to six weeks for the whole course is more often about revenue."
+      ]
+     },
+     {
+      "h": "3. What the whole course costs, not one session",
+      "p": [
+       "The price of a session means nothing on its own: a cheap session over a fifteen-visit course works out dearer. Ask for the whole course to be costed — and compare those numbers."
+      ]
+     },
+     {
+      "h": "4. What you do if the laser does not work on my area",
+      "p": [
+       "A clinic with one method has to offer it to everyone. If there is a second — electrolysis, for instance — they will tell you honestly where the first one stops. This is the most revealing of the seven."
+      ]
+     },
+     {
+      "h": "5. Who carries out the treatment, and what happens if there is a reaction",
+      "p": [
+       "Ask who exactly will be working, and what is done if irritation or a burn appears. A clear answer about the procedure says more about a clinic than the brand of its machine."
+      ]
+     },
+     {
+      "h": "6. Can I see the full price list before booking",
+      "p": [
+       "A full published price list, covering every area, is a simple sign that the sum will not be built up as you go. If prices are \"by phone only\", that is an answer too."
+      ]
+     },
+     {
+      "h": "7. What you are being promised",
+      "p": [
+       "Two words that are worth a follow-up question: \"painless\" and \"permanent\". Sensation varies and depends on the area; and \"permanent\" needs you to ask what exactly is guaranteed and what happens if hair returns.",
+       "A dull, detailed and sometimes awkward answer is usually a good sign. We try to answer that way, and our first consultation is free precisely for this conversation."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Does the brand of machine matter?",
+      "a": "Less than people assume. What matters far more is whether the settings are matched to your hair and skin type, and whether you were told honestly what to expect. A clinic selling the name of its machine often sidesteps both of those."
+     },
+     {
+      "q": "Is a discounted course worth taking?",
+      "a": "Look at what is included: the number of sessions, how long it is valid, and what happens if more are needed. A deal on a single session tells you nothing about the cost of a course."
+     },
+     {
+      "q": "What should a first consultation include?",
+      "a": "An examination of the area, a review of contraindications, a stated number of sessions and a sum for the course. If the consultation amounts to booking an appointment, it is not a consultation."
+     }
+    ]
+   },
+   "es": {
+    "title": "Cómo elegir una clínica de depilación: siete preguntas antes de pagar",
+    "seoTitle": "Cómo elegir clínica de depilación láser — siete preguntas",
+    "seoDesc": "Siete preguntas que conviene hacer antes de pagar un curso de depilación, y qué respuestas deben hacerte desconfiar. Sin publicidad: solo una lista.",
+    "lead": "Las webs de las clínicas se parecen todas y por la publicidad no hay forma de compararlas. Por las respuestas sí. Aquí van siete preguntas y cómo suena una buena respuesta a cada una.",
+    "sections": [
+     {
+      "h": "1. Qué pelo de mi zona se irá y cuál no",
+      "p": [
+       "Una buena respuesta distingue: estos oscuros se irán, estos claros el láser no los coge. La respuesta «lo quitamos todo» es motivo para desconfiar: el láser no funciona físicamente sobre pelo canoso, claro ni pelirrojo."
+      ]
+     },
+     {
+      "h": "2. Cuántas sesiones y con qué intervalo",
+      "p": [
+       "Una buena respuesta es un rango y una explicación de dónde sale. Además el intervalo debe crecer a lo largo del curso, no quedarse fijo. Proponerte venir cada cuatro o seis semanas todo el curso suele ir de facturación."
+      ]
+     },
+     {
+      "h": "3. Cuánto cuesta el curso entero, no una sesión",
+      "p": [
+       "El precio de una sesión por sí solo no dice nada: una sesión barata en un curso de quince visitas sale más cara. Pide que te calculen el curso completo y compara esas cifras."
+      ]
+     },
+     {
+      "h": "4. Qué hacéis si el láser no funciona en mi zona",
+      "p": [
+       "Una clínica con un solo método tiene que ofrecérselo a todo el mundo. Si hay un segundo — la electrólisis, por ejemplo — te dirán con franqueza dónde termina lo que puede el primero. Es la más reveladora de las siete."
+      ]
+     },
+     {
+      "h": "5. Quién realiza el tratamiento y qué pasa si hay reacción",
+      "p": [
+       "Pregunta quién trabajará exactamente y qué se hace si aparece irritación o una quemadura. Una respuesta clara sobre el procedimiento dice más de una clínica que la marca de su equipo."
+      ]
+     },
+     {
+      "h": "6. ¿Puedo ver la tarifa completa antes de reservar?",
+      "p": [
+       "Una tarifa publicada entera, con todas las zonas, es una señal sencilla de que el importe no se irá construyendo por el camino. Si los precios son «solo por teléfono», eso también es una respuesta."
+      ]
+     },
+     {
+      "h": "7. Qué te prometen",
+      "p": [
+       "Dos palabras tras las que conviene repreguntar: «indoloro» y «para siempre». Las sensaciones varían y dependen de la zona; y con «para siempre» hay que precisar qué se garantiza exactamente y qué pasa si el pelo vuelve.",
+       "Una respuesta aburrida, detallada y a ratos incómoda suele ser buena señal. Nosotras intentamos responder así, y la primera consulta es gratuita justo para esta conversación."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "¿Importa la marca del equipo?",
+      "a": "Menos de lo que se cree. Importa mucho más si los parámetros están ajustados a tu tipo de pelo y piel y si te han dicho con honestidad qué esperar. Una clínica que vende el nombre del aparato suele esquivar esas dos cuestiones."
+     },
+     {
+      "q": "¿Vale la pena coger un curso en oferta?",
+      "a": "Mira qué incluye: número de sesiones, validez y qué pasa si hacen falta más. Una oferta por una sesión no dice nada del coste de un curso."
+     },
+     {
+      "q": "¿Qué debe incluir la primera consulta?",
+      "a": "Revisión de la zona, repaso de contraindicaciones, un número de sesiones dicho en voz alta y un importe para el curso. Si la consulta se reduce a reservar cita, no es una consulta."
+     }
+    ]
+   }
+  }
+ ]
+}
