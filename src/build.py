@@ -94,6 +94,7 @@ shop_items = [dict(it, top=_is_top(it)) if _is_top(it) else it for it in shop_it
 zones = L('zones.json')
 promo = L('promo.json')
 gift = L('gift.json')
+journal = L('journal.json')
 svc_reviews = L('service-reviews.json')
 procs = L('procedures.json')
 PROC_UI, PROC_SUBS, PROC_ITEMS = procs['ui'], procs['subs'], procs['items']
@@ -122,7 +123,8 @@ REL = {'home': '', 'services': 'services/', 'training': 'training/',
        'booking': 'booking/',
        'faq': 'faq/', 'prices': 'prices/',
        'compare': 'laser-or-electro/',
-       'gift': 'gift/'}
+       'gift': 'gift/',
+       'journal': 'journal/'}
 NAV_EXTRA = {   # чего нет в старом ui.nav
  'prices': {'ru': 'Цены', 'uk': 'Ціни', 'cs': 'Ceník', 'en': 'Prices', 'es': 'Precios'},
  'cosmetics': {'ru': 'Косметика', 'uk': 'Косметика', 'cs': 'Kosmetika',
@@ -131,7 +133,96 @@ NAV_EXTRA = {   # чего нет в старом ui.nav
          'cs': 'Otázky a odpovědi', 'en': 'Questions and answers',
          'es': 'Preguntas y respuestas'},
  'gift': {l: gift['ui'][l]['nav'] for l in LANGS},
+ 'journal': {l: journal['ui'][l]['nav'] for l in LANGS},
 }
+
+
+def jr_arts(city):
+    """Статьи, доступные городу. Порядок — как в файле, сверху свежие."""
+    return [a for a in journal['articles'] if city in (a.get('cities') or [])]
+
+
+def jr_text(art, lang):
+    return art.get(lang) or art.get('ru')
+
+
+def jr_card(art, lang, city):
+    """Карточка статьи в списке."""
+    a = jr_text(art, lang)
+    u = journal['ui'][lang]
+    return ('<a class="jr-card" href="/%s/%s/%s%s/">'
+            '<h3>%s</h3><p>%s</p><span class="jr-more">%s</span></a>'
+            % (lang, city, REL['journal'], art['slug'],
+               e(a['title']), e(a['lead'][:160].rsplit(' ', 1)[0] + '…'),
+               e(u['readMore'])))
+
+
+def build_journal(lang, city):
+    """Список статей."""
+    arts = jr_arts(city)
+    if not arts:
+        return None
+    u = journal['ui'][lang]
+    cards = ''.join(jr_card(a, lang, city) for a in arts)
+    main = f"""
+<section class="hero hero-sm"><div class="wrap">
+  <h1>{e(u['h1'])}</h1>
+  <p class="lead">{e(u['lead'])}</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="jr-grid">{cards}</div>
+</div></section>
+"""
+    return doc(lang, city, REL['journal'], 'services',
+               u['seoTitle'], u['seoDesc'], main,
+               crumb=[(u['h1'], REL['journal'])])
+
+
+def build_article(lang, city, art):
+    """Отдельная статья: разъяснение, без продажи."""
+    a = jr_text(art, lang)
+    u = journal['ui'][lang]
+    secs = ''.join(
+        '<section class="jr-sec"><h2>%s</h2>%s</section>'
+        % (e(s['h']), ''.join('<p>%s</p>' % e(p) for p in s['p']))
+        for s in a['sections'])
+    qa = a.get('faq') or []
+    faq = ''
+    if qa:
+        faq = ('<section class="jr-sec jr-faq"><h2>%s</h2>%s</section>'
+               % (e(NAV_EXTRA['faq'][lang]),
+                  ''.join('<div class="jr-q"><h3>%s</h3><p>%s</p></div>'
+                          % (e(x['q']), e(x['a'])) for x in qa)))
+    # статья про методы — поэтому уводим на сравнение, а не на запись
+    tail = ('<p class="jr-back"><a href="/%s/%s/%s">%s</a></p>'
+            % (lang, city, REL['journal'], e(u['back'])))
+    main = f"""
+<article class="jr"><div class="wrap wrap-narrow">
+  <h1>{e(a['title'])}</h1>
+  <p class="jr-lead">{e(a['lead'])}</p>
+  <p class="jr-date">{e(UPDATED[lang])} {e(fmt_date(art['date'], lang))}</p>
+  {secs}
+  {faq}
+  {tail}
+</div></article>
+"""
+    sch = jld({
+        '@context': 'https://schema.org', '@type': 'Article',
+        'headline': a['title'],
+        'description': a['seoDesc'],
+        'inLanguage': lang,
+        'datePublished': art['date'],
+        'dateModified': art['date'],
+        'mainEntityOfPage': '%s/%s/%s/%s%s/' % (BASE, lang, city, REL['journal'], art['slug']),
+        'author': {'@type': 'Organization', 'name': 'Hi Sisters Clinic',
+                   'url': '%s/%s/%s/' % (BASE, lang, city)},
+        'publisher': {'@type': 'Organization', 'name': 'Hi Sisters Clinic',
+                      'url': BASE},
+    }) + faq_schema(qa)
+    return doc(lang, city, REL['journal'] + art['slug'] + '/', 'services',
+               a['seoTitle'], a['seoDesc'], main, schema=sch,
+               crumb=[(u['h1'], REL['journal']), (a['title'], REL['journal'] + art['slug'] + '/')])
 
 
 def gift_on(city):
@@ -2799,6 +2890,29 @@ body[data-page="home"]::after{
              border:1px solid var(--line-gold)}
 @media(max-width:859px){.art-pic{max-width:320px;margin:0 auto}}
 
+/* статьи: список и сама статья — читать, а не продавать */
+.jr-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.jr-card{display:block;background:#fff;border:1px solid var(--line-gold);border-radius:4px;
+  padding:22px 24px;text-decoration:none;color:inherit;transition:border-color .15s}
+.jr-card:hover{border-color:var(--gold)}
+.jr-card h3{margin:0 0 8px;font-size:21px}
+.jr-card p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.jr-more{display:inline-block;margin-top:12px;font-size:14px;color:var(--gold-dark)}
+.wrap-narrow{max-width:720px}
+.jr{padding:44px 0 56px}
+.jr h1{margin:0 0 14px}
+.jr-lead{font-size:19px;line-height:1.6;color:var(--ink);margin:0 0 10px}
+.jr-date{font-size:13px;color:var(--muted);margin:0 0 30px}
+.jr-sec{margin:0 0 28px}
+.jr-sec h2{font-size:25px;margin:0 0 10px}
+.jr-sec p{margin:0 0 12px;line-height:1.7}
+.jr-faq{border-top:1px solid var(--line-gold);padding-top:26px}
+.jr-q{margin:0 0 18px}
+.jr-q h3{font-size:17px;margin:0 0 5px;font-family:Jost,sans-serif;font-weight:500}
+.jr-q p{margin:0;color:var(--muted);line-height:1.65}
+.jr-back{margin:34px 0 0;padding-top:20px;border-top:1px solid var(--line-gold)}
+.jr-back a{color:var(--gold-dark)}
+@media(max-width:620px){.jr-lead{font-size:17px}.jr-sec h2{font-size:22px}}
 .art-anim{margin:0}
 .follicles{display:block;width:100%;height:auto;max-width:310px;margin:0 auto}
 .follicles .skin{fill:none;stroke:var(--ink);stroke-width:1.6}
@@ -3554,7 +3668,7 @@ def footer(lang, city):
     othername = studios[other]['city'].get(lang, studios[other]['city']['en'])
     ot = studios[other]
     nav = ''.join('<a href="/%s/%s/%s">%s</a>' % (lang, city, REL[k], e(nav_label(k, lang)))
-                  for k in nav_order(city) + ['prices', 'faq'])
+                  for k in nav_order(city) + ['prices', 'faq', 'journal'])
     lg = LEGAL.get(city)
     legal = ('<p class="foot-legal">%s, IČO %s · %s</p>'
              % (e(lg['name']), e(lg['ico']), e(st['address']))) if lg else ''
@@ -7598,6 +7712,17 @@ if __name__ == '__main__':
                 write(os.path.join(d, 'laser-or-electro', 'index.html'), cmp_html)
                 pages.append('/%s/%s/%s' % (lang, city, REL['compare']))
                 seo_pages.append((lang, city, REL['compare']))
+            jr_html = build_journal(lang, city)
+            if jr_html:
+                write(os.path.join(d, 'journal', 'index.html'), jr_html)
+                pages.append('/%s/%s/%s' % (lang, city, REL['journal']))
+                seo_pages.append((lang, city, REL['journal']))
+                for art in jr_arts(city):
+                    rel = REL['journal'] + art['slug'] + '/'
+                    write(os.path.join(d, 'journal', art['slug'], 'index.html'),
+                          build_article(lang, city, art))
+                    pages.append('/%s/%s/%s' % (lang, city, rel))
+                    seo_pages.append((lang, city, rel))
             gift_html = build_gift(lang, city)
             if gift_html:
                 write(os.path.join(d, 'gift', 'index.html'), gift_html)
