@@ -32,8 +32,8 @@
   "d": "2026-12-18"
  },
  "https://hi-sisters.clinic/ru/prague/journal/": {
-  "h": "34ac61265a2eb8d5d4efae575ebb43ff",
-  "d": "2026-12-18"
+  "h": "d4c42cf6d836f63eb0a6afb77f844fc5",
+  "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/ru/prague/journal/svetlye-sedye-ryzhie-volosy/": {
   "h": "bd8f3f2f80d00fe7602827070bec128e",
@@ -56,15 +56,23 @@
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/ru/prague/journal/podgotovka-i-uhod/": {
-  "h": "05f94edc3727b497d8e1af312fe8590b",
+  "h": "26c9f6984ef36c2aa52b722ee7b54241",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/ru/prague/journal/gormonalnyj-rost-volos/": {
-  "h": "e47d8fef803fe016d7c37cd52eb791d3",
+  "h": "d22899f92ef77879c6057c4ce4ff558f",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/ru/prague/journal/kosmetolog-ili-vrach/": {
-  "h": "6638090e95d02c7e9fbc90319d6c57fd",
+  "h": "218da39e8653757641aaaf459e924737",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/ru/prague/journal/akne-chto-rabotaet/": {
+  "h": "4cacc20e7d4df71110d8650c67a22b1a",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/ru/prague/journal/pigmentaciya-pochemu-vozvrashchaetsya/": {
+  "h": "0c0b308b928ac7dbcf178817ab0abef5",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/ru/prague/gift/": {
@@ -88,7 +96,7 @@
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/ru/prague/cosmetology/": {
-  "h": "f1654814d300560ea1c4636abfcf2c6d",
+  "h": "bee64aace5c013c89c166ce49f764990",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/ru/prague/trichology/": {
@@ -428,8 +436,8 @@
   "d": "2026-12-18"
  },
  "https://hi-sisters.clinic/uk/prague/journal/": {
-  "h": "ef7c72776b1b687d4f26f94746117cd0",
-  "d": "2026-12-18"
+  "h": "9f78891ebc2188c96941fb5f7a412167",
+  "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/uk/prague/journal/svetlye-sedye-ryzhie-volosy/": {
   "h": "863c840e2a7bdbf1cd1f79129caf4002",
@@ -452,15 +460,23 @@
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/uk/prague/journal/podgotovka-i-uhod/": {
-  "h": "7e93d14c3ed5429a3e8bca341d4ed558",
+  "h": "4ecb6b02d316a85864d292ecaa6bfab9",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/uk/prague/journal/gormonalnyj-rost-volos/": {
-  "h": "6aafa83c2581fc8ba65888e69dc6a41c",
+  "h": "e3b753d1ebe750691b71b234b0b1080a",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/uk/prague/journal/kosmetolog-ili-vrach/": {
-  "h": "39dc8973f43311f700c277f3bc1d71e6",
+  "h": "d35eb5524c17c6740d40daa8e9e836e5",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/uk/prague/journal/akne-chto-rabotaet/": {
+  "h": "ef302ac1269beb8229372bbf1f7eaaa1",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/uk/prague/journal/pigmentaciya-pochemu-vozvrashchaetsya/": {
+  "h": "267d865a51671e66ffc46b7adeb86dc2",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/uk/prague/gift/": {
@@ -484,7 +500,7 @@
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/uk/prague/cosmetology/": {
-  "h": "d6ea3af51924e9b3d2318d078cf86f61",
+  "h": "2a777ec8af8bf045bbbe695280170a6b",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/uk/prague/trichology/": {
@@ -824,8 +840,8 @@
   "d": "2026-12-18"
  },
  "https://hi-sisters.clinic/cs/prague/journal/": {
-  "h": "f595607577ac0ea2c1e665061ef1fadd",
-  "d": "2026-12-18"
+  "h": "30363ab74b93d2b35c2d1381df10e572",
+  "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/cs/prague/journal/svetlye-sedye-ryzhie-volosy/": {
   "h": "964e8944c34396d7726f56bce8d9b385",
@@ -848,15 +864,23 @@
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/cs/prague/journal/podgotovka-i-uhod/": {
-  "h": "424bcb9ad41de3b8410e9cabb8bc94bd",
+  "h": "4790ea3f2ba99c341f84588a14722067",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/cs/prague/journal/gormonalnyj-rost-volos/": {
-  "h": "93c2d6320aa088fee23fb858548815d8",
+  "h": "38adc399f19f0e4b7fef1cc4c1a882fe",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/cs/prague/journal/kosmetolog-ili-vrach/": {
-  "h": "c63d678c2321ce375a00b6f7c4f94248",
+  "h": "b2c2ce89423073ecb51dc06770697bb0",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/cs/prague/journal/akne-chto-rabotaet/": {
+  "h": "3ab7c8b9b318fa3ac27c92dbd44f5a7d",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/cs/prague/journal/pigmentaciya-pochemu-vozvrashchaetsya/": {
+  "h": "8c885ecb77707c5cf8d655046e0c1c07",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/cs/prague/gift/": {
@@ -880,7 +904,7 @@
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/cs/prague/cosmetology/": {
-  "h": "e86bbb7154ebf1b467b69df4e00c0e0b",
+  "h": "7f259c82ee0b11d62c336b5489aa4e68",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/cs/prague/trichology/": {
@@ -1204,8 +1228,8 @@
   "d": "2026-12-18"
  },
  "https://hi-sisters.clinic/en/prague/journal/": {
-  "h": "f5569fcc0452064d27f9ae08d434e8a5",
-  "d": "2026-12-18"
+  "h": "d6d27306ceff875fc2c4d6f897b218f8",
+  "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/en/prague/journal/svetlye-sedye-ryzhie-volosy/": {
   "h": "a218aeb9c761a7b98f399fde823e24f4",
@@ -1228,15 +1252,23 @@
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/en/prague/journal/podgotovka-i-uhod/": {
-  "h": "6cc6ac8dfadde3633f6f99c5cb21481c",
+  "h": "75a5ec507c20e38cf3d5b1a3a0ef398b",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/en/prague/journal/gormonalnyj-rost-volos/": {
-  "h": "835dcb49ddbf9e1b169eff29265204bc",
+  "h": "1c03ac5f1712eaecbf6e133ac008ba23",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/en/prague/journal/kosmetolog-ili-vrach/": {
-  "h": "6b7298fbd45a6ccbffdf4502cc5188ed",
+  "h": "470a85592957eb15a2d36a965c66023b",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/en/prague/journal/akne-chto-rabotaet/": {
+  "h": "2d7926038593af611464410f3415d3e6",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/en/prague/journal/pigmentaciya-pochemu-vozvrashchaetsya/": {
+  "h": "4682edbab739613cbf091b6121d7b17b",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/en/prague/gift/": {
@@ -1260,7 +1292,7 @@
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/en/prague/cosmetology/": {
-  "h": "9302d65e7d6860a9c16e7d2d65ddcbf0",
+  "h": "10929e90ec8718b0451467c3151f7018",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/en/prague/trichology/": {
@@ -1584,8 +1616,8 @@
   "d": "2026-12-18"
  },
  "https://hi-sisters.clinic/es/prague/journal/": {
-  "h": "cfc1f78a4e6ddc1efc46e5aa019ea045",
-  "d": "2026-12-18"
+  "h": "5259efc9040b7148293f3b72eb74b5c1",
+  "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/es/prague/journal/svetlye-sedye-ryzhie-volosy/": {
   "h": "dbf168f7cbc061df12bd1a89a063a4b0",
@@ -1608,15 +1640,23 @@
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/es/prague/journal/podgotovka-i-uhod/": {
-  "h": "3a9bd5b1ebb2b465fe0ff543afcf7354",
+  "h": "a70d317ca906b710bdb2e4e4eaa8b276",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/es/prague/journal/gormonalnyj-rost-volos/": {
-  "h": "367839536878ecad1a118e90d489f7ab",
+  "h": "6c84b23614c1a797764d9a69af48b01d",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/es/prague/journal/kosmetolog-ili-vrach/": {
-  "h": "e1803d9717c86ab999bf0b0dc4946e34",
+  "h": "1ec8e1cb45638218c44b707dfc25dab8",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/es/prague/journal/akne-chto-rabotaet/": {
+  "h": "38a1a6c2b307c94dded7a9f413a7c4aa",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/es/prague/journal/pigmentaciya-pochemu-vozvrashchaetsya/": {
+  "h": "d0f2fd3e8ef7172e628ca56194c9f4b9",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/es/prague/gift/": {
@@ -1640,7 +1680,7 @@
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/es/prague/cosmetology/": {
-  "h": "e6dac93e0875600d86c11eda471d44f4",
+  "h": "62b5824e74b7bf6c508dbd44012809e5",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/es/prague/trichology/": {
