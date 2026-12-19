@@ -32,7 +32,7 @@
   "d": "2026-12-18"
  },
  "https://hi-sisters.clinic/ru/prague/journal/": {
-  "h": "d4c42cf6d836f63eb0a6afb77f844fc5",
+  "h": "d3e48f0c9640980f274a52e7e9c4baf4",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/ru/prague/journal/svetlye-sedye-ryzhie-volosy/": {
@@ -64,15 +64,27 @@
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/ru/prague/journal/kosmetolog-ili-vrach/": {
-  "h": "218da39e8653757641aaaf459e924737",
+  "h": "502c364b8efefa1f6904e79d17d72a8f",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/ru/prague/journal/akne-chto-rabotaet/": {
-  "h": "4cacc20e7d4df71110d8650c67a22b1a",
+  "h": "02bd4fa79466c4674244b93bb3186e4b",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/ru/prague/journal/pigmentaciya-pochemu-vozvrashchaetsya/": {
-  "h": "0c0b308b928ac7dbcf178817ab0abef5",
+  "h": "e825b4f0b29cfe10361dffe4770eb6b3",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/ru/prague/journal/beremennost-i-gv/": {
+  "h": "8344585fbba1d1ce1295a2b9f07a8052",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/ru/prague/journal/elektroepilyaciya-podrobno/": {
+  "h": "7e403b4b5c731ccf3e5c7f9dfcc7a543",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/ru/prague/journal/trihologiya-kogda-idti/": {
+  "h": "4ff22d651c134aa6f9bde8cd4c3fc54c",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/ru/prague/gift/": {
@@ -88,11 +100,11 @@
   "d": "2026-12-18"
  },
  "https://hi-sisters.clinic/ru/prague/laser/": {
-  "h": "9ffe8114b3fe89e5ab43246e2402fa2d",
+  "h": "a3e71336b80275d843b22ab553009cf5",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/ru/prague/electro/": {
-  "h": "001ab889cc5c14d669a4a50ae079e011",
+  "h": "751862b530a60ad1477508508867541c",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/ru/prague/cosmetology/": {
@@ -100,8 +112,8 @@
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/ru/prague/trichology/": {
-  "h": "de012b18505733516d009511018bfaa9",
-  "d": "2026-12-18"
+  "h": "7f9fb3074e8d9a9ccd6f27825cc35e7e",
+  "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/ru/prague/injections/": {
   "h": "2f3d699ca7ccb06e08e43adae78537c1",
@@ -316,8 +328,8 @@
   "d": "2026-12-18"
  },
  "https://hi-sisters.clinic/ru/valencia/journal/": {
-  "h": "e9f886f949047f70994a48d00f9ab22e",
-  "d": "2026-12-18"
+  "h": "178591e454777e3c84f9fdc4148b04f2",
+  "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/ru/valencia/journal/svetlye-sedye-ryzhie-volosy/": {
   "h": "a99c9be74c151563a5e6f876c81e93cb",
@@ -340,15 +352,23 @@
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/ru/valencia/journal/podgotovka-i-uhod/": {
-  "h": "fd0ba5ea99442306112ff4b849b808f1",
+  "h": "1c4f7da600f94255ba2905432b2903de",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/ru/valencia/journal/gormonalnyj-rost-volos/": {
-  "h": "42c32a3acab5a5b01d131529af110a14",
+  "h": "3b4afa37e38665208f81f756bce856d1",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/ru/valencia/journal/kosmetolog-ili-vrach/": {
-  "h": "ebc17bce5d217889d0e543b366ae82b9",
+  "h": "c48dae6bbb6856034736550a11ef8a4c",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/ru/valencia/journal/beremennost-i-gv/": {
+  "h": "87adcf1fae4f6481a1051415dde7b240",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/ru/valencia/journal/elektroepilyaciya-podrobno/": {
+  "h": "6bd082933aedc04e8d035f097c34301a",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/ru/valencia/prices/": {
@@ -360,11 +380,11 @@
   "d": "2026-12-18"
  },
  "https://hi-sisters.clinic/ru/valencia/laser/": {
-  "h": "54ddabbc2bf06c34060f2ea82fc80bb5",
+  "h": "63e94f9497215efb985635ab2e9741aa",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/ru/valencia/electro/": {
-  "h": "8ae7139013c978fbd7431e8d232476d2",
+  "h": "d17c3cad23bece4ef05f152c792db5ec",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/ru/valencia/training/laser-basic/": {
@@ -436,7 +456,7 @@
   "d": "2026-12-18"
  },
  "https://hi-sisters.clinic/uk/prague/journal/": {
-  "h": "9f78891ebc2188c96941fb5f7a412167",
+  "h": "b593467e90f8dcdd4137fe371b029381",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/uk/prague/journal/svetlye-sedye-ryzhie-volosy/": {
@@ -468,15 +488,27 @@
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/uk/prague/journal/kosmetolog-ili-vrach/": {
-  "h": "d35eb5524c17c6740d40daa8e9e836e5",
+  "h": "10ac6672949244ba691911511d3943ac",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/uk/prague/journal/akne-chto-rabotaet/": {
-  "h": "ef302ac1269beb8229372bbf1f7eaaa1",
+  "h": "23af979b62da355a73ce97bcf7d857a9",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/uk/prague/journal/pigmentaciya-pochemu-vozvrashchaetsya/": {
-  "h": "267d865a51671e66ffc46b7adeb86dc2",
+  "h": "6119495bf94bbf3264e5718643e7a5c7",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/uk/prague/journal/beremennost-i-gv/": {
+  "h": "64e0c739fe1708ce1669997374e385b2",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/uk/prague/journal/elektroepilyaciya-podrobno/": {
+  "h": "9a2dfee007a616841e02b1b0d81d9fdb",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/uk/prague/journal/trihologiya-kogda-idti/": {
+  "h": "d226848134269a760eaef04d46d55b19",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/uk/prague/gift/": {
@@ -492,11 +524,11 @@
   "d": "2026-12-18"
  },
  "https://hi-sisters.clinic/uk/prague/laser/": {
-  "h": "4809f8e13426bf5f609c13cfd74db90a",
+  "h": "9bdd57d8a377bb46be9bba2a3907bb4a",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/uk/prague/electro/": {
-  "h": "a5258ace4c766d19cfc1225abe9c4578",
+  "h": "e1e9b98a2d672b8a71d8492bc7f9b3cc",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/uk/prague/cosmetology/": {
@@ -504,8 +536,8 @@
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/uk/prague/trichology/": {
-  "h": "97339cb68b5418112d603901ec5f3045",
-  "d": "2026-12-18"
+  "h": "ed3526fe26fae27a19a840455b2ac768",
+  "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/uk/prague/injections/": {
   "h": "c219d26777d35f8d24b7cdffeb5bc689",
@@ -720,8 +752,8 @@
   "d": "2026-12-18"
  },
  "https://hi-sisters.clinic/uk/valencia/journal/": {
-  "h": "edaf00b2c726d5ef2eb7c56aff160c19",
-  "d": "2026-12-18"
+  "h": "509ab25e458fc7639613d9deaff57ed5",
+  "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/uk/valencia/journal/svetlye-sedye-ryzhie-volosy/": {
   "h": "c816f28a4456a86dce86d2e06a04973a",
@@ -744,15 +776,23 @@
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/uk/valencia/journal/podgotovka-i-uhod/": {
-  "h": "69805b69856e24b1869fd4669ca6c0f8",
+  "h": "fefa7d2c42dfa8a2d7bab043c71c2619",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/uk/valencia/journal/gormonalnyj-rost-volos/": {
-  "h": "d5e37890bbe37875217f69feef1157c1",
+  "h": "f78337ee3dd755115fb9e1247caf0810",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/uk/valencia/journal/kosmetolog-ili-vrach/": {
-  "h": "d7d3971566c5ac2e99f1e18a6490b15c",
+  "h": "0e89cca02ef8f02bc4f4822380b62183",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/uk/valencia/journal/beremennost-i-gv/": {
+  "h": "131bf2aa50a7ea669f858032e28d4f27",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/uk/valencia/journal/elektroepilyaciya-podrobno/": {
+  "h": "cc454e14bfc1ad20ba89515f1fd77a84",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/uk/valencia/prices/": {
@@ -764,11 +804,11 @@
   "d": "2026-12-18"
  },
  "https://hi-sisters.clinic/uk/valencia/laser/": {
-  "h": "a7a6257e25d0cead414bc63654cea2a2",
+  "h": "b8af7c485c3cbc3ecba2ff6b43b9cc51",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/uk/valencia/electro/": {
-  "h": "0b495a570e7aae547c41ef57eceb2f2d",
+  "h": "deeb5b5a95b77a2a09426b8a24276fa7",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/uk/valencia/training/laser-basic/": {
@@ -840,7 +880,7 @@
   "d": "2026-12-18"
  },
  "https://hi-sisters.clinic/cs/prague/journal/": {
-  "h": "30363ab74b93d2b35c2d1381df10e572",
+  "h": "9b95277e982faca08a45624203a790a4",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/cs/prague/journal/svetlye-sedye-ryzhie-volosy/": {
@@ -872,15 +912,27 @@
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/cs/prague/journal/kosmetolog-ili-vrach/": {
-  "h": "b2c2ce89423073ecb51dc06770697bb0",
+  "h": "239e19732cf89ba0a60094fa1d81a3b6",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/cs/prague/journal/akne-chto-rabotaet/": {
-  "h": "3ab7c8b9b318fa3ac27c92dbd44f5a7d",
+  "h": "28f086803a039f29ef8be8ec99284b43",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/cs/prague/journal/pigmentaciya-pochemu-vozvrashchaetsya/": {
-  "h": "8c885ecb77707c5cf8d655046e0c1c07",
+  "h": "eb2bb08dffb4e49dcc6f9a8ad4d95043",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/cs/prague/journal/beremennost-i-gv/": {
+  "h": "bf4176637acba5ef368c42a83179f257",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/cs/prague/journal/elektroepilyaciya-podrobno/": {
+  "h": "27f8aff038a4984eef28ebf5b3e09bd3",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/cs/prague/journal/trihologiya-kogda-idti/": {
+  "h": "80a5154f19bbf658b9b9de76cdcc05c8",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/cs/prague/gift/": {
@@ -896,11 +948,11 @@
   "d": "2026-12-18"
  },
  "https://hi-sisters.clinic/cs/prague/laser/": {
-  "h": "5278ce3466bb154b3113a7dc01b16076",
+  "h": "aaa87152b4af1c6e49dce620857c9690",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/cs/prague/electro/": {
-  "h": "94a8a39fa086b1151f5d5ac96f336282",
+  "h": "19a16cb8d2a02bbb1d60b42f995d5d15",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/cs/prague/cosmetology/": {
@@ -908,8 +960,8 @@
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/cs/prague/trichology/": {
-  "h": "628afb9ec502047fe9b8dbd0f27e63e0",
-  "d": "2026-12-18"
+  "h": "8d5f97df7f1911e9d84caa0ed5a10e5e",
+  "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/cs/prague/training/laser-basic/": {
   "h": "8b24fc7fc90407659a847b6f58962392",
@@ -1108,8 +1160,8 @@
   "d": "2026-12-18"
  },
  "https://hi-sisters.clinic/cs/valencia/journal/": {
-  "h": "2bbd98f650a176fbb0fd07216e5cdff6",
-  "d": "2026-12-18"
+  "h": "7e3698ebc01474f9a3a0de916566c136",
+  "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/cs/valencia/journal/svetlye-sedye-ryzhie-volosy/": {
   "h": "149b90a7511a66529413f23a9a904086",
@@ -1132,15 +1184,23 @@
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/cs/valencia/journal/podgotovka-i-uhod/": {
-  "h": "7db6ac6f2196a5f02df597f20a775e50",
+  "h": "1a540d8c80da8b6ccc54719cf9eac671",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/cs/valencia/journal/gormonalnyj-rost-volos/": {
-  "h": "cf85fbb3e5a1880a295c6eb33a1da535",
+  "h": "1531e37ad1b826f6db9a79f8feb43b3a",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/cs/valencia/journal/kosmetolog-ili-vrach/": {
-  "h": "1127000ab761df50a5e0993d284d4fed",
+  "h": "13c021becb320abd10f6ee0938da14c6",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/cs/valencia/journal/beremennost-i-gv/": {
+  "h": "ef7cd4fdb5825ff0a691a3bf62028acb",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/cs/valencia/journal/elektroepilyaciya-podrobno/": {
+  "h": "289f1d85fab36acf10e6e3497c2a7120",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/cs/valencia/prices/": {
@@ -1152,11 +1212,11 @@
   "d": "2026-12-18"
  },
  "https://hi-sisters.clinic/cs/valencia/laser/": {
-  "h": "800966de1b2e672e3ffe60d7d5c44530",
+  "h": "d8f80293f08ab203d1c0fef753a5637b",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/cs/valencia/electro/": {
-  "h": "12556912b4c645a00fd6edb9e8f950b5",
+  "h": "504d8af4860e22b264adf8a1c73dffe7",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/cs/valencia/training/laser-basic/": {
@@ -1228,7 +1288,7 @@
   "d": "2026-12-18"
  },
  "https://hi-sisters.clinic/en/prague/journal/": {
-  "h": "d6d27306ceff875fc2c4d6f897b218f8",
+  "h": "15b82f01ddebc42c9460a9744347f119",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/en/prague/journal/svetlye-sedye-ryzhie-volosy/": {
@@ -1260,15 +1320,27 @@
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/en/prague/journal/kosmetolog-ili-vrach/": {
-  "h": "470a85592957eb15a2d36a965c66023b",
+  "h": "caf0994cd339dfd16594119a53df73a3",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/en/prague/journal/akne-chto-rabotaet/": {
-  "h": "2d7926038593af611464410f3415d3e6",
+  "h": "751917fa4485951158e853090439a002",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/en/prague/journal/pigmentaciya-pochemu-vozvrashchaetsya/": {
-  "h": "4682edbab739613cbf091b6121d7b17b",
+  "h": "d9d452ad08e7687c729b7ca5f39d7c3f",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/en/prague/journal/beremennost-i-gv/": {
+  "h": "6826450a1808cbc3d32d1372e53f3af9",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/en/prague/journal/elektroepilyaciya-podrobno/": {
+  "h": "cf723ca68ea0d23abd82832a3a613987",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/en/prague/journal/trihologiya-kogda-idti/": {
+  "h": "ff0953de8c12c88b791bae69f4566f32",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/en/prague/gift/": {
@@ -1284,11 +1356,11 @@
   "d": "2026-12-18"
  },
  "https://hi-sisters.clinic/en/prague/laser/": {
-  "h": "b5c2789799b926212d855581461c3ea7",
+  "h": "3ac63bd0f9ad13ff3688c1a7b61587c3",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/en/prague/electro/": {
-  "h": "01c8a6242f41ab5eaffb444ab2704324",
+  "h": "a7751c1401bbcaa8e4e63270dc07c32a",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/en/prague/cosmetology/": {
@@ -1296,8 +1368,8 @@
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/en/prague/trichology/": {
-  "h": "003941ee7bfd541d0ae8d277e68d413a",
-  "d": "2026-12-18"
+  "h": "e6950b601ebb17eaf9a0e493077c4097",
+  "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/en/prague/training/laser-basic/": {
   "h": "bbf0afad0265d39247cf3e3d3f0e90da",
@@ -1496,8 +1568,8 @@
   "d": "2026-12-18"
  },
  "https://hi-sisters.clinic/en/valencia/journal/": {
-  "h": "af5a088c044a7787ffab5f70fe6bc295",
-  "d": "2026-12-18"
+  "h": "963548f91ce1543f557789aa7e6f45be",
+  "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/en/valencia/journal/svetlye-sedye-ryzhie-volosy/": {
   "h": "ec2a38d019d916990e590cd3939e1104",
@@ -1520,15 +1592,23 @@
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/en/valencia/journal/podgotovka-i-uhod/": {
-  "h": "0a2994c99e52924c3fef4622b7139855",
+  "h": "2cda472cd18f87c1c449dac00cecd2aa",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/en/valencia/journal/gormonalnyj-rost-volos/": {
-  "h": "7988270e88f99bd3a49a03e149806758",
+  "h": "a0858d344ad5874c7fa9167bebe125f8",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/en/valencia/journal/kosmetolog-ili-vrach/": {
-  "h": "adc6fe4c866e1d58747ae1199a6c0e06",
+  "h": "d486c597ff57b9a8fd31ad4bd46ea852",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/en/valencia/journal/beremennost-i-gv/": {
+  "h": "6b486a1d0414c9a97337f5b93b9a77bc",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/en/valencia/journal/elektroepilyaciya-podrobno/": {
+  "h": "f0d84c3f78b59ebf09961973ee1cddd2",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/en/valencia/prices/": {
@@ -1540,11 +1620,11 @@
   "d": "2026-12-18"
  },
  "https://hi-sisters.clinic/en/valencia/laser/": {
-  "h": "dcab52be4891ea600e5e62129fe77bbd",
+  "h": "240da56f605736a427d6994ea3d6a999",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/en/valencia/electro/": {
-  "h": "9b2dc9fe4090b861a05add0296dbb021",
+  "h": "bc6b6421b42cee6661926c2a5baa0f43",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/en/valencia/training/laser-basic/": {
@@ -1616,7 +1696,7 @@
   "d": "2026-12-18"
  },
  "https://hi-sisters.clinic/es/prague/journal/": {
-  "h": "5259efc9040b7148293f3b72eb74b5c1",
+  "h": "d83e7c23f5e7c49bd29296fb0a6aa21e",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/es/prague/journal/svetlye-sedye-ryzhie-volosy/": {
@@ -1648,15 +1728,27 @@
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/es/prague/journal/kosmetolog-ili-vrach/": {
-  "h": "1ec8e1cb45638218c44b707dfc25dab8",
+  "h": "53e5603a813732588ac897be2a62860c",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/es/prague/journal/akne-chto-rabotaet/": {
-  "h": "38a1a6c2b307c94dded7a9f413a7c4aa",
+  "h": "bff1180f92a3a581b14dc9031e5eeab0",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/es/prague/journal/pigmentaciya-pochemu-vozvrashchaetsya/": {
-  "h": "d0f2fd3e8ef7172e628ca56194c9f4b9",
+  "h": "57c6ef280869637bb54170e10ba229e1",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/es/prague/journal/beremennost-i-gv/": {
+  "h": "da8f28f538ec2d11cf037a4f4a40e440",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/es/prague/journal/elektroepilyaciya-podrobno/": {
+  "h": "d3dd4ff3e63fd2ebcbe3a633313c0755",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/es/prague/journal/trihologiya-kogda-idti/": {
+  "h": "15bea2042c6817b8868e0891ad74a7c9",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/es/prague/gift/": {
@@ -1672,11 +1764,11 @@
   "d": "2026-12-18"
  },
  "https://hi-sisters.clinic/es/prague/laser/": {
-  "h": "773084da4107e034589138a1571ec41b",
+  "h": "b913987e5b29408a910c7e698ab4a92c",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/es/prague/electro/": {
-  "h": "8c8896e14874c3bbdc2f36e3f882ffc6",
+  "h": "9ef5ca6ddb25e74ed4e59e809bc798e3",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/es/prague/cosmetology/": {
@@ -1684,8 +1776,8 @@
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/es/prague/trichology/": {
-  "h": "7a053e15416acec491e648c1ecb60733",
-  "d": "2026-12-18"
+  "h": "4195a9cbc8a6ebd635bb1a0ca6980382",
+  "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/es/prague/training/laser-basic/": {
   "h": "9216dab2ad02bbf93a8dc1966d924594",
@@ -1884,8 +1976,8 @@
   "d": "2026-12-18"
  },
  "https://hi-sisters.clinic/es/valencia/journal/": {
-  "h": "229329e9f62bddcfe80826d3843bd2eb",
-  "d": "2026-12-18"
+  "h": "ab3302f0b31183dc7e9676d8bcbc003c",
+  "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/es/valencia/journal/svetlye-sedye-ryzhie-volosy/": {
   "h": "2a92aacc2eb4daf1af8180fdd034dce5",
@@ -1908,15 +2000,23 @@
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/es/valencia/journal/podgotovka-i-uhod/": {
-  "h": "05a4da81305b96bb85565516d902f99b",
+  "h": "868fafa3f744b558770d2b768fc09195",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/es/valencia/journal/gormonalnyj-rost-volos/": {
-  "h": "e0192c0402fc20b8da61597a0b9acc3d",
+  "h": "bf13dfa6a9d1ec3051899e245bef7b8b",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/es/valencia/journal/kosmetolog-ili-vrach/": {
-  "h": "044631077c28f31d5d8cb09a5f73bf53",
+  "h": "ba4e05b424e57a3cc90ad87d0574430b",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/es/valencia/journal/beremennost-i-gv/": {
+  "h": "d412b07b908b237ab64858612e8ed634",
+  "d": "2026-12-19"
+ },
+ "https://hi-sisters.clinic/es/valencia/journal/elektroepilyaciya-podrobno/": {
+  "h": "f11ff52b4d689496a763b7bbc8f553f9",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/es/valencia/prices/": {
@@ -1928,11 +2028,11 @@
   "d": "2026-12-18"
  },
  "https://hi-sisters.clinic/es/valencia/laser/": {
-  "h": "5dd66fee43f088c602e45e257a53e4d8",
+  "h": "ddb04a99b5257c020184f354dadb0851",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/es/valencia/electro/": {
-  "h": "789178551452d94339a1826bcaf712da",
+  "h": "7affba93570011c551e4efe76f41638f",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/es/valencia/training/laser-basic/": {
