@@ -6736,9 +6736,10 @@ def build_service(lang, city, key):
     # и путь внутрь для поисковика.
     SVC_ARTS = {
         'laser': ['skolko-seansov-i-interval', 'gormonalnyj-rost-volos',
-                  'skolko-stoit-kurs-celikom'],
-        'electro': ['svetlye-sedye-ryzhie-volosy', 'gormonalnyj-rost-volos',
-                    'podgotovka-i-uhod'],
+                  'beremennost-i-gv'],
+        'electro': ['elektroepilyaciya-podrobno', 'svetlye-sedye-ryzhie-volosy',
+                    'gormonalnyj-rost-volos'],
+        'trichology': ['trihologiya-kogda-idti'],
         'cosmetology': ['kosmetolog-ili-vrach', 'akne-chto-rabotaet',
                         'pigmentaciya-pochemu-vozvrashchaetsya'],
     }
