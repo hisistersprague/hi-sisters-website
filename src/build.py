@@ -197,6 +197,17 @@ def build_article(lang, city, art):
     # статья про методы — поэтому уводим на сравнение, а не на запись
     tail = ('<p class="jr-back"><a href="/%s/%s/%s">%s</a></p>'
             % (lang, city, REL['journal'], e(u['back'])))
+    # Перелинковка статей между собой: каждая следующая подхватывает три
+    # соседние по кругу, поэтому у всех появляются входящие ссылки, а не
+    # только у верхней в списке.
+    _all = jr_arts(city)
+    _i = next((n for n, x in enumerate(_all) if x['slug'] == art['slug']), 0)
+    _sibs = (_all[_i + 1:] + _all[:_i])[:3]
+    if _sibs:
+        tail = ('<div class="more-list">%s</div>' % ''.join(
+            '<a href="/%s/%s/%s%s/">%s</a>'
+            % (lang, city, REL['journal'], x['slug'], e(jr_text(x, lang)['title']))
+            for x in _sibs)) + tail
     main = f"""
 <article class="jr"><div class="wrap wrap-narrow">
   <h1>{e(a['title'])}</h1>
@@ -6713,6 +6724,27 @@ def build_service(lang, city, key):
     hero_style = ('' if not hi else
                   ' style="background-image:linear-gradient(176deg,rgba(19,11,86,.86) 0%,'
                   'rgba(19,11,86,.66) 42%,rgba(10,7,56,.72) 100%),url(' + e(hi) + ')"')
+    # Статьи журнала по теме услуги. Без этих ссылок журнал стоит островом:
+    # на каждую статью ведёт только её оглавление, и краулер добирается до них
+    # в последнюю очередь. Ссылка со страницы услуги — это и подсказка клиенту,
+    # и путь внутрь для поисковика.
+    SVC_ARTS = {
+        'laser': ['skolko-seansov-i-interval', 'gormonalnyj-rost-volos',
+                  'skolko-stoit-kurs-celikom'],
+        'electro': ['svetlye-sedye-ryzhie-volosy', 'gormonalnyj-rost-volos',
+                    'podgotovka-i-uhod'],
+        'cosmetology': ['kosmetolog-ili-vrach'],
+    }
+    want = SVC_ARTS.get(key, [])
+    if want:
+        by_slug = {x['slug']: x for x in jr_arts(city)}
+        for sl in want:
+            a_ = by_slug.get(sl)
+            if a_:
+                sib_links += ('<a href="/%s/%s/%s%s/">%s</a>'
+                              % (lang, city, REL['journal'], sl,
+                                 e(jr_text(a_, lang)['title'])))
+
     main = f"""
 <section class="hero hero-sm{' has-v' if hv else ''}{' has-img' if hero_style else ''}"{hero_style}>{hv}<div class="wrap">
   <div class="kicker"><a href="/{lang}/{city}/services/">{e(nav_label('services', lang))}</a> · {e(cityname)}</div>
@@ -7543,6 +7575,27 @@ def llms_txt():
             A('- **%s — %s** %s' % (topic, q, re.sub(r'\s+', ' ', a).strip()))
         A('')
 
+    # Статьи — то, с чем люди приходят в чат к ассистенту: «сколько сеансов»,
+    # «почему волосы вернулись», «с чем к косметологу». Без этого блока журнал
+    # существует только в карте сайта, а в файле для моделей его нет вообще.
+    jr_all = jr_arts('prague')
+    for a in jr_arts('valencia'):
+        if a not in jr_all:
+            jr_all.append(a)
+    if jr_all:
+        A('## Articles: what clients actually ask')
+        A('')
+        for art in jr_all:
+            at = jr_text(art, 'en')
+            acity = 'prague' if 'prague' in (art.get('cities') or []) else 'valencia'
+            A('### %s' % at['title'])
+            A('%s/en/%s/%s%s/' % (BASE, acity, REL['journal'], art['slug']))
+            A(re.sub(r'\s+', ' ', at['lead']).strip())
+            for f in (at.get('faq') or []):
+                if f.get('q') and f.get('a'):
+                    A('- **%s** %s' % (f['q'], re.sub(r'\s+', ' ', f['a']).strip()))
+            A('')
+
     A('## Main pages (English)')
     for rel, name in [('', 'Prague — overview'), (REL['services'], 'Services and prices'),
                       ('laser/', 'Laser hair removal'), ('electro/', 'Electrolysis'),
@@ -7554,7 +7607,8 @@ def llms_txt():
                       (REL['prices'], 'Full price list'),
                       (REL['faq'], 'Questions and answers'),
                       (REL['compare'], 'Laser or electrolysis: how to choose'),
-                      (REL['booking'], 'Online booking')]:
+                      (REL['booking'], 'Online booking'),
+                      (REL['journal'], 'Articles and guides')]:
         A('- [%s](%s/en/prague/%s)' % (name, BASE, rel))
     A('')
 
