@@ -231,8 +231,14 @@ def build_article(lang, city, art):
         'publisher': {'@type': 'Organization', 'name': 'Hi Sisters Clinic',
                       'url': BASE},
     }) + faq_schema(qa)
+    # Статья может жить не во всех городах: косметология есть только в Праге.
+    # Тогда переключатель города ведёт не на несуществующую статью, а на
+    # журнал другого города — иначе получаем битую ссылку на каждом языке.
+    _oc = 'valencia' if city == 'prague' else 'prague'
+    _or = (REL['journal'] + art['slug'] + '/') if _oc in (art.get('cities') or []) \
+        else (REL['journal'] if jr_arts(_oc) else '')
     return doc(lang, city, REL['journal'] + art['slug'] + '/', 'services',
-               a['seoTitle'], a['seoDesc'], main, schema=sch,
+               a['seoTitle'], a['seoDesc'], main, schema=sch, other_rel=_or,
                crumb=[(u['h1'], REL['journal']), (a['title'], REL['journal'] + art['slug'] + '/')])
 
 
@@ -6733,7 +6739,8 @@ def build_service(lang, city, key):
                   'skolko-stoit-kurs-celikom'],
         'electro': ['svetlye-sedye-ryzhie-volosy', 'gormonalnyj-rost-volos',
                     'podgotovka-i-uhod'],
-        'cosmetology': ['kosmetolog-ili-vrach'],
+        'cosmetology': ['kosmetolog-ili-vrach', 'akne-chto-rabotaet',
+                        'pigmentaciya-pochemu-vozvrashchaetsya'],
     }
     want = SVC_ARTS.get(key, [])
     if want:
