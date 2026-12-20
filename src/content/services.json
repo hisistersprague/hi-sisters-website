@@ -150,7 +150,7 @@
     "priceGroups": [],
     "note": "",
     "seoTitle": "Лазерная эпиляция {in_city} — цены и курс",
-    "seoDesc": "Убираем волос навсегда: подмышки, ноги, лицо, бикини. Прайс по зонам. Бесплатная консультация {in_city} — подберём метод и посчитаем курс."
+    "seoDesc": "Подмышки, ноги, руки, бикини — курс 6–10 сеансов, без поддерживающих. Лицо у женщин — только электроэпиляция. Прайс по зонам, консультация {in_city} бесплатно."
    },
    "uk": {
     "title": "Лазерна епіляція",
@@ -273,7 +273,7 @@
     "priceGroups": [],
     "note": "",
     "seoTitle": "Лазерна епіляція {in_city} — ціни та курс",
-    "seoDesc": "Прибираємо волос назавжди: пахви, ноги, обличчя, бікіні. Прайс по зонах. Безкоштовна консультація {in_city} — підберемо метод і порахуємо курс."
+    "seoDesc": "Пахви, ноги, руки, бікіні — курс 6–10 сеансів, без підтримувальних. Обличчя в жінок — лише електроепіляція. Прайс по зонах, консультація {in_city} безкоштовно."
    },
    "en": {
     "title": "Laser epilation",
@@ -396,7 +396,7 @@
     "priceGroups": [],
     "note": "",
     "seoTitle": "Laser hair removal {in_city} — prices and course",
-    "seoDesc": "Permanent hair removal for armpits, legs, face and bikini. Price list by area. Free consultation {in_city}: we choose the method and plan the course."
+    "seoDesc": "Armpits, legs, arms and bikini — a course of 6–10 sessions, no top-ups. A woman’s face only by electrolysis. Prices by area, free consultation {in_city}."
    },
    "es": {
     "title": "Depilación láser",
@@ -519,7 +519,7 @@
     "priceGroups": [],
     "note": "",
     "seoTitle": "Depilación láser {in_city} — precios y pauta",
-    "seoDesc": "Depilación permanente: axilas, piernas, cara y bikini. Precios por zona. Consulta gratuita {in_city}: elegimos el método y calculamos la pauta."
+    "seoDesc": "Axilas, piernas, brazos y bikini: pauta de 6–10 sesiones, sin mantenimiento. La cara de la mujer, solo con electrólisis. Consulta gratis {in_city}."
    },
    "cs": {
     "title": "Laserová epilace",
@@ -641,8 +641,8 @@
     ],
     "priceGroups": [],
     "note": "",
-    "seoTitle": "Laserová epilace {city} — ceník a trvalý výsledek",
-    "seoDesc": "Trvale odstraníme chloupky — podpaží, nohy, obličej i bikini. Ceník po zónách. Bezplatná konzultace {in_city}: vybereme metodu a spočítáme kúru."
+    "seoTitle": "Laserová epilace {city} — ceník a kúra 6–10 sezení",
+    "seoDesc": "Podpaží, nohy, ruce i bikini — kúra 6–10 sezení, žádná udržovací. Obličej u žen řešíme jen elektroepilací. Ceník po zónách, konzultace {in_city} zdarma."
    }
   },
   "video": {
