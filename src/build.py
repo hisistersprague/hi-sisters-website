@@ -499,41 +499,40 @@ KICKER = {
 # реально набирают, а в описании — зоны, цена и бесплатная консультация.
 HOME_SEO = {
  'prague': {
-  'ru': ('Лазерная эпиляция в Праге — навсегда, от 550 Kč',
-         'Подмышки, ноги, лицо, бикини — волос уходит навсегда. Александритовый и диодный лазер '
-         'от 550 Kč за зону. Первая консультация бесплатно. Прага 8-Либень.'),
-  'uk': ('Лазерна епіляція у Празі — назавжди, від 550 Kč',
-         'Пахви, ноги, обличчя, бікіні — волос іде назавжди. Александритовий і діодний лазер '
-         'від 550 Kč за зону. Перша консультація безкоштовно. Прага 8-Лібень.'),
-  'cs': ('Laserová epilace Praha — trvalé odstranění chloupků',
-         'Podpaží, nohy, obličej i bikini — chloupky odstraníme natrvalo. Alexandritový '
-         'a diodový laser od 550 Kč za zónu. První konzultace zdarma. Praha 8-Libeň.'),
-  'en': ('Laser hair removal Prague — permanent, from 550 Kč',
-         'Armpits, legs, face and bikini — the hair is gone for good. Alexandrite and diode '
-         'laser from 550 Kč per area. First consultation free. Prague 8-Libeň.'),
-  'es': ('Depilación láser en Praga — permanente, desde 550 Kč',
-         'Axilas, piernas, cara y bikini: el vello desaparece para siempre. Láser de alejandrita '
-         'y de diodo desde 550 Kč por zona. Primera consulta gratis. Praga 8-Libeň.'),
+  'ru': ('Лазерная эпиляция в Праге — курс и цены от 550 Kč',
+         'Подмышки, ноги, руки, бикини — курс 6–10 сеансов, без поддерживающих. '
+         'Лицо у женщин — только электроэпиляция. От 550 Kč за зону. Прага 8-Либень.'),
+  'uk': ('Лазерна епіляція у Празі — курс і ціни від 550 Kč',
+         'Пахви, ноги, руки, бікіні — курс 6–10 сеансів, без підтримувальних. '
+         'Обличчя в жінок — лише електроепіляція. Від 550 Kč за зону. Прага 8-Лібень.'),
+  'cs': ('Laserová epilace Praha — kúra 6–10 sezení, od 550 Kč',
+         'Podpaží, nohy, ruce i bikini — kúra 6–10 sezení a žádná udržovací sezení. '
+         'Obličej u žen jen elektroepilací. Zóna od 550 Kč. Praha 8-Libeň.'),
+  'en': ('Laser hair removal Prague — course and prices from 550 Kč',
+         'Armpits, legs, arms and bikini — a course of 6–10 sessions, no top-ups after it. '
+         'A woman’s face only by electrolysis. From 550 Kč per area. Prague 8-Libeň.'),
+  'es': ('Depilación láser en Praga — pauta y precios desde 550 Kč',
+         'Axilas, piernas, brazos y bikini: pauta de 6–10 sesiones, sin mantenimiento. '
+         'La cara de la mujer, solo con electrólisis. Desde 550 Kč por zona. Praga 8.'),
  },
  'valencia': {
   'ru': ('Лазерная эпиляция и электроэпиляция в Валенсии',
-         'Подмышки, ноги, лицо, бикини — лазер от 20 € за зону, электроэпиляция от 45 € '
-         'за 30 минут. Первая консультация бесплатно. Валенсия, Carrer de Pere Aleixandre, 34.'),
+         'Подмышки, ноги, руки, бикини — лазер от 20 € за зону. Лицо у женщин — '
+         'только электроэпиляция, от 45 € за 30 минут. Валенсия, Pere Aleixandre, 34.'),
   'uk': ('Лазерна епіляція та електроепіляція у Валенсії',
-         'Пахви, ноги, обличчя, бікіні — лазер від 20 € за зону, електроепіляція від 45 € '
-         'за 30 хвилин. Перша консультація безкоштовно. Валенсія, Carrer de Pere Aleixandre, 34.'),
+         'Пахви, ноги, руки, бікіні — лазер від 20 € за зону. Обличчя в жінок — '
+         'лише електроепіляція, від 45 € за 30 хвилин. Валенсія, Pere Aleixandre, 34.'),
   'cs': ('Laserová epilace a elektroepilace ve Valencii',
-         'Podpaží, nohy, obličej i bikini — laser od 20 € za zónu, elektroepilace od 45 € '
-         'za 30 minut. První konzultace zdarma. Valencie, Carrer de Pere Aleixandre, 34.'),
+         'Podpaží, nohy, ruce i bikini — laser od 20 € za zónu. Obličej u žen jen '
+         'elektroepilací, od 45 € za 30 minut. Valencie, Carrer de Pere Aleixandre, 34.'),
   'en': ('Laser hair removal and electrolysis in Valencia',
-         'Armpits, legs, face and bikini — laser from €20 per area, electrolysis from €45 '
-         'per 30 minutes. First consultation free. Valencia, Carrer de Pere Aleixandre, 34.'),
+         'Armpits, legs, arms and bikini — laser from €20 per area. A woman’s face only '
+         'by electrolysis, from €45 per 30 minutes. Valencia, Pere Aleixandre, 34.'),
   'es': ('Depilación láser y electrólisis en Valencia — precios',
-         'Axilas, piernas, cara y bikini: láser desde 20 € por zona, electrólisis desde 45 € '
-         'por 30 minutos. Primera consulta gratis. Valencia, Carrer de Pere Aleixandre, 34.'),
+         'Axilas, piernas, brazos y bikini: láser desde 20 € por zona. La cara de la mujer, '
+         'solo con electrólisis, desde 45 € por 30 min. Pere Aleixandre, 34.'),
  },
 }
-
 PRICE_SOURCE = {'prague': 'laserWomen', 'valencia': 'laserWomenEs'}
 SERVICE_GROUP = {
  'prague': {'laser':'laserWomen','electro':'electroPackages','cosmetology':'cosmetologyItems',
@@ -3714,6 +3713,23 @@ def footer(lang, city):
 </div></footer>"""
 
 
+def clip_desc(text, limit=148):
+    """Описание для выдачи: режем по концу предложения, а не посреди слова.
+
+    Раньше здесь стояло просто text[:160] — и в выдаче висело «…что вы услышите
+    на консу.» Обрывок слова в сниппете выглядит как сломанная страница.
+    """
+    t = ' '.join(text.split())
+    if len(t) <= limit:
+        return t
+    cut = t[:limit]
+    end = max(cut.rfind('. '), cut.rfind('! '), cut.rfind('? '))
+    if end > limit // 3:
+        return cut[:end + 1]
+    sp = cut.rfind(' ')
+    return (cut[:sp].rstrip(' ,;:—-') + '…') if sp > 0 else cut
+
+
 def with_city(title, desc, lang, city):
     """У Праги и Валенсии разные страницы — заголовок и описание не должны совпадать."""
     nm = studios[city]['city'].get(lang, studios[city]['city']['en'])
@@ -3722,16 +3738,43 @@ def with_city(title, desc, lang, city):
     forms = [low, IN_CITY[city][lang].lower()]
     if not any(f in title.lower() for f in forms):
         if ' — Hi Sisters' in title:
-            title = title.replace(' — Hi Sisters', ', %s — Hi Sisters' % nm, 1)
+            cand = title.replace(' — Hi Sisters', ', %s — Hi Sisters' % nm, 1)
         else:
-            title = '%s, %s' % (title, nm)
+            cand = '%s, %s' % (title, nm)
+        # Google обрезает заголовок примерно на 65 знаках, и первым отваливается
+        # как раз город. Если не влезает — укорачиваем сам заголовок по запятой,
+        # а не теряем город: «кому подходит» в выдаче полезно меньше, чем «Прага».
+        if len(cand) > 65 and ' — Hi Sisters' not in title:
+            room = 65 - len(nm) - 2
+            base = title
+            while len(base) > room:
+                cut = max(base.rfind(', '), base.rfind(': '), base.rfind(' — '))
+                if cut <= room // 2:
+                    base = None
+                    break
+                base = base[:cut]
+            cand = '%s, %s' % (base, nm) if base else title
+        title = cand
     tail = desc.rstrip().rstrip('.').lower()
     if not any(f in tail for f in forms):
         # город дописываем отдельной фразой: раньше он прилипал к последнему слову
         # («…тепловой энергией Валенсия.») и так же выглядел в выдаче Google
-        add = '%s %s.' % (VENUE_WORD[city][lang], IN_CITY[city][lang])
-        room = 168 - len(add) - 1
+        # Город дописываем так, чтобы уложиться в 160 знаков — после них Google
+        # режет описание. Сначала пробуем полную фразу («Клиника в Праге»),
+        # потом короткую («Прага»), и только если не влезло даже это — режем текст.
+        # Раньше здесь стоял лимит 168: город обрезался в выдаче у трети страниц.
         base = desc.rstrip()
+        if not base.endswith(('.', '!', '?')):
+            base += '.'
+        full = '%s %s.' % (VENUE_WORD[city][lang], IN_CITY[city][lang])
+        short = '%s.' % nm
+        add = full if len(base) + 1 + len(full) <= 160 else short
+        if len(base) + 1 + len(add) > 160:
+            # не влезает даже короткий город — оставляем текст целиком.
+            # Потерять «Прага.» в хвосте дешевле, чем потерять целое предложение:
+            # Google всё равно обрежет конец, а смысл описания должен уцелеть.
+            add = ''
+        room = 160 - len(add) - 1 if add else len(base)
         if len(base) > room:
             # обрезаем только по концу предложения: обрывок вроде
             # «разрушает фолликул тепловой.» в выдаче хуже, чем текст без города
@@ -3744,10 +3787,8 @@ def with_city(title, desc, lang, city):
                 base = cut or None
             else:
                 base = cut[:end + 1]
-        elif not base.endswith(('.', '!', '?')):
-            base += '.'
         if base:
-            desc = '%s %s' % (base, add)
+            desc = ('%s %s' % (base, add)) if add else base
     return title, desc
 
 
@@ -6040,13 +6081,13 @@ SEO_TITLE = {
                'uk': 'Навчання лазерній та електроепіляції у Валенсії',
                'cs': 'Kurzy laserové a elektroepilace ve Valencii',
                'en': 'Laser and electrolysis courses in Valencia',
-               'es': 'Cursos de depilación láser y electrólisis en Valencia'}},
+               'es': 'Cursos de láser y electrólisis en Valencia'}},
  'faq': {
   'prague': {'ru': 'Вопросы об эпиляции и уходе за кожей в Праге',
              'uk': 'Питання про епіляцію та догляд за шкірою у Празі',
              'cs': 'Otázky o epilaci a péči o pleť v Praze',
              'en': 'Questions about hair removal and skin care in Prague',
-             'es': 'Preguntas sobre depilación y cuidado de la piel en Praga'},
+             'es': 'Preguntas sobre depilación y cuidado facial'},
   'valencia': {'ru': 'Вопросы об эпиляции в Валенсии',
                'uk': 'Питання про епіляцію у Валенсії',
                'cs': 'Otázky o epilaci ve Valencii',
@@ -6193,7 +6234,7 @@ def build_compare_page(lang, city):
 </div></div></section>
 """
     title = '%s — %s, Hi Sisters Clinic' % (compare['title'][lang], cityname)
-    desc = compare['lead'][lang][:160]
+    desc = clip_desc(compare['lead'][lang])
     qa = [{'q': cp['q3'] + '?', 'a': cp['a3']}]
     sch = faq_schema(qa)
     return doc(lang, city, REL['compare'], 'services', title, desc, main, schema=sch,
@@ -6299,7 +6340,7 @@ def build_prices_page(lang, city):
 """
     title = seo_title('prices', city, lang,
                       '%s %s — Hi Sisters Clinic' % (pp['h1'], IN_CITY[city][lang]))
-    desc = pp['lead'][:160]
+    desc = clip_desc(pp['lead'])
     sch = (crumbs(lang, city, [(pp['h1'], REL['prices'])])
            + price_offers(lang, city, '%s/%s/%s/%s' % (BASE, lang, city, REL['prices'])))
     return doc(lang, city, REL['prices'], 'services', title, desc, main, schema=sch)
@@ -6354,7 +6395,7 @@ def build_faq_page(lang, city):
 """
     title = seo_title('faq', city, lang,
                       '%s — %s, Hi Sisters Clinic' % (fp['h1'], cityname))
-    desc = fp['lead'][:160]
+    desc = clip_desc(fp['lead'])
     sch = (faq_schema(all_qa)
            + crumbs(lang, city, [(fp['h1'], REL['faq'])]))
     return doc(lang, city, REL['faq'], 'services', title, desc, main, schema=sch)
