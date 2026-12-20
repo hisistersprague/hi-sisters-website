@@ -1013,7 +1013,7 @@
     {
      "n": "04",
      "t": "Постоянный результат",
-     "d": "Волосы исчезают навсегда."
+     "d": "Обработанный фолликул не восстанавливается. Никаких бесконечных абонементов."
     }
    ]
   },
@@ -1038,7 +1038,7 @@
     {
      "n": "04",
      "t": "Постійний результат",
-     "d": "Волосся зникають назавжди."
+     "d": "Оброблений фолікул не відновлюється. Жодних нескінченних абонементів."
     }
    ]
   },
@@ -1053,7 +1053,7 @@
     {
      "n": "02",
      "t": "First Session",
-     "d": "We test parameters on your skin. Painless and gentle."
+     "d": "We test parameters on your skin and tell you exactly what you will feel."
     },
     {
      "n": "03",
@@ -1063,7 +1063,7 @@
     {
      "n": "04",
      "t": "Permanent Result",
-     "d": "Hair disappears forever."
+     "d": "A treated follicle does not grow back. No endless packages."
     }
    ]
   },
@@ -1088,7 +1088,7 @@
     {
      "n": "04",
      "t": "Resultado permanente",
-     "d": "El vello desaparece para siempre."
+     "d": "El folículo tratado no vuelve a crecer. Sin bonos interminables."
     }
    ]
   },
@@ -1103,7 +1103,7 @@
     {
      "n": "02",
      "t": "První procedura",
-     "d": "Testujeme parametry na vaší pokožce. Bezbolestnou a šetrou."
+     "d": "Testujeme parametry na vaší pokožce a řekneme vám, co přesně ucítíte."
     },
     {
      "n": "03",
@@ -1113,7 +1113,7 @@
     {
      "n": "04",
      "t": "Trvalý výsledek",
-     "d": "Chloupky mizí navždy. Žádné nekonečné permanentky."
+     "d": "Ošetřený folikul už nedoroste. Žádné nekonečné permanentky."
     }
    ]
   }
