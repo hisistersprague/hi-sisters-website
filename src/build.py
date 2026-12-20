@@ -530,7 +530,7 @@ HOME_SEO = {
          'by electrolysis, from €45 per 30 minutes. Valencia, Pere Aleixandre, 34.'),
   'es': ('Depilación láser y electrólisis en Valencia — precios',
          'Axilas, piernas, brazos y bikini: láser desde 20 € por zona. La cara de la mujer, '
-         'solo con electrólisis, desde 45 € por 30 min. Pere Aleixandre, 34.'),
+         'solo con electrólisis, desde 45 € por 30 min. Valencia, Pere Aleixandre, 34.'),
  },
 }
 PRICE_SOURCE = {'prague': 'laserWomen', 'valencia': 'laserWomenEs'}
