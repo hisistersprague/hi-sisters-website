@@ -100,8 +100,8 @@
   "d": "2026-12-18"
  },
  "https://hi-sisters.clinic/ru/prague/laser/": {
-  "h": "a3e71336b80275d843b22ab553009cf5",
-  "d": "2026-12-19"
+  "h": "e49660327ce577914907412496b3ef5d",
+  "d": "2026-12-20"
  },
  "https://hi-sisters.clinic/ru/prague/electro/": {
   "h": "751862b530a60ad1477508508867541c",
@@ -380,7 +380,7 @@
   "d": "2026-12-20"
  },
  "https://hi-sisters.clinic/ru/valencia/laser/": {
-  "h": "66fe8aa07e03fc39bc7f3ac55879b214",
+  "h": "fbc42487f7ebc25c5b82a77be9e65413",
   "d": "2026-12-20"
  },
  "https://hi-sisters.clinic/ru/valencia/electro/": {
@@ -512,8 +512,8 @@
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/uk/prague/gift/": {
-  "h": "c5f3c530e1cba18cf9ae1af698e2b8c2",
-  "d": "2026-12-18"
+  "h": "b083d46698efc11f53b6849fec585246",
+  "d": "2026-12-20"
  },
  "https://hi-sisters.clinic/uk/prague/prices/": {
   "h": "a4fdf71f8b5e34a4c472413682a94783",
@@ -524,8 +524,8 @@
   "d": "2026-12-18"
  },
  "https://hi-sisters.clinic/uk/prague/laser/": {
-  "h": "9bdd57d8a377bb46be9bba2a3907bb4a",
-  "d": "2026-12-19"
+  "h": "e875485bcfe52384b4350f0c8f2d2243",
+  "d": "2026-12-20"
  },
  "https://hi-sisters.clinic/uk/prague/electro/": {
   "h": "e1e9b98a2d672b8a71d8492bc7f9b3cc",
@@ -804,7 +804,7 @@
   "d": "2026-12-20"
  },
  "https://hi-sisters.clinic/uk/valencia/laser/": {
-  "h": "fa9a47818946e9ae22e4002fe4d246b7",
+  "h": "5a53856a3722b35e93bf7a867cda1233",
   "d": "2026-12-20"
  },
  "https://hi-sisters.clinic/uk/valencia/electro/": {
@@ -948,8 +948,8 @@
   "d": "2026-12-18"
  },
  "https://hi-sisters.clinic/cs/prague/laser/": {
-  "h": "aaa87152b4af1c6e49dce620857c9690",
-  "d": "2026-12-19"
+  "h": "e88a88563558cf5af8229aefc6047730",
+  "d": "2026-12-20"
  },
  "https://hi-sisters.clinic/cs/prague/electro/": {
   "h": "19a16cb8d2a02bbb1d60b42f995d5d15",
@@ -1212,7 +1212,7 @@
   "d": "2026-12-20"
  },
  "https://hi-sisters.clinic/cs/valencia/laser/": {
-  "h": "5595af5b2c2619e9836680aa7dd6e3c3",
+  "h": "56f7e79f75e19dc4cc6f04c5f165b5df",
   "d": "2026-12-20"
  },
  "https://hi-sisters.clinic/cs/valencia/electro/": {
@@ -1256,7 +1256,7 @@
   "d": "2026-12-20"
  },
  "https://hi-sisters.clinic/en/prague/": {
-  "h": "6b40c7498808f569caa3084b951dd582",
+  "h": "20669ddbfed2b6a020678ebe53dd0684",
   "d": "2026-12-20"
  },
  "https://hi-sisters.clinic/en/prague/services/": {
@@ -1356,16 +1356,16 @@
   "d": "2026-12-18"
  },
  "https://hi-sisters.clinic/en/prague/laser/": {
-  "h": "3ac63bd0f9ad13ff3688c1a7b61587c3",
-  "d": "2026-12-19"
+  "h": "ccc15e3bf995e49a7f7ca50b8cc69e1e",
+  "d": "2026-12-20"
  },
  "https://hi-sisters.clinic/en/prague/electro/": {
   "h": "a7751c1401bbcaa8e4e63270dc07c32a",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/en/prague/cosmetology/": {
-  "h": "10929e90ec8718b0451467c3151f7018",
-  "d": "2026-12-19"
+  "h": "c71099221f8adc424ea9e4ffed9e714b",
+  "d": "2026-12-20"
  },
  "https://hi-sisters.clinic/en/prague/trichology/": {
   "h": "e6950b601ebb17eaf9a0e493077c4097",
@@ -1436,7 +1436,7 @@
   "d": "2026-12-18"
  },
  "https://hi-sisters.clinic/en/prague/cosmetology/enzyme-therapy/": {
-  "h": "827955e29e6d09ef7db429dd3db8aa87",
+  "h": "11563c988af9bd1691a04c36250cc54b",
   "d": "2026-12-20"
  },
  "https://hi-sisters.clinic/en/prague/cosmetology/enzyme-therapy-quick-peel/": {
@@ -1524,8 +1524,8 @@
   "d": "2026-12-18"
  },
  "https://hi-sisters.clinic/en/prague/laser/legs/": {
-  "h": "31d04a120a6adb871079b9a712d921e1",
-  "d": "2026-12-18"
+  "h": "f8e8b589d8c64ebf32dcbcad2e460851",
+  "d": "2026-12-20"
  },
  "https://hi-sisters.clinic/en/prague/laser/arms/": {
   "h": "56339ea0f79cc1e2d928552043b6c57b",
@@ -1620,7 +1620,7 @@
   "d": "2026-12-20"
  },
  "https://hi-sisters.clinic/en/valencia/laser/": {
-  "h": "5a97c09e66de8a73e611c07cd15bef19",
+  "h": "9f223738077d5c34130d0b5c4b000533",
   "d": "2026-12-20"
  },
  "https://hi-sisters.clinic/en/valencia/electro/": {
@@ -1652,7 +1652,7 @@
   "d": "2026-12-20"
  },
  "https://hi-sisters.clinic/en/valencia/laser/legs/": {
-  "h": "8dc0104c306ec76c7235d9e5e5aabce1",
+  "h": "dc31736f236a264527dfa438f10f5327",
   "d": "2026-12-20"
  },
  "https://hi-sisters.clinic/en/valencia/laser/arms/": {
@@ -1664,7 +1664,7 @@
   "d": "2026-12-20"
  },
  "https://hi-sisters.clinic/es/prague/": {
-  "h": "8b9aeff1bcc94339273cb5316afea924",
+  "h": "2504c020c2fcce0c245ed2ed1d43d2cc",
   "d": "2026-12-20"
  },
  "https://hi-sisters.clinic/es/prague/services/": {
@@ -1752,8 +1752,8 @@
   "d": "2026-12-20"
  },
  "https://hi-sisters.clinic/es/prague/gift/": {
-  "h": "fc6b49dc9ede87c13e1decba4fb493bb",
-  "d": "2026-12-18"
+  "h": "8089ce2b247098bb61512e9c71a440a5",
+  "d": "2026-12-20"
  },
  "https://hi-sisters.clinic/es/prague/prices/": {
   "h": "5c34ed2aad2708735f0ba56633bcd523",
@@ -1764,16 +1764,16 @@
   "d": "2026-12-20"
  },
  "https://hi-sisters.clinic/es/prague/laser/": {
-  "h": "b913987e5b29408a910c7e698ab4a92c",
-  "d": "2026-12-19"
+  "h": "0c8a78f029b53ebbd58171c522c6411c",
+  "d": "2026-12-20"
  },
  "https://hi-sisters.clinic/es/prague/electro/": {
   "h": "9ef5ca6ddb25e74ed4e59e809bc798e3",
   "d": "2026-12-19"
  },
  "https://hi-sisters.clinic/es/prague/cosmetology/": {
-  "h": "62b5824e74b7bf6c508dbd44012809e5",
-  "d": "2026-12-19"
+  "h": "db2eadc5fe330bdb7951c5162370c247",
+  "d": "2026-12-20"
  },
  "https://hi-sisters.clinic/es/prague/trichology/": {
   "h": "4195a9cbc8a6ebd635bb1a0ca6980382",
@@ -1816,7 +1816,7 @@
   "d": "2026-12-18"
  },
  "https://hi-sisters.clinic/es/prague/cosmetology/dmk-cleaning/": {
-  "h": "72960ef6f6611f9184d43af8c6434b44",
+  "h": "683d300b968c9194c636dbe603f6acd5",
   "d": "2026-12-20"
  },
  "https://hi-sisters.clinic/es/prague/cosmetology/quick-peel/": {
@@ -1856,7 +1856,7 @@
   "d": "2026-12-18"
  },
  "https://hi-sisters.clinic/es/prague/cosmetology/microcurrent/": {
-  "h": "be4a665624a6db44b81d20b9b6d2b465",
+  "h": "501e7c03ab2b9c8e618186324543f2aa",
   "d": "2026-12-20"
  },
  "https://hi-sisters.clinic/es/prague/cosmetology/face-massage/": {
@@ -2028,7 +2028,7 @@
   "d": "2026-12-20"
  },
  "https://hi-sisters.clinic/es/valencia/laser/": {
-  "h": "da07bdd56849093028ed853876256de4",
+  "h": "54fee61e451866b810b14773acd61f07",
   "d": "2026-12-20"
  },
  "https://hi-sisters.clinic/es/valencia/electro/": {
