@@ -3117,7 +3117,8 @@ def biz_schema(lang, city):
         'openingHoursSpecification': hours,
         'areaServed': {'@type': 'City', 'name': st['city_en']},
         'knowsLanguage': ['ru', 'uk', 'cs', 'en', 'es'],
-        'paymentAccepted': 'Cash, Credit Card',
+        # карты не принимаем — наличные и QR-код (подтверждено Анной)
+        'paymentAccepted': 'Cash, QR code payment',
         'sameAs': ['https://www.instagram.com/' + h for h in st.get('instagram', [])]
                   + (['https://www.threads.com/@' + st['threads']] if st.get('threads') else [])
                   + ([st['maps']] if st.get('maps') else []),
