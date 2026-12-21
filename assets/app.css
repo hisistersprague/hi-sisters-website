@@ -1448,6 +1448,10 @@ body[data-page="home"]::after{
 .jr-q{margin:0 0 18px}
 .jr-q h3{font-size:17px;margin:0 0 5px;font-family:Jost,sans-serif;font-weight:500}
 .jr-q p{margin:0;color:var(--muted);line-height:1.65}
+.jr-next{margin:38px 0 0;padding-top:26px;border-top:1px solid var(--line-gold)}
+.jr-next h2{font-size:22px}
+.jr-next .more-list{margin-top:14px}
+.jr-book{margin:20px 0 0}
 .jr-back{margin:34px 0 0;padding-top:20px;border-top:1px solid var(--line-gold)}
 .jr-back a{color:var(--gold-dark)}
 @media(max-width:620px){.jr-lead{font-size:17px}.jr-sec h2{font-size:22px}}
