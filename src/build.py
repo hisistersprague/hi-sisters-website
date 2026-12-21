@@ -157,6 +157,45 @@ def jr_card(art, lang, city):
                e(u['readMore'])))
 
 
+def svc_on(key, city, lang):
+    """Есть ли у города раздел услуги на этом языке."""
+    s = services.get(key) or {}
+    return bool(city in (s.get('cities') or []) and (s.get('page') or {}).get(lang))
+
+
+def proc_on(key, slug, city, lang):
+    """Страница процедуры, если она реально строится для города и языка."""
+    if not svc_on(key, city, lang):
+        return None
+    for it in proc_list(key, city, lang):
+        if it['slug'] == slug and (it.get('title') or {}).get(lang):
+            return it
+    return None
+
+
+def jr_links(art, lang, city):
+    """Куда статья уводит: разделы и процедуры, о которых она говорит.
+    Чего в этом городе нет — молча пропускаем, битых ссылок быть не должно."""
+    out = []
+    for ref in (art.get('links') or []):
+        if '/' in ref:
+            k, sl = ref.split('/', 1)
+            it = proc_on(k, sl, city, lang)
+            if it:
+                out.append(('/%s/%s/%s' % (lang, city, proc_rel(it)), it['title'][lang]))
+        elif svc_on(ref, city, lang):
+            card = services[ref]['card'].get(lang) or services[ref]['card']['ru']
+            out.append(('/%s/%s/%s/' % (lang, city, ref), card['title']))
+    return out
+
+
+# Обратная сторона той же карты: какие статьи ведут на эту процедуру.
+JR_BY_REF = {}
+for _a in journal['articles']:
+    for _r in (_a.get('links') or []):
+        JR_BY_REF.setdefault(_r, []).append(_a)
+
+
 def build_journal(lang, city):
     """Список статей."""
     arts = jr_arts(city)
@@ -194,9 +233,22 @@ def build_article(lang, city, art):
                % (e(NAV_EXTRA['faq'][lang]),
                   ''.join('<div class="jr-q"><h3>%s</h3><p>%s</p></div>'
                           % (e(x['q']), e(x['a'])) for x in qa)))
-    # статья про методы — поэтому уводим на сравнение, а не на запись
-    tail = ('<p class="jr-back"><a href="/%s/%s/%s">%s</a></p>'
-            % (lang, city, REL['journal'], e(u['back'])))
+    # Дочитал — и дальше идти некуда: до этого в тексте статьи не было ни одной
+    # ссылки на услуги и на запись. Поэтому в конце даём дорожку к тому, о чём
+    # статья говорила, и кнопку записи. Без новых обещаний: только названия
+    # разделов и процедур, как они названы на своих страницах.
+    nxt = jr_links(art, lang, city)
+    tail = ''
+    if nxt:
+        tail = ('<section class="jr-sec jr-next"><h2>%s</h2>'
+                '<div class="more-list">%s</div>'
+                '<p class="jr-book"><a class="btn btn-gold" href="%s" data-book>%s</a></p>'
+                '</section>'
+                % (e(u['next']),
+                   ''.join('<a href="%s">%s</a>' % (h, e(t)) for h, t in nxt),
+                   book_href(lang, city), e(HERO[lang]['cta'])))
+    tail += ('<p class="jr-back"><a href="/%s/%s/%s">%s</a></p>'
+             % (lang, city, REL['journal'], e(u['back'])))
     # Перелинковка статей между собой: каждая следующая подхватывает три
     # соседние по кругу, поэтому у всех появляются входящие ссылки, а не
     # только у верхней в списке.
@@ -2926,6 +2978,10 @@ body[data-page="home"]::after{
 .jr-q{margin:0 0 18px}
 .jr-q h3{font-size:17px;margin:0 0 5px;font-family:Jost,sans-serif;font-weight:500}
 .jr-q p{margin:0;color:var(--muted);line-height:1.65}
+.jr-next{margin:38px 0 0;padding-top:26px;border-top:1px solid var(--line-gold)}
+.jr-next h2{font-size:22px}
+.jr-next .more-list{margin-top:14px}
+.jr-book{margin:20px 0 0}
 .jr-back{margin:34px 0 0;padding-top:20px;border-top:1px solid var(--line-gold)}
 .jr-back a{color:var(--gold-dark)}
 @media(max-width:620px){.jr-lead{font-size:17px}.jr-sec h2{font-size:22px}}
@@ -3303,43 +3359,12 @@ def reviewed_by(lang, city):
     return person
 
 
-VIDEO_DATES = {
- '/assets/video/cisteni-pleti.mp4': '2026-11-19',
- '/assets/video/elektroepilace-4ruce.mp4': '2026-11-19',
- '/assets/video/kosmetologie-hero.mp4': '2026-11-20',
- '/assets/video/laser-nohy-1.mp4': '2026-11-19',
- '/assets/video/laser-nohy-2.mp4': '2026-11-19',
- '/assets/video/tricho-hero.mp4': '2026-11-21',
- '/assets/video/tricho-procedura.mp4': '2026-11-21',
- '/assets/video/tricho-skop.mp4': '2026-11-21',
- '/assets/video/tricho-uhod.mp4': '2026-11-21',
- '/assets/video/zemits.mp4': '2026-11-20',
-}
-
-
-def video_schema(lang, city, items, page_url, upload='2026-11-21'):
-    """Видео на странице: название, обложка, файл. items — список словарей
-    с ключами src/poster/title."""
-    out = []
-    for v in items:
-        if not v or not v.get('src'):
-            continue
-        name = v.get('title') or ''
-        obj = {'@type': 'VideoObject',
-               'name': name or 'Hi Sisters Clinic',
-               'description': v.get('note') or name or 'Hi Sisters Clinic',
-               'contentUrl': BASE + v['src'],
-               'uploadDate': VIDEO_DATES.get(v['src']) or v.get('date') or upload,
-               'inLanguage': lang,
-               'publisher': ORG_REF,
-               'isFamilyFriendly': True,
-               'url': page_url}
-        if v.get('poster'):
-            obj['thumbnailUrl'] = [BASE + v['poster']]
-        out.append(obj)
-    if not out:
-        return ''
-    return jld({'@context': 'https://schema.org', '@graph': out})
+# Разметки VideoObject на сайте нет намеренно. Все ролики здесь фоновые:
+# без звука, без управления, с aria-hidden и tabindex="-1". Google на такие
+# отвечал «видео не отображается на странице просмотра» и не индексировал их,
+# и был прав: объявлять фон видеоконтентом — обещать то, чего на странице нет.
+# Разметку заслуживает только настоящий ролик: видимый, с проигрывателем и
+# собственным описанием. Появится такой — писать разметку заново, под него.
 
 
 def faq_schema(items):
@@ -6839,25 +6864,8 @@ def build_service(lang, city, key):
     # а это как раз призыв на бесплатную консультацию.
     desc = desc.replace('{in_city}', IN_CITY[city][lang]).replace('{city}', cityname)
     nm = pg.get('title') or card['title']
-    # ролики на странице: без разметки поиск их не видит
-    page_url = '%s/%s/%s/%s/' % (BASE, lang, city, key)
-    vids = []
-    hv_ = svc.get('heroVideo')
-    if isinstance(hv_, dict) and hv_.get('src'):
-        vids.append({'src': hv_['src'], 'poster': hv_.get('poster'),
-                     'title': '%s — %s' % (nm, cityname)})
-    vb_ = svc.get('video')
-    if isinstance(vb_, dict) and vb_.get('src'):
-        vids.append({'src': vb_['src'], 'poster': vb_.get('poster'),
-                     'title': (vb_.get('title') or {}).get(lang) or nm,
-                     'note': (vb_.get('note') or {}).get(lang) or ''})
-    for g_ in (svc.get('gallery') or []):
-        if isinstance(g_, dict) and str(g_.get('src', '')).endswith('.mp4'):
-            vids.append({'src': g_['src'], 'poster': g_.get('poster'),
-                         'title': '%s — %s' % (nm, cityname)})
     sch = (service_schema(lang, city, key, price_min(SERVICE_GROUP.get(city, {}).get(key, ''), lang))
-           + faq_schema(pg.get('faq', []))
-           + video_schema(lang, city, vids, page_url))
+           + faq_schema(pg.get('faq', [])))
     return doc(lang, city, key + '/', 'services', title, desc, main,
                other_rel=other_rel, schema=sch, og_image=svc.get('heroImage'),
                reviewed=key in REVIEWED_SERVICES,
@@ -6894,6 +6902,17 @@ def build_proc(lang, city, it):
         sib = [x for x in proc_list(key, city, lang) if x['slug'] != it['slug']][:6]
     sib_links = ''.join('<a href="/%s/%s/%s">%s</a>' % (lang, city, proc_rel(x), e(x['title'][lang]))
                         for x in sib)
+    # Статьи, которые ведут на эту процедуру. Раньше карточка процедуры давала
+    # ссылку только на журнал целиком, и связь «текст ↔ услуга» рвалась.
+    _arts = [a_ for a_ in JR_BY_REF.get('%s/%s' % (key, it['slug']), [])
+             if city in (a_.get('cities') or [])][:2]
+    jr_links_html = ''.join(
+        '<a href="/%s/%s/%s%s/">%s</a>'
+        % (lang, city, REL['journal'], a_['slug'], e(jr_text(a_, lang)['title']))
+        for a_ in _arts)
+    jr_block = ('<section><div class="wrap"><div class="sec-head"><h2>%s</h2></div>'
+                '<div class="more-list">%s</div></div></section>'
+                % (e(journal['ui'][lang]['nav']), jr_links_html)) if jr_links_html else ''
     faqs = ''.join('<details><summary>%s</summary><div class="ans">%s</div></details>'
                    % (e(f['q']), e(f['a'])) for f in (it.get('faq') or {}).get(lang, []))
     faq_block = ('<section class="lilac"><div class="wrap"><div class="sec-head"><h2>%s</h2></div>'
@@ -6921,6 +6940,7 @@ def build_proc(lang, city, it):
   <div class="sec-head"><h2>{e(u['other'])}</h2></div>
   <div class="more-list">{sib_links}<a href="/{lang}/{city}/{key}/">{e(u['back'])}</a></div>
 </div></section>
+{jr_block}
 """
     desc = (lead or '')[:300]
     sch = faq_schema((it.get('faq') or {}).get(lang, []))
