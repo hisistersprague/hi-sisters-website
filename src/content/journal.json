@@ -10,7 +10,8 @@
    "all": "Все статьи",
    "back": "Ко всем статьям",
    "readMore": "Читать",
-   "updated": "Обновлено"
+   "updated": "Обновлено",
+   "next": "Что у нас есть по этой теме"
   },
   "uk": {
    "nav": "Статті",
@@ -21,7 +22,8 @@
    "all": "Усі статті",
    "back": "До всіх статей",
    "readMore": "Читати",
-   "updated": "Оновлено"
+   "updated": "Оновлено",
+   "next": "Що в нас є на цю тему"
   },
   "cs": {
    "nav": "Články",
@@ -32,7 +34,8 @@
    "all": "Všechny články",
    "back": "Na všechny články",
    "readMore": "Číst",
-   "updated": "Aktualizováno"
+   "updated": "Aktualizováno",
+   "next": "Co k tomu u nás najdete"
   },
   "en": {
    "nav": "Articles",
@@ -43,7 +46,8 @@
    "all": "All articles",
    "back": "All articles",
    "readMore": "Read",
-   "updated": "Updated"
+   "updated": "Updated",
+   "next": "What we have on this"
   },
   "es": {
    "nav": "Artículos",
@@ -54,7 +58,8 @@
    "all": "Todos los artículos",
    "back": "Todos los artículos",
    "readMore": "Leer",
-   "updated": "Actualizado"
+   "updated": "Actualizado",
+   "next": "Lo que tenemos sobre esto"
   }
  },
  "articles": [
@@ -63,6 +68,10 @@
    "cities": [
     "prague",
     "valencia"
+   ],
+   "links": [
+    "electro",
+    "laser"
    ],
    "date": "2026-12-18",
    "ru": {
@@ -361,6 +370,10 @@
    "cities": [
     "prague",
     "valencia"
+   ],
+   "links": [
+    "laser",
+    "electro"
    ],
    "date": "2026-12-18",
    "ru": {
@@ -669,6 +682,10 @@
    "cities": [
     "prague",
     "valencia"
+   ],
+   "links": [
+    "laser",
+    "electro"
    ],
    "date": "2026-12-18",
    "ru": {
@@ -1003,6 +1020,10 @@
     "prague",
     "valencia"
    ],
+   "links": [
+    "laser",
+    "electro"
+   ],
    "date": "2026-12-18",
    "ru": {
     "title": "Сколько стоит курс целиком, а не один сеанс",
@@ -1301,6 +1322,10 @@
     "prague",
     "valencia"
    ],
+   "links": [
+    "laser",
+    "electro"
+   ],
    "date": "2026-12-18",
    "ru": {
     "title": "Эпиляция для мужчин: что спрашивают чаще всего",
@@ -1598,6 +1623,10 @@
    "cities": [
     "prague",
     "valencia"
+   ],
+   "links": [
+    "laser",
+    "electro"
    ],
    "date": "2026-12-18",
    "ru": {
@@ -2041,6 +2070,11 @@
    "cities": [
     "prague",
     "valencia"
+   ],
+   "links": [
+    "electro",
+    "trichology/trichology-consultation",
+    "cosmetology/dermatologist"
    ],
    "date": "2026-12-18",
    "ru": {
@@ -2555,6 +2589,10 @@
     "prague",
     "valencia"
    ],
+   "links": [
+    "cosmetology/skin-consultation",
+    "cosmetology/dermatologist"
+   ],
    "date": "2026-12-18",
    "ru": {
     "title": "С чем к косметологу, а с чем к врачу: акне, розацеа, пигментация, родинки",
@@ -2926,6 +2964,11 @@
    "slug": "akne-chto-rabotaet",
    "cities": [
     "prague"
+   ],
+   "links": [
+    "cosmetology/dermatologist",
+    "cosmetology/combined-cleaning",
+    "cosmetology/mechanical-cleaning"
    ],
    "date": "2026-12-20",
    "ru": {
@@ -3339,6 +3382,10 @@
    "cities": [
     "prague"
    ],
+   "links": [
+    "cosmetology/skin-consultation",
+    "cosmetology/dermatologist"
+   ],
    "date": "2026-12-20",
    "ru": {
     "title": "Пигментация: почему возвращается и когда её лучше не трогать",
@@ -3736,6 +3783,9 @@
    "cities": [
     "prague",
     "valencia"
+   ],
+   "links": [
+    "cosmetology/skin-consultation"
    ],
    "date": "2026-12-20",
    "ru": {
@@ -4144,6 +4194,9 @@
    "cities": [
     "prague",
     "valencia"
+   ],
+   "links": [
+    "electro"
    ],
    "date": "2026-12-20",
    "ru": {
@@ -4577,6 +4630,10 @@
    "cities": [
     "prague"
    ],
+   "links": [
+    "trichology/trichology-consultation",
+    "trichology"
+   ],
    "date": "2026-12-20",
    "ru": {
     "title": "Трихология: когда пора идти и что на приёме происходит",
@@ -4999,6 +5056,10 @@
    "cities": [
     "prague"
    ],
+   "links": [
+    "cosmetology/dermatologist",
+    "cosmetology/skin-consultation"
+   ],
    "date": "2026-12-21",
    "ru": {
     "title": "Купероз и розацеа: в чём разница и что с ними делают",
@@ -5401,6 +5462,10 @@
    "cities": [
     "prague",
     "valencia"
+   ],
+   "links": [
+    "laser",
+    "electro"
    ],
    "date": "2026-12-21",
    "ru": {
@@ -5820,6 +5885,10 @@
     "prague",
     "valencia"
    ],
+   "links": [
+    "laser",
+    "electro"
+   ],
    "date": "2026-12-21",
    "ru": {
     "title": "Когда начинать курс эпиляции: почему зима удобнее весны",
@@ -6221,6 +6290,11 @@
    "slug": "rasshirennye-pory",
    "cities": [
     "prague"
+   ],
+   "links": [
+    "cosmetology/combined-cleaning",
+    "cosmetology/mechanical-cleaning",
+    "cosmetology/enzyme-therapy"
    ],
    "date": "2026-12-21",
    "ru": {
@@ -6649,6 +6723,10 @@
    "cities": [
     "prague"
    ],
+   "links": [
+    "cosmetology/carboxytherapy",
+    "cosmetology/skin-consultation"
+   ],
    "date": "2026-12-21",
    "ru": {
     "title": "Сухая кожа зимой: обезвоженность, барьер и что с этим делать",
@@ -7075,6 +7153,11 @@
    "slug": "postakne",
    "cities": [
     "prague"
+   ],
+   "links": [
+    "cosmetology/enzyme-therapy",
+    "cosmetology/mechanical-cleaning",
+    "cosmetology/skin-consultation"
    ],
    "date": "2026-12-21",
    "ru": {
