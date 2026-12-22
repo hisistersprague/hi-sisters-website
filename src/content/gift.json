@@ -172,54 +172,60 @@
  "max": 20000,
  "bonus": {
   "active": true,
-  "min": 5000,
   "percent": 10,
   "examples": [
    5000,
    10000,
-   15000
+   15000,
+   20000
   ],
   "ui": {
    "ru": {
     "label": "Новогоднее предложение",
     "title": "Дарите больше — платите меньше",
-    "rule": "Покупаете сертификат от 5 000 Kč — добавляем 10 % к его номиналу.",
+    "rule": "Бонус 10 % — на сертификаты номиналом 5 000, 10 000, 15 000 и 20 000 Kč.",
     "ex": "Платите",
     "get": "дарите",
-    "note": "Бонус начисляем на сам сертификат: получатель потратит больше, чем вы заплатили. Сумма сверх 5 000 Kč — тоже с бонусом."
+    "note": "На другие суммы бонус не начисляется. Сертификат можно оформить на любую сумму — просто без бонуса."
    },
    "uk": {
     "label": "Новорічна пропозиція",
     "title": "Даруйте більше — платіть менше",
-    "rule": "Купуєте сертифікат від 5 000 Kč — додаємо 10 % до його номіналу.",
+    "rule": "Бонус 10 % — на сертифікати номіналом 5 000, 10 000, 15 000 і 20 000 Kč.",
     "ex": "Платите",
     "get": "даруєте",
-    "note": "Бонус нараховуємо на сам сертифікат: одержувач витратить більше, ніж ви заплатили. Сума понад 5 000 Kč — теж із бонусом."
+    "note": "На інші суми бонус не нараховується. Сертифікат можна оформити на будь-яку суму — просто без бонусу."
    },
    "cs": {
     "label": "Vánoční nabídka",
     "title": "Darujte víc — zaplaťte míň",
-    "rule": "Koupíte poukaz od 5 000 Kč — přidáme 10 % k jeho hodnotě.",
+    "rule": "Bonus 10 % — na poukazy v hodnotě 5 000, 10 000, 15 000 a 20 000 Kč.",
     "ex": "Zaplatíte",
     "get": "darujete",
-    "note": "Bonus připisujeme na samotný poukaz: obdarovaný utratí víc, než jste zaplatili. Částka nad 5 000 Kč — také s bonusem."
+    "note": "Na jiné částky se bonus nevztahuje. Poukaz lze vystavit na libovolnou částku — jen bez bonusu."
    },
    "en": {
     "label": "Holiday offer",
     "title": "Give more — pay less",
-    "rule": "Buy a gift certificate from 5,000 Kč — we add 10 % to its value.",
+    "rule": "The 10 % bonus applies to certificates of 5,000, 10,000, 15,000 and 20,000 Kč.",
     "ex": "You pay",
     "get": "they get",
-    "note": "The bonus goes onto the certificate itself: the person you give it to spends more than you paid. Any amount above 5,000 Kč gets the bonus too."
+    "note": "Other amounts do not get the bonus. You can still order a certificate for any amount — just without the bonus."
    },
    "es": {
     "label": "Oferta de Navidad",
     "title": "Regala más — paga menos",
-    "rule": "Compra un vale desde 5 000 Kč — añadimos un 10 % a su valor.",
+    "rule": "El bono del 10 % se aplica a vales de 5 000, 10 000, 15 000 y 20 000 Kč.",
     "ex": "Pagas",
     "get": "regalas",
-    "note": "El bono se suma al propio vale: quien lo recibe gasta más de lo que pagaste. Cualquier importe superior a 5 000 Kč también lleva bono."
+    "note": "Otros importes no llevan bono. Puedes pedir un vale por cualquier importe — simplemente sin bono."
    }
-  }
+  },
+  "amounts": [
+   5000,
+   10000,
+   15000,
+   20000
+  ]
  }
 }
