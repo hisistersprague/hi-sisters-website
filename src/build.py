@@ -4767,8 +4767,12 @@ def gift_bonus_block(lang):
 
 
 def gift_block(lang, city):
-    """Короткий блок на главной. Выключается строкой active в gift.json."""
-    if not gift_on(city):
+    """Короткий блок на главной. Выключается строкой active в gift.json —
+    а отдельно от неё строкой home: сам сертификат и его страница остаются,
+    уходит только блок с главной. Анна убрала его 22.12.2026, когда акция
+    по сертификатам переехала в новогодний блок и два блока про сертификат
+    на одной странице стали повтором. Вернуть: home: true."""
+    if not gift_on(city) or gift.get('home') is False:
         return ''
     g = gift['ui'][lang]
     addr = studios[city]['address']
