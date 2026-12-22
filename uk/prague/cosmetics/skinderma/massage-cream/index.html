@@ -29,7 +29,7 @@
 <meta name="google-site-verification" content="w0gr_xIGKVAPVdWsNGRQxfjPjKZGN87bxB6bOTXDnwI"><link rel="preload" as="image" media="(max-width:720px)" href="/assets/photos/hero-bg-m.webp" type="image/webp"><link rel="preload" as="image" media="(min-width:721px)" href="/assets/photos/hero-bg.webp" type="image/webp"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=fe14d9a8">
+<link rel="stylesheet" href="/assets/app.css?v=722162e0">
 <link rel="icon" href="/favicon.svg">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K921K357QH"></script>
 <script>
@@ -76,7 +76,7 @@ addEventListener('click',function(ev){
     <figure class="pd-pic"><img src="/assets/shop/catalog/skd-massage-cream-200-ml.jpg" alt="Skinderma Massage Cream" width="520" height="390"></figure>
     <div>
       <dl class="pd-facts"><div class="pd-row"><dt>Бренд</dt><dd>Skinderma</dd></div><div class="pd-row"><dt>Об&#x27;єм</dt><dd>200 ml</dd></div><div class="pd-row"><dt>Наявність</dt><dd>Під замовлення</dd></div><div class="pd-row"><dt>Ціна</dt><dd>983 Kč</dd></div></dl>
-      <p class="pd-cta"><a class="btn btn-gold" href="https://wa.me/420702192946?text=%D0%92%D1%96%D1%82%D0%B0%D1%8E%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%82%D0%B8%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%D0%B7%D0%B0%D0%BC%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8F%3A%20Skinderma%20Massage%20Cream%2C%20200%20ml"
+      <p class="pd-cta"><button type="button" class="btn btn-gold cart-add" data-id="skinderma-massage-cream-200-ml" data-t="Skinderma Massage Cream" data-p="983" data-v="200 ml" data-u="/uk/prague/cosmetics/skinderma/massage-cream/">У кошик</button><a class="btn btn-ghost" href="https://wa.me/420702192946?text=%D0%92%D1%96%D1%82%D0%B0%D1%8E%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%82%D0%B8%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%D0%B7%D0%B0%D0%BC%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8F%3A%20Skinderma%20Massage%20Cream%2C%20200%20ml"
          target="_blank" rel="noopener">Передзамовлення</a></p>
       <h2 class="pd-th">Доставка, оплата та повернення</h2>
       <ul class="pd-terms"><li>Надсилаємо по Чехії. Забрати можна в клініці в Празі.</li><li>Доставка — від 99 Kč у пункт видачі Balíkovna, від 149 Kč кур’єром на адресу. Точну суму підтверджуємо при замовленні.</li><li>Оплата за QR-кодом або переказом за реквізитами.</li><li>Повернення можливе — умови узгоджуємо при замовленні.</li></ul>
@@ -356,6 +356,35 @@ addEventListener('click',function(ev){
     window.scrollTo(soft?{top:0,behavior:'smooth'}:{top:0});
   });
   sync();
+})();
+</script><a class="cart-fab" href="/uk/prague/cosmetics/cart/" hidden><span class="cart-fab-i" aria-hidden="true"></span><span class="cart-fab-t">Кошик</span><span class="cart-fab-n">0</span></a><script>var HS={"add": "У кошик", "added": "У кошику", "cur": "Kč", "pcs": "шт.", "remove": "Прибрати", "goods": "Товари", "delivery": "Доставка", "total": "Разом", "name": "Ім'я", "phone": "Телефон", "addr": "Адреса або пункт видачі", "note": "Коментар до замовлення", "orderNo": "Замовлення", "hello": "Добрий день!", "wa": "420702192946", "dlv": {"pickup": {"price": 0, "name": "Забрати в клініці у Празі"}, "box": {"price": 99, "name": "Пункт видачі Balíkovna"}, "courier": {"price": 149, "name": "Кур'єром на адресу"}}, "dlvOrder": ["pickup", "box", "courier"]};
+(function(){
+  var K='hs_cart_v1';
+  function read(){try{return JSON.parse(localStorage.getItem(K))||{};}catch(e){return {};}}
+  function save(c){try{localStorage.setItem(K,JSON.stringify(c));}catch(e){} paint();}
+  function count(c){var n=0,k;for(k in c)n+=c[k].n;return n;}
+  function paint(){
+    var c=read(),n=count(c),f=document.querySelector('.cart-fab');
+    /* на самой странице корзины плавающая кнопка не нужна: перекрывает итоги */
+    if(f){f.hidden=!n||!!document.getElementById('cart-box');
+      var e=f.querySelector('.cart-fab-n');if(e)e.textContent=n;}
+    [].forEach.call(document.querySelectorAll('.cart-add'),function(b){
+      var on=!!c[b.dataset.id];
+      b.classList.toggle('is-in',on);
+      b.textContent=on?HS.added:HS.add;});
+    if(window.HSCartPage)window.HSCartPage(c);
+  }
+  document.addEventListener('click',function(ev){
+    var t=ev.target,b=t&&t.closest?t.closest('.cart-add'):null;
+    if(!b)return;
+    ev.preventDefault();
+    var c=read(),id=b.dataset.id;
+    if(c[id])delete c[id];
+    else c[id]={n:1,t:b.dataset.t,p:+b.dataset.p,v:b.dataset.v||'',u:b.dataset.u||''};
+    save(c);
+  });
+  window.HSCart={read:read,save:save,count:count,paint:paint};
+  paint();
 })();
 </script>
 </body></html>

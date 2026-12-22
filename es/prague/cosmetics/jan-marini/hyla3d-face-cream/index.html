@@ -29,7 +29,7 @@
 <meta name="google-site-verification" content="w0gr_xIGKVAPVdWsNGRQxfjPjKZGN87bxB6bOTXDnwI"><link rel="preload" as="image" media="(max-width:720px)" href="/assets/photos/hero-bg-m.webp" type="image/webp"><link rel="preload" as="image" media="(min-width:721px)" href="/assets/photos/hero-bg.webp" type="image/webp"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=fe14d9a8">
+<link rel="stylesheet" href="/assets/app.css?v=722162e0">
 <link rel="icon" href="/favicon.svg">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K921K357QH"></script>
 <script>
@@ -76,7 +76,7 @@ addEventListener('click',function(ev){
     <figure class="pd-pic"><img src="/assets/shop/catalog/jm-hyla3d-face-cream-28g.jpg" alt="Jan Marini Hyla3D Face Cream" width="520" height="390"></figure>
     <div>
       <dl class="pd-facts"><div class="pd-row"><dt>Marca</dt><dd>Jan Marini</dd></div><div class="pd-row"><dt>Tamaño</dt><dd>28 g</dd></div><div class="pd-row"><dt>Disponibilidad</dt><dd>Bajo pedido</dd></div><div class="pd-row"><dt>Precio</dt><dd>3200 Kč</dd></div></dl>
-      <p class="pd-cta"><a class="btn btn-gold" href="https://wa.me/420702192946?text=%C2%A1Hola%21%20Me%20gustar%C3%ADa%20reservar%3A%20Jan%20Marini%20Hyla3D%20Face%20Cream%2C%2028%20g"
+      <p class="pd-cta"><button type="button" class="btn btn-gold cart-add" data-id="jan-marini-hyla3d-face-cream-28-g" data-t="Jan Marini Hyla3D Face Cream" data-p="3200" data-v="28 g" data-u="/es/prague/cosmetics/jan-marini/hyla3d-face-cream/">Añadir</button><a class="btn btn-ghost" href="https://wa.me/420702192946?text=%C2%A1Hola%21%20Me%20gustar%C3%ADa%20reservar%3A%20Jan%20Marini%20Hyla3D%20Face%20Cream%2C%2028%20g"
          target="_blank" rel="noopener">Reservar</a></p>
       <h2 class="pd-th">Envío, pago y devolución</h2>
       <ul class="pd-terms"><li>Enviamos dentro de Chequia. También se puede recoger en la clínica de Praga.</li><li>Envío desde 99 CZK a un punto de recogida Balíkovna, desde 149 CZK por mensajero a su dirección. Confirmamos el importe exacto al pedir.</li><li>Pago con código QR o transferencia bancaria.</li><li>La devolución es posible: acordamos las condiciones al hacer el pedido.</li></ul>
@@ -356,6 +356,35 @@ addEventListener('click',function(ev){
     window.scrollTo(soft?{top:0,behavior:'smooth'}:{top:0});
   });
   sync();
+})();
+</script><a class="cart-fab" href="/es/prague/cosmetics/cart/" hidden><span class="cart-fab-i" aria-hidden="true"></span><span class="cart-fab-t">Carrito</span><span class="cart-fab-n">0</span></a><script>var HS={"add": "Añadir", "added": "En el carrito", "cur": "Kč", "pcs": "uds", "remove": "Quitar", "goods": "Productos", "delivery": "Envío", "total": "Total", "name": "Nombre", "phone": "Teléfono", "addr": "Dirección o punto de recogida", "note": "Comentario al pedido", "orderNo": "Pedido", "hello": "¡Hola!", "wa": "420702192946", "dlv": {"pickup": {"price": 0, "name": "Recoger en la clínica de Praga"}, "box": {"price": 99, "name": "Punto de recogida Balíkovna"}, "courier": {"price": 149, "name": "Mensajero a tu dirección"}}, "dlvOrder": ["pickup", "box", "courier"]};
+(function(){
+  var K='hs_cart_v1';
+  function read(){try{return JSON.parse(localStorage.getItem(K))||{};}catch(e){return {};}}
+  function save(c){try{localStorage.setItem(K,JSON.stringify(c));}catch(e){} paint();}
+  function count(c){var n=0,k;for(k in c)n+=c[k].n;return n;}
+  function paint(){
+    var c=read(),n=count(c),f=document.querySelector('.cart-fab');
+    /* на самой странице корзины плавающая кнопка не нужна: перекрывает итоги */
+    if(f){f.hidden=!n||!!document.getElementById('cart-box');
+      var e=f.querySelector('.cart-fab-n');if(e)e.textContent=n;}
+    [].forEach.call(document.querySelectorAll('.cart-add'),function(b){
+      var on=!!c[b.dataset.id];
+      b.classList.toggle('is-in',on);
+      b.textContent=on?HS.added:HS.add;});
+    if(window.HSCartPage)window.HSCartPage(c);
+  }
+  document.addEventListener('click',function(ev){
+    var t=ev.target,b=t&&t.closest?t.closest('.cart-add'):null;
+    if(!b)return;
+    ev.preventDefault();
+    var c=read(),id=b.dataset.id;
+    if(c[id])delete c[id];
+    else c[id]={n:1,t:b.dataset.t,p:+b.dataset.p,v:b.dataset.v||'',u:b.dataset.u||''};
+    save(c);
+  });
+  window.HSCart={read:read,save:save,count:count,paint:paint};
+  paint();
 })();
 </script>
 </body></html>

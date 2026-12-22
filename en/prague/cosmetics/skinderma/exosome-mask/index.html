@@ -29,7 +29,7 @@
 <meta name="google-site-verification" content="w0gr_xIGKVAPVdWsNGRQxfjPjKZGN87bxB6bOTXDnwI"><link rel="preload" as="image" media="(max-width:720px)" href="/assets/photos/hero-bg-m.webp" type="image/webp"><link rel="preload" as="image" media="(min-width:721px)" href="/assets/photos/hero-bg.webp" type="image/webp"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=fe14d9a8">
+<link rel="stylesheet" href="/assets/app.css?v=722162e0">
 <link rel="icon" href="/favicon.svg">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K921K357QH"></script>
 <script>
@@ -76,7 +76,7 @@ addEventListener('click',function(ev){
     
     <div>
       <dl class="pd-facts"><div class="pd-row"><dt>Brand</dt><dd>Skinderma</dd></div><div class="pd-row"><dt>Size</dt><dd>14 × 30 ml</dd></div><div class="pd-row"><dt>Availability</dt><dd>To order</dd></div><div class="pd-row"><dt>Price</dt><dd>4974 Kč</dd></div></dl>
-      <p class="pd-cta"><a class="btn btn-gold" href="https://wa.me/420702192946?text=Hello%21%20I%20would%20like%20to%20pre-order%3A%20Skinderma%20Exosome%20Mask%2C%2014%20%C3%97%2030%20ml"
+      <p class="pd-cta"><button type="button" class="btn btn-gold cart-add" data-id="skinderma-exosome-mask-14-30-ml" data-t="Skinderma Exosome Mask" data-p="4974" data-v="14 × 30 ml" data-u="/en/prague/cosmetics/skinderma/exosome-mask/">Add to cart</button><a class="btn btn-ghost" href="https://wa.me/420702192946?text=Hello%21%20I%20would%20like%20to%20pre-order%3A%20Skinderma%20Exosome%20Mask%2C%2014%20%C3%97%2030%20ml"
          target="_blank" rel="noopener">Pre-order</a></p>
       <h2 class="pd-th">Delivery, payment and returns</h2>
       <ul class="pd-terms"><li>We ship within Czechia. You can also collect it at the Prague clinic.</li><li>Delivery from 99 CZK to a Balíkovna pickup point, from 149 CZK by courier to your address. We confirm the exact amount when you order.</li><li>Payment by QR code or bank transfer.</li><li>Returns are possible — we agree the terms when you order.</li></ul>
@@ -356,6 +356,35 @@ addEventListener('click',function(ev){
     window.scrollTo(soft?{top:0,behavior:'smooth'}:{top:0});
   });
   sync();
+})();
+</script><a class="cart-fab" href="/en/prague/cosmetics/cart/" hidden><span class="cart-fab-i" aria-hidden="true"></span><span class="cart-fab-t">Cart</span><span class="cart-fab-n">0</span></a><script>var HS={"add": "Add to cart", "added": "In cart", "cur": "Kč", "pcs": "pcs", "remove": "Remove", "goods": "Items", "delivery": "Delivery", "total": "Total", "name": "Name", "phone": "Phone", "addr": "Address or pickup point", "note": "Note for the order", "orderNo": "Order", "hello": "Hello!", "wa": "420702192946", "dlv": {"pickup": {"price": 0, "name": "Pick up at the clinic in Prague"}, "box": {"price": 99, "name": "Balíkovna pickup point"}, "courier": {"price": 149, "name": "Courier to your address"}}, "dlvOrder": ["pickup", "box", "courier"]};
+(function(){
+  var K='hs_cart_v1';
+  function read(){try{return JSON.parse(localStorage.getItem(K))||{};}catch(e){return {};}}
+  function save(c){try{localStorage.setItem(K,JSON.stringify(c));}catch(e){} paint();}
+  function count(c){var n=0,k;for(k in c)n+=c[k].n;return n;}
+  function paint(){
+    var c=read(),n=count(c),f=document.querySelector('.cart-fab');
+    /* на самой странице корзины плавающая кнопка не нужна: перекрывает итоги */
+    if(f){f.hidden=!n||!!document.getElementById('cart-box');
+      var e=f.querySelector('.cart-fab-n');if(e)e.textContent=n;}
+    [].forEach.call(document.querySelectorAll('.cart-add'),function(b){
+      var on=!!c[b.dataset.id];
+      b.classList.toggle('is-in',on);
+      b.textContent=on?HS.added:HS.add;});
+    if(window.HSCartPage)window.HSCartPage(c);
+  }
+  document.addEventListener('click',function(ev){
+    var t=ev.target,b=t&&t.closest?t.closest('.cart-add'):null;
+    if(!b)return;
+    ev.preventDefault();
+    var c=read(),id=b.dataset.id;
+    if(c[id])delete c[id];
+    else c[id]={n:1,t:b.dataset.t,p:+b.dataset.p,v:b.dataset.v||'',u:b.dataset.u||''};
+    save(c);
+  });
+  window.HSCart={read:read,save:save,count:count,paint:paint};
+  paint();
 })();
 </script>
 </body></html>
