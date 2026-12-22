@@ -373,7 +373,7 @@ addEventListener('click',function(ev){
   });
   sync();
 })();
-</script><a class="cart-fab" href="/en/prague/cosmetics/cart/" hidden><span class="cart-fab-i" aria-hidden="true"></span><span class="cart-fab-t">Cart</span><span class="cart-fab-n">0</span></a><script>var HS={"add": "Add to cart", "added": "In cart", "cur": "Kč", "cur2": "CZK", "pcs": "pcs", "remove": "Remove", "goods": "Items", "delivery": "Delivery", "total": "Total", "name": "Name", "phone": "Phone", "addr": "Address or pickup point", "note": "Note for the order", "orderNo": "Order", "hello": "Hello!", "wa": "420702192946", "dlv": {"pickup": {"price": 0, "name": "Pick up at the clinic in Prague"}, "box": {"price": 99, "name": "Balíkovna pickup point"}, "courier": {"price": 149, "name": "Courier to your address"}}, "dlvOrder": ["pickup", "box", "courier"], "qrAcc": "Account", "qrVs": "Variable symbol", "acc": "", "payee": "Hi Sisters"};
+</script><a class="cart-fab" href="/en/prague/cosmetics/cart/" hidden><span class="cart-fab-i" aria-hidden="true"></span><span class="cart-fab-t">Cart</span><span class="cart-fab-n">0</span></a><script>var HS={"add": "Add to cart", "added": "In cart", "cur": "Kč", "cur2": "CZK", "pcs": "pcs", "remove": "Remove", "goods": "Items", "delivery": "Delivery", "total": "Total", "name": "Name", "phone": "Phone", "addr": "Address or pickup point", "note": "Note for the order", "orderNo": "Order", "hello": "Hello!", "wa": "420702192946", "dlv": {"pickup": {"price": 0, "name": "Pick up at the clinic in Prague"}, "box": {"price": 99, "name": "Balíkovna pickup point"}, "courier": {"price": 149, "name": "Courier to your address"}}, "dlvOrder": ["pickup", "box", "courier"], "qrAcc": "Account", "qrVs": "Variable symbol", "mail": "hi.sisters.prague@gmail.com", "acc": "", "payee": "Hi Sisters"};
 (function(){
   var K='hs_cart_v1';
   function read(){try{return JSON.parse(localStorage.getItem(K))||{};}catch(e){return {};}}
@@ -492,6 +492,28 @@ addEventListener('click',function(ev){
       +'\n'+HS.name+': '+nm+'\n'+HS.phone+': '+ph
       +(addr?'\n'+HS.addr+': '+addr:'')
       +(note?'\n'+HS.note+': '+note:'');
+    if(HS.mail){
+      /* Копия письмом через formsubmit.co: сайт статический, своей
+         отправки писем у него нет. Падение сервиса не должно ломать
+         заказ — поэтому ошибку глотаем, WhatsApp открывается в любом случае. */
+      try{
+        fetch('https://formsubmit.co/ajax/'+HS.mail,{
+          method:'POST',
+          /* keepalive: письмо уходит, даже если человек сразу закроет
+             вкладку и уйдёт в WhatsApp. Ответа не ждём. */
+          keepalive:true,
+          headers:{'Content-Type':'application/json','Accept':'application/json'},
+          body:JSON.stringify({_subject:'Hi Sisters \u2014 '+HS.orderNo+' '+ORD,
+            _template:'table',_captcha:'false',
+            zakaz:ORD,imya:nm,telefon:ph,
+            dostavka:d.name+' \u2014 '+d.price+' '+HS.cur,
+            adres:addr||'\u2014',
+            tovary:lines.join('\n'),
+            summa:(goods+d.price)+' '+HS.cur,
+            kommentariy:note||'\u2014'})
+        }).catch(function(){});
+      }catch(e){}
+    }
     window.open('https://wa.me/'+HS.wa+'?text='+encodeURIComponent(txt),'_blank','noopener');
     qr(goods+d.price);
   });
