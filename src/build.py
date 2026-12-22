@@ -2165,6 +2165,36 @@ section{padding:50px 0}
    background:#fff;font-weight:500;white-space:nowrap}
 .gift-sums-lg li{font-size:19px;padding:11px 22px}
 .gift-any{font-size:14.5px;color:var(--muted);margin-bottom:22px}
+/* Новогодняя акция по сертификатам. Золото уже есть в палитре — отдельный
+   праздничный цвет не вводим, иначе блок выпадет из сайта. */
+.gift-bonus-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  font-size:15px;line-height:1.5;margin:0 0 22px;padding:12px 16px;
+  border:1px solid var(--line-gold);border-radius:12px;background:var(--rose)}
+.gift-bonus-tag{flex:none;font-weight:700;font-size:14px;letter-spacing:.02em;
+  padding:4px 10px;border-radius:999px;background:var(--gold-dark);color:#fff}
+.gb{padding:54px 0 0}
+.gb-in{padding:36px 32px;border:1px solid var(--line-gold);border-radius:18px;
+  background:var(--rose);text-align:center}
+.gb-label{display:inline-block;font-size:12.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--gold-dark);margin-bottom:10px}
+.gb-in h2{margin:0 0 10px}
+.gb-rule{font-size:17px;line-height:1.55;margin:0 auto 24px;max-width:46em}
+.gb-rows{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;
+  list-style:none;padding:0;margin:0 0 20px}
+.gb-rows li{display:flex;align-items:center;gap:12px;padding:12px 18px;
+  border:1px solid var(--line-gold);border-radius:14px;background:#fff}
+.gb-k{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:2px}
+.gb-pay{font-size:17px}
+.gb-get{font-size:19px;font-weight:700;color:var(--gold-dark)}
+.gb-arrow{color:var(--line-gold);font-size:19px}
+.gb-note{font-size:14.5px;line-height:1.6;color:var(--muted);margin:0 auto;max-width:44em}
+@media(max-width:600px){
+  .gb{padding-top:36px}
+  .gb-in{padding:26px 18px}
+  .gb-rows{flex-direction:column;align-items:stretch}
+  .gb-rows li{justify-content:space-between}
+}
 .gift-ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
    gap:18px;margin-bottom:24px}
 .gift-way h3{font-size:18px;margin-bottom:8px}
@@ -4397,6 +4427,14 @@ def bot_kb(lang, city):
                 '/%s/%s/%s' % (lang, city, REL['gift']),
                 ' '.join([gu['h1'], gu['nav'], gu['kicker'],
                           GIFT_WORDS.get(lang, ''), syn.get('price', '')]))
+        if gift_bonus_on():
+            bu = gift['bonus']['ui'][lang]
+            _kb_add(out, seen, '%s \u2014 %s' % (gu['h1'], bu['label']),
+                    '%s %s' % (bu['rule'], bu['note']),
+                    '/%s/%s/%s' % (lang, city, REL['gift']),
+                    ' '.join([bu['title'], gu['h1'], gu['nav'],
+                              GIFT_WORDS.get(lang, ''),
+                              BOT_PROMO_WORDS.get(lang, '')]))
 
     # 3. Процедуры: описание + цена + ссылка на свою страницу
     for key, svc in services.items():
@@ -4562,6 +4600,51 @@ def gift_card(lang):
             % (e(g['alt']), e(g['h1']), e(_money(lo, cur)), e(_money(hi, cur))))
 
 
+def gift_bonus_on():
+    """Акция включается строкой active в gift.json → bonus."""
+    b = gift.get('bonus') or {}
+    return bool(b.get('active'))
+
+
+def gift_bonus_rows(lang):
+    """Сколько платишь и сколько получаешь. Считаем, а не пишем руками:
+    проценты в одном месте, иначе в пяти языках разъедутся."""
+    b = gift['bonus']; u = b['ui'][lang]; cur = gift['currency']
+    pct = b['percent']
+    return ''.join(
+        '<li><span class="gb-pay"><span class="gb-k">%s</span>%s</span>'
+        '<span class="gb-arrow" aria-hidden="true">\u2192</span>'
+        '<span class="gb-get"><span class="gb-k">%s</span>%s</span></li>'
+        % (e(u['ex']), e(_money(a, cur)), e(u['get']),
+           e(_money(a + a * pct // 100, cur)))
+        for a in b['examples'])
+
+
+def gift_bonus_line(lang):
+    """Одна строка для главной — чтобы акцию было видно до перехода на страницу."""
+    if not gift_bonus_on():
+        return ''
+    u = gift['bonus']['ui'][lang]
+    return ('<p class="gift-bonus-line"><span class="gift-bonus-tag">+%d\u202f%%</span>%s</p>'
+            % (gift['bonus']['percent'], e(u['rule'])))
+
+
+def gift_bonus_block(lang):
+    """Блок акции на странице сертификата."""
+    if not gift_bonus_on():
+        return ''
+    u = gift['bonus']['ui'][lang]
+    return ('<section class="gb"><div class="wrap"><div class="gb-in">'
+            '<span class="gb-label">%s</span>'
+            '<h2>%s</h2>'
+            '<p class="gb-rule">%s</p>'
+            '<ul class="gb-rows">%s</ul>'
+            '<p class="gb-note">%s</p>'
+            '</div></div></section>'
+            % (e(u['label']), e(u['title']), e(u['rule']),
+               gift_bonus_rows(lang), e(u['note'])))
+
+
 def gift_block(lang, city):
     """Короткий блок на главной. Выключается строкой active в gift.json."""
     if not gift_on(city):
@@ -4576,6 +4659,7 @@ def gift_block(lang, city):
             '<p class="gift-lead">%s</p>'
             '<ul class="gift-sums">%s</ul>'
             '<p class="gift-any">%s</p>'
+            '%s'
             '<div class="gift-ways">'
             '<div class="gift-way"><h3>%s</h3><p>%s</p></div>'
             '<div class="gift-way"><h3>%s</h3><p>%s</p></div>'
@@ -4585,7 +4669,7 @@ def gift_block(lang, city):
             '<a class="gift-more" href="/%s/%s/%s">%s</a>'
             '</div></div></div></div></section>'
             % (gift_card(lang), e(g['kicker']), e(g['homeTitle']), e(g['lead']),
-               gift_sums(lang), e(g['anyAmount']),
+               gift_sums(lang), e(g['anyAmount']), gift_bonus_line(lang),
                e(g['onlineTitle']), e(g['onlineShort']),
                e(g['offlineTitle']), e(g['offlineShort']),
                gift_wa(lang, city), e(g['cta']),
@@ -4611,6 +4695,8 @@ def build_gift(lang, city):
     <a class="btn btn-gold" href="{gift_wa(lang, city)}" target="_blank" rel="noopener" data-wa>{e(g['cta'])}</a>
   </div>
 </div></section>
+
+{gift_bonus_block(lang)}
 
 <section class="alt"><div class="wrap">
   <div class="gift-grid">
