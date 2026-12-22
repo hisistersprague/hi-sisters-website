@@ -131,6 +131,7 @@ REL = {'home': '', 'services': 'services/', 'training': 'training/',
        'faq': 'faq/', 'prices': 'prices/',
        'compare': 'laser-or-electro/',
        'gift': 'gift/',
+       'cart': 'cosmetics/cart/',
        'journal': 'journal/'}
 NAV_EXTRA = {   # чего нет в старом ui.nav
  'prices': {'ru': 'Цены', 'uk': 'Ціни', 'cs': 'Ceník', 'en': 'Prices', 'es': 'Precios'},
@@ -928,7 +929,7 @@ def proc_list(service, city, lang):
         if it['group'] not in PRICE_HIDDEN and proc_price(it, city, lang) is None:
             continue
         out.append(it)
-    order = {s['key']: n for n, s in enumerate(PROC_SUBS)}
+    order = { s['key']: n for n, s in enumerate(PROC_SUBS)}
     return sorted(out, key=lambda it: (order.get(it['sub'], 99), it['rows'][0]))
 
 
@@ -2275,6 +2276,65 @@ section{padding:50px 0}
 .prod-ing summary::before{content:"+ ";color:var(--accent);font-weight:700}
 .prod-ing[open] summary::before{content:"– "}
 .prod-ing p{font-size:13.5px;line-height:1.65;color:var(--muted);margin-top:7px}
+/* Корзина. Плавающая кнопка не висит над нижней полосой записи:
+   на телефоне там уже стоит «Записаться», две кнопки друг на друге — беда. */
+.cart-add{margin-top:12px;width:100%}
+.cart-add.is-in{background:transparent;border-color:var(--gold-dark);color:var(--gold-dark)}
+.cart-fab{position:fixed;right:16px;bottom:96px;z-index:40;display:flex;align-items:center;
+  gap:9px;padding:11px 16px;border-radius:999px;background:var(--navy);color:#fff;
+  text-decoration:none;font-size:15px;box-shadow:0 8px 24px rgba(20,16,48,.28)}
+.cart-fab-i{width:15px;height:15px;border:2px solid currentColor;border-top:0;
+  border-radius:0 0 4px 4px;position:relative}
+.cart-fab-i:before{content:"";position:absolute;left:2px;right:2px;top:-6px;height:6px;
+  border:2px solid currentColor;border-bottom:0;border-radius:5px 5px 0 0}
+.cart-fab-n{min-width:21px;height:21px;border-radius:999px;background:var(--gold);
+  color:var(--navy);font-weight:700;font-size:12.5px;display:grid;place-items:center}
+.cart-list{list-style:none;padding:0;margin:0 0 20px}
+.cart-row{display:grid;grid-template-columns:1fr auto auto auto;gap:14px;align-items:center;
+  padding:14px 0;border-bottom:1px solid var(--line-gold)}
+.cart-nm a{color:inherit}
+.cart-v{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+.cart-q{display:flex;align-items:center;gap:10px}
+.cart-q button{width:30px;height:30px;border:1px solid var(--line-gold);border-radius:8px;
+  background:#fff;cursor:pointer;font-size:16px;line-height:1}
+.cart-s{min-width:92px;text-align:right;font-weight:600}
+.cart-x{border:0;background:none;cursor:pointer;font-size:20px;color:var(--muted);padding:0 2px}
+.cart-sums{margin:0 0 26px;max-width:380px;margin-left:auto}
+.cart-sums p{display:flex;justify-content:space-between;gap:20px;margin:0 0 7px;font-size:15.5px}
+.cart-tot{font-size:19px!important;font-weight:700;padding-top:9px;
+  border-top:1px solid var(--line-gold)}
+.cart-form{max-width:580px}
+.cart-form h2{margin:0 0 14px}
+.cart-ds{display:grid;gap:9px;margin-bottom:18px}
+.cart-d{display:flex;align-items:center;gap:11px;padding:12px 15px;cursor:pointer;
+  border:1px solid var(--line-gold);border-radius:12px}
+.cart-d-n{flex:1}
+.cart-d-p{font-weight:600}
+.cart-form label{display:block;margin-bottom:14px;font-size:14.5px;color:var(--muted)}
+.cart-form input[type=text],.cart-form input[type=tel],.cart-form textarea{
+  display:block;width:100%;margin-top:5px;padding:11px 13px;font:inherit;color:var(--navy);
+  border:1px solid var(--line-gold);border-radius:10px;background:#fff}
+.cart-f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cart-warn{color:#B3261E;font-size:14.5px;margin:0 0 12px}
+.cart-send{width:100%}
+.cart-hint{font-size:14px;color:var(--muted);line-height:1.6;margin:12px 0 0}
+.cart-pay{margin-top:22px;padding:16px 18px;border:1px solid var(--line-gold);
+  border-radius:12px;background:var(--rose)}
+.cart-pay h3{margin:0 0 6px;font-size:16px}
+.cart-pay p{margin:0;font-size:14.5px;color:var(--muted)}
+.cart-empty{font-size:17px;color:var(--muted)}
+.cart-back{margin-top:26px}
+@media(max-width:600px){
+  .cart-fab{bottom:84px;right:12px;padding:10px 14px;font-size:14px}
+  /* на узком экране раскладываем в две строки, чтобы крестик не уезжал третьей */
+  .cart-row{grid-template-columns:1fr auto;row-gap:6px}
+  .cart-nm{grid-column:1;grid-row:1}
+  .cart-q{grid-column:2;grid-row:1}
+  .cart-s{grid-column:2;grid-row:2;text-align:right}
+  .cart-x{grid-column:1;grid-row:2;justify-self:start}
+  .cart-f2{grid-template-columns:1fr}
+  .cart-sums{margin-left:0;max-width:none}
+}
 .prod-order{margin-top:12px;width:100%;background:var(--accent);border-color:var(--accent);
    color:var(--accent-ink)}
 .prod-note{font-size:12.5px;color:var(--muted);margin-top:7px}
@@ -3705,7 +3765,7 @@ def header(lang, city, rel, current, other_rel=None, langs=None):
     <span class="top-sp"></span>
     <nav class="langs" aria-label="Language">{langs}</nav>
     <div class="socs">{social_links(city, lang)}</div>
-    <a class="top-tel" href="tel:{st['phone'].replace(' ','')}">{e(st['phone'])}</a>
+    <a class="top-tel" href="tel:{ st['phone'].replace(' ','')}">{e(st['phone'])}</a>
     <a class="btn btn-sm" href="{book_href(lang, city)}" data-book>{e(HERO[lang]['cta'])}</a>
   </div>
   <div class="nav-row"><div class="wrap"><nav class="mainnav" aria-label="{e(NAV_LBL[lang])}">{items}</nav></div></div>
@@ -3726,7 +3786,7 @@ def band(lang, city):
   <div class="cta-row">
     <a class="btn btn-gold" href="{book_href(lang, city)}" data-book>{e(b['cta'])}</a>
     {wa_btn(lang, city)}
-    <a class="btn btn-ghost" href="tel:{st['phone'].replace(' ','')}">{e(st['phone'])}</a>
+    <a class="btn btn-ghost" href="tel:{ st['phone'].replace(' ','')}">{e(st['phone'])}</a>
   </div>
   <div class="b-meta">
     {e(cityname)} · <a href="{st.get('maps','#')}" target="_blank" rel="noopener">{nbsp_num(e(st['address']))}</a><br>
@@ -3772,14 +3832,14 @@ def footer(lang, city):
     <div class="foot-studio">
       <b>{e(cityname)}</b><br>
       <a href="{st.get('maps','#')}" target="_blank" rel="noopener">{e(st['address'])}</a><br>
-      <a href="tel:{st['phone'].replace(' ','')}">{e(st['phone'])}</a><br>
+      <a href="tel:{ st['phone'].replace(' ','')}">{e(st['phone'])}</a><br>
       <a href="mailto:{st.get('email','')}">{e(st.get('email',''))}</a><br>
       {e((st.get('hours') or {}).get(lang,''))}
     </div>
     <div class="foot-studio">
       <b><a href="/{lang}/{other}/">{e(othername)}</a></b><br>
       {e(ot['address'])}<br>
-      <a href="tel:{ot['phone'].replace(' ','')}">{e(ot['phone'])}</a><br>
+      <a href="tel:{ ot['phone'].replace(' ','')}">{e(ot['phone'])}</a><br>
       {e((ot.get('hours') or {}).get(lang,''))}
     </div>
   </div>
@@ -3954,9 +4014,18 @@ def gotop_btn(lang):
             % (e(UP_LABEL[lang]), e(UP_LABEL[lang])))
 
 
+def cart_part(lang, city, current, extra_js=''):
+    """Корзина живёт только в разделе косметики: на страницах процедур она
+    не нужна и только мешала бы кнопкой внизу экрана."""
+    if current != 'cosmetics' or not cart_on(city):
+        return ''
+    return (cart_fab(lang, city) + '<script>' + cart_cfg(lang, city)
+            + CART_JS + extra_js + '</script>')
+
+
 def doc(lang, city, rel, current, title, desc, main, cta=None, other_rel=None,
         with_band=True, schema='', langs=None, add_city=True, noindex=False,
-        og_image=None, crumb=None, reviewed=False):
+        og_image=None, crumb=None, reviewed=False, extra_js=''):
     if add_city:
         title, desc = with_city(title, desc, lang, city)
     label = cta or HERO[lang]['cta']
@@ -3999,6 +4068,7 @@ def doc(lang, city, rel, current, title, desc, main, cta=None, other_rel=None,
             + bar + '\n<main id="main">' + main + note + (band(lang, city) if with_band else '') + '</main>'
             + footer(lang, city)
             + sticky + gotop_btn(lang) + schema + '<script>' + NAV_JS + '</script>'
+            + cart_part(lang, city, current, extra_js)
             + '\n</body></html>')
 
 
@@ -6020,12 +6090,326 @@ def prod_card(p, lang, city, cur, ord_=0, cat_label=''):
         <p class="prod-for">{e(prod_for(prod_title(brand, name), desc))}</p>
         {ing_html}
         <div class="pm"><span>{e(vol)}</span>{'<b>' + e(p['price']) + ' ' + e(cur) + '</b>' if not p.get('priceHidden') else '<i class="pm-ask">' + e(PRICE_ASK[lang]) + '</i>'}</div>
-        <a class="btn btn-sm btn-gold prod-order" href="{wa_base(city)}" data-p="{e(label)}"
-           target="_blank" rel="noopener">{e(btn)}</a>
+        {cart_btn(p, lang, city) or
+          f'<a class="btn btn-sm btn-gold prod-order" href="{wa_base(city)}" data-p="{e(label)}" target="_blank" rel="noopener">{e(btn)}</a>'}
       </article>""")
 
 
+# ─────────────────────────────── корзина ───────────────────────────────
+# Пока весь заказ уходил одной кнопкой в WhatsApp, человек мог взять только
+# одно средство за раз: на три позиции — три переписки. Корзина собирает
+# заказ целиком и отдаёт его одним сообщением.
+#
+# Тарифы доставки — те же, что в SHOP_TERMS: публичный прайс Balíkovna,
+# поэтому «от». Самовывоз из клиники бесплатный.
+# Корзина только для Праги: в Валенсии другая валюта и другая логистика.
+DELIVERY = [
+ {'id': 'pickup', 'price': 0,
+  'name': {'ru': 'Забрать в клинике в Праге', 'uk': 'Забрати в клініці у Празі',
+           'cs': 'Vyzvednout na klinice v Praze', 'en': 'Pick up at the clinic in Prague',
+           'es': 'Recoger en la clínica de Praga'}},
+ {'id': 'box', 'price': 99,
+  'name': {'ru': 'Пункт выдачи Balíkovna', 'uk': 'Пункт видачі Balíkovna',
+           'cs': 'Výdejní místo Balíkovna', 'en': 'Balíkovna pickup point',
+           'es': 'Punto de recogida Balíkovna'}},
+ {'id': 'courier', 'price': 149,
+  'name': {'ru': 'Курьером на адрес', 'uk': "Кур'єром на адресу",
+           'cs': 'Kurýrem na adresu', 'en': 'Courier to your address',
+           'es': 'Mensajero a tu dirección'}},
+]
+
+CART_UI = {
+ 'ru': {'add': 'В корзину', 'added': 'В корзине', 'nav': 'Корзина',
+        'h1': 'Корзина', 'empty': 'Пока пусто. Загляните в каталог косметики.',
+        'back': 'В каталог косметики', 'goods': 'Товары', 'delivery': 'Доставка',
+        'total': 'Итого', 'remove': 'Убрать', 'qty': 'Количество',
+        'dTitle': 'Как доставить', 'addr': 'Адрес или пункт выдачи',
+        'name': 'Имя', 'phone': 'Телефон', 'note': 'Комментарий к заказу',
+        'submit': 'Отправить заказ в WhatsApp', 'orderNo': 'Заказ',
+        'hint': 'Заказ откроется в WhatsApp — останется нажать «Отправить». '
+                'В ответ пришлём подтверждение и сумму к оплате.',
+        'payTitle': 'Оплата', 'payText': 'По QR-коду или переводом по реквизитам. '
+                'Карты не принимаем.',
+        'need': 'Заполните имя и телефон',
+        'seoTitle': 'Корзина — Hi Sisters', 'pcs': 'шт.'},
+ 'uk': {'add': 'У кошик', 'added': 'У кошику', 'nav': 'Кошик',
+        'h1': 'Кошик', 'empty': 'Поки порожньо. Зазирніть до каталогу косметики.',
+        'back': 'До каталогу косметики', 'goods': 'Товари', 'delivery': 'Доставка',
+        'total': 'Разом', 'remove': 'Прибрати', 'qty': 'Кількість',
+        'dTitle': 'Як доставити', 'addr': 'Адреса або пункт видачі',
+        'name': "Ім'я", 'phone': 'Телефон', 'note': 'Коментар до замовлення',
+        'submit': 'Надіслати замовлення у WhatsApp', 'orderNo': 'Замовлення',
+        'hint': 'Замовлення відкриється у WhatsApp — лишиться натиснути «Надіслати». '
+                'У відповідь надішлемо підтвердження і суму до сплати.',
+        'payTitle': 'Оплата', 'payText': 'За QR-кодом або переказом за реквізитами. '
+                'Картки не приймаємо.',
+        'need': "Заповніть ім'я і телефон",
+        'seoTitle': 'Кошик — Hi Sisters', 'pcs': 'шт.'},
+ 'cs': {'add': 'Do košíku', 'added': 'V košíku', 'nav': 'Košík',
+        'h1': 'Košík', 'empty': 'Zatím prázdno. Podívejte se do katalogu kosmetiky.',
+        'back': 'Do katalogu kosmetiky', 'goods': 'Zboží', 'delivery': 'Doprava',
+        'total': 'Celkem', 'remove': 'Odebrat', 'qty': 'Počet',
+        'dTitle': 'Způsob doručení', 'addr': 'Adresa nebo výdejní místo',
+        'name': 'Jméno', 'phone': 'Telefon', 'note': 'Poznámka k objednávce',
+        'submit': 'Odeslat objednávku na WhatsApp', 'orderNo': 'Objednávka',
+        'hint': 'Objednávka se otevře ve WhatsAppu — stačí stisknout „Odeslat“. '
+                'Odpovíme potvrzením a částkou k úhradě.',
+        'payTitle': 'Platba', 'payText': 'QR kódem nebo převodem na účet. '
+                'Karty nepřijímáme.',
+        'need': 'Vyplňte jméno a telefon',
+        'seoTitle': 'Košík — Hi Sisters', 'pcs': 'ks'},
+ 'en': {'add': 'Add to cart', 'added': 'In cart', 'nav': 'Cart',
+        'h1': 'Cart', 'empty': 'Empty so far. Have a look at the cosmetics catalogue.',
+        'back': 'To the cosmetics catalogue', 'goods': 'Items', 'delivery': 'Delivery',
+        'total': 'Total', 'remove': 'Remove', 'qty': 'Quantity',
+        'dTitle': 'Delivery method', 'addr': 'Address or pickup point',
+        'name': 'Name', 'phone': 'Phone', 'note': 'Note for the order',
+        'submit': 'Send the order on WhatsApp', 'orderNo': 'Order',
+        'hint': 'The order opens in WhatsApp — you only press Send. '
+                'We reply with a confirmation and the amount to pay.',
+        'payTitle': 'Payment', 'payText': 'By QR code or bank transfer. '
+                'We do not take cards.',
+        'need': 'Please fill in your name and phone',
+        'seoTitle': 'Cart — Hi Sisters', 'pcs': 'pcs'},
+ 'es': {'add': 'Añadir', 'added': 'En el carrito', 'nav': 'Carrito',
+        'h1': 'Carrito', 'empty': 'De momento está vacío. Echa un vistazo al catálogo.',
+        'back': 'Al catálogo de cosmética', 'goods': 'Productos', 'delivery': 'Envío',
+        'total': 'Total', 'remove': 'Quitar', 'qty': 'Cantidad',
+        'dTitle': 'Forma de entrega', 'addr': 'Dirección o punto de recogida',
+        'name': 'Nombre', 'phone': 'Teléfono', 'note': 'Comentario al pedido',
+        'submit': 'Enviar el pedido por WhatsApp', 'orderNo': 'Pedido',
+        'hint': 'El pedido se abre en WhatsApp — solo tienes que pulsar Enviar. '
+                'Respondemos con la confirmación y el importe a pagar.',
+        'payTitle': 'Pago', 'payText': 'Con código QR o transferencia bancaria. '
+                'No aceptamos tarjetas.',
+        'need': 'Rellena el nombre y el teléfono',
+        'seoTitle': 'Carrito — Hi Sisters', 'pcs': 'uds'},
+}
+
+
+def cart_on(city):
+    return city == 'prague'
+
+
+def cart_id(p):
+    """Ключ позиции в корзине. Берём тот же slug, что у страницы товара,
+    чтобы корзина и каталог говорили об одном и том же."""
+    return _slugify('%s %s %s' % (p.get('brand', ''), prod_name(p, 'ru'),
+                                  p.get('volume', '') or ''))
+
+
+def cart_addable(p):
+    """В корзину идёт только то, у чего есть видимая цена. ДМК — никогда:
+    по договору с поставщиком цену на сайте не показываем и не продаём."""
+    return bool(p.get('price')) and not p.get('priceHidden')
+
+
+def cart_btn(p, lang, city, big=False):
+    if not (cart_on(city) and cart_addable(p)):
+        return ''
+    cu = CART_UI[lang]
+    name = prod_full(p.get('brand', ''), prod_name(p, lang))
+    vol = prod_vol(p.get('volume', '') or '', lang)
+    return ('<button type="button" class="btn btn-gold%s cart-add" data-id="%s" '
+            'data-t="%s" data-p="%d" data-v="%s" data-u="%s">%s</button>'
+            % ('' if big else ' btn-sm', e(cart_id(p)), e(name), int(p['price']),
+               e(vol), e('/%s/%s/%s' % (lang, city, prod_rel(p))) if prod_has_page(p) else '',
+               e(cu['add'])))
+
+
+def cart_fab(lang, city):
+    """Плавающая кнопка корзины. Скрыта, пока корзина пуста."""
+    if not cart_on(city):
+        return ''
+    cu = CART_UI[lang]
+    return ('<a class="cart-fab" href="/%s/%s/%s" hidden>'
+            '<span class="cart-fab-i" aria-hidden="true"></span>'
+            '<span class="cart-fab-t">%s</span>'
+            '<span class="cart-fab-n">0</span></a>'
+            % (lang, city, REL['cart'], e(cu['nav'])))
+
+
 CUR_CODE = {'prague': 'CZK', 'valencia': 'EUR'}
+
+
+CART_JS = r"""
+(function(){
+  var K='hs_cart_v1';
+  function read(){try{return JSON.parse(localStorage.getItem(K))||{};}catch(e){return {};}}
+  function save(c){try{localStorage.setItem(K,JSON.stringify(c));}catch(e){} paint();}
+  function count(c){var n=0,k;for(k in c)n+=c[k].n;return n;}
+  function paint(){
+    var c=read(),n=count(c),f=document.querySelector('.cart-fab');
+    /* на самой странице корзины плавающая кнопка не нужна: перекрывает итоги */
+    if(f){f.hidden=!n||!!document.getElementById('cart-box');
+      var e=f.querySelector('.cart-fab-n');if(e)e.textContent=n;}
+    [].forEach.call(document.querySelectorAll('.cart-add'),function(b){
+      var on=!!c[b.dataset.id];
+      b.classList.toggle('is-in',on);
+      b.textContent=on?HS.added:HS.add;});
+    if(window.HSCartPage)window.HSCartPage(c);
+  }
+  document.addEventListener('click',function(ev){
+    var t=ev.target,b=t&&t.closest?t.closest('.cart-add'):null;
+    if(!b)return;
+    ev.preventDefault();
+    var c=read(),id=b.dataset.id;
+    if(c[id])delete c[id];
+    else c[id]={n:1,t:b.dataset.t,p:+b.dataset.p,v:b.dataset.v||'',u:b.dataset.u||''};
+    save(c);
+  });
+  window.HSCart={read:read,save:save,count:count,paint:paint};
+  paint();
+})();
+"""
+
+CART_PAGE_JS = r"""
+(function(){
+  var box=document.getElementById('cart-box');if(!box)return;
+  var rows=document.getElementById('cart-rows'),
+      empty=document.getElementById('cart-empty'),
+      form=document.getElementById('cart-form'),
+      gEl=document.getElementById('cart-goods'),
+      dEl=document.getElementById('cart-dp'),
+      tEl=document.getElementById('cart-total');
+  function money(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f')+' '+HS.cur;}
+  function dsel(){var r=document.querySelector('input[name=dlv]:checked');
+    return r?HS.dlv[r.value]:HS.dlv[HS.dlvOrder[0]];}
+  function render(c){
+    var ids=Object.keys(c),html='',goods=0;
+    rows.innerHTML='';
+    if(!ids.length){empty.hidden=false;form.hidden=true;box.hidden=true;return;}
+    empty.hidden=true;form.hidden=false;box.hidden=false;
+    ids.forEach(function(id){
+      var it=c[id],sum=it.p*it.n;goods+=sum;
+      var ttl=it.u?('<a href="'+it.u+'">'+esc(it.t)+'</a>'):esc(it.t);
+      html+='<li class="cart-row"><div class="cart-nm">'+ttl+
+        (it.v?'<span class="cart-v">'+esc(it.v)+'</span>':'')+'</div>'+
+        '<div class="cart-q"><button type="button" data-m="'+id+'" aria-label="-">\u2212</button>'+
+        '<span>'+it.n+'</span>'+
+        '<button type="button" data-pl="'+id+'" aria-label="+">+</button></div>'+
+        '<div class="cart-s">'+money(sum)+'</div>'+
+        '<button type="button" class="cart-x" data-x="'+id+'" aria-label="'+esc(HS.remove)+'">\u00d7</button></li>';
+    });
+    rows.innerHTML=html;
+    var d=dsel();
+    gEl.textContent=money(goods);
+    dEl.textContent=d.price?money(d.price):'0 '+HS.cur;
+    tEl.textContent=money(goods+d.price);
+    var ad=document.getElementById('cart-addr-w');
+    if(ad)ad.hidden=(d.price===0);
+  }
+  function esc(x){return String(x).replace(/[&<>"]/g,function(m){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m];});}
+  window.HSCartPage=render;
+  rows.addEventListener('click',function(ev){
+    var t=ev.target,c=HSCart.read(),id;
+    if((id=t.getAttribute&&t.getAttribute('data-pl'))){ c[id].n++;}
+    else if((id=t.getAttribute&&t.getAttribute('data-m'))){
+      c[id].n--;if(c[id].n<1)delete c[id];}
+    else if((id=t.getAttribute&&t.getAttribute('data-x'))){delete c[id];}
+    else return;
+    HSCart.save(c);
+  });
+  [].forEach.call(document.querySelectorAll('input[name=dlv]'),function(r){
+    r.addEventListener('change',function(){render(HSCart.read());});});
+  function orderNo(){
+    var d=new Date(),p=function(x){return (x<10?'0':'')+x;};
+    return 'HS-'+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())
+           +'-'+String(Math.floor(1000+Math.random()*9000));
+  }
+  document.getElementById('cart-send').addEventListener('click',function(){
+    var nm=document.getElementById('cart-name').value.trim(),
+        ph=document.getElementById('cart-phone').value.trim();
+    var warn=document.getElementById('cart-warn');
+    if(!nm||!ph){warn.hidden=false;return;}
+    warn.hidden=true;
+    var c=HSCart.read(),d=dsel(),goods=0,lines=[],k;
+    for(k in c){var it=c[k];goods+=it.p*it.n;
+      lines.push('\u2022 '+it.t+(it.v?', '+it.v:'')+' \u2014 '+it.n+' '+HS.pcs+' \u00d7 '+it.p+' '+HS.cur);}
+    var addr=document.getElementById('cart-addr').value.trim(),
+        note=document.getElementById('cart-note').value.trim();
+    var txt=HS.hello+' '+HS.orderNo+' '+orderNo()+'\n'+lines.join('\n')
+      +'\n'+HS.goods+': '+goods+' '+HS.cur
+      +'\n'+HS.delivery+': '+d.name+' \u2014 '+d.price+' '+HS.cur
+      +'\n'+HS.total+': '+(goods+d.price)+' '+HS.cur
+      +'\n'+HS.name+': '+nm+'\n'+HS.phone+': '+ph
+      +(addr?'\n'+HS.addr+': '+addr:'')
+      +(note?'\n'+HS.note+': '+note:'');
+    window.open('https://wa.me/'+HS.wa+'?text='+encodeURIComponent(txt),'_blank','noopener');
+  });
+  /* общий скрипт корзины отрисовался раньше, чем появился этот обработчик,
+     поэтому просим его нарисовать ещё раз — уже со страницей */
+  HSCart.paint();
+})();
+"""
+
+
+def cart_cfg(lang, city):
+    """Настройки корзины для страницы: тексты и тарифы одним объектом."""
+    cu = CART_UI[lang]
+    dl = { d['id']: {'price': d['price'], 'name': d['name'][lang]} for d in DELIVERY}
+    cfg = {'add': cu['add'], 'added': cu['added'], 'cur': studios[city]['currency'],
+           'pcs': cu['pcs'], 'remove': cu['remove'],
+           'goods': cu['goods'], 'delivery': cu['delivery'], 'total': cu['total'],
+           'name': cu['name'], 'phone': cu['phone'], 'addr': cu['addr'],
+           'note': cu['note'], 'orderNo': cu['orderNo'],
+           'hello': WA_BOOK[lang]['msg'].split('!')[0] + '!',
+           'wa': re.sub(r'[^0-9]', '', studios[city]['phone']),
+           'dlv': dl, 'dlvOrder': [d['id'] for d in DELIVERY]}
+    return 'var HS=%s;' % json.dumps(cfg, ensure_ascii=False)
+
+
+def build_cart(lang, city):
+    """Страница корзины. Пустая в HTML — наполняет её скрипт из localStorage,
+    поэтому индексировать её нечего и незачем."""
+    if not cart_on(city):
+        return None
+    cu = CART_UI[lang]
+    st = studios[city]
+    dl = ''.join(
+        '<label class="cart-d"><input type="radio" name="dlv" value="%s"%s>'
+        '<span class="cart-d-n">%s</span><span class="cart-d-p">%s</span></label>'
+        % (d['id'], ' checked' if i == 0 else '', e(d['name'][lang]),
+           e(_money(d['price'], st['currency'])) if d['price'] else '0 ' + e(st['currency']))
+        for i, d in enumerate(DELIVERY))
+    main = f"""
+<section class="hero hero-sm"><div class="wrap">
+  <div class="kicker">{e(nav_label('cosmetics', lang))}</div>
+  <h1>{e(cu['h1'])}</h1>
+</div></section>
+
+<section><div class="wrap">
+  <p id="cart-empty" class="cart-empty" hidden>{e(cu['empty'])}</p>
+  <div id="cart-box" hidden>
+    <ul id="cart-rows" class="cart-list"></ul>
+    <div class="cart-sums">
+      <p><span>{e(cu['goods'])}</span><span id="cart-goods"></span></p>
+      <p><span>{e(cu['delivery'])}</span><span id="cart-dp"></span></p>
+      <p class="cart-tot"><span>{e(cu['total'])}</span><span id="cart-total"></span></p>
+    </div>
+  </div>
+  <form id="cart-form" class="cart-form" hidden onsubmit="return false">
+    <h2>{e(cu['dTitle'])}</h2>
+    <div class="cart-ds">{dl}</div>
+    <p id="cart-addr-w" hidden><label>{e(cu['addr'])}
+      <input id="cart-addr" type="text" autocomplete="street-address"></label></p>
+    <div class="cart-f2">
+      <label>{e(cu['name'])}<input id="cart-name" type="text" autocomplete="name" required></label>
+      <label>{e(cu['phone'])}<input id="cart-phone" type="tel" autocomplete="tel" required></label>
+    </div>
+    <label>{e(cu['note'])}<textarea id="cart-note" rows="2"></textarea></label>
+    <p id="cart-warn" class="cart-warn" hidden>{e(cu['need'])}</p>
+    <button type="button" id="cart-send" class="btn btn-gold cart-send">{e(cu['submit'])}</button>
+    <p class="cart-hint">{e(cu['hint'])}</p>
+    <div class="cart-pay"><h3>{e(cu['payTitle'])}</h3><p>{e(cu['payText'])}</p></div>
+  </form>
+  <p class="cart-back"><a href="/{lang}/{city}/{REL['cosmetics']}">{e(cu['back'])}</a></p>
+</div></section>
+"""
+    return doc(lang, city, REL['cart'], 'cosmetics', cu['seoTitle'], cu['empty'], main,
+               noindex=True, add_city=False, other_rel='',
+               extra_js=CART_PAGE_JS)
 
 
 def shop_schema(lang, city):
@@ -6323,7 +6707,7 @@ def build_product(lang, city, p):
     {pic}
     <div>
       <dl class="pd-facts">{facts}</dl>
-      <p class="pd-cta"><a class="btn btn-gold" href="{e(order_href(city, lang, label, pre))}"
+      <p class="pd-cta">{cart_btn(p, lang, city, big=True)}<a class="btn{' btn-ghost' if cart_btn(p, lang, city) else ' btn-gold'}" href="{e(order_href(city, lang, label, pre))}"
          target="_blank" rel="noopener">{e(btn)}</a></p>
       <h2 class="pd-th">{e(u['terms'])}</h2>
       <ul class="pd-terms">{terms}</ul>
@@ -6867,7 +7251,7 @@ def build_contacts(lang, city):
         <dl>
           <dt>{e(u_ct.get('addressLabel','Адрес'))}</dt><dd>{e(s['address'])}</dd>
           <dt>{e(cp['hours'])}</dt><dd>{e((s.get('hours') or {}).get(lang,''))}</dd>
-          <dt>{e(u_ct.get('phoneLabel','Телефон'))}</dt><dd><a href="tel:{s['phone'].replace(' ','')}">{e(s['phone'])}</a></dd>
+          <dt>{e(u_ct.get('phoneLabel','Телефон'))}</dt><dd><a href="tel:{ s['phone'].replace(' ','')}">{e(s['phone'])}</a></dd>
           <dt>{e(MAIL_LBL[lang])}</dt><dd><a href="mailto:{s.get('email','')}">{e(s.get('email',''))}</a></dd>
           <dt>Instagram</dt><dd>{igs}</dd>
         </dl>
@@ -6938,7 +7322,7 @@ def build_booking(lang, city):
   }})();
   </script>
   <p class="note booknote">{e(bp['fallback'])}
-    <a href="tel:{st['phone'].replace(' ','')}">{e(st['phone'])}</a>
+    <a href="tel:{ st['phone'].replace(' ','')}">{e(st['phone'])}</a>
     {'· <a href="https://www.instagram.com/' + igs + '" target="_blank" rel="noopener">@' + e(igs) + '</a>' if igs else ''}
     · <a href="{url}" target="_blank" rel="noopener">{e(bp['newtab'])}</a>
   </p>
@@ -7233,7 +7617,7 @@ def build_service(lang, city, key):
     }
     want = SVC_ARTS.get(key, [])
     if want:
-        by_slug = {x['slug']: x for x in jr_arts(city)}
+        by_slug = { x['slug']: x for x in jr_arts(city)}
         for sl in want:
             a_ = by_slug.get(sl)
             if a_:
@@ -7504,7 +7888,7 @@ COURSE_UI = {
 
 
 def course_item(cid, lang):
-    items = {i['id']: i for i in (courses['items'].get(lang) or courses['items']['ru'])}
+    items = { i['id']: i for i in (courses['items'].get(lang) or courses['items']['ru'])}
     return items.get(cid)
 
 
@@ -7674,7 +8058,7 @@ def build_training(lang, city):
     ui_prog = (courses['ui'].get(lang) or courses['ui']['ru']).get('prog', '')
 
     visible = courses.get('visible') or []
-    items = {i['id']: i for i in (courses['items'].get(lang) or courses['items']['ru'])}
+    items = { i['id']: i for i in (courses['items'].get(lang) or courses['items']['ru'])}
     cards = ''
     for cid in visible:
         it = items.get(cid)
@@ -8275,6 +8659,9 @@ if __name__ == '__main__':
                           build_article(lang, city, art))
                     pages.append('/%s/%s/%s' % (lang, city, rel))
                     seo_pages.append((lang, city, rel))
+            cart_html = build_cart(lang, city)
+            if cart_html:
+                write(os.path.join(d, 'cosmetics', 'cart', 'index.html'), cart_html)
             gift_html = build_gift(lang, city)
             if gift_html:
                 write(os.path.join(d, 'gift', 'index.html'), gift_html)
