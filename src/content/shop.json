@@ -2031,7 +2031,7 @@
   "price": 1250,
   "cat": "face",
   "stock": "in",
-  "img": "",
+  "img": "catalog/skd-purifier-complex-cream-50ml.jpg",
   "desc": {
    "ru": "Крем — уход при акне",
    "uk": "Крем — догляд при акне",
@@ -2048,13 +2048,20 @@
   "price": 399,
   "cat": "face",
   "stock": "pre",
-  "img": "",
+  "img": "catalog/skd-tonic-lotion-solution-200ml.jpg",
   "desc": {
    "ru": "Лосьон — очищение лица",
    "uk": "Лосьйон — очищення обличчя",
    "cs": "Lotion — čištění pleti",
    "en": "Lotion — facial cleansing",
    "es": "Loción — limpieza facial"
+  },
+  "ing": {
+   "ru": "Алоэ вера, Экстракт розы галльской, Ромашка, Апельсин сладкий",
+   "uk": "Алое вера, Екстракт троянди галльської, Ромашка, Апельсин солодкий",
+   "cs": "Aloe vera, Extrakt z růže galské, Heřmánek, Pomeranč sladký",
+   "en": "Aloe vera, Rosa gallica extract, Chamomile, Sweet orange",
+   "es": "Aloe vera, Extracto de rosa gálica, Manzanilla, Naranja dulce"
   }
  },
  {
