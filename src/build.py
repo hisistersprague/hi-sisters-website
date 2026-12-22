@@ -5654,6 +5654,10 @@ TOP_FILTER = {'ru': ('Подборка', 'Хиты продаж'), 'uk': ('До�
 PRICE_ASK = {'ru': 'Цена — на консультации', 'uk': 'Ціна — на консультації',
              'cs': 'Cena — na konzultaci', 'en': 'Price on consultation',
              'es': 'Precio en la consulta'}
+# То же самое для строки таблицы, где слева уже стоит слово «Цена».
+PRICE_ASK_SHORT = {'ru': 'на консультации', 'uk': 'на консультації',
+                   'cs': 'na konzultaci', 'en': 'on consultation',
+                   'es': 'en la consulta'}
 
 ORDER_UI = {
  'ru': {'btn': 'Заказать', 'ing': 'Состав', 'full': 'Полный состав — на упаковке.',
@@ -5985,9 +5989,11 @@ def city_brands(city):
 
 # Витрина с 358 товарами жила на 11 страницах брендов: человек искал
 # «jan marini duality», попадал на страницу с 44 средствами подряд и уходил.
-# У каждого товара должен быть свой адрес. Пока — только у брендов из
-# PROD_PAGE_BRANDS: разворачиваем постепенно, а не все 358 разом.
-PROD_PAGE_BRANDS = {'jan marini'}
+# У каждого товара должен быть свой адрес. Пилот на Jan Marini Анна приняла
+# 22.12.2026 — развёрнуто на все марки витрины. Марка попадает сюда целиком,
+# а показывать или нет конкретную позицию решает prod_has_page.
+PROD_PAGE_BRANDS = {b.lower() for b in
+                    {it.get('brand') for it in shop_items if it.get('brand')}}
 
 _CYR2LAT = {
     'а': 'a', 'б': 'b', 'в': 'v', 'г': 'g', 'ґ': 'g', 'д': 'd', 'е': 'e', 'ё': 'e',
@@ -6014,6 +6020,10 @@ def _prod_slug_base(it):
 # от порядка строк в json и менялся бы при вставке новой позиции.
 PROD_SLUG = {}
 PROD_BY_SLUG = {}
+# Позиции, которые внутри марки отличаются только объёмом: у них объём нельзя
+# выбрасывать из заголовка — иначе два разных адреса получают один и тот же
+# <title>, и Google считает их дублями.
+PROD_VOL_KEY = set()
 for _b in sorted({it.get('brand') for it in shop_items if it.get('brand')}):
     _rows = [x for x in shop_items if x.get('brand') == _b]
     _seen = {}
@@ -6023,6 +6033,7 @@ for _b in sorted({it.get('brand') for it in shop_items if it.get('brand')}):
     for _it in _rows:
         _s = _prod_slug_base(_it)
         if _seen[_s] > 1:
+            PROD_VOL_KEY.add(id(_it))
             _s = ('%s-%s' % (_s, _slugify(_it.get('volume') or ''))).strip('-')
         _n = 2
         while _s in _taken:
@@ -6167,7 +6178,8 @@ def build_product(lang, city, p):
     if vol:
         rows.append((u['vol'], vol))
     rows.append((u['avail'], su['pre'] if pre else su['in']))
-    rows.append((u['price'], price_txt))
+    rows.append((u['price'], (p['price'] and '%s %s' % (p['price'], st['currency']))
+                 if not p.get('priceHidden') else PRICE_ASK_SHORT[lang]))
     facts = ''.join('<div class="pd-row"><dt>%s</dt><dd>%s</dd></div>' % (e(a), e(b))
                     for a, b in rows)
     pic = ('<figure class="pd-pic"><img src="/assets/shop/%s" alt="%s" '
@@ -6185,8 +6197,13 @@ def build_product(lang, city, p):
     sibs.sort(key=lambda x: (0 if x.get('cat') == p.get('cat') else 1,
                              0 if x.get('top') else 1,
                              abs((x.get('price') or 0) - (p.get('price') or 0))))
+    def _sib_label(x):
+        t = prod_full(x['brand'], prod_name(x, lang))
+        if id(x) in PROD_VOL_KEY and x.get('volume'):
+            t += ', ' + prod_vol(x['volume'], lang)
+        return t
     more = ''.join('<a href="/%s/%s/%s">%s</a>'
-                   % (lang, city, prod_rel(x), e(prod_full(x['brand'], prod_name(x, lang))))
+                   % (lang, city, prod_rel(x), e(_sib_label(x)))
                    for x in sibs[:6])
     more_sec = ('<section class="alt"><div class="wrap">'
                 '<div class="sec-head"><h2>%s</h2></div><div class="more-list">%s</div>'
@@ -6220,12 +6237,22 @@ def build_product(lang, city, p):
 </div></section>
 {more_sec}"""
 
-    ttl = ('%s, %s — %s' % (full, vol, bu['buy'])) if vol else ('%s — %s' % (full, bu['buy']))
-    if len(ttl) > 64:
-        ttl = '%s — %s' % (full, bu['buy'])
-    if len(ttl) > 64:
-        ttl = ('%s, %s' % (full, vol)) if vol else full
-    d_ = '%s. %s%s. %s.' % (lead.rstrip('. '), brand, (', ' + vol) if vol else '', price_txt)
+    # Заголовок подбираем по длине, но у позиций, которые различаются только
+    # объёмом, объём не выбрасываем ни на каком шаге.
+    vkey = bool(vol) and id(p) in PROD_VOL_KEY
+    cands = []
+    if vol:
+        cands.append('%s, %s — %s' % (full, vol, bu['buy']))
+    if not vkey:
+        cands.append('%s — %s' % (full, bu['buy']))
+    if vol:
+        cands.append('%s, %s' % (full, vol))
+    if not vkey:
+        cands.append(full)
+    ttl = next((c for c in cands if len(c) <= 64), cands[-1])
+    # В описании стоит полное название, а не одна марка: иначе у средств с
+    # одинаковым назначением, объёмом и ценой описания совпадают дословно.
+    d_ = '%s. %s%s. %s.' % (lead.rstrip('. '), full, (', ' + vol) if vol else '', price_txt)
     ship1 = SHOP_TERMS[lang][0].split('. ')[0].rstrip('.') + '.'
     if len(d_) + 1 + len(ship1) <= 158:
         d_ = d_ + ' ' + ship1
