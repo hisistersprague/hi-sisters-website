@@ -45,7 +45,9 @@
    "cs": "hi.sisters_cz",
    "en": "hi.sisters.clinic",
    "es": "hi.sisters.clinic"
-  }
+  },
+  "iban": "",
+  "payee": "Hi Sisters"
  },
  "valencia": {
   "city": {
