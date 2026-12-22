@@ -272,6 +272,9 @@
   - [Bao-Med Luxuriate Hair Mask, 200 ml](https://hi-sisters.clinic/en/prague/cosmetics/bao-med/luxuriate-hair-mask/) — 901 CZK
   - [Bao-Med Luxuriate Conditioner, 250 ml](https://hi-sisters.clinic/en/prague/cosmetics/bao-med/luxuriate-conditioner/) — 709 CZK
   - [Bao-Med Hair · Skin · Nails, 60 капс.](https://hi-sisters.clinic/en/prague/cosmetics/bao-med/hair-skin-nails/) — 800 CZK
+- [CHARISMO](https://hi-sisters.clinic/en/prague/cosmetics/charismo/)
+  - [CHARISMO DEKOHAIR, 60 ml](https://hi-sisters.clinic/en/prague/cosmetics/charismo/dekohair-60-ml/) — 2450 CZK
+  - [CHARISMO DEKOHAIR, 120 ml](https://hi-sisters.clinic/en/prague/cosmetics/charismo/dekohair-120-ml/) — 3560 CZK
 - [DMK](https://hi-sisters.clinic/en/prague/cosmetics/dmk/)
   - [DMK Acu Crème, 50 ml](https://hi-sisters.clinic/en/prague/cosmetics/dmk/acu-creme/)
   - [DMK Acu Klenz, 180 г](https://hi-sisters.clinic/en/prague/cosmetics/dmk/acu-klenz-180-g/)
@@ -609,6 +612,50 @@
 - [Skinderma](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/)
   - [Skinderma Purifier Complex Cream, 50 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/purifier-complex-cream/) — 1250 CZK
   - [Skinderma Tonic Lotion Solution, 200 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/tonic-lotion-solution/) — 399 CZK
+  - [Skinderma Cleansing Milk Solution, 200 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/cleansing-milk-solution/) — 521 CZK
+  - [Skinderma Facial Tonic Exfoliator, 200 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/facial-tonic-exfoliator/) — 563 CZK
+  - [Skinderma Cleansing Foam Solution, 200 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/cleansing-foam-solution/) — 935 CZK
+  - [Skinderma Aloe Vera Gel, 200 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/aloe-vera-gel/) — 502 CZK
+  - [Skinderma Biphasic Pro, 200 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/biphasic-pro/) — 722 CZK
+  - [Skinderma Antiaging Cream, 50 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/antiaging-cream/) — 1306 CZK
+  - [Skinderma Glutathione Cream, 50 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/glutathione-cream/) — 2375 CZK
+  - [Skinderma SKD Melano Cream, 30 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/skd-melano-cream/) — 2503 CZK
+  - [Skinderma Redness Cream, 50 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/redness-cream/) — 2092 CZK
+  - [Skinderma Hyal-4 Cream, 50 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/hyal-4-cream/) — 2192 CZK
+  - [Skinderma Regenerative Cream, 50 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/regenerative-cream/) — 985 CZK
+  - [Skinderma Moisturizing Cream, 50 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/moisturizing-cream/) — 1005 CZK
+  - [Skinderma Lumin C Cream, 50 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/lumin-c-cream/) — 1452 CZK
+  - [Skinderma Arbutin Cream, 50 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/arbutin-cream/) — 2039 CZK
+  - [Skinderma Golden Cream, 50 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/golden-cream/) — 2804 CZK
+  - [Skinderma Probiotic Cream, 50 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/probiotic-cream/) — 2092 CZK
+  - [Skinderma Peptide Booster Cream, 50 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/peptide-booster-cream/) — 2192 CZK
+  - [Skinderma EXO-Ageless Cream, 50 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/exo-ageless-cream/) — 2927 CZK
+  - [Skinderma EXO-Whitening Cream, 50 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/exo-whitening-cream/) — 3084 CZK
+  - [Skinderma Eye Contour Cream, 15 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/eye-contour-cream/) — 1425 CZK
+  - [Skinderma Lumin C Serum, 30 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/lumin-c-serum/) — 1611 CZK
+  - [Skinderma Hyal-4 Serum, 30 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/hyal-4-serum/) — 2010 CZK
+  - [Skinderma Visible Difference Serum, 30 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/visible-difference-serum/) — 1900 CZK
+  - [Skinderma Eyessence Booster Serum, 15 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/eyessence-booster-serum/) — 948 CZK
+  - [Skinderma Peptide Booster Serum, 30 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/peptide-booster-serum/) — 2357 CZK
+  - [Skinderma PDRN Serum, 30 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/pdrn-serum/) — 3387 CZK
+  - [Skinderma EXO-Ageless Serum, 30 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/exo-ageless-serum/) — 2925 CZK
+  - [Skinderma EXO-Whitening Serum, 30 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/exo-whitening-serum/) — 3223 CZK
+  - [Skinderma EXO-Hair Serum, 30 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/exo-hair-serum/) — 3087 CZK
+  - [Skinderma SPF Protector 50+, 50 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/spf-protector-50/) — 722 CZK
+  - [Skinderma SPF Protector 50+ Color, 50 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/spf-protector-50-color/) — 767 CZK
+  - [Skinderma SPF Protector 50+ Oil Free, 50 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/spf-protector-50-oil-free-50-ml/) — 729 CZK
+  - [Skinderma SPF Protector 50+ Oil Free, 150 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/spf-protector-50-oil-free-150-ml/) — 1694 CZK
+  - [Skinderma Advanced Body Slim Repair, 200 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/advanced-body-slim-repair/) — 1023 CZK
+  - [Skinderma Advanced Body Slim Thermogenic, 200 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/advanced-body-slim-thermogenic/) — 1315 CZK
+  - [Skinderma Massage Cream, 200 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/massage-cream/) — 983 CZK
+  - [Skinderma Collagen Cream, 200 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/collagen-cream/) — 1151 CZK
+  - [Skinderma Body Lotion, 500 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/body-lotion/) — 1094 CZK
+  - [Skinderma Lipolytic Cream, 200 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/lipolytic-cream/) — 1087 CZK
+  - [Skinderma Moisturizing Mask, 200 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/moisturizing-mask/) — 1169 CZK
+  - [Skinderma Vitamin C Mask, 14 × 30 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/vitamin-c-mask/) — 4275 CZK
+  - [Skinderma Aloe Vera Mask, 14 × 30 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/aloe-vera-mask/) — 4220 CZK
+  - [Skinderma Collagen Mask, 14 × 30 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/collagen-mask/) — 4410 CZK
+  - [Skinderma Argireline Mask, 14 × 30 ml](https://hi-sisters.clinic/en/prague/cosmetics/skinderma/argireline-mask/) — 4438 CZK
 
 ## Common questions
 - **Laser hair removal — Do you guarantee the result?** Yes — if laser hair removal is right for you. At the consultation we look at the type and colour of your hair, the condition of your skin, and whether hormones are driving the growth. If the method suits you, we see the course through to the result. If it does not, we say so immediately and offer electrolysis, which works on hair of any colour.
