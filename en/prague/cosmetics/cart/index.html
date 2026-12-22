@@ -86,7 +86,8 @@ addEventListener('click',function(ev){
     <p id="cart-addr-w" hidden><label>Address or pickup point
       <input id="cart-addr" type="text" autocomplete="street-address"></label></p>
     <div class="cart-f2">
-      <label>Name<input id="cart-name" type="text" autocomplete="name" required></label>
+      <label>First name<input id="cart-name" type="text" autocomplete="given-name" required></label>
+      <label>Last name<input id="cart-surname" type="text" autocomplete="family-name" required></label>
       <label>Phone<input id="cart-phone" type="tel" autocomplete="tel" required></label>
     </div>
     <label>Note for the order<textarea id="cart-note" rows="2"></textarea></label>
@@ -373,7 +374,7 @@ addEventListener('click',function(ev){
   });
   sync();
 })();
-</script><a class="cart-fab" href="/en/prague/cosmetics/cart/" hidden><span class="cart-fab-i" aria-hidden="true"></span><span class="cart-fab-t">Cart</span><span class="cart-fab-n">0</span></a><script>var HS={"add": "Add to cart", "added": "In cart", "cur": "Kč", "cur2": "CZK", "pcs": "pcs", "remove": "Remove", "goods": "Items", "delivery": "Delivery", "total": "Total", "name": "Name", "phone": "Phone", "addr": "Address or pickup point", "note": "Note for the order", "orderNo": "Order", "hello": "Hello!", "wa": "420702192946", "dlv": {"pickup": {"price": 0, "name": "Pick up at the clinic in Prague"}, "box": {"price": 99, "name": "Balíkovna pickup point"}, "courier": {"price": 149, "name": "Courier to your address"}}, "dlvOrder": ["pickup", "box", "courier"], "qrAcc": "Account", "qrVs": "Variable symbol", "mail": "hi.sisters.prague@gmail.com", "acc": "", "payee": "Hi Sisters"};
+</script><a class="cart-fab" href="/en/prague/cosmetics/cart/" hidden><span class="cart-fab-i" aria-hidden="true"></span><span class="cart-fab-t">Cart</span><span class="cart-fab-n">0</span></a><script>var HS={"add": "Add to cart", "added": "In cart", "cur": "Kč", "cur2": "CZK", "pcs": "pcs", "remove": "Remove", "goods": "Items", "delivery": "Delivery", "total": "Total", "name": "First name", "phone": "Phone", "addr": "Address or pickup point", "note": "Note for the order", "orderNo": "Order", "hello": "Hello!", "wa": "420702192946", "dlv": {"pickup": {"price": 0, "name": "Pick up at the clinic in Prague"}, "box": {"price": 99, "name": "Balíkovna pickup point"}, "courier": {"price": 149, "name": "Courier to your address"}}, "dlvOrder": ["pickup", "box", "courier"], "surname": "Last name", "qrAcc": "Account", "qrVs": "Variable symbol", "mail": "hi.sisters.prague@gmail.com", "acc": "", "payee": "Hi Sisters"};
 (function(){
   var K='hs_cart_v1';
   function read(){try{return JSON.parse(localStorage.getItem(K))||{};}catch(e){return {};}}
@@ -476,9 +477,10 @@ addEventListener('click',function(ev){
   }
   document.getElementById('cart-send').addEventListener('click',function(){
     var nm=document.getElementById('cart-name').value.trim(),
+        sn=document.getElementById('cart-surname').value.trim(),
         ph=document.getElementById('cart-phone').value.trim();
     var warn=document.getElementById('cart-warn');
-    if(!nm||!ph){warn.hidden=false;return;}
+    if(!nm||!sn||!ph){warn.hidden=false;return;}
     warn.hidden=true;
     var c=HSCart.read(),d=dsel(),goods=0,lines=[],k;
     for(k in c){var it=c[k];goods+=it.p*it.n;
@@ -489,7 +491,7 @@ addEventListener('click',function(ev){
       +'\n'+HS.goods+': '+goods+' '+HS.cur
       +'\n'+HS.delivery+': '+d.name+' \u2014 '+d.price+' '+HS.cur
       +'\n'+HS.total+': '+(goods+d.price)+' '+HS.cur
-      +'\n'+HS.name+': '+nm+'\n'+HS.phone+': '+ph
+      +'\n'+HS.name+': '+nm+' '+sn+'\n'+HS.phone+': '+ph
       +(addr?'\n'+HS.addr+': '+addr:'')
       +(note?'\n'+HS.note+': '+note:'');
     if(HS.mail){
@@ -505,7 +507,7 @@ addEventListener('click',function(ev){
           headers:{'Content-Type':'application/json','Accept':'application/json'},
           body:JSON.stringify({_subject:'Hi Sisters \u2014 '+HS.orderNo+' '+ORD,
             _template:'table',_captcha:'false',
-            zakaz:ORD,imya:nm,telefon:ph,
+            zakaz:ORD,imya:nm,familiya:sn,telefon:ph,
             dostavka:d.name+' \u2014 '+d.price+' '+HS.cur,
             adres:addr||'\u2014',
             tovary:lines.join('\n'),
