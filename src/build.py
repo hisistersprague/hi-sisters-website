@@ -2322,6 +2322,12 @@ section{padding:50px 0}
   border-radius:12px;background:var(--rose)}
 .cart-pay h3{margin:0 0 6px;font-size:16px}
 .cart-pay p{margin:0;font-size:14.5px;color:var(--muted)}
+.cart-qr{margin-top:22px;padding:20px;border:1px solid var(--line-gold);
+  border-radius:12px;background:#fff;text-align:center}
+.cart-qr h3{margin:0 0 14px;font-size:17px}
+.cart-qr canvas{max-width:100%;height:auto;image-rendering:pixelated}
+.cart-qr-t{margin:14px 0 0;font-size:15px;line-height:1.7}
+.cart-qr-h{margin:12px 0 0;font-size:14px;color:var(--muted);line-height:1.6}
 .cart-empty{font-size:17px;color:var(--muted)}
 .cart-back{margin-top:26px}
 @media(max-width:600px){
@@ -6131,6 +6137,7 @@ CART_UI = {
         'payTitle': 'Оплата', 'payText': 'По QR-коду или переводом по реквизитам. '
                 'Карты не принимаем.',
         'need': 'Заполните имя и телефон',
+        'qrTitle': 'Оплатить сразу', 'qrHint': 'Отсканируйте код в банковском приложении. Можно и не платить сейчас — дождитесь нашего подтверждения.', 'qrAcc': 'Счёт', 'qrVs': 'Переменный символ',
         'seoTitle': 'Корзина — Hi Sisters', 'pcs': 'шт.'},
  'uk': {'add': 'У кошик', 'added': 'У кошику', 'nav': 'Кошик',
         'h1': 'Кошик', 'empty': 'Поки порожньо. Зазирніть до каталогу косметики.',
@@ -6144,6 +6151,7 @@ CART_UI = {
         'payTitle': 'Оплата', 'payText': 'За QR-кодом або переказом за реквізитами. '
                 'Картки не приймаємо.',
         'need': "Заповніть ім'я і телефон",
+        'qrTitle': 'Сплатити одразу', 'qrHint': 'Відскануйте код у банківському застосунку. Можна й не платити зараз — дочекайтеся нашого підтвердження.', 'qrAcc': 'Рахунок', 'qrVs': 'Змінний символ',
         'seoTitle': 'Кошик — Hi Sisters', 'pcs': 'шт.'},
  'cs': {'add': 'Do košíku', 'added': 'V košíku', 'nav': 'Košík',
         'h1': 'Košík', 'empty': 'Zatím prázdno. Podívejte se do katalogu kosmetiky.',
@@ -6157,6 +6165,7 @@ CART_UI = {
         'payTitle': 'Platba', 'payText': 'QR kódem nebo převodem na účet. '
                 'Karty nepřijímáme.',
         'need': 'Vyplňte jméno a telefon',
+        'qrTitle': 'Zaplatit hned', 'qrHint': 'Naskenujte kód v bankovní aplikaci. Platit hned nemusíte — počkejte na naše potvrzení.', 'qrAcc': 'Účet', 'qrVs': 'Variabilní symbol',
         'seoTitle': 'Košík — Hi Sisters', 'pcs': 'ks'},
  'en': {'add': 'Add to cart', 'added': 'In cart', 'nav': 'Cart',
         'h1': 'Cart', 'empty': 'Empty so far. Have a look at the cosmetics catalogue.',
@@ -6170,6 +6179,7 @@ CART_UI = {
         'payTitle': 'Payment', 'payText': 'By QR code or bank transfer. '
                 'We do not take cards.',
         'need': 'Please fill in your name and phone',
+        'qrTitle': 'Pay now', 'qrHint': 'Scan the code in your banking app. You do not have to pay yet — wait for our confirmation.', 'qrAcc': 'Account', 'qrVs': 'Variable symbol',
         'seoTitle': 'Cart — Hi Sisters', 'pcs': 'pcs'},
  'es': {'add': 'Añadir', 'added': 'En el carrito', 'nav': 'Carrito',
         'h1': 'Carrito', 'empty': 'De momento está vacío. Echa un vistazo al catálogo.',
@@ -6183,6 +6193,7 @@ CART_UI = {
         'payTitle': 'Pago', 'payText': 'Con código QR o transferencia bancaria. '
                 'No aceptamos tarjetas.',
         'need': 'Rellena el nombre y el teléfono',
+        'qrTitle': 'Pagar ahora', 'qrHint': 'Escanea el código en tu app bancaria. No hace falta pagar ya — espera nuestra confirmación.', 'qrAcc': 'Cuenta', 'qrVs': 'Símbolo variable',
         'seoTitle': 'Carrito — Hi Sisters', 'pcs': 'uds'},
 }
 
@@ -6230,6 +6241,190 @@ def cart_fab(lang, city):
 
 
 CUR_CODE = {'prague': 'CZK', 'valencia': 'EUR'}
+
+
+QR_JS = r"""
+/* QR-код: байтовый режим, уровень коррекции M, версии 1-10.
+   Пишем сами, а не тянем библиотеку с CDN: на страницу оплаты нельзя
+   пускать чужой скрипт, который видит сумму и реквизиты.
+   Все счётчики циклов объявлены локально — общий на модуль счётчик
+   затирается во вложенных вызовах, и блоки коррекции считаются не все. */
+var HSQR=(function(){
+  var EC=[null,
+   [10,1,16,0,0,14],[16,1,28,0,0,26],[26,1,44,0,0,42],[18,2,32,0,0,62],
+   [24,2,43,0,0,84],[16,4,27,0,0,106],[18,4,31,0,0,122],[22,2,38,2,39,152],
+   [22,3,36,2,37,180],[26,4,43,1,44,213]];
+  var AL=[null,[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50]];
+  var EXP=new Uint8Array(512),LOG=new Uint8Array(256);
+  (function(){var x=1,i;
+    for(i=0;i<255;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&256)x^=285;}
+    for(i=255;i<512;i++)EXP[i]=EXP[i-255];})();
+  function mul(a,b){return (a&&b)?EXP[LOG[a]+LOG[b]]:0;}
+  function genPoly(n){var p=[1],i,j;
+    for(i=0;i<n;i++){var q=p.concat([0]);
+      for(j=0;j<p.length;j++)q[j+1]^=mul(p[j],EXP[i]);
+      p=q;}
+    return p;}
+  function ecBytes(data,n){var g=genPoly(n),r=[],i,j;
+    for(i=0;i<n;i++)r.push(0);
+    for(i=0;i<data.length;i++){var f=data[i]^r[0];r.shift();r.push(0);
+      for(j=0;j<n;j++)r[j]^=mul(g[j+1],f);}
+    return r;}
+  function utf8(s){var o=[],c,i;
+    for(i=0;i<s.length;i++){c=s.charCodeAt(i);
+      if(c<128)o.push(c);
+      else if(c<2048)o.push(192|c>>6,128|c&63);
+      else if(c<55296||c>57343)o.push(224|c>>12,128|c>>6&63,128|c&63);
+      else{c=65536+((c&1023)<<10)+(s.charCodeAt(++i)&1023);
+        o.push(240|c>>18,128|c>>12&63,128|c>>6&63,128|c&63);}}
+    return o;}
+  function build(text){
+    var b=utf8(text),v=1,i,j;
+    while(v<=10&&EC[v][5]<b.length)v++;
+    if(v>10)throw new Error('QR: слишком длинная строка');
+    var e=EC[v],cntBits=v<10?8:16,bits=[];
+    function put(val,n){var k;for(k=n-1;k>=0;k--)bits.push((val>>k)&1);}
+    put(4,4);put(b.length,cntBits);
+    for(i=0;i<b.length;i++)put(b[i],8);
+    var totalData=e[1]*e[2]+e[3]*e[4],cap=totalData*8;
+    put(0,Math.min(4,cap-bits.length));
+    while(bits.length%8)bits.push(0);
+    var cw=[];
+    for(i=0;i<bits.length;i+=8){var n=0;
+      for(j=0;j<8;j++)n=(n<<1)|bits[i+j];
+      cw.push(n);}
+    var pad=[236,17],p=0;
+    while(cw.length<totalData)cw.push(pad[p++%2]);
+    var blocks=[],ecs=[],pos=0;
+    for(i=0;i<e[1];i++){blocks.push(cw.slice(pos,pos+e[2]));pos+=e[2];}
+    for(i=0;i<e[3];i++){blocks.push(cw.slice(pos,pos+e[4]));pos+=e[4];}
+    for(i=0;i<blocks.length;i++)ecs.push(ecBytes(blocks[i],e[0]));
+    var out=[],maxd=Math.max(e[2],e[4]);
+    for(i=0;i<maxd;i++)for(j=0;j<blocks.length;j++)
+      if(i<blocks[j].length)out.push(blocks[j][i]);
+    for(i=0;i<e[0];i++)for(j=0;j<ecs.length;j++)out.push(ecs[j][i]);
+    return {v:v,cw:out};
+  }
+  function matrix(v,cw){
+    var n=17+v*4,m=[],res=[],i,j,r,c;
+    for(i=0;i<n;i++){m.push(new Int8Array(n).fill(-1));res.push(new Uint8Array(n));}
+    function fin(r0,c0){var a,b2;
+      for(a=-1;a<8;a++)for(b2=-1;b2<8;b2++){
+        var rr=r0+a,cc=c0+b2;
+        if(rr<0||cc<0||rr>=n||cc>=n)continue;
+        var on=(a>=0&&a<=6&&(b2===0||b2===6))||(b2>=0&&b2<=6&&(a===0||a===6))
+               ||(a>=2&&a<=4&&b2>=2&&b2<=4);
+        m[rr][cc]=on?1:0;res[rr][cc]=1;}}
+    fin(0,0);fin(0,n-7);fin(n-7,0);
+    for(i=8;i<n-8;i++){var bit=(i%2===0)?1:0;
+      m[6][i]=bit;res[6][i]=1;m[i][6]=bit;res[i][6]=1;}
+    var al=AL[v];
+    for(i=0;i<al.length;i++)for(j=0;j<al.length;j++){
+      var cr=al[i],cc2=al[j];
+      if((cr===6&&cc2===6)||(cr===6&&cc2===n-7)||(cr===n-7&&cc2===6))continue;
+      for(r=-2;r<=2;r++)for(c=-2;c<=2;c++){
+        var on2=(Math.max(Math.abs(r),Math.abs(c))!==1);
+        m[cr+r][cc2+c]=on2?1:0;res[cr+r][cc2+c]=1;}}
+    for(i=0;i<9;i++){
+      if(m[8][i]<0)m[8][i]=0;res[8][i]=1;
+      if(m[i][8]<0)m[i][8]=0;res[i][8]=1;}
+    for(i=0;i<8;i++){
+      if(m[8][n-1-i]<0)m[8][n-1-i]=0;res[8][n-1-i]=1;
+      if(m[n-1-i][8]<0)m[n-1-i][8]=0;res[n-1-i][8]=1;}
+    m[n-8][8]=1;res[n-8][8]=1;
+    if(v>=7)for(i=0;i<18;i++){var a2=Math.floor(i/3),b3=i%3;
+      if(m[a2][n-11+b3]<0)m[a2][n-11+b3]=0;res[a2][n-11+b3]=1;
+      if(m[n-11+b3][a2]<0)m[n-11+b3][a2]=0;res[n-11+b3][a2]=1;}
+    var bitN=0,up=true,col=n-1,total=cw.length*8;
+    function bitAt(k){return (cw[k>>3]>>(7-(k&7)))&1;}
+    while(col>0){
+      if(col===6)col--;
+      for(i=0;i<n;i++){
+        r=up?n-1-i:i;
+        for(j=0;j<2;j++){
+          c=col-j;
+          if(res[r][c])continue;
+          m[r][c]=bitN<total?bitAt(bitN):0;bitN++;}}
+      up=!up;col-=2;}
+    return {m:m,res:res,n:n};
+  }
+  function penalty(g,n){
+    var p=0,r,c,run,last,dark=0,i;
+    for(r=0;r<n;r++){run=0;last=-1;
+      for(c=0;c<n;c++){var v2=g[r][c];dark+=v2;
+        if(v2===last)run++;else{if(run>=5)p+=run-2;run=1;last=v2;}}
+      if(run>=5)p+=run-2;}
+    for(c=0;c<n;c++){run=0;last=-1;
+      for(r=0;r<n;r++){var v3=g[r][c];
+        if(v3===last)run++;else{if(run>=5)p+=run-2;run=1;last=v3;}}
+      if(run>=5)p+=run-2;}
+    for(r=0;r<n-1;r++)for(c=0;c<n-1;c++){
+      var s=g[r][c]+g[r][c+1]+g[r+1][c]+g[r+1][c+1];
+      if(s===0||s===4)p+=3;}
+    var pA=[1,0,1,1,1,0,1,0,0,0,0],pB=[0,0,0,0,1,0,1,1,1,0,1];
+    function look(get){var s2,ok1,ok2;
+      for(s2=0;s2+11<=n;s2++){ok1=true;ok2=true;
+        for(i=0;i<11;i++){var gg=get(s2+i);
+          if(gg!==pA[i])ok1=false;
+          if(gg!==pB[i])ok2=false;}
+        if(ok1)p+=40;if(ok2)p+=40;}}
+    for(r=0;r<n;r++)(function(rr){look(function(k){return g[rr][k];});})(r);
+    for(c=0;c<n;c++)(function(cc){look(function(k){return g[k][cc];});})(c);
+    p+=Math.floor(Math.abs(dark*100/(n*n)-50)/5)*10;
+    return p;
+  }
+  function maskFn(k,r,c){
+    switch(k){
+      case 0:return (r+c)%2===0;
+      case 1:return r%2===0;
+      case 2:return c%3===0;
+      case 3:return (r+c)%3===0;
+      case 4:return (Math.floor(r/2)+Math.floor(c/3))%2===0;
+      case 5:return ((r*c)%2+(r*c)%3)===0;
+      case 6:return (((r*c)%2+(r*c)%3)%2)===0;
+      default:return ((((r+c)%2)+((r*c)%3))%2)===0;}
+  }
+  function fmtBits(mask){
+    var d=(0<<3)|mask,rem=d<<10,g=0x537,i;
+    for(i=4;i>=0;i--)if(rem&(1<<(i+10)))rem^=g<<i;
+    return ((d<<10)|(rem&0x3FF))^0x5412;
+  }
+  function verBits(v){
+    var rem=v<<12,g=0x1F25,i;
+    for(i=5;i>=0;i--)if(rem&(1<<(i+12)))rem^=g<<i;
+    return (v<<12)|(rem&0xFFF);
+  }
+  function make(text){
+    var b=build(text),mm=matrix(b.v,b.cw),n=mm.n,best=null,bestP=Infinity,bestK=0,k,r,c,i;
+    for(k=0;k<8;k++){
+      var g=[];
+      for(r=0;r<n;r++){g.push(new Uint8Array(n));
+        for(c=0;c<n;c++)
+          g[r][c]=mm.res[r][c]?mm.m[r][c]:(mm.m[r][c]^(maskFn(k,r,c)?1:0));}
+      var f=fmtBits(k);
+      /* Раскладка бит формата выписана по стандарту буквально, а не формулой:
+         формулу я уже один раз перепутал, и код не читался ни одним сканером.
+         bit(j) — j-й бит, считая от младшего. */
+      var bitOf=function(j){return (f>>j)&1;};
+      for(i=0;i<=5;i++)g[8][i]=bitOf(14-i);
+      g[8][7]=bitOf(8);g[8][8]=bitOf(7);g[7][8]=bitOf(6);
+      for(i=0;i<=5;i++)g[i][8]=bitOf(i);
+      for(i=0;i<=6;i++)g[n-1-i][8]=bitOf(14-i);
+      for(i=0;i<=7;i++)g[8][n-8+i]=bitOf(7-i);
+      g[n-8][8]=1;
+      if(b.v>=7){var vb=verBits(b.v);
+        for(i=0;i<18;i++){var vbit=(vb>>i)&1;
+          g[Math.floor(i/3)][n-11+i%3]=vbit;
+          g[n-11+i%3][Math.floor(i/3)]=vbit;}}
+      var p=penalty(g,n);
+      if(p<bestP){bestP=p;best=g;bestK=k;}
+    }
+    return {n:n,v:b.v,g:best,mask:bestK};
+  }
+  return {make:make};
+})();
+
+"""
 
 
 CART_JS = r"""
@@ -6318,6 +6513,23 @@ CART_PAGE_JS = r"""
     return 'HS-'+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())
            +'-'+String(Math.floor(1000+Math.random()*9000));
   }
+  var ORD=orderNo(), VS=ORD.replace(/[^0-9]/g,'').slice(-10);
+  function qr(total){
+    if(!HS.acc||typeof HSQR==='undefined')return;
+    var spd='SPD*1.0*ACC:'+HS.acc+'*AM:'+total+'.00*CC:'+HS.cur2
+            +'*MSG:HI SISTERS '+ORD+'*X-VS:'+VS;
+    var m=HSQR.make(spd),S=6,Q=4,px=(m.n+Q*2)*S;
+    var cv=document.getElementById('cart-qr');
+    cv.width=px;cv.height=px;
+    var g=cv.getContext('2d');
+    g.fillStyle='#fff';g.fillRect(0,0,px,px);g.fillStyle='#000';
+    for(var r=0;r<m.n;r++)for(var k=0;k<m.n;k++)
+      if(m.g[r][k])g.fillRect((k+Q)*S,(r+Q)*S,S,S);
+    document.getElementById('cart-qr-sum').textContent=money(total);
+    document.getElementById('cart-qr-acc').textContent=HS.qrAcc+': '+HS.acc;
+    document.getElementById('cart-qr-vs').textContent=HS.qrVs+': '+VS;
+    document.getElementById('cart-qr-w').hidden=false;
+  }
   document.getElementById('cart-send').addEventListener('click',function(){
     var nm=document.getElementById('cart-name').value.trim(),
         ph=document.getElementById('cart-phone').value.trim();
@@ -6329,7 +6541,7 @@ CART_PAGE_JS = r"""
       lines.push('\u2022 '+it.t+(it.v?', '+it.v:'')+' \u2014 '+it.n+' '+HS.pcs+' \u00d7 '+it.p+' '+HS.cur);}
     var addr=document.getElementById('cart-addr').value.trim(),
         note=document.getElementById('cart-note').value.trim();
-    var txt=HS.hello+' '+HS.orderNo+' '+orderNo()+'\n'+lines.join('\n')
+    var txt=HS.hello+' '+HS.orderNo+' '+ORD+'\n'+lines.join('\n')
       +'\n'+HS.goods+': '+goods+' '+HS.cur
       +'\n'+HS.delivery+': '+d.name+' \u2014 '+d.price+' '+HS.cur
       +'\n'+HS.total+': '+(goods+d.price)+' '+HS.cur
@@ -6337,6 +6549,7 @@ CART_PAGE_JS = r"""
       +(addr?'\n'+HS.addr+': '+addr:'')
       +(note?'\n'+HS.note+': '+note:'');
     window.open('https://wa.me/'+HS.wa+'?text='+encodeURIComponent(txt),'_blank','noopener');
+    qr(goods+d.price);
   });
   /* общий скрипт корзины отрисовался раньше, чем появился этот обработчик,
      поэтому просим его нарисовать ещё раз — уже со страницей */
@@ -6350,13 +6563,17 @@ def cart_cfg(lang, city):
     cu = CART_UI[lang]
     dl = { d['id']: {'price': d['price'], 'name': d['name'][lang]} for d in DELIVERY}
     cfg = {'add': cu['add'], 'added': cu['added'], 'cur': studios[city]['currency'],
+           'cur2': CUR_CODE[city],
            'pcs': cu['pcs'], 'remove': cu['remove'],
            'goods': cu['goods'], 'delivery': cu['delivery'], 'total': cu['total'],
            'name': cu['name'], 'phone': cu['phone'], 'addr': cu['addr'],
            'note': cu['note'], 'orderNo': cu['orderNo'],
            'hello': WA_BOOK[lang]['msg'].split('!')[0] + '!',
            'wa': re.sub(r'[^0-9]', '', studios[city]['phone']),
-           'dlv': dl, 'dlvOrder': [d['id'] for d in DELIVERY]}
+           'dlv': dl, 'dlvOrder': [d['id'] for d in DELIVERY],
+           'qrAcc': cu['qrAcc'], 'qrVs': cu['qrVs'],
+           'acc': studios[city].get('iban') or '',
+           'payee': studios[city].get('payee') or ''}
     return 'var HS=%s;' % json.dumps(cfg, ensure_ascii=False)
 
 
@@ -6403,13 +6620,21 @@ def build_cart(lang, city):
     <button type="button" id="cart-send" class="btn btn-gold cart-send">{e(cu['submit'])}</button>
     <p class="cart-hint">{e(cu['hint'])}</p>
     <div class="cart-pay"><h3>{e(cu['payTitle'])}</h3><p>{e(cu['payText'])}</p></div>
+    <div id="cart-qr-w" class="cart-qr" hidden>
+      <h3>{e(cu['qrTitle'])}</h3>
+      <canvas id="cart-qr" width="300" height="300"></canvas>
+      <p class="cart-qr-t"><b id="cart-qr-sum"></b><br>
+        <span id="cart-qr-acc"></span><br><span id="cart-qr-vs"></span></p>
+      <p class="cart-qr-h">{e(cu['qrHint'])}</p>
+    </div>
   </form>
   <p class="cart-back"><a href="/{lang}/{city}/{REL['cosmetics']}">{e(cu['back'])}</a></p>
 </div></section>
 """
     return doc(lang, city, REL['cart'], 'cosmetics', cu['seoTitle'], cu['empty'], main,
                noindex=True, add_city=False, other_rel='',
-               extra_js=CART_PAGE_JS)
+               extra_js=((QR_JS + CART_PAGE_JS) if studios[city].get('iban')
+                         else CART_PAGE_JS))
 
 
 def shop_schema(lang, city):
