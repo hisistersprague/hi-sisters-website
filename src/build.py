@@ -2131,6 +2131,28 @@ section{padding:50px 0}
 .ny-cta{background:linear-gradient(100deg,#fff,#CFE0F7 58%,#A9CBF4);
         border-color:#CFE0F7;color:#0A1736;font-weight:600}
 .ny-cta:hover{opacity:.9}
+/* Сертификат под кнопкой акции: заполняет пустоту рядом с высоким фото. */
+.ny-gift{display:block;margin-top:26px;padding:22px 24px 24px;
+         border:1px solid var(--ny-line);border-radius:16px;
+         background:rgba(255,255,255,.06)}
+.ny-gift-tag{display:inline-block;padding:4px 12px;border-radius:999px;
+             background:linear-gradient(100deg,#fff,#CFE0F7 58%,#A9CBF4);
+             color:#0A1736;font-weight:600;font-size:13.5px;letter-spacing:.02em}
+.ny-gift-kicker{display:block;margin-top:14px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ny-ice)}
+.ny-gift h3{font-family:'Cormorant Garamond',serif;font-weight:500;
+            font-size:clamp(23px,2.6vw,29px);line-height:1.18;margin:6px 0 8px;color:#fff}
+.ny-gift-rule{font-size:14.5px;line-height:1.6;color:var(--ny-ice);margin:0 0 16px}
+.ny-gift-rows{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:8px}
+.ny-gift-rows li{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+                 padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.05);
+                 font-size:15px;color:#fff}
+.ny-gift-rows .gb-k{display:block;font-size:11.5px;letter-spacing:.14em;
+                    text-transform:uppercase;color:var(--ny-ice);margin-bottom:2px}
+.ny-gift-rows .gb-arrow{color:var(--ny-ice);font-size:17px}
+.ny-gift-rows .gb-get{font-weight:600}
+.ny-gift-cta{background:transparent;border-color:#CFE0F7;color:#fff}
+.ny-gift-cta:hover{background:rgba(255,255,255,.1)}
+@media(max-width:560px){.ny-gift{padding:18px 16px 20px}}
 @media(max-width:720px){
   .ny{padding:46px 0 50px}
   .ny-rows{padding:0 14px}
@@ -4615,6 +4637,28 @@ def promo_row(o, lang, city, cur, u):
                e(u['save']), e(_money(save, cur))))
 
 
+def ny_gift(lang, city):
+    """Сертификат внутри новогоднего блока: справа высокое фото, и под
+    кнопкой оставалось пустое место. Акция та же, что на странице
+    сертификата, — тексты и суммы берём оттуда, руками не дублируем."""
+    if not (gift_on(city) and gift_bonus_on()):
+        return ''
+    g = gift['ui'][lang]; b = gift['bonus']['ui'][lang]
+    # Заголовок берём у акции, а не у сертификата: сразу под блоком идёт
+    # секция «Подарочный сертификат», и два одинаковых заголовка подряд
+    # читаются как ошибка вёрстки.
+    return ('<aside class="ny-gift">'
+            '<span class="ny-gift-tag">+%d\u202f%%</span>'
+            '<span class="ny-gift-kicker">%s</span>'
+            '<h3>%s</h3>'
+            '<p class="ny-gift-rule">%s</p>'
+            '<ul class="ny-gift-rows">%s</ul>'
+            '<a class="btn ny-gift-cta" href="/%s/%s/%s">%s</a>'
+            '</aside>'
+            % (gift['bonus']['percent'], e(g['homeTitle']), e(b['title']), e(b['rule']),
+               gift_bonus_rows(lang), lang, city, REL['gift'], e(g['cta'])))
+
+
 def promo_block(lang, city):
     """Сезонная акция на главной. Выключается строкой active в promo.json."""
     if not promo.get('active') or city not in promo.get('cities', []):
@@ -4641,12 +4685,13 @@ def promo_block(lang, city):
             '<div class="ny-rows">%s</div>'
             '%s'
             '<a class="btn ny-cta" href="%s" data-book>%s</a>'
+            '%s'
             '</div></div></div></section>'
             % (pix, e(u['label']), e(u['dates']), e(u['title']),
                e(u.get('lead', '')), rows,
                ('<div class="ny-terms"><h3>%s</h3><ul>%s</ul></div>'
                 % (e(u.get('terms', '')), ''.join('<li>%s</li>' % e(x) for x in terms))) if terms else '',
-               book_href(lang, city), e(u['cta'])))
+               book_href(lang, city), e(u['cta']), ny_gift(lang, city)))
 
 
 def gift_wa(lang, city):
