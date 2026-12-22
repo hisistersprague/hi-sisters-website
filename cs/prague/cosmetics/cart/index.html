@@ -29,7 +29,7 @@
 <meta name="google-site-verification" content="w0gr_xIGKVAPVdWsNGRQxfjPjKZGN87bxB6bOTXDnwI"><link rel="preload" as="image" media="(max-width:720px)" href="/assets/photos/hero-bg-m.webp" type="image/webp"><link rel="preload" as="image" media="(min-width:721px)" href="/assets/photos/hero-bg.webp" type="image/webp"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=722162e0">
+<link rel="stylesheet" href="/assets/app.css?v=42988f16">
 <link rel="icon" href="/favicon.svg">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K921K357QH"></script>
 <script>
@@ -94,6 +94,13 @@ addEventListener('click',function(ev){
     <button type="button" id="cart-send" class="btn btn-gold cart-send">Odeslat objednávku na WhatsApp</button>
     <p class="cart-hint">Objednávka se otevře ve WhatsAppu — stačí stisknout „Odeslat“. Odpovíme potvrzením a částkou k úhradě.</p>
     <div class="cart-pay"><h3>Platba</h3><p>QR kódem nebo převodem na účet. Karty nepřijímáme.</p></div>
+    <div id="cart-qr-w" class="cart-qr" hidden>
+      <h3>Zaplatit hned</h3>
+      <canvas id="cart-qr" width="300" height="300"></canvas>
+      <p class="cart-qr-t"><b id="cart-qr-sum"></b><br>
+        <span id="cart-qr-acc"></span><br><span id="cart-qr-vs"></span></p>
+      <p class="cart-qr-h">Naskenujte kód v bankovní aplikaci. Platit hned nemusíte — počkejte na naše potvrzení.</p>
+    </div>
   </form>
   <p class="cart-back"><a href="/cs/prague/cosmetics/">Do katalogu kosmetiky</a></p>
 </div></section>
@@ -366,7 +373,7 @@ addEventListener('click',function(ev){
   });
   sync();
 })();
-</script><a class="cart-fab" href="/cs/prague/cosmetics/cart/" hidden><span class="cart-fab-i" aria-hidden="true"></span><span class="cart-fab-t">Košík</span><span class="cart-fab-n">0</span></a><script>var HS={"add": "Do košíku", "added": "V košíku", "cur": "Kč", "pcs": "ks", "remove": "Odebrat", "goods": "Zboží", "delivery": "Doprava", "total": "Celkem", "name": "Jméno", "phone": "Telefon", "addr": "Adresa nebo výdejní místo", "note": "Poznámka k objednávce", "orderNo": "Objednávka", "hello": "Dobrý den!", "wa": "420702192946", "dlv": {"pickup": {"price": 0, "name": "Vyzvednout na klinice v Praze"}, "box": {"price": 99, "name": "Výdejní místo Balíkovna"}, "courier": {"price": 149, "name": "Kurýrem na adresu"}}, "dlvOrder": ["pickup", "box", "courier"]};
+</script><a class="cart-fab" href="/cs/prague/cosmetics/cart/" hidden><span class="cart-fab-i" aria-hidden="true"></span><span class="cart-fab-t">Košík</span><span class="cart-fab-n">0</span></a><script>var HS={"add": "Do košíku", "added": "V košíku", "cur": "Kč", "cur2": "CZK", "pcs": "ks", "remove": "Odebrat", "goods": "Zboží", "delivery": "Doprava", "total": "Celkem", "name": "Jméno", "phone": "Telefon", "addr": "Adresa nebo výdejní místo", "note": "Poznámka k objednávce", "orderNo": "Objednávka", "hello": "Dobrý den!", "wa": "420702192946", "dlv": {"pickup": {"price": 0, "name": "Vyzvednout na klinice v Praze"}, "box": {"price": 99, "name": "Výdejní místo Balíkovna"}, "courier": {"price": 149, "name": "Kurýrem na adresu"}}, "dlvOrder": ["pickup", "box", "courier"], "qrAcc": "Účet", "qrVs": "Variabilní symbol", "acc": "", "payee": "Hi Sisters"};
 (function(){
   var K='hs_cart_v1';
   function read(){try{return JSON.parse(localStorage.getItem(K))||{};}catch(e){return {};}}
@@ -450,6 +457,23 @@ addEventListener('click',function(ev){
     return 'HS-'+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())
            +'-'+String(Math.floor(1000+Math.random()*9000));
   }
+  var ORD=orderNo(), VS=ORD.replace(/[^0-9]/g,'').slice(-10);
+  function qr(total){
+    if(!HS.acc||typeof HSQR==='undefined')return;
+    var spd='SPD*1.0*ACC:'+HS.acc+'*AM:'+total+'.00*CC:'+HS.cur2
+            +'*MSG:HI SISTERS '+ORD+'*X-VS:'+VS;
+    var m=HSQR.make(spd),S=6,Q=4,px=(m.n+Q*2)*S;
+    var cv=document.getElementById('cart-qr');
+    cv.width=px;cv.height=px;
+    var g=cv.getContext('2d');
+    g.fillStyle='#fff';g.fillRect(0,0,px,px);g.fillStyle='#000';
+    for(var r=0;r<m.n;r++)for(var k=0;k<m.n;k++)
+      if(m.g[r][k])g.fillRect((k+Q)*S,(r+Q)*S,S,S);
+    document.getElementById('cart-qr-sum').textContent=money(total);
+    document.getElementById('cart-qr-acc').textContent=HS.qrAcc+': '+HS.acc;
+    document.getElementById('cart-qr-vs').textContent=HS.qrVs+': '+VS;
+    document.getElementById('cart-qr-w').hidden=false;
+  }
   document.getElementById('cart-send').addEventListener('click',function(){
     var nm=document.getElementById('cart-name').value.trim(),
         ph=document.getElementById('cart-phone').value.trim();
@@ -461,7 +485,7 @@ addEventListener('click',function(ev){
       lines.push('\u2022 '+it.t+(it.v?', '+it.v:'')+' \u2014 '+it.n+' '+HS.pcs+' \u00d7 '+it.p+' '+HS.cur);}
     var addr=document.getElementById('cart-addr').value.trim(),
         note=document.getElementById('cart-note').value.trim();
-    var txt=HS.hello+' '+HS.orderNo+' '+orderNo()+'\n'+lines.join('\n')
+    var txt=HS.hello+' '+HS.orderNo+' '+ORD+'\n'+lines.join('\n')
       +'\n'+HS.goods+': '+goods+' '+HS.cur
       +'\n'+HS.delivery+': '+d.name+' \u2014 '+d.price+' '+HS.cur
       +'\n'+HS.total+': '+(goods+d.price)+' '+HS.cur
@@ -469,6 +493,7 @@ addEventListener('click',function(ev){
       +(addr?'\n'+HS.addr+': '+addr:'')
       +(note?'\n'+HS.note+': '+note:'');
     window.open('https://wa.me/'+HS.wa+'?text='+encodeURIComponent(txt),'_blank','noopener');
+    qr(goods+d.price);
   });
   /* общий скрипт корзины отрисовался раньше, чем появился этот обработчик,
      поэтому просим его нарисовать ещё раз — уже со страницей */

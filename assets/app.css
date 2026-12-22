@@ -777,6 +777,12 @@ section{padding:50px 0}
   border-radius:12px;background:var(--rose)}
 .cart-pay h3{margin:0 0 6px;font-size:16px}
 .cart-pay p{margin:0;font-size:14.5px;color:var(--muted)}
+.cart-qr{margin-top:22px;padding:20px;border:1px solid var(--line-gold);
+  border-radius:12px;background:#fff;text-align:center}
+.cart-qr h3{margin:0 0 14px;font-size:17px}
+.cart-qr canvas{max-width:100%;height:auto;image-rendering:pixelated}
+.cart-qr-t{margin:14px 0 0;font-size:15px;line-height:1.7}
+.cart-qr-h{margin:12px 0 0;font-size:14px;color:var(--muted);line-height:1.6}
 .cart-empty{font-size:17px;color:var(--muted)}
 .cart-back{margin-top:26px}
 @media(max-width:600px){
