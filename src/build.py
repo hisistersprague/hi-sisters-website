@@ -91,6 +91,13 @@ shop_items = [dict(it, priceHidden=True)
               if it.get('brand', '').lower() in PRICE_HIDDEN_BRANDS else it
               for it in shop_items + shop_catalog]
 shop_items = [dict(it, top=_is_top(it)) if _is_top(it) else it for it in shop_items]
+# Сортировка витрины «сначала дешевле» работала по атрибуту data-price, куда
+# уходила настоящая цена — в том числе у брендов, чью цену публиковать нельзя.
+# В разметке и в тексте карточки её не было, а в коде страницы она лежала.
+# Вместо цены кладём её порядковый номер: порядок тот же, числа нет.
+_prank = {id(it): n for n, it in
+          enumerate(sorted(shop_items, key=lambda x: x.get('price') or 0), 1)}
+shop_items = [dict(it, prank=_prank[id(it)]) for it in shop_items]
 zones = L('zones.json')
 promo = L('promo.json')
 gift = L('gift.json')
@@ -2978,6 +2985,20 @@ body[data-page="home"]::after{
 .jr-q{margin:0 0 18px}
 .jr-q h3{font-size:17px;margin:0 0 5px;font-family:Jost,sans-serif;font-weight:500}
 .jr-q p{margin:0;color:var(--muted);line-height:1.65}
+.pd{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:30px;align-items:start}
+.pd-pic{margin:0;border:1px solid var(--line-gold);border-radius:14px;overflow:hidden;background:#fff}
+.pd-pic img{display:block;width:100%;height:auto}
+.pd-facts{margin:0}
+.pd-row{display:flex;justify-content:space-between;gap:18px;padding:11px 0;
+        border-bottom:1px solid var(--line-gold)}
+.pd-row dt{color:var(--muted)}
+.pd-row dd{margin:0;font-weight:600;text-align:right}
+.pd-cta{margin:22px 0 0}
+.pd-th{font-size:19px;margin:28px 0 0}
+.pd-terms{margin:12px 0 0;padding:0;list-style:none}
+.pd-terms li{padding:6px 0 6px 18px;position:relative;color:var(--muted)}
+.pd-terms li:before{content:"·";position:absolute;left:6px;font-weight:700;color:var(--gold-dark)}
+@media(max-width:760px){.pd{grid-template-columns:1fr}}
 .jr-next{margin:38px 0 0;padding-top:26px;border-top:1px solid var(--line-gold)}
 .jr-next h2{font-size:22px}
 .jr-next .more-list{margin-top:14px}
@@ -5648,6 +5669,62 @@ ORDER_UI = {
 }
 
 
+PROD_UI = {
+ 'ru': {'vol': 'Объём', 'brand': 'Бренд', 'avail': 'Наличие', 'price': 'Цена',
+        'ing': 'Ключевые активы', 'more': 'Другие средства марки',
+        'all': 'Все средства %s', 'terms': 'Доставка, оплата и возврат',
+        'pick': 'Подобрать на консультации',
+        'picklead': 'Домашний уход подбираем после осмотра кожи или волос: средство '
+                    'работает в связке с процедурами, а не вместо них.'},
+ 'uk': {'vol': "Об'єм", 'brand': 'Бренд', 'avail': 'Наявність', 'price': 'Ціна',
+        'ing': 'Ключові активи', 'more': 'Інші засоби марки',
+        'all': 'Усі засоби %s', 'terms': 'Доставка, оплата та повернення',
+        'pick': 'Дібрати на консультації',
+        'picklead': 'Домашній догляд добираємо після огляду шкіри або волосся: засіб '
+                    'працює у зв’язці з процедурами, а не замість них.'},
+ 'cs': {'vol': 'Objem', 'brand': 'Značka', 'avail': 'Dostupnost', 'price': 'Cena',
+        'ing': 'Klíčové látky', 'more': 'Další přípravky značky',
+        'all': 'Všechny přípravky %s', 'terms': 'Doprava, platba a vrácení',
+        'pick': 'Vybrat na konzultaci',
+        'picklead': 'Domácí péči vybíráme po prohlídce pleti nebo vlasů: přípravek '
+                    'pracuje společně s ošetřením, ne místo něj.'},
+ 'en': {'vol': 'Size', 'brand': 'Brand', 'avail': 'Availability', 'price': 'Price',
+        'ing': 'Key actives', 'more': 'More from this brand',
+        'all': 'All %s products', 'terms': 'Delivery, payment and returns',
+        'pick': 'Choose it at a consultation',
+        'picklead': 'We choose home care after looking at the skin or hair: a product '
+                    'works alongside the treatments, not instead of them.'},
+ 'es': {'vol': 'Tamaño', 'brand': 'Marca', 'avail': 'Disponibilidad', 'price': 'Precio',
+        'ing': 'Activos clave', 'more': 'Más productos de la marca',
+        'all': 'Todos los productos %s', 'terms': 'Envío, pago y devolución',
+        'pick': 'Elegirlo en la consulta',
+        'picklead': 'El cuidado en casa lo elegimos tras mirar la piel o el cabello: '
+                    'el producto trabaja junto a los tratamientos, no en su lugar.'},
+}
+
+# Условия магазина со слов Анны 22.12.2026: отправка по Чехии, оплата по
+# QR-коду или переводом по реквизитам, возврат возможен. Сроков доставки,
+# стоимости пересылки и числа дней на возврат она не называла — их здесь нет
+# и выдумывать их нельзя: это то, что клиент потом предъявит.
+SHOP_TERMS = {
+ 'ru': ['Отправляем по Чехии. Забрать можно в клинике в Праге.',
+        'Оплата по QR-коду или переводом по реквизитам.',
+        'Возврат возможен — условия согласуем при заказе.'],
+ 'uk': ['Надсилаємо по Чехії. Забрати можна в клініці в Празі.',
+        'Оплата за QR-кодом або переказом за реквізитами.',
+        'Повернення можливе — умови узгоджуємо при замовленні.'],
+ 'cs': ['Posíláme po České republice. Vyzvednout lze na klinice v Praze.',
+        'Platba QR kódem nebo převodem na účet.',
+        'Vrácení je možné — podmínky domluvíme při objednávce.'],
+ 'en': ['We ship within Czechia. You can also collect it at the Prague clinic.',
+        'Payment by QR code or bank transfer.',
+        'Returns are possible — we agree the terms when you order.'],
+ 'es': ['Enviamos dentro de Chequia. También se puede recoger en la clínica de Praga.',
+        'Pago con código QR o transferencia bancaria.',
+        'La devolución es posible: acordamos las condiciones al hacer el pedido.'],
+}
+
+
 def order_href(city, lang, product, pre=False):
     """Кнопка заказа ведёт в WhatsApp с уже набранным сообщением."""
     st = studios[city]
@@ -5733,9 +5810,14 @@ def search_key(*parts):
 
 
 def prod_name(p, lang):
-    """В СРМ часть названий записана по-русски — на других языках подменяем."""
+    """В СРМ часть названий записана по-русски — на других языках подменяем.
+
+    Знаки ™ и ® из прайса убираем: в заголовке страницы и в выдаче Google они
+    читаются как мусор, а на принадлежность марки не влияют.
+    """
     row = shop_names.get(p['name'])
-    return (row or {}).get(lang) or p['name']
+    nm = (row or {}).get(lang) or p['name']
+    return re.sub(r'\s*[™®]', '', nm).strip()
 
 
 def prod_vol(vol, lang):
@@ -5758,6 +5840,12 @@ def prod_full(brand, name):
         return name
     if name.lower().startswith(brand.lower()):
         return name
+    # Производитель называет линейки по второй половине марки: «Marini Luminate
+    # Face Lotion» от Jan Marini. Слепое склеивание давало «Jan Marini Marini
+    # Luminate» — приставляем только недостающее начало марки.
+    head = brand.split()
+    if len(head) > 1 and re.match(r'(?i)%s\b' % re.escape(head[-1]), name):
+        return (' '.join(head[:-1]) + ' ' + name).strip()
     return (brand + ' ' + name).strip()
 
 
@@ -5813,13 +5901,18 @@ def prod_card(p, lang, city, cur, ord_=0, cat_label=''):
     if p.get('top'):
         badge += '<span class="prod-top">%s</span>' % e(TOP_UI[lang])
     btn = su['btnPre'] if pre else u['btn']
+    # Название ведёт на страницу товара там, где она есть: без этого витрина
+    # остаётся тупиком — и для человека, и для обхода.
+    h3 = e(prod_title(brand, name))
+    if prod_has_page(p):
+        h3 = '<a href="/%s/%s/%s">%s</a>' % (lang, city, prod_rel(p), h3)
     return tight(f"""
       <article class="prod" data-brand="{e(brand)}" data-cat="{e(p.get('cat',''))}"
                data-stock="{e(stock or '')}" data-top="{'1' if p.get('top') else ''}"
-               data-price="{p['price']}" data-ord="{ord_}">
+               data-price="{p.get('prank') or p.get('price') or 0}" data-ord="{ord_}">
         <figure class="prod-pic" data-q="{e(search_key(brand, name, vol, desc, ing))}">{'<span class="prod-cat">' + e(cat_label) + '</span>' if cat_label else ''}{badge}{pic}</figure>
         {'<div class="brand">' + e(brand) + '</div>' if brand else ''}
-        <h3>{e(prod_title(brand, name))}</h3>
+        <h3>{h3}</h3>
         <p class="prod-for">{e(prod_for(prod_title(brand, name), desc))}</p>
         {ing_html}
         <div class="pm"><span>{e(vol)}</span>{'<b>' + e(p['price']) + ' ' + e(cur) + '</b>' if not p.get('priceHidden') else '<i class="pm-ask">' + e(PRICE_ASK[lang]) + '</i>'}</div>
@@ -5890,6 +5983,77 @@ def city_brands(city):
     return sorted(out, key=lambda x: x.lower())
 
 
+# Витрина с 358 товарами жила на 11 страницах брендов: человек искал
+# «jan marini duality», попадал на страницу с 44 средствами подряд и уходил.
+# У каждого товара должен быть свой адрес. Пока — только у брендов из
+# PROD_PAGE_BRANDS: разворачиваем постепенно, а не все 358 разом.
+PROD_PAGE_BRANDS = {'jan marini'}
+
+_CYR2LAT = {
+    'а': 'a', 'б': 'b', 'в': 'v', 'г': 'g', 'ґ': 'g', 'д': 'd', 'е': 'e', 'ё': 'e',
+    'є': 'ie', 'ж': 'zh', 'з': 'z', 'и': 'i', 'і': 'i', 'ї': 'i', 'й': 'i', 'к': 'k',
+    'л': 'l', 'м': 'm', 'н': 'n', 'о': 'o', 'п': 'p', 'р': 'r', 'с': 's', 'т': 't',
+    'у': 'u', 'ф': 'f', 'х': 'h', 'ц': 'c', 'ч': 'ch', 'ш': 'sh', 'щ': 'shch',
+    'ъ': '', 'ы': 'y', 'ь': '', 'э': 'e', 'ю': 'iu', 'я': 'ia',
+}
+
+
+def _slugify(t):
+    """Адрес из названия: диакритику складываем, кириллицу передаём латиницей."""
+    t = ''.join(_CYR2LAT.get(c, c) for c in (t or '').lower())
+    return re.sub(r'[^a-z0-9]+', '-', _fold_latin(t)).strip('-')
+
+
+def _prod_slug_base(it):
+    nm = prod_title(it.get('brand', ''), it['name'])
+    return _slugify(nm) or _slugify(it['name'])
+
+
+# Два товара одной марки часто отличаются только объёмом («Herb & Mineral Mist»
+# 60 и 120 ml). Объём идём в адрес обоим, а не одному: иначе адрес зависел бы
+# от порядка строк в json и менялся бы при вставке новой позиции.
+PROD_SLUG = {}
+PROD_BY_SLUG = {}
+for _b in sorted({it.get('brand') for it in shop_items if it.get('brand')}):
+    _rows = [x for x in shop_items if x.get('brand') == _b]
+    _seen = {}
+    for _it in _rows:
+        _seen[_prod_slug_base(_it)] = _seen.get(_prod_slug_base(_it), 0) + 1
+    _taken = set()
+    for _it in _rows:
+        _s = _prod_slug_base(_it)
+        if _seen[_s] > 1:
+            _s = ('%s-%s' % (_s, _slugify(_it.get('volume') or ''))).strip('-')
+        _n = 2
+        while _s in _taken:
+            _s = '%s-%d' % (_prod_slug_base(_it), _n)
+            _n += 1
+        _taken.add(_s)
+        PROD_SLUG[id(_it)] = _s
+        PROD_BY_SLUG[(brand_slug(_b), _s)] = _it
+
+
+def prod_has_page(it):
+    """Страница товара заводится только там, где есть что на ней показать:
+    фото или состав. Карточка без того и другого — пустая страница, Google
+    такие не индексирует, а мы бы получили 358 адресов ни о чём."""
+    if (it.get('brand') or '').lower() not in PROD_PAGE_BRANDS:
+        return False
+    return bool(it.get('img') or (it.get('ing') or {}).get('ru'))
+
+
+def prod_rel(it):
+    """Путь страницы товара относительно /<язык>/<город>/."""
+    return '%s%s/%s/' % (REL['cosmetics'], brand_slug(it['brand']), PROD_SLUG[id(it)])
+
+
+def city_products(city, brand=None):
+    if city != 'prague':
+        return []
+    return [it for it in shop_items
+            if prod_has_page(it) and (brand is None or it.get('brand') == brand)]
+
+
 def cosmetics_hero_style():
     """Шапка магазина: своё фото витрины с домашним уходом, а не общий баннер.
 
@@ -5942,6 +6106,136 @@ def build_brand(lang, city, brand):
                og_image='/assets/photos/hero-cosmetics.jpg',
                crumb=[(nav_label('cosmetics', lang), REL['cosmetics']),
                       (brand, REL['cosmetics'] + brand_slug(brand) + '/')])
+
+
+def product_schema(lang, city, p, url_):
+    """Разметка одного средства. У брендов из PRICE_HIDDEN_BRANDS договор с
+    поставщиком запрещает публиковать цену и продавать через сайт — у них
+    остаются название, марка и фото, без предложения и цены."""
+    brand = p.get('brand', '')
+    desc = (p.get('desc') or {}).get(lang) or (p.get('desc') or {}).get('ru', '')
+    obj = {'@context': 'https://schema.org', '@type': 'Product',
+           '@id': url_ + '#product', 'url': url_,
+           'name': prod_full(brand, prod_name(p, lang))}
+    if desc:
+        obj['description'] = desc
+    if brand:
+        obj['brand'] = {'@type': 'Brand', 'name': brand}
+    if p.get('img'):
+        obj['image'] = BASE + '/assets/shop/' + p['img']
+    if p.get('volume'):
+        obj['size'] = p['volume']
+    if p.get('priceHidden'):
+        return jld(obj)
+    obj['offers'] = {
+        '@type': 'Offer', 'url': url_,
+        'price': str(p['price']), 'priceCurrency': CUR_CODE[city],
+        'availability': ('https://schema.org/PreOrder' if p.get('stock') == 'pre'
+                         else 'https://schema.org/InStock'),
+        'itemCondition': 'https://schema.org/NewCondition',
+        'seller': {'@id': '%s/%s/%s/#business' % (BASE, lang, city)},
+    }
+    return jld(obj)
+
+
+def build_product(lang, city, p):
+    """Страница одного средства.
+
+    Запросы вроде «jan marini duality» или «phytic serum alphascience» — это
+    запросы одного флакона. До этого они приземлялись на страницу марки с
+    четырьмя десятками средств подряд: показы были, кликов не было.
+    """
+    st = studios[city]
+    hero = HERO[lang]; u = PROD_UI[lang]; ou = ORDER_UI[lang]
+    bu = BRAND_UI[lang]; su = STOCK_UI[lang]
+    brand = p['brand']
+    name = prod_name(p, lang)
+    full = prod_full(brand, name)
+    vol = prod_vol(p.get('volume', '') or '', lang)
+    cityname = st['city'].get(lang, st['city']['en'])
+    desc = (p.get('desc') or {}).get(lang) or (p.get('desc') or {}).get('ru', '')
+    lead = prod_for(prod_title(brand, name), desc)
+    ing = (p.get('ing') or {}).get(lang) or (p.get('ing') or {}).get('ru', '')
+    pre = p.get('stock') == 'pre'
+    rel = prod_rel(p)
+    url_ = '%s/%s/%s/%s' % (BASE, lang, city, rel)
+    brel = REL['cosmetics'] + brand_slug(brand) + '/'
+
+    price_txt = (('%s %s' % (p['price'], st['currency']))
+                 if not p.get('priceHidden') else PRICE_ASK[lang])
+    rows = [(u['brand'], brand)]
+    if vol:
+        rows.append((u['vol'], vol))
+    rows.append((u['avail'], su['pre'] if pre else su['in']))
+    rows.append((u['price'], price_txt))
+    facts = ''.join('<div class="pd-row"><dt>%s</dt><dd>%s</dd></div>' % (e(a), e(b))
+                    for a, b in rows)
+    pic = ('<figure class="pd-pic"><img src="/assets/shop/%s" alt="%s" '
+           'width="520" height="390"></figure>' % (e(p['img']), e(full))) if p.get('img') else ''
+    label = full + ((', ' + vol) if vol else '')
+    btn = su['btnPre'] if pre else ou['btn']
+    terms = ''.join('<li>%s</li>' % e(t) for t in SHOP_TERMS[lang])
+
+    ing_sec = ('<section class="tint"><div class="wrap"><div class="sec-head"><h2>%s</h2></div>'
+               '<p>%s</p><p class="prod-note">%s</p></div></section>'
+               % (e(u['ing']), e(ing), e(ou['full']))) if ing else ''
+
+    # Соседи по марке: сначала средства того же назначения, потом остальные
+    sibs = [x for x in city_products(city, brand) if x is not p]
+    sibs.sort(key=lambda x: (0 if x.get('cat') == p.get('cat') else 1,
+                             0 if x.get('top') else 1,
+                             abs((x.get('price') or 0) - (p.get('price') or 0))))
+    more = ''.join('<a href="/%s/%s/%s">%s</a>'
+                   % (lang, city, prod_rel(x), e(prod_full(x['brand'], prod_name(x, lang))))
+                   for x in sibs[:6])
+    more_sec = ('<section class="alt"><div class="wrap">'
+                '<div class="sec-head"><h2>%s</h2></div><div class="more-list">%s</div>'
+                '<p class="jr-back"><a href="/%s/%s/%s">%s</a></p>'
+                '</div></section>'
+                % (e(u['more']), more, lang, city, brel, e(u['all'] % brand))) if more else ''
+
+    main = f"""
+<section class="hero hero-sm has-img"{cosmetics_hero_style()}><div class="wrap">
+  <div class="kicker"><a href="/{lang}/{city}/{REL['cosmetics']}">{e(nav_label('cosmetics', lang))}</a> · <a href="/{lang}/{city}/{brel}">{e(brand)}</a> · {e(cityname)}</div>
+  <h1>{e(full)}</h1>
+  <p class="lead">{e(lead)}</p>
+</div></section>
+
+<section class="rose"><div class="wrap">
+  <div class="pd">
+    {pic}
+    <div>
+      <dl class="pd-facts">{facts}</dl>
+      <p class="pd-cta"><a class="btn btn-gold" href="{e(order_href(city, lang, label, pre))}"
+         target="_blank" rel="noopener">{e(btn)}</a></p>
+      <h2 class="pd-th">{e(u['terms'])}</h2>
+      <ul class="pd-terms">{terms}</ul>
+    </div>
+  </div>
+</div></section>
+{ing_sec}
+<section><div class="wrap">
+  <div class="sec-head"><h2>{e(u['pick'])}</h2><p>{e(u['picklead'])}</p></div>
+  <p class="pd-cta"><a class="btn btn-gold" href="{book_href(lang, city)}" data-book>{e(hero['cta'])}</a></p>
+</div></section>
+{more_sec}"""
+
+    ttl = ('%s, %s — %s' % (full, vol, bu['buy'])) if vol else ('%s — %s' % (full, bu['buy']))
+    if len(ttl) > 64:
+        ttl = '%s — %s' % (full, bu['buy'])
+    if len(ttl) > 64:
+        ttl = ('%s, %s' % (full, vol)) if vol else full
+    d_ = '%s. %s%s. %s.' % (lead.rstrip('. '), brand, (', ' + vol) if vol else '', price_txt)
+    ship1 = SHOP_TERMS[lang][0].split('. ')[0].rstrip('.') + '.'
+    if len(d_) + 1 + len(ship1) <= 158:
+        d_ = d_ + ' ' + ship1
+    return doc(lang, city, rel, 'cosmetics', ttl, d_, main,
+               other_rel=REL['cosmetics'], add_city=False,
+               og_image=('/assets/shop/' + p['img']) if p.get('img')
+                        else '/assets/photos/hero-cosmetics.jpg',
+               schema=product_schema(lang, city, p, url_),
+               crumb=[(nav_label('cosmetics', lang), REL['cosmetics']),
+                      (brand, brel), (full, rel)])
 
 
 def build_cosmetics(lang, city):
@@ -7626,6 +7920,13 @@ def llms_txt():
         A('## Professional cosmetics sold in the Prague clinic')
         for b in sorted(brands, key=lambda x: x.lower()):
             A('- [%s](%s/en/prague/%s%s/)' % (b, BASE, REL['cosmetics'], brand_slug(b)))
+            for it_ in city_products('prague', b):
+                A('  - [%s%s](%s/en/prague/%s)%s'
+                  % (prod_full(b, prod_name(it_, 'en')),
+                     (', ' + it_['volume']) if it_.get('volume') else '',
+                     BASE, prod_rel(it_),
+                     '' if it_.get('priceHidden')
+                     else ' — %s CZK' % it_['price']))
         A('')
 
     # ── короткие ответы: их удобно цитировать ────────────────────────────────
@@ -7892,6 +8193,13 @@ if __name__ == '__main__':
                       build_brand(lang, city, b))
                 pages.append('/%s/%s/%s' % (lang, city, rel_b))
                 seo_pages.append((lang, city, rel_b))
+            for it_ in city_products(city):
+                rel_p = prod_rel(it_)
+                write(os.path.join(d, REL['cosmetics'], brand_slug(it_['brand']),
+                                   PROD_SLUG[id(it_)], 'index.html'),
+                      build_product(lang, city, it_))
+                pages.append('/%s/%s/%s' % (lang, city, rel_p))
+                seo_pages.append((lang, city, rel_p))
             for zkey in zones:
                 if not zones[zkey]['rows'].get(city):
                     continue
