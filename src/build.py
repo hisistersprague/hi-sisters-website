@@ -5707,23 +5707,37 @@ PROD_UI = {
 }
 
 # Условия магазина со слов Анны 22.12.2026: отправка по Чехии, оплата по
-# QR-коду или переводом по реквизитам, возврат возможен. Сроков доставки,
-# стоимости пересылки и числа дней на возврат она не называла — их здесь нет
-# и выдумывать их нельзя: это то, что клиент потом предъявит.
+# QR-коду или переводом по реквизитам, возврат возможен. Срока доставки и
+# числа дней на возврат она не называла — их здесь нет и выдумывать их нельзя:
+# это то, что клиент потом предъявит.
+# Цены доставки — публичный тариф Balíkovna (balikovna.cz, проверено
+# 22.12.2026): 99 Kč на выдачу, 149 Kč на адрес, до 15 кг и 50×50×50 см.
+# Поэтому «от»: у Анны может быть договорная цена ниже, и тогда клиент
+# заплатит меньше обещанного, а не больше.
 SHOP_TERMS = {
  'ru': ['Отправляем по Чехии. Забрать можно в клинике в Праге.',
+        'Доставка — от 99 Kč в пункт выдачи Balíkovna, от 149 Kč курьером '
+        'на адрес. Точную сумму подтверждаем при заказе.',
         'Оплата по QR-коду или переводом по реквизитам.',
         'Возврат возможен — условия согласуем при заказе.'],
  'uk': ['Надсилаємо по Чехії. Забрати можна в клініці в Празі.',
+        'Доставка — від 99 Kč у пункт видачі Balíkovna, від 149 Kč кур’єром '
+        'на адресу. Точну суму підтверджуємо при замовленні.',
         'Оплата за QR-кодом або переказом за реквізитами.',
         'Повернення можливе — умови узгоджуємо при замовленні.'],
  'cs': ['Posíláme po České republice. Vyzvednout lze na klinice v Praze.',
+        'Doprava — od 99 Kč na výdejní místo Balíkovna, od 149 Kč kurýrem '
+        'na adresu. Přesnou částku potvrdíme při objednávce.',
         'Platba QR kódem nebo převodem na účet.',
         'Vrácení je možné — podmínky domluvíme při objednávce.'],
  'en': ['We ship within Czechia. You can also collect it at the Prague clinic.',
+        'Delivery from 99 CZK to a Balíkovna pickup point, from 149 CZK by '
+        'courier to your address. We confirm the exact amount when you order.',
         'Payment by QR code or bank transfer.',
         'Returns are possible — we agree the terms when you order.'],
  'es': ['Enviamos dentro de Chequia. También se puede recoger en la clínica de Praga.',
+        'Envío desde 99 CZK a un punto de recogida Balíkovna, desde 149 CZK '
+        'por mensajero a su dirección. Confirmamos el importe exacto al pedir.',
         'Pago con código QR o transferencia bancaria.',
         'La devolución es posible: acordamos las condiciones al hacer el pedido.'],
 }
