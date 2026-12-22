@@ -6130,7 +6130,7 @@ CART_UI = {
         'back': 'В каталог косметики', 'goods': 'Товары', 'delivery': 'Доставка',
         'total': 'Итого', 'remove': 'Убрать', 'qty': 'Количество',
         'dTitle': 'Как доставить', 'addr': 'Адрес или пункт выдачи',
-        'name': 'Имя', 'phone': 'Телефон', 'note': 'Комментарий к заказу',
+        'name': 'Имя', 'surname': 'Фамилия', 'phone': 'Телефон', 'note': 'Комментарий к заказу',
         'submit': 'Отправить заказ в WhatsApp', 'orderNo': 'Заказ',
         'hint': 'Заказ откроется в WhatsApp — останется нажать «Отправить». '
                 'В ответ пришлём подтверждение и сумму к оплате.',
@@ -6144,7 +6144,7 @@ CART_UI = {
         'back': 'До каталогу косметики', 'goods': 'Товари', 'delivery': 'Доставка',
         'total': 'Разом', 'remove': 'Прибрати', 'qty': 'Кількість',
         'dTitle': 'Як доставити', 'addr': 'Адреса або пункт видачі',
-        'name': "Ім'я", 'phone': 'Телефон', 'note': 'Коментар до замовлення',
+        'name': "Ім'я", 'surname': 'Прізвище', 'phone': 'Телефон', 'note': 'Коментар до замовлення',
         'submit': 'Надіслати замовлення у WhatsApp', 'orderNo': 'Замовлення',
         'hint': 'Замовлення відкриється у WhatsApp — лишиться натиснути «Надіслати». '
                 'У відповідь надішлемо підтвердження і суму до сплати.',
@@ -6158,7 +6158,7 @@ CART_UI = {
         'back': 'Do katalogu kosmetiky', 'goods': 'Zboží', 'delivery': 'Doprava',
         'total': 'Celkem', 'remove': 'Odebrat', 'qty': 'Počet',
         'dTitle': 'Způsob doručení', 'addr': 'Adresa nebo výdejní místo',
-        'name': 'Jméno', 'phone': 'Telefon', 'note': 'Poznámka k objednávce',
+        'name': 'Jméno', 'surname': 'Příjmení', 'phone': 'Telefon', 'note': 'Poznámka k objednávce',
         'submit': 'Odeslat objednávku na WhatsApp', 'orderNo': 'Objednávka',
         'hint': 'Objednávka se otevře ve WhatsAppu — stačí stisknout „Odeslat“. '
                 'Odpovíme potvrzením a částkou k úhradě.',
@@ -6172,7 +6172,7 @@ CART_UI = {
         'back': 'To the cosmetics catalogue', 'goods': 'Items', 'delivery': 'Delivery',
         'total': 'Total', 'remove': 'Remove', 'qty': 'Quantity',
         'dTitle': 'Delivery method', 'addr': 'Address or pickup point',
-        'name': 'Name', 'phone': 'Phone', 'note': 'Note for the order',
+        'name': 'First name', 'surname': 'Last name', 'phone': 'Phone', 'note': 'Note for the order',
         'submit': 'Send the order on WhatsApp', 'orderNo': 'Order',
         'hint': 'The order opens in WhatsApp — you only press Send. '
                 'We reply with a confirmation and the amount to pay.',
@@ -6186,7 +6186,7 @@ CART_UI = {
         'back': 'Al catálogo de cosmética', 'goods': 'Productos', 'delivery': 'Envío',
         'total': 'Total', 'remove': 'Quitar', 'qty': 'Cantidad',
         'dTitle': 'Forma de entrega', 'addr': 'Dirección o punto de recogida',
-        'name': 'Nombre', 'phone': 'Teléfono', 'note': 'Comentario al pedido',
+        'name': 'Nombre', 'surname': 'Apellidos', 'phone': 'Teléfono', 'note': 'Comentario al pedido',
         'submit': 'Enviar el pedido por WhatsApp', 'orderNo': 'Pedido',
         'hint': 'El pedido se abre en WhatsApp — solo tienes que pulsar Enviar. '
                 'Respondemos con la confirmación y el importe a pagar.',
@@ -6532,9 +6532,10 @@ CART_PAGE_JS = r"""
   }
   document.getElementById('cart-send').addEventListener('click',function(){
     var nm=document.getElementById('cart-name').value.trim(),
+        sn=document.getElementById('cart-surname').value.trim(),
         ph=document.getElementById('cart-phone').value.trim();
     var warn=document.getElementById('cart-warn');
-    if(!nm||!ph){warn.hidden=false;return;}
+    if(!nm||!sn||!ph){warn.hidden=false;return;}
     warn.hidden=true;
     var c=HSCart.read(),d=dsel(),goods=0,lines=[],k;
     for(k in c){var it=c[k];goods+=it.p*it.n;
@@ -6545,7 +6546,7 @@ CART_PAGE_JS = r"""
       +'\n'+HS.goods+': '+goods+' '+HS.cur
       +'\n'+HS.delivery+': '+d.name+' \u2014 '+d.price+' '+HS.cur
       +'\n'+HS.total+': '+(goods+d.price)+' '+HS.cur
-      +'\n'+HS.name+': '+nm+'\n'+HS.phone+': '+ph
+      +'\n'+HS.name+': '+nm+' '+sn+'\n'+HS.phone+': '+ph
       +(addr?'\n'+HS.addr+': '+addr:'')
       +(note?'\n'+HS.note+': '+note:'');
     if(HS.mail){
@@ -6561,7 +6562,7 @@ CART_PAGE_JS = r"""
           headers:{'Content-Type':'application/json','Accept':'application/json'},
           body:JSON.stringify({_subject:'Hi Sisters \u2014 '+HS.orderNo+' '+ORD,
             _template:'table',_captcha:'false',
-            zakaz:ORD,imya:nm,telefon:ph,
+            zakaz:ORD,imya:nm,familiya:sn,telefon:ph,
             dostavka:d.name+' \u2014 '+d.price+' '+HS.cur,
             adres:addr||'\u2014',
             tovary:lines.join('\n'),
@@ -6593,6 +6594,7 @@ def cart_cfg(lang, city):
            'hello': WA_BOOK[lang]['msg'].split('!')[0] + '!',
            'wa': re.sub(r'[^0-9]', '', studios[city]['phone']),
            'dlv': dl, 'dlvOrder': [d['id'] for d in DELIVERY],
+           'surname': cu['surname'],
            'qrAcc': cu['qrAcc'], 'qrVs': cu['qrVs'],
            'mail': studios[city].get('email') or '',
            'acc': studios[city].get('iban') or '',
@@ -6635,7 +6637,8 @@ def build_cart(lang, city):
     <p id="cart-addr-w" hidden><label>{e(cu['addr'])}
       <input id="cart-addr" type="text" autocomplete="street-address"></label></p>
     <div class="cart-f2">
-      <label>{e(cu['name'])}<input id="cart-name" type="text" autocomplete="name" required></label>
+      <label>{e(cu['name'])}<input id="cart-name" type="text" autocomplete="given-name" required></label>
+      <label>{e(cu['surname'])}<input id="cart-surname" type="text" autocomplete="family-name" required></label>
       <label>{e(cu['phone'])}<input id="cart-phone" type="tel" autocomplete="tel" required></label>
     </div>
     <label>{e(cu['note'])}<textarea id="cart-note" rows="2"></textarea></label>
