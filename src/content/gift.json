@@ -23,7 +23,7 @@
    "onlineTitle": "Онлайн — обычно в течение часа",
    "onlineSteps": [
     "Напишите в WhatsApp: номинал и на чьё имя сертификат",
-    "Выставим счёт — оплата картой или переводом",
+    "Выставим счёт — оплата по QR-коду или переводом",
     "Пришлём сертификат на почту: распечатать или переслать в мессенджере"
    ],
    "offlineTitle": "Офлайн — в клинике",
@@ -54,7 +54,7 @@
    "onlineTitle": "Онлайн — зазвичай протягом години",
    "onlineSteps": [
     "Напишіть у WhatsApp: номінал і на чиє ім’я сертифікат",
-    "Виставимо рахунок — оплата карткою або переказом",
+    "Виставимо рахунок — оплата за QR-кодом або переказом",
     "Надішлемо сертифікат на пошту: роздрукувати або переслати в месенджері"
    ],
    "offlineTitle": "Офлайн — у клініці",
@@ -85,7 +85,7 @@
    "onlineTitle": "Online — obvykle do hodiny",
    "onlineSteps": [
     "Napište na WhatsApp hodnotu poukazu a jméno obdarované",
-    "Vystavíme fakturu — platba kartou nebo převodem",
+    "Vystavíme fakturu — platba QR kódem nebo převodem",
     "Pošleme poukaz na e-mail: vytisknout nebo přeposlat ve zprávách"
    ],
    "offlineTitle": "Osobně — na klinice",
@@ -116,7 +116,7 @@
    "onlineTitle": "Online — usually within an hour",
    "onlineSteps": [
     "Message us on WhatsApp with the amount and the recipient’s name",
-    "We send an invoice — pay by card or bank transfer",
+    "We send an invoice — pay by QR code or bank transfer",
     "We email you the certificate: print it or forward it in a messenger"
    ],
    "offlineTitle": "In person — at the clinic",
@@ -147,7 +147,7 @@
    "onlineTitle": "Online — normalmente en una hora",
    "onlineSteps": [
     "Escríbenos por WhatsApp con el importe y el nombre de quien la recibe",
-    "Te enviamos la factura — pago con tarjeta o transferencia",
+    "Te enviamos la factura — pago con código QR o transferencia",
     "Te mandamos la tarjeta por correo: para imprimir o reenviar por mensajería"
    ],
    "offlineTitle": "En persona — en la clínica",
@@ -169,5 +169,57 @@
   }
  },
  "min": 2000,
- "max": 20000
+ "max": 20000,
+ "bonus": {
+  "active": true,
+  "min": 5000,
+  "percent": 10,
+  "examples": [
+   5000,
+   10000,
+   15000
+  ],
+  "ui": {
+   "ru": {
+    "label": "Новогоднее предложение",
+    "title": "Дарите больше — платите меньше",
+    "rule": "Покупаете сертификат от 5 000 Kč — добавляем 10 % к его номиналу.",
+    "ex": "Платите",
+    "get": "дарите",
+    "note": "Бонус начисляем на сам сертификат: получатель потратит больше, чем вы заплатили. Сумма сверх 5 000 Kč — тоже с бонусом."
+   },
+   "uk": {
+    "label": "Новорічна пропозиція",
+    "title": "Даруйте більше — платіть менше",
+    "rule": "Купуєте сертифікат від 5 000 Kč — додаємо 10 % до його номіналу.",
+    "ex": "Платите",
+    "get": "даруєте",
+    "note": "Бонус нараховуємо на сам сертифікат: одержувач витратить більше, ніж ви заплатили. Сума понад 5 000 Kč — теж із бонусом."
+   },
+   "cs": {
+    "label": "Vánoční nabídka",
+    "title": "Darujte víc — zaplaťte míň",
+    "rule": "Koupíte poukaz od 5 000 Kč — přidáme 10 % k jeho hodnotě.",
+    "ex": "Zaplatíte",
+    "get": "darujete",
+    "note": "Bonus připisujeme na samotný poukaz: obdarovaný utratí víc, než jste zaplatili. Částka nad 5 000 Kč — také s bonusem."
+   },
+   "en": {
+    "label": "Holiday offer",
+    "title": "Give more — pay less",
+    "rule": "Buy a gift certificate from 5,000 Kč — we add 10 % to its value.",
+    "ex": "You pay",
+    "get": "they get",
+    "note": "The bonus goes onto the certificate itself: the person you give it to spends more than you paid. Any amount above 5,000 Kč gets the bonus too."
+   },
+   "es": {
+    "label": "Oferta de Navidad",
+    "title": "Regala más — paga menos",
+    "rule": "Compra un vale desde 5 000 Kč — añadimos un 10 % a su valor.",
+    "ex": "Pagas",
+    "get": "regalas",
+    "note": "El bono se suma al propio vale: quien lo recibe gasta más de lo que pagaste. Cualquier importe superior a 5 000 Kč también lleva bono."
+   }
+  }
+ }
 }
