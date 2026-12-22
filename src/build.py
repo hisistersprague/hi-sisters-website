@@ -6548,6 +6548,28 @@ CART_PAGE_JS = r"""
       +'\n'+HS.name+': '+nm+'\n'+HS.phone+': '+ph
       +(addr?'\n'+HS.addr+': '+addr:'')
       +(note?'\n'+HS.note+': '+note:'');
+    if(HS.mail){
+      /* Копия письмом через formsubmit.co: сайт статический, своей
+         отправки писем у него нет. Падение сервиса не должно ломать
+         заказ — поэтому ошибку глотаем, WhatsApp открывается в любом случае. */
+      try{
+        fetch('https://formsubmit.co/ajax/'+HS.mail,{
+          method:'POST',
+          /* keepalive: письмо уходит, даже если человек сразу закроет
+             вкладку и уйдёт в WhatsApp. Ответа не ждём. */
+          keepalive:true,
+          headers:{'Content-Type':'application/json','Accept':'application/json'},
+          body:JSON.stringify({_subject:'Hi Sisters \u2014 '+HS.orderNo+' '+ORD,
+            _template:'table',_captcha:'false',
+            zakaz:ORD,imya:nm,telefon:ph,
+            dostavka:d.name+' \u2014 '+d.price+' '+HS.cur,
+            adres:addr||'\u2014',
+            tovary:lines.join('\n'),
+            summa:(goods+d.price)+' '+HS.cur,
+            kommentariy:note||'\u2014'})
+        }).catch(function(){});
+      }catch(e){}
+    }
     window.open('https://wa.me/'+HS.wa+'?text='+encodeURIComponent(txt),'_blank','noopener');
     qr(goods+d.price);
   });
@@ -6572,6 +6594,7 @@ def cart_cfg(lang, city):
            'wa': re.sub(r'[^0-9]', '', studios[city]['phone']),
            'dlv': dl, 'dlvOrder': [d['id'] for d in DELIVERY],
            'qrAcc': cu['qrAcc'], 'qrVs': cu['qrVs'],
+           'mail': studios[city].get('email') or '',
            'acc': studios[city].get('iban') or '',
            'payee': studios[city].get('payee') or ''}
     return 'var HS=%s;' % json.dumps(cfg, ensure_ascii=False)
@@ -7295,9 +7318,6 @@ def build_compare_page(lang, city):
     return doc(lang, city, REL['compare'], 'services', title, desc, main, schema=sch,
                crumb=[(SERVICES_PAGE[lang]['h1'], REL['services']),
                       (compare['title'][lang], REL['compare'])])
-
-
-CUR_CODE = {'prague': 'CZK', 'valencia': 'EUR'}
 
 
 def price_offers(lang, city, url):
