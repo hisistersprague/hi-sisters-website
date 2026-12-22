@@ -9997,5 +9997,367 @@
    "en": "Scalp serum — for hair loss",
    "es": "Sérum capilar — para la caída del cabello"
   }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Visible Difference Cream",
+  "volume": "50 ml",
+  "price": 1444,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Крем — матирование и уход за зрелой кожей",
+   "uk": "Крем — матування і догляд за зрілою шкірою",
+   "cs": "Krém — zmatnění a péče o zralou pleť",
+   "en": "Cream — mattifying care for mature skin",
+   "es": "Crema — matificante para piel madura"
+  },
+  "ing": {
+   "ru": "Цетеарет-20, Цетеарет-12, PCA натрия, Цетилпальмитат, Масло подсолнечника",
+   "uk": "Цетеарет-20, Цетеарет-12, PCA натрію, Цетилпальмітат, Олія соняшнику",
+   "cs": "Ceteareth-20, Ceteareth-12, Sodium PCA, Cetyl palmitát, Slunečnicový olej",
+   "en": "Ceteareth-20, Ceteareth-12, Sodium PCA, Cetyl palmitate, Sunflower seed oil",
+   "es": "Ceteareth-20, Ceteareth-12, PCA de sodio, Palmitato de cetilo, Aceite de girasol"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "PDRN Cream",
+  "volume": "50 ml",
+  "price": 3043,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Крем с PDRN — увлажнение и упругость",
+   "uk": "Крем з PDRN — зволоження і пружність",
+   "cs": "Krém s PDRN — hydratace a pevnost",
+   "en": "Cream with PDRN — hydration and firmness",
+   "es": "Crema con PDRN — hidratación y firmeza"
+  },
+  "ing": {
+   "ru": "PDRN (полидезоксирибонуклеотид), Гиалуроновая кислота",
+   "uk": "PDRN (полідезоксирибонуклеотид), Гіалуронова кислота",
+   "cs": "PDRN (polydeoxyribonukleotid), Kyselina hyaluronová",
+   "en": "PDRN (polydeoxyribonucleotide), Hyaluronic acid",
+   "es": "PDRN (polidesoxirribonucleótido), Ácido hialurónico"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "NAD+ Serum",
+  "volume": "30 ml",
+  "price": 3493,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Сыворотка с NAD+ — тонус и сияние",
+   "uk": "Сироватка з NAD+ — тонус і сяйво",
+   "cs": "Sérum s NAD+ — tonus a rozjasnění",
+   "en": "Serum with NAD+ — firmness and radiance",
+   "es": "Sérum con NAD+ — firmeza y luminosidad"
+  },
+  "ing": {
+   "ru": "NAD+, Гиалуроновая кислота",
+   "uk": "NAD+, Гіалуронова кислота",
+   "cs": "NAD+, Kyselina hyaluronová",
+   "en": "NAD+, Hyaluronic acid",
+   "es": "NAD+, Ácido hialurónico"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Eye Contour Vitamin K",
+  "volume": "15 ml",
+  "price": 1564,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Крем для век — с витамином К",
+   "uk": "Крем для повік — з вітаміном К",
+   "cs": "Oční krém — s vitaminem K",
+   "en": "Eye cream — with vitamin K",
+   "es": "Contorno de ojos — con vitamina K"
+  },
+  "ing": {
+   "ru": "Matrixyl, Трипептид-7, Аргирелин, Лаурет-7, Гиалуроновая кислота, Экстракт граната, Витамин К",
+   "uk": "Matrixyl, Трипептид-7, Аргірелін, Лаурет-7, Гіалуронова кислота, Екстракт гранату, Вітамін К",
+   "cs": "Matrixyl, Tripeptid-7, Argireline, Laureth-7, Kyselina hyaluronová, Extrakt z granátového jablka, Vitamin K",
+   "en": "Matrixyl, Tripeptide-7, Argireline, Laureth-7, Hyaluronic acid, Pomegranate extract, Vitamin K",
+   "es": "Matrixyl, Tripéptido-7, Argireline, Laureth-7, Ácido hialurónico, Extracto de granada, Vitamina K"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "SPF Protector 50+ Vitamin C",
+  "volume": "50 ml",
+  "price": 835,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Крем SPF 50+ с витамином С — защита от солнца",
+   "uk": "Крем SPF 50+ з вітаміном С — захист від сонця",
+   "cs": "Krém SPF 50+ s vitaminem C — ochrana před sluncem",
+   "en": "Cream SPF 50+ with vitamin C — sun protection",
+   "es": "Crema SPF 50+ con vitamina C — protección solar"
+  },
+  "ing": {
+   "ru": "Липосомальные солнцезащитные фильтры без нефтепродуктов, Витамин С, Экстракт мимозы",
+   "uk": "Ліпосомальні сонцезахисні фільтри без нафтопродуктів, Вітамін С, Екстракт мімози",
+   "cs": "Lipozomální UV filtry bez ropných derivátů, Vitamin C, Extrakt z mimózy",
+   "en": "Liposomal sunscreens free from petroleum derivatives, Vitamin C, Mimosa extract",
+   "es": "Filtros solares liposomales sin derivados del petróleo, Vitamina C, Extracto de mimosa"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "SPF Protector 50+ Oil Free Color",
+  "volume": "50 ml",
+  "price": 771,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Крем SPF 50+ с тоном, без масел",
+   "uk": "Крем SPF 50+ з тоном, без олій",
+   "cs": "Krém SPF 50+ s tónem, bez olejů",
+   "en": "Tinted oil-free cream SPF 50+",
+   "es": "Crema SPF 50+ con color, sin aceites"
+  },
+  "ing": {
+   "ru": "Этилгексилметоксициннамат, Бутилметоксидибензоилметан, Октокрилен, Гиалуронат натрия, Экстракт ромашки, Молочная кислота, Бисаболол, Соевый белок, Супероксиддисмутаза, Витамин Е",
+   "uk": "Етилгексилметоксицинамат, Бутилметоксидибензоїлметан, Октокрилен, Гіалуронат натрію, Екстракт ромашки, Молочна кислота, Бісаболол, Соєвий білок, Супероксиддисмутаза, Вітамін Е",
+   "cs": "Ethylhexyl methoxycinnamát, Butyl methoxydibenzoylmethan, Octocrylen, Hyaluronát sodný, Extrakt z heřmánku, Kyselina mléčná, Bisabolol, Sójový protein, Superoxiddismutáza, Vitamin E",
+   "en": "Ethylhexyl methoxycinnamate, Butyl methoxydibenzoylmethane, Octocrylene, Sodium hyaluronate, Chamomile extract, Lactic acid, Bisabolol, Soybean protein, Superoxide dismutase, Vitamin E",
+   "es": "Metoxicinamato de etilhexilo, Butil metoxidibenzoilmetano, Octocrileno, Hialuronato de sodio, Extracto de manzanilla, Ácido láctico, Bisabolol, Proteína de soja, Superóxido dismutasa, Vitamina E"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Antarcticine Mask",
+  "volume": "14 × 30 ml",
+  "price": 4403,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Тканевые маски — восстановление и увлажнение",
+   "uk": "Тканинні маски — відновлення і зволоження",
+   "cs": "Plátýnkové masky — obnova a hydratace",
+   "en": "Sheet masks — recovery and hydration",
+   "es": "Mascarillas — recuperación e hidratación"
+  },
+  "ing": {
+   "ru": "Антарктицин, Конский каштан, Гиалуронат натрия, Гидроксид натрия",
+   "uk": "Антарктицин, Кінський каштан, Гіалуронат натрію, Гідроксид натрію",
+   "cs": "Antarcticine, Jírovec maďal, Hyaluronát sodný, Hydroxid sodný",
+   "en": "Antarcticine, Horse chestnut, Sodium hyaluronate, Sodium hydroxide",
+   "es": "Antarcticine, Castaño de Indias, Hialuronato de sodio, Hidróxido de sodio"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Panthenol Mask",
+  "volume": "14 × 30 ml",
+  "price": 4392,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Тканевые маски — успокоение кожи",
+   "uk": "Тканинні маски — заспокоєння шкіри",
+   "cs": "Plátýnkové masky — zklidnění pleti",
+   "en": "Sheet masks — soothing",
+   "es": "Mascarillas — calmantes"
+  },
+  "ing": {
+   "ru": "Пантенол, Поливинилпирролидон, Ксантановая камедь",
+   "uk": "Пантенол, Полівінілпіролідон, Ксантанова камедь",
+   "cs": "Panthenol, Polyvinylpyrrolidon, Xanthanová guma",
+   "en": "Panthenol, Polyvinylpyrrolidone, Xanthan gum",
+   "es": "Pantenol, Polivinilpirrolidona, Goma xantana"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Regenerative Mask",
+  "volume": "14 × 30 ml",
+  "price": 4432,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Тканевые маски — восстановление",
+   "uk": "Тканинні маски — відновлення",
+   "cs": "Plátýnkové masky — obnova",
+   "en": "Sheet masks — recovery",
+   "es": "Mascarillas — recuperación"
+  },
+  "ing": {
+   "ru": "Глицерин, Экстракт овса, Цветок календулы, Лаурет-9, Пантенол",
+   "uk": "Гліцерин, Екстракт вівса, Квітка календули, Лаурет-9, Пантенол",
+   "cs": "Glycerin, Extrakt z ovsa, Květ měsíčku, Laureth-9, Panthenol",
+   "en": "Glycerin, Oat kernel extract, Calendula flower, Laureth-9, Panthenol",
+   "es": "Glicerina, Extracto de avena, Flor de caléndula, Laureth-9, Pantenol"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Peptide Booster Mask",
+  "volume": "14 × 30 ml",
+  "price": 4567,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Тканевые маски — пептиды против морщин",
+   "uk": "Тканинні маски — пептиди проти зморщок",
+   "cs": "Plátýnkové masky — peptidy proti vráskám",
+   "en": "Sheet masks — peptides for wrinkles",
+   "es": "Mascarillas — péptidos antiarrugas"
+  },
+  "ing": {
+   "ru": "Бутиленгликоль, Ацетилгексапептид-8, Каприлилгликоль, Ацетилтетрапептид-5, Полисорбат 20, Пальмитоил-трипептид-1, Пальмитоил-тетрапептид-7",
+   "uk": "Бутиленгліколь, Ацетилгексапептид-8, Каприлілгліколь, Ацетилтетрапептид-5, Полісорбат 20, Пальмітоїл-трипептид-1, Пальмітоїл-тетрапептид-7",
+   "cs": "Butylenglykol, Acetyl hexapeptid-8, Kaprylylglykol, Acetyl tetrapeptid-5, Polysorbát 20, Palmitoyl tripeptid-1, Palmitoyl tetrapeptid-7",
+   "en": "Butylene glycol, Acetyl hexapeptide-8, Caprylyl glycol, Acetyl tetrapeptide-5, Polysorbate 20, Palmitoyl tripeptide-1, Palmitoyl tetrapeptide-7",
+   "es": "Butilenglicol, Acetil hexapéptido-8, Caprilil glicol, Acetil tetrapéptido-5, Polisorbato 20, Palmitoil tripéptido-1, Palmitoil tetrapéptido-7"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Exosome Mask",
+  "volume": "14 × 30 ml",
+  "price": 4974,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Тканевые маски с экзосомами",
+   "uk": "Тканинні маски з екзосомами",
+   "cs": "Plátýnkové masky s exozomy",
+   "en": "Sheet masks with exosomes",
+   "es": "Mascarillas con exosomas"
+  },
+  "ing": {
+   "ru": "Экзосомы, Экстракт арбуза, Экстракт грейпфрута, Эпидермальные факторы роста",
+   "uk": "Екзосоми, Екстракт кавуна, Екстракт грейпфрута, Епідермальні фактори росту",
+   "cs": "Exozomy, Extrakt z melounu, Extrakt z grapefruitu, Epidermální růstové faktory",
+   "en": "Exosomes, Watermelon extract, Grapefruit extract, Epidermal growth factors",
+   "es": "Exosomas, Extracto de sandía, Extracto de pomelo, Factores de crecimiento epidérmico"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "ANTIOX",
+  "volume": "30 капс.",
+  "price": 2712,
+  "cur": "CZK",
+  "cat": "body",
+  "stock": "pre",
+  "img": "",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Капсулы — приём внутрь",
+   "uk": "Капсули — прийом усередину",
+   "cs": "Kapsle — k vnitřnímu užití",
+   "en": "Capsules — to take by mouth",
+   "es": "Cápsulas — para tomar por vía oral"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "DETOX",
+  "volume": "40 капс.",
+  "price": 1760,
+  "cur": "CZK",
+  "cat": "body",
+  "stock": "pre",
+  "img": "",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Капсулы — приём внутрь",
+   "uk": "Капсули — прийом усередину",
+   "cs": "Kapsle — k vnitřnímu užití",
+   "en": "Capsules — to take by mouth",
+   "es": "Cápsulas — para tomar por vía oral"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "PHOTOPROTECT",
+  "volume": "30 капс.",
+  "price": 1632,
+  "cur": "CZK",
+  "cat": "body",
+  "stock": "pre",
+  "img": "",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Капсулы — приём внутрь",
+   "uk": "Капсули — прийом усередину",
+   "cs": "Kapsle — k vnitřnímu užití",
+   "en": "Capsules — to take by mouth",
+   "es": "Cápsulas — para tomar por vía oral"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "THERMOLIFT",
+  "volume": "40 капс.",
+  "price": 1738,
+  "cur": "CZK",
+  "cat": "body",
+  "stock": "pre",
+  "img": "",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Капсулы — приём внутрь",
+   "uk": "Капсули — прийом усередину",
+   "cs": "Kapsle — k vnitřnímu užití",
+   "en": "Capsules — to take by mouth",
+   "es": "Cápsulas — para tomar por vía oral"
+  }
  }
 ]
