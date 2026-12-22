@@ -8815,5 +8815,1187 @@
    "en": "kojic acid, liquorice root, ursolic acid, phytic acid, white mulberry",
    "es": "ácido kójico, raíz de regaliz, ácido ursólico, ácido fítico, morera blanca"
   }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Cleansing Milk Solution",
+  "volume": "200 ml",
+  "price": 521,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-cleansing-milk-solution-200-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Молочко — очищение лица",
+   "uk": "Молочко — очищення обличчя",
+   "cs": "Mléko — čištění pleti",
+   "en": "Milk — facial cleansing",
+   "es": "Leche — limpieza facial"
+  },
+  "ing": {
+   "ru": "Ромашка, Глицерин, Аллантоин",
+   "uk": "Ромашка, Гліцерин, Алантоїн",
+   "cs": "Heřmánek, Glycerin, Allantoin",
+   "en": "Chamomile, Glycerin, Allantoin",
+   "es": "Manzanilla, Glicerina, Alantoína"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Facial Tonic Exfoliator",
+  "volume": "200 ml",
+  "price": 563,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-facial-tonic-exfoliator-200-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Тоник-эксфолиант — отшелушивание",
+   "uk": "Тонік-ексфоліант — відлущування",
+   "cs": "Tonikum-exfoliátor — odlupování",
+   "en": "Tonic exfoliator — gentle exfoliation",
+   "es": "Tónico exfoliante — exfoliación suave"
+  },
+  "ing": {
+   "ru": "Алоэ вера, Аллантоин, Витамин B3, Салициловая кислота",
+   "uk": "Алое вера, Алантоїн, Вітамін B3, Саліцилова кислота",
+   "cs": "Aloe vera, Allantoin, Vitamin B3, Kyselina salicylová",
+   "en": "Aloe vera, Allantoin, Vitamin B3, Salicylic acid",
+   "es": "Aloe vera, Alantoína, Vitamina B3, Ácido salicílico"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Cleansing Foam Solution",
+  "volume": "200 ml",
+  "price": 935,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-cleansing-foam-solution-200-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Пенка — очищение лица",
+   "uk": "Пінка — очищення обличчя",
+   "cs": "Pěna — čištění pleti",
+   "en": "Foam — facial cleansing",
+   "es": "Espuma — limpieza facial"
+  },
+  "ing": {
+   "ru": "Citrustem, Апельсиновая вода, Ниацинамид",
+   "uk": "Citrustem, Апельсинова вода, Ніацинамід",
+   "cs": "Citrustem, Pomerančová voda, Niacinamid",
+   "en": "Citrustem, Orange water, Niacinamide",
+   "es": "Citrustem, Agua de naranja, Niacinamida"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Aloe Vera Gel",
+  "volume": "200 ml",
+  "price": 502,
+  "cur": "CZK",
+  "cat": "body",
+  "stock": "pre",
+  "img": "catalog/skd-aloe-vera-gel-200-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Гель алоэ — после солнца и эпиляции",
+   "uk": "Гель алое — після сонця та епіляції",
+   "cs": "Aloe gel — po slunci a epilaci",
+   "en": "Aloe gel — after sun and hair removal",
+   "es": "Gel de aloe — tras el sol y la depilación"
+  },
+  "ing": {
+   "ru": "Сок листьев алоэ вера, 100 %",
+   "uk": "Сік листя алое вера, 100 %",
+   "cs": "Šťáva z listů aloe vera, 100 %",
+   "en": "Aloe barbadensis leaf juice, 100%",
+   "es": "Jugo de hoja de aloe vera, 100 %"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Biphasic Pro",
+  "volume": "200 ml",
+  "price": 722,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-biphasic-pro-200-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Двухфазное средство — снятие макияжа",
+   "uk": "Двофазний засіб — зняття макіяжу",
+   "cs": "Dvoufázový přípravek — odlíčení",
+   "en": "Biphasic remover — make-up removal",
+   "es": "Desmaquillante bifásico — ojos y labios"
+  },
+  "ing": {
+   "ru": "Экстракт корня моркови, Бета-каротин, Масло подсолнечника",
+   "uk": "Екстракт кореня моркви, Бета-каротин, Олія соняшнику",
+   "cs": "Extrakt z kořene mrkve, Beta-karoten, Slunečnicový olej",
+   "en": "Carrot root extract, Beta-carotene, Sunflower seed oil",
+   "es": "Extracto de raíz de zanahoria, Betacaroteno, Aceite de girasol"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Antiaging Cream",
+  "volume": "50 ml",
+  "price": 1306,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-antiaging-cream-50-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Крем — против морщин",
+   "uk": "Крем — проти зморщок",
+   "cs": "Krém — proti vráskám",
+   "en": "Cream — for wrinkles",
+   "es": "Crema — antiarrugas"
+  },
+  "ing": {
+   "ru": "Глицерин, Молочная кислота, Серин, Мочевина, Аллантоин, Гиалуронат натрия, Пальмитоил-трипептид-1, Пальмитоил-тетрапептид-7",
+   "uk": "Гліцерин, Молочна кислота, Серин, Сечовина, Алантоїн, Гіалуронат натрію, Пальмітоїл-трипептид-1, Пальмітоїл-тетрапептид-7",
+   "cs": "Glycerin, Kyselina mléčná, Serin, Urea, Allantoin, Hyaluronát sodný, Palmitoyl tripeptid-1, Palmitoyl tetrapeptid-7",
+   "en": "Glycerin, Lactic acid, Serine, Urea, Allantoin, Sodium hyaluronate, Palmitoyl tripeptide-1, Palmitoyl tetrapeptide-7",
+   "es": "Glicerina, Ácido láctico, Serina, Urea, Alantoína, Hialuronato de sodio, Palmitoil tripéptido-1, Palmitoil tetrapéptido-7"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Glutathione Cream",
+  "volume": "50 ml",
+  "price": 2375,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-glutathione-cream-50-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Крем — выравнивание тона",
+   "uk": "Крем — вирівнювання тону",
+   "cs": "Krém — sjednocení tónu",
+   "en": "Cream — for an even skin tone",
+   "es": "Crema — tono uniforme"
+  },
+  "ing": {
+   "ru": "Глутатион, Центелла азиатская, Корень солодки, Фермент аспергилла, Вода киви, Корень софоры, Аллантоин",
+   "uk": "Глутатіон, Центела азійська, Корінь солодки, Фермент аспергілу, Вода ківі, Корінь софори, Алантоїн",
+   "cs": "Glutathion, Centella asijská, Kořen lékořice, Aspergillus ferment, Kiwi voda, Kořen sophory, Allantoin",
+   "en": "Glutathione, Centella asiatica, Licorice root, Aspergillus ferment, Kiwi fruit water, Sophora root, Allantoin",
+   "es": "Glutatión, Centella asiática, Raíz de regaliz, Fermento de Aspergillus, Agua de kiwi, Raíz de sófora, Alantoína"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "SKD Melano Cream",
+  "volume": "30 ml",
+  "price": 2503,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-skd-melano-cream-30-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Крем — при пигментации",
+   "uk": "Крем — при пігментації",
+   "cs": "Krém — při pigmentaci",
+   "en": "Cream — for dark spots",
+   "es": "Crema — para manchas"
+  },
+  "ing": {
+   "ru": "Койевая кислота, Салициловая кислота, Молочная кислота, Фитиновая кислота, Витамин С, Аллантоин, Арбутин",
+   "uk": "Коєва кислота, Саліцилова кислота, Молочна кислота, Фітинова кислота, Вітамін С, Алантоїн, Арбутин",
+   "cs": "Kyselina kojová, Kyselina salicylová, Kyselina mléčná, Kyselina fytová, Vitamin C, Allantoin, Arbutin",
+   "en": "Kojic acid, Salicylic acid, Lactic acid, Phytic acid, Vitamin C, Allantoin, Arbutin",
+   "es": "Ácido kójico, Ácido salicílico, Ácido láctico, Ácido fítico, Vitamina C, Alantoína, Arbutina"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Redness Cream",
+  "volume": "50 ml",
+  "price": 2092,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-redness-cream-50-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Крем — при покраснении и чувствительности",
+   "uk": "Крем — при почервонінні та чутливості",
+   "cs": "Krém — při zarudnutí a citlivosti",
+   "en": "Cream — for redness and sensitivity",
+   "es": "Crema — para rojeces y piel sensible"
+  },
+  "ing": {
+   "ru": "Арника горная, Лист зелёного чая, Соевое масло, Дикаприлилкарбонат, Цетеарилэтилгексаноат, Кококаприлат, Триглицериды C10-18",
+   "uk": "Арніка гірська, Лист зеленого чаю, Соєва олія, Дикаприлілкарбонат, Цетеарилетилгексаноат, Кококаприлат, Тригліцериди C10-18",
+   "cs": "Arnika horská, List zeleného čaje, Sójový olej, Dikaprylyl karbonát, Cetearyl ethylhexanoát, Coco-kaprylát, Triglyceridy C10-18",
+   "en": "Arnica montana, Green tea leaf, Soybean oil, Dicaprylyl carbonate, Cetearyl ethylhexanoate, Coco-caprylate, C10-18 triglycerides",
+   "es": "Árnica montana, Hoja de té verde, Aceite de soja, Carbonato de dicaprililo, Etilhexanoato de cetearilo, Coco-caprilato, Triglicéridos C10-18"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Hyal-4 Cream",
+  "volume": "50 ml",
+  "price": 2192,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-hyal-4-cream-50-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Крем — увлажнение с гиалуроновой кислотой",
+   "uk": "Крем — зволоження з гіалуроновою кислотою",
+   "cs": "Krém — hydratace s kyselinou hyaluronovou",
+   "en": "Cream — hydration with hyaluronic acid",
+   "es": "Crema — hidratación con ácido hialurónico"
+  },
+  "ing": {
+   "ru": "4 гиалуроновые кислоты, Ниацинамид, Аллантоин, Лимонная кислота, Лактат натрия",
+   "uk": "4 гіалуронові кислоти, Ніацинамід, Алантоїн, Лимонна кислота, Лактат натрію",
+   "cs": "4 kyseliny hyaluronové, Niacinamid, Allantoin, Kyselina citronová, Laktát sodný",
+   "en": "Four hyaluronic acids, Niacinamide, Allantoin, Citric acid, Sodium lactate",
+   "es": "Cuatro ácidos hialurónicos, Niacinamida, Alantoína, Ácido cítrico, Lactato de sodio"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Regenerative Cream",
+  "volume": "50 ml",
+  "price": 985,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-regenerative-cream-50-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Крем — восстановление кожи",
+   "uk": "Крем — відновлення шкіри",
+   "cs": "Krém — obnova pleti",
+   "en": "Cream — skin recovery",
+   "es": "Crema — recuperación de la piel"
+  },
+  "ing": {
+   "ru": "Алоэ вера, Гидролизованный соевый белок, Масло абрикосовой косточки, Лист мимозы тенуифлора",
+   "uk": "Алое вера, Гідролізований соєвий білок, Олія абрикосової кісточки, Лист мімози тенуіфлора",
+   "cs": "Aloe vera, Hydrolyzovaný sójový protein, Meruňkový olej, List mimosa tenuiflora",
+   "en": "Aloe vera, Hydrolyzed soy protein, Apricot kernel oil, Mimosa tenuiflora leaf",
+   "es": "Aloe vera, Proteína de soja hidrolizada, Aceite de hueso de albaricoque, Hoja de mimosa tenuiflora"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Moisturizing Cream",
+  "volume": "50 ml",
+  "price": 1005,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-moisturizing-cream-50-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Крем — увлажнение с SPF 15",
+   "uk": "Крем — зволоження з SPF 15",
+   "cs": "Krém — hydratace s SPF 15",
+   "en": "Cream — hydration with SPF 15",
+   "es": "Crema — hidratación con SPF 15"
+  },
+  "ing": {
+   "ru": "Лист мимозы тенуифлора, Ретинилпальмитат, Глицерин, Серин, Витамин Е",
+   "uk": "Лист мімози тенуіфлора, Ретинілпальмітат, Гліцерин, Серин, Вітамін Е",
+   "cs": "List mimosa tenuiflora, Retinyl palmitát, Glycerin, Serin, Vitamin E",
+   "en": "Mimosa tenuiflora leaf, Retinyl palmitate, Glycerin, Serine, Vitamin E",
+   "es": "Hoja de mimosa tenuiflora, Palmitato de retinilo, Glicerina, Serina, Vitamina E"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Lumin C Cream",
+  "volume": "50 ml",
+  "price": 1452,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-lumin-c-cream-50-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Крем — витамин С, для сияния",
+   "uk": "Крем — вітамін С, для сяйва",
+   "cs": "Krém — vitamin C, pro rozjasnění",
+   "en": "Cream — vitamin C for radiance",
+   "es": "Crema — vitamina C para luminosidad"
+  },
+  "ing": {
+   "ru": "4 гиалуроновые кислоты, Витамин С, Апельсиновая вода",
+   "uk": "4 гіалуронові кислоти, Вітамін С, Апельсинова вода",
+   "cs": "4 kyseliny hyaluronové, Vitamin C, Pomerančová voda",
+   "en": "Four hyaluronic acids, Vitamin C, Sweet orange water",
+   "es": "Cuatro ácidos hialurónicos, Vitamina C, Agua de naranja dulce"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Arbutin Cream",
+  "volume": "50 ml",
+  "price": 2039,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-arbutin-cream-50-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Крем — против пигментных пятен",
+   "uk": "Крем — проти пігментних плям",
+   "cs": "Krém — proti pigmentovým skvrnám",
+   "en": "Cream — for pigment spots",
+   "es": "Crema — contra las manchas"
+  },
+  "ing": {
+   "ru": "Альфа-арбутин, Гиалуроновая кислота, Аллантоин",
+   "uk": "Альфа-арбутин, Гіалуронова кислота, Алантоїн",
+   "cs": "Alfa-arbutin, Kyselina hyaluronová, Allantoin",
+   "en": "Alpha-arbutin, Hyaluronic acid, Allantoin",
+   "es": "Alfa-arbutina, Ácido hialurónico, Alantoína"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Golden Cream",
+  "volume": "50 ml",
+  "price": 2804,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-golden-cream-50-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Крем — для зрелой кожи",
+   "uk": "Крем — для зрілої шкіри",
+   "cs": "Krém — pro zralou pleť",
+   "en": "Cream — for mature skin",
+   "es": "Crema — para piel madura"
+  },
+  "ing": {
+   "ru": "Алоэ вера, Аргирелин, Органический кремний, Гиалуроновая кислота, ДНК натрия",
+   "uk": "Алое вера, Аргірелін, Органічний кремній, Гіалуронова кислота, ДНК натрію",
+   "cs": "Aloe vera, Argireline, Organický křemík, Kyselina hyaluronová, Sodium DNA",
+   "en": "Aloe vera, Argireline, Organic silicon, Hyaluronic acid, Sodium DNA",
+   "es": "Aloe vera, Argireline, Silicio orgánico, Ácido hialurónico, ADN de sodio"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Probiotic Cream",
+  "volume": "50 ml",
+  "price": 2092,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-probiotic-cream-50-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Крем — защита от городской среды",
+   "uk": "Крем — захист від міського середовища",
+   "cs": "Krém — ochrana v městském prostředí",
+   "en": "Cream — protection in the city",
+   "es": "Crema — protección en la ciudad"
+  },
+  "ing": {
+   "ru": "Экстракт фермента альтеромонас, Гиалуронат натрия, Сорбит",
+   "uk": "Екстракт ферменту альтеромонас, Гіалуронат натрію, Сорбіт",
+   "cs": "Extrakt z fermentu alteromonas, Hyaluronát sodný, Sorbitol",
+   "en": "Alteromonas ferment extract, Sodium hyaluronate, Sorbitol",
+   "es": "Extracto de fermento de Alteromonas, Hialuronato de sodio, Sorbitol"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Peptide Booster Cream",
+  "volume": "50 ml",
+  "price": 2192,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-peptide-booster-cream-50-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Крем — пептиды против морщин",
+   "uk": "Крем — пептиди проти зморщок",
+   "cs": "Krém — peptidy proti vráskám",
+   "en": "Cream — peptides for wrinkles",
+   "es": "Crema — péptidos antiarrugas"
+  },
+  "ing": {
+   "ru": "Ниацинамид, Гексапептид-49, Гексапептид-10, Витамин С, Витамин Е, Ацетилоктапептид-3",
+   "uk": "Ніацинамід, Гексапептид-49, Гексапептид-10, Вітамін С, Вітамін Е, Ацетилоктапептид-3",
+   "cs": "Niacinamid, Hexapeptid-49, Hexapeptid-10, Vitamin C, Vitamin E, Acetyl oktapeptid-3",
+   "en": "Niacinamide, Hexapeptide-49, Hexapeptide-10, Vitamin C, Vitamin E, Acetyl octapeptide-3",
+   "es": "Niacinamida, Hexapéptido-49, Hexapéptido-10, Vitamina C, Vitamina E, Acetil octapéptido-3"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "EXO-Ageless Cream",
+  "volume": "50 ml",
+  "price": 2927,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-exo-ageless-cream-50-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Крем с экзосомами — для зрелой кожи",
+   "uk": "Крем з екзосомами — для зрілої шкіри",
+   "cs": "Krém s exozomy — pro zralou pleť",
+   "en": "Cream with exosomes — for mature skin",
+   "es": "Crema con exosomas — para piel madura"
+  },
+  "ing": {
+   "ru": "Внеклеточные везикулы галактомицеса, Транексамовая кислота, Внеклеточные везикулы лактобактерий",
+   "uk": "Позаклітинні везикули галактоміцесу, Транексамова кислота, Позаклітинні везикули лактобактерій",
+   "cs": "Extracelulární vezikuly galactomyces, Kyselina tranexamová, Extracelulární vezikuly lactobacillus",
+   "en": "Galactomyces extracellular vesicles, Tranexamic acid, Lactobacillus extracellular vesicles",
+   "es": "Vesículas extracelulares de Galactomyces, Ácido tranexámico, Vesículas extracelulares de Lactobacillus"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "EXO-Whitening Cream",
+  "volume": "50 ml",
+  "price": 3084,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-exo-whitening-cream-50-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Крем с экзосомами — при пигментации",
+   "uk": "Крем з екзосомами — при пігментації",
+   "cs": "Krém s exozomy — při pigmentaci",
+   "en": "Cream with exosomes — for dark spots",
+   "es": "Crema con exosomas — para manchas"
+  },
+  "ing": {
+   "ru": "Внеклеточные везикулы галактомицеса, Транексамовая кислота, Внеклеточные везикулы лактобактерий",
+   "uk": "Позаклітинні везикули галактоміцесу, Транексамова кислота, Позаклітинні везикули лактобактерій",
+   "cs": "Extracelulární vezikuly galactomyces, Kyselina tranexamová, Extracelulární vezikuly lactobacillus",
+   "en": "Galactomyces extracellular vesicles, Tranexamic acid, Lactobacillus extracellular vesicles",
+   "es": "Vesículas extracelulares de Galactomyces, Ácido tranexámico, Vesículas extracelulares de Lactobacillus"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Eye Contour Cream",
+  "volume": "15 ml",
+  "price": 1425,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-eye-contour-cream-15-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Крем для век — против морщин",
+   "uk": "Крем для повік — проти зморщок",
+   "cs": "Oční krém — proti vráskám",
+   "en": "Eye cream — for wrinkles",
+   "es": "Contorno de ojos — antiarrugas"
+  },
+  "ing": {
+   "ru": "Миндальная кислота, Глутатион, Пальмитоил-трипептид-1, Пальмитоил-тетрапептид-7, Ацетилгексапептид-8, Гиалуронат натрия",
+   "uk": "Мигдалева кислота, Глутатіон, Пальмітоїл-трипептид-1, Пальмітоїл-тетрапептид-7, Ацетилгексапептид-8, Гіалуронат натрію",
+   "cs": "Kyselina mandlová, Glutathion, Palmitoyl tripeptid-1, Palmitoyl tetrapeptid-7, Acetyl hexapeptid-8, Hyaluronát sodný",
+   "en": "Mandelic acid, Glutathione, Palmitoyl tripeptide-1, Palmitoyl tetrapeptide-7, Acetyl hexapeptide-8, Sodium hyaluronate",
+   "es": "Ácido mandélico, Glutatión, Palmitoil tripéptido-1, Palmitoil tetrapéptido-7, Acetil hexapéptido-8, Hialuronato de sodio"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Lumin C Serum",
+  "volume": "30 ml",
+  "price": 1611,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-lumin-c-serum-30-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Сыворотка — витамин С и гиалуроновая кислота",
+   "uk": "Сироватка — вітамін С і гіалуронова кислота",
+   "cs": "Sérum — vitamin C a kyselina hyaluronová",
+   "en": "Serum — vitamin C and hyaluronic acid",
+   "es": "Sérum — vitamina C y ácido hialurónico"
+  },
+  "ing": {
+   "ru": "4 гиалуроновые кислоты, Витамин С, Полипропандиол-4, Акмелла",
+   "uk": "4 гіалуронові кислоти, Вітамін С, Поліпропандіол-4, Акмелла",
+   "cs": "4 kyseliny hyaluronové, Vitamin C, Polypropanediol-4, Acmella",
+   "en": "Four hyaluronic acids, Vitamin C, Polypropanediol-4, Acmella",
+   "es": "Cuatro ácidos hialurónicos, Vitamina C, Polipropanodiol-4, Acmella"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Hyal-4 Serum",
+  "volume": "30 ml",
+  "price": 2010,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-hyal-4-serum-30-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Сыворотка — четыре гиалуроновые кислоты",
+   "uk": "Сироватка — чотири гіалуронові кислоти",
+   "cs": "Sérum — čtyři kyseliny hyaluronové",
+   "en": "Serum — four hyaluronic acids",
+   "es": "Sérum — cuatro ácidos hialurónicos"
+  },
+  "ing": {
+   "ru": "4 гиалуроновые кислоты, PCA натрия, Трегалоза, Аллантоин, Глюкоза",
+   "uk": "4 гіалуронові кислоти, PCA натрію, Трегалоза, Алантоїн, Глюкоза",
+   "cs": "4 kyseliny hyaluronové, Sodium PCA, Trehalóza, Allantoin, Glukóza",
+   "en": "Four hyaluronic acids, Sodium PCA, Trehalose, Allantoin, Glucose",
+   "es": "Cuatro ácidos hialurónicos, PCA de sodio, Trehalosa, Alantoína, Glucosa"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Visible Difference Serum",
+  "volume": "30 ml",
+  "price": 1900,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-visible-difference-serum-30-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Сыворотка с ретинолом — против морщин",
+   "uk": "Сироватка з ретинолом — проти зморщок",
+   "cs": "Sérum s retinolem — proti vráskám",
+   "en": "Serum with retinol — for wrinkles",
+   "es": "Sérum con retinol — antiarrugas"
+  },
+  "ing": {
+   "ru": "Ретинол, Глицерин, Лецитин, Масло подсолнечника",
+   "uk": "Ретинол, Гліцерин, Лецитин, Олія соняшнику",
+   "cs": "Retinol, Glycerin, Lecitin, Slunečnicový olej",
+   "en": "Retinol, Glycerin, Lecithin, Sunflower seed oil",
+   "es": "Retinol, Glicerina, Lecitina, Aceite de girasol"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Eyessence Booster Serum",
+  "volume": "15 ml",
+  "price": 948,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-eyessence-booster-serum-15-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Сыворотка для век — увлажнение",
+   "uk": "Сироватка для повік — зволоження",
+   "cs": "Oční sérum — hydratace",
+   "en": "Eye serum — hydration",
+   "es": "Sérum de ojos — hidratación"
+  },
+  "ing": {
+   "ru": "Гиалуронат натрия, Ацетилгексапептид-8",
+   "uk": "Гіалуронат натрію, Ацетилгексапептид-8",
+   "cs": "Hyaluronát sodný, Acetyl hexapeptid-8",
+   "en": "Sodium hyaluronate, Acetyl hexapeptide-8",
+   "es": "Hialuronato de sodio, Acetil hexapéptido-8"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Peptide Booster Serum",
+  "volume": "30 ml",
+  "price": 2357,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-peptide-booster-serum-30-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Сыворотка — пептиды, морщины и тёмные круги",
+   "uk": "Сироватка — пептиди, зморшки й темні кола",
+   "cs": "Sérum — peptidy, vrásky a tmavé kruhy",
+   "en": "Serum — peptides, wrinkles, dark circles",
+   "es": "Sérum — péptidos, arrugas y ojeras"
+  },
+  "ing": {
+   "ru": "Ацетилтетрапептид-5, Гиалуронат натрия, Ацетилгексапептид-8",
+   "uk": "Ацетилтетрапептид-5, Гіалуронат натрію, Ацетилгексапептид-8",
+   "cs": "Acetyl tetrapeptid-5, Hyaluronát sodný, Acetyl hexapeptid-8",
+   "en": "Acetyl tetrapeptide-5, Sodium hyaluronate, Acetyl hexapeptide-8",
+   "es": "Acetil tetrapéptido-5, Hialuronato de sodio, Acetil hexapéptido-8"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "PDRN Serum",
+  "volume": "30 ml",
+  "price": 3387,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-pdrn-serum-30-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Сыворотка с PDRN — восстановление кожи",
+   "uk": "Сироватка з PDRN — відновлення шкіри",
+   "cs": "Sérum s PDRN — obnova pleti",
+   "en": "Serum with PDRN — skin recovery",
+   "es": "Sérum con PDRN — recuperación de la piel"
+  },
+  "ing": {
+   "ru": "ДНК натрия, Гиалуронат натрия",
+   "uk": "ДНК натрію, Гіалуронат натрію",
+   "cs": "Sodium DNA, Hyaluronát sodný",
+   "en": "Sodium DNA, Sodium hyaluronate",
+   "es": "ADN de sodio, Hialuronato de sodio"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "EXO-Ageless Serum",
+  "volume": "30 ml",
+  "price": 2925,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-exo-ageless-serum-30-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Сыворотка с экзосомами — для зрелой кожи",
+   "uk": "Сироватка з екзосомами — для зрілої шкіри",
+   "cs": "Sérum s exozomy — pro zralou pleť",
+   "en": "Serum with exosomes — for mature skin",
+   "es": "Sérum con exosomas — para piel madura"
+  },
+  "ing": {
+   "ru": "Внеклеточные везикулы лактобактерий, Внеклеточные везикулы галактомицеса, Гексапептид-40, ш-олигопептид-1",
+   "uk": "Позаклітинні везикули лактобактерій, Позаклітинні везикули галактоміцесу, Гексапептид-40, ш-олігопептид-1",
+   "cs": "Extracelulární vezikuly lactobacillus, Extracelulární vezikuly galactomyces, Hexapeptid-40, sh-oligopeptid-1",
+   "en": "Lactobacillus extracellular vesicles, Galactomyces extracellular vesicles, Hexapeptide-40, sh-oligopeptide-1",
+   "es": "Vesículas extracelulares de Lactobacillus, Vesículas extracelulares de Galactomyces, Hexapéptido-40, sh-oligopéptido-1"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "EXO-Whitening Serum",
+  "volume": "30 ml",
+  "price": 3223,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-exo-whitening-serum-30-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Сыворотка с экзосомами — при пигментации",
+   "uk": "Сироватка з екзосомами — при пігментації",
+   "cs": "Sérum s exozomy — při pigmentaci",
+   "en": "Serum with exosomes — for dark spots",
+   "es": "Sérum con exosomas — para manchas"
+  },
+  "ing": {
+   "ru": "Внеклеточные везикулы галактомицеса, Транексамовая кислота, Внеклеточные везикулы лактобактерий",
+   "uk": "Позаклітинні везикули галактоміцесу, Транексамова кислота, Позаклітинні везикули лактобактерій",
+   "cs": "Extracelulární vezikuly galactomyces, Kyselina tranexamová, Extracelulární vezikuly lactobacillus",
+   "en": "Galactomyces extracellular vesicles, Tranexamic acid, Lactobacillus extracellular vesicles",
+   "es": "Vesículas extracelulares de Galactomyces, Ácido tranexámico, Vesículas extracelulares de Lactobacillus"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "EXO-Hair Serum",
+  "volume": "30 ml",
+  "price": 3087,
+  "cur": "CZK",
+  "cat": "hair-loss",
+  "stock": "pre",
+  "img": "catalog/skd-exo-hair-serum-30-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Сыворотка с экзосомами — при выпадении волос",
+   "uk": "Сироватка з екзосомами — при випадінні волосся",
+   "cs": "Sérum s exozomy — při padání vlasů",
+   "en": "Serum with exosomes — for hair loss",
+   "es": "Sérum con exosomas — para la caída del cabello"
+  },
+  "ing": {
+   "ru": "Внеклеточные везикулы лактобактерий, Внеклеточные везикулы галактомицеса, Биотиноил-трипептид-1, Фосфолипиды",
+   "uk": "Позаклітинні везикули лактобактерій, Позаклітинні везикули галактоміцесу, Біотиноїл-трипептид-1, Фосфоліпіди",
+   "cs": "Extracelulární vezikuly lactobacillus, Extracelulární vezikuly galactomyces, Biotinoyl tripeptid-1, Fosfolipidy",
+   "en": "Lactobacillus extracellular vesicles, Galactomyces extracellular vesicles, Biotinoyl tripeptide-1, Phospholipids",
+   "es": "Vesículas extracelulares de Lactobacillus, Vesículas extracelulares de Galactomyces, Biotinoil tripéptido-1, Fosfolípidos"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "SPF Protector 50+",
+  "volume": "50 ml",
+  "price": 722,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-spf-protector-50-50-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Крем SPF 50+ — защита от солнца",
+   "uk": "Крем SPF 50+ — захист від сонця",
+   "cs": "Krém SPF 50+ — ochrana před sluncem",
+   "en": "Cream SPF 50+ — sun protection",
+   "es": "Crema SPF 50+ — protección solar"
+  },
+  "ing": {
+   "ru": "Мочевина, Серин, Глицерин, Аллантоин, Витамин Е, Мимоза тенуифлора",
+   "uk": "Сечовина, Серин, Гліцерин, Алантоїн, Вітамін Е, Мімоза тенуіфлора",
+   "cs": "Urea, Serin, Glycerin, Allantoin, Vitamin E, Mimosa tenuiflora",
+   "en": "Urea, Serine, Glycerin, Allantoin, Vitamin E, Mimosa tenuiflora",
+   "es": "Urea, Serina, Glicerina, Alantoína, Vitamina E, Mimosa tenuiflora"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "SPF Protector 50+ Color",
+  "volume": "50 ml",
+  "price": 767,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-spf-protector-50-color-50-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Крем SPF 50+ с тоном — защита от солнца",
+   "uk": "Крем SPF 50+ з тоном — захист від сонця",
+   "cs": "Krém SPF 50+ s tónem — ochrana před sluncem",
+   "en": "Tinted cream SPF 50+ — sun protection",
+   "es": "Crema SPF 50+ con color — protección solar"
+  },
+  "ing": {
+   "ru": "Мочевина, Серин, Глицерин, Аллантоин, Витамин Е, Мимоза тенуифлора",
+   "uk": "Сечовина, Серин, Гліцерин, Алантоїн, Вітамін Е, Мімоза тенуіфлора",
+   "cs": "Urea, Serin, Glycerin, Allantoin, Vitamin E, Mimosa tenuiflora",
+   "en": "Urea, Serine, Glycerin, Allantoin, Vitamin E, Mimosa tenuiflora",
+   "es": "Urea, Serina, Glicerina, Alantoína, Vitamina E, Mimosa tenuiflora"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "SPF Protector 50+ Oil Free",
+  "volume": "50 ml",
+  "price": 729,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-spf-protector-50-oil-free-50-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Крем SPF 50+ без масел — защита от солнца",
+   "uk": "Крем SPF 50+ без олій — захист від сонця",
+   "cs": "Krém SPF 50+ bez olejů — ochrana před sluncem",
+   "en": "Oil-free cream SPF 50+ — sun protection",
+   "es": "Crema SPF 50+ sin aceites — protección solar"
+  },
+  "ing": {
+   "ru": "Мочевина, Серин, Глицерин, Аллантоин, Витамин Е, Мимоза тенуифлора",
+   "uk": "Сечовина, Серин, Гліцерин, Алантоїн, Вітамін Е, Мімоза тенуіфлора",
+   "cs": "Urea, Serin, Glycerin, Allantoin, Vitamin E, Mimosa tenuiflora",
+   "en": "Urea, Serine, Glycerin, Allantoin, Vitamin E, Mimosa tenuiflora",
+   "es": "Urea, Serina, Glicerina, Alantoína, Vitamina E, Mimosa tenuiflora"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "SPF Protector 50+ Oil Free",
+  "volume": "150 ml",
+  "price": 1694,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-spf-protector-50-oil-free-150-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Крем SPF 50+ без масел — защита от солнца",
+   "uk": "Крем SPF 50+ без олій — захист від сонця",
+   "cs": "Krém SPF 50+ bez olejů — ochrana před sluncem",
+   "en": "Oil-free cream SPF 50+ — sun protection",
+   "es": "Crema SPF 50+ sin aceites — protección solar"
+  },
+  "ing": {
+   "ru": "Мочевина, Серин, Глицерин, Аллантоин, Витамин Е, Мимоза тенуифлора",
+   "uk": "Сечовина, Серин, Гліцерин, Алантоїн, Вітамін Е, Мімоза тенуіфлора",
+   "cs": "Urea, Serin, Glycerin, Allantoin, Vitamin E, Mimosa tenuiflora",
+   "en": "Urea, Serine, Glycerin, Allantoin, Vitamin E, Mimosa tenuiflora",
+   "es": "Urea, Serina, Glicerina, Alantoína, Vitamina E, Mimosa tenuiflora"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Advanced Body Slim Repair",
+  "volume": "200 ml",
+  "price": 1023,
+  "cur": "CZK",
+  "cat": "body",
+  "stock": "pre",
+  "img": "catalog/skd-advanced-body-slim-repair-200-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Крем для тела — против целлюлита",
+   "uk": "Крем для тіла — проти целюліту",
+   "cs": "Tělový krém — proti celulitidě",
+   "en": "Body cream — for cellulite",
+   "es": "Crema corporal — anticelulítica"
+  },
+  "ing": {
+   "ru": "Liporeductyl, Pro-Sveltyl, Sarcoslim",
+   "uk": "Liporeductyl, Pro-Sveltyl, Sarcoslim",
+   "cs": "Liporeductyl, Pro-Sveltyl, Sarcoslim",
+   "en": "Liporeductyl, Pro-Sveltyl, Sarcoslim",
+   "es": "Liporeductyl, Pro-Sveltyl, Sarcoslim"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Advanced Body Slim Thermogenic",
+  "volume": "200 ml",
+  "price": 1315,
+  "cur": "CZK",
+  "cat": "body",
+  "stock": "pre",
+  "img": "catalog/skd-advanced-body-slim-thermogenic-200-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Крем для тела — разогревающий",
+   "uk": "Крем для тіла — розігрівальний",
+   "cs": "Tělový krém — zahřívací",
+   "en": "Body cream — warming",
+   "es": "Crema corporal — de efecto calor"
+  },
+  "ing": {
+   "ru": "Liporeductyl, Экстракт водорослей, Плющ, Готу кола, Хвощ",
+   "uk": "Liporeductyl, Екстракт водоростей, Плющ, Готу кола, Хвощ",
+   "cs": "Liporeductyl, Extrakt z řas, Břečťan, Gotu kola, Přeslička",
+   "en": "Liporeductyl, Algae extract, Ivy, Gotu kola, Horsetail",
+   "es": "Liporeductyl, Extracto de algas, Hiedra, Gotu kola, Cola de caballo"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Massage Cream",
+  "volume": "200 ml",
+  "price": 983,
+  "cur": "CZK",
+  "cat": "body",
+  "stock": "pre",
+  "img": "catalog/skd-massage-cream-200-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Крем для массажа — разогрев мышц",
+   "uk": "Крем для масажу — розігрів м’язів",
+   "cs": "Masážní krém — zahřátí svalů",
+   "en": "Massage cream — muscle warm-up",
+   "es": "Crema de masaje — calentamiento muscular"
+  },
+  "ing": {
+   "ru": "Цветок липы, Календула, Зверобой, Арника горная, Огурец",
+   "uk": "Квітка липи, Календула, Звіробій, Арніка гірська, Огірок",
+   "cs": "Lipový květ, Měsíček, Třezalka, Arnika horská, Okurka",
+   "en": "Linden flower, Calendula, St John’s wort, Arnica montana, Cucumber",
+   "es": "Flor de tilo, Caléndula, Hipérico, Árnica montana, Pepino"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Collagen Cream",
+  "volume": "200 ml",
+  "price": 1151,
+  "cur": "CZK",
+  "cat": "body",
+  "stock": "pre",
+  "img": "catalog/skd-collagen-cream-200-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Крем для тела — упругость и растяжки",
+   "uk": "Крем для тіла — пружність і розтяжки",
+   "cs": "Tělový krém — pevnost a strie",
+   "en": "Body cream — firmness and stretch marks",
+   "es": "Crema corporal — firmeza y estrías"
+  },
+  "ing": {
+   "ru": "Бурачник, Коллаген, Алоэ вера",
+   "uk": "Бурачник, Колаген, Алое вера",
+   "cs": "Brutnák, Kolagen, Aloe vera",
+   "en": "Borage, Collagen, Aloe vera",
+   "es": "Borraja, Colágeno, Aloe vera"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Body Lotion",
+  "volume": "500 ml",
+  "price": 1094,
+  "cur": "CZK",
+  "cat": "body",
+  "stock": "pre",
+  "img": "catalog/skd-body-lotion-500-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Лосьон для тела — увлажнение",
+   "uk": "Лосьйон для тіла — зволоження",
+   "cs": "Tělové mléko — hydratace",
+   "en": "Body lotion — hydration",
+   "es": "Loción corporal — hidratación"
+  },
+  "ing": {
+   "ru": "Гиалуронат натрия, Масло ши, Глицерин, Алоэ вера, Масло жожоба, Ромашка, Календула, Пантенол",
+   "uk": "Гіалуронат натрію, Олія ши, Гліцерин, Алое вера, Олія жожоба, Ромашка, Календула, Пантенол",
+   "cs": "Hyaluronát sodný, Bambucké máslo, Glycerin, Aloe vera, Jojobový olej, Heřmánek, Měsíček, Panthenol",
+   "en": "Sodium hyaluronate, Shea butter, Glycerin, Aloe vera, Jojoba oil, Chamomile, Calendula, Panthenol",
+   "es": "Hialuronato de sodio, Manteca de karité, Glicerina, Aloe vera, Aceite de jojoba, Manzanilla, Caléndula, Pantenol"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Lipolytic Cream",
+  "volume": "200 ml",
+  "price": 1087,
+  "cur": "CZK",
+  "cat": "body",
+  "stock": "pre",
+  "img": "catalog/skd-lipolytic-cream-200-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Крем для тела — локальные отложения",
+   "uk": "Крем для тіла — локальні відкладення",
+   "cs": "Tělový krém — lokální tuk",
+   "en": "Body cream — localised fat",
+   "es": "Crema corporal — grasa localizada"
+  },
+  "ing": {
+   "ru": "Фосфатидилхолин, Хвощ полевой, Конский каштан, Кофеин, L-карнитин",
+   "uk": "Фосфатидилхолін, Хвощ польовий, Кінський каштан, Кофеїн, L-карнітин",
+   "cs": "Fosfatidylcholin, Přeslička rolní, Jírovec maďal, Kofein, L-karnitin",
+   "en": "Phosphatidylcholine, Horsetail, Horse chestnut, Caffeine, L-carnitine",
+   "es": "Fosfatidilcolina, Cola de caballo, Castaño de Indias, Cafeína, L-carnitina"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Moisturizing Mask",
+  "volume": "200 ml",
+  "price": 1169,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-moisturizing-mask-200-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Маска — увлажнение и питание",
+   "uk": "Маска — зволоження й живлення",
+   "cs": "Maska — hydratace a výživa",
+   "en": "Mask — hydration and nourishment",
+   "es": "Mascarilla — hidratación y nutrición"
+  },
+  "ing": {
+   "ru": "Мимоза тенуифлора, Глицерин, Витамин Е, Витамин А",
+   "uk": "Мімоза тенуіфлора, Гліцерин, Вітамін Е, Вітамін А",
+   "cs": "Mimosa tenuiflora, Glycerin, Vitamin E, Vitamin A",
+   "en": "Mimosa tenuiflora, Glycerin, Vitamin E, Vitamin A",
+   "es": "Mimosa tenuiflora, Glicerina, Vitamina E, Vitamina A"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Vitamin C Mask",
+  "volume": "14 × 30 ml",
+  "price": 4275,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-vitamin-c-mask-14-30-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Тканевые маски — витамин С, для сияния",
+   "uk": "Тканинні маски — вітамін С, для сяйва",
+   "cs": "Plátýnkové masky — vitamin C, rozjasnění",
+   "en": "Sheet masks — vitamin C for radiance",
+   "es": "Mascarillas — vitamina C para luminosidad"
+  },
+  "ing": {
+   "ru": "Витамин С, Морской коллаген, Ацетилгексапептид-8, Гиалуронат натрия",
+   "uk": "Вітамін С, Морський колаген, Ацетилгексапептид-8, Гіалуронат натрію",
+   "cs": "Vitamin C, Mořský kolagen, Acetyl hexapeptid-8, Hyaluronát sodný",
+   "en": "Vitamin C, Marine collagen, Acetyl hexapeptide-8, Sodium hyaluronate",
+   "es": "Vitamina C, Colágeno marino, Acetil hexapéptido-8, Hialuronato de sodio"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Aloe Vera Mask",
+  "volume": "14 × 30 ml",
+  "price": 4220,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-aloe-vera-mask-14-30-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Тканевые маски — алоэ, увлажнение",
+   "uk": "Тканинні маски — алое, зволоження",
+   "cs": "Plátýnkové masky — aloe, hydratace",
+   "en": "Sheet masks — aloe, hydration",
+   "es": "Mascarillas — aloe, hidratación"
+  },
+  "ing": {
+   "ru": "Алоэ вера, Морской коллаген, Гиалуронат натрия",
+   "uk": "Алое вера, Морський колаген, Гіалуронат натрію",
+   "cs": "Aloe vera, Mořský kolagen, Hyaluronát sodný",
+   "en": "Aloe vera, Marine collagen, Sodium hyaluronate",
+   "es": "Aloe vera, Colágeno marino, Hialuronato de sodio"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Collagen Mask",
+  "volume": "14 × 30 ml",
+  "price": 4410,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-collagen-mask-14-30-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Тканевые маски — коллаген, упругость",
+   "uk": "Тканинні маски — колаген, пружність",
+   "cs": "Plátýnkové masky — kolagen, pevnost",
+   "en": "Sheet masks — collagen, firmness",
+   "es": "Mascarillas — colágeno, firmeza"
+  },
+  "ing": {
+   "ru": "Экстракт листьев гинкго билоба, Конский каштан, Гиалуронат натрия",
+   "uk": "Екстракт листя гінкго білоба, Кінський каштан, Гіалуронат натрію",
+   "cs": "Extrakt z listů ginkgo biloba, Jírovec maďal, Hyaluronát sodný",
+   "en": "Ginkgo biloba leaf extract, Horse chestnut, Sodium hyaluronate",
+   "es": "Extracto de hoja de ginkgo biloba, Castaño de Indias, Hialuronato de sodio"
+  }
+ },
+ {
+  "brand": "Skinderma",
+  "name": "Argireline Mask",
+  "volume": "14 × 30 ml",
+  "price": 4438,
+  "cur": "CZK",
+  "cat": "face",
+  "stock": "pre",
+  "img": "catalog/skd-argireline-mask-14-30-ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Тканевые маски — против мимических морщин",
+   "uk": "Тканинні маски — проти мімічних зморщок",
+   "cs": "Plátýnkové masky — proti mimickým vráskám",
+   "en": "Sheet masks — for expression lines",
+   "es": "Mascarillas — para líneas de expresión"
+  },
+  "ing": {
+   "ru": "Морской коллаген, Ацетилгексапептид-8, Ацетилгексапептид-30, Гиалуронат натрия",
+   "uk": "Морський колаген, Ацетилгексапептид-8, Ацетилгексапептид-30, Гіалуронат натрію",
+   "cs": "Mořský kolagen, Acetyl hexapeptid-8, Acetyl hexapeptid-30, Hyaluronát sodný",
+   "en": "Marine collagen, Acetyl hexapeptide-8, Acetyl hexapeptide-30, Sodium hyaluronate",
+   "es": "Colágeno marino, Acetil hexapéptido-8, Acetil hexapéptido-30, Hialuronato de sodio"
+  }
+ },
+ {
+  "brand": "CHARISMO",
+  "name": "DEKOHAIR",
+  "volume": "60 ml",
+  "price": 2450,
+  "cur": "CZK",
+  "cat": "hair-loss",
+  "stock": "pre",
+  "img": "catalog/charismo-dekohair-60ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Сыворотка для кожи головы — при выпадении волос",
+   "uk": "Сироватка для шкіри голови — при випадінні волосся",
+   "cs": "Sérum na pokožku hlavy — při padání vlasů",
+   "en": "Scalp serum — for hair loss",
+   "es": "Sérum capilar — para la caída del cabello"
+  }
+ },
+ {
+  "brand": "CHARISMO",
+  "name": "DEKOHAIR",
+  "volume": "120 ml",
+  "price": 3560,
+  "cur": "CZK",
+  "cat": "hair-loss",
+  "stock": "pre",
+  "img": "catalog/charismo-dekohair-120ml.jpg",
+  "dupe": false,
+  "code": "",
+  "desc": {
+   "ru": "Сыворотка для кожи головы — при выпадении волос",
+   "uk": "Сироватка для шкіри голови — при випадінні волосся",
+   "cs": "Sérum na pokožku hlavy — při padání vlasů",
+   "en": "Scalp serum — for hair loss",
+   "es": "Sérum capilar — para la caída del cabello"
+  }
  }
 ]
