@@ -4042,6 +4042,21 @@ def gotop_btn(lang):
             % (e(UP_LABEL[lang]), e(UP_LABEL[lang])))
 
 
+def gift_popup(city, rel):
+    """Праздничный попап: отдельная сборка в папке /gift/ в корне сайта.
+    Ставим только в Праге — акция действует только там. На записи и в корзине
+    не ставим: человек уже оформляет заказ, отвлекать его нельзя.
+    Без data-live посетители ничего не видят; посмотреть — ?gift=test
+    в адресе. Включать можно только после того, как появится адрес приёма
+    номеров, окончательные условия и ссылка на политику конфиденциальности."""
+    if city != 'prague':
+        return ''
+    r = rel or ''
+    if 'booking' in r or 'cart' in r:
+        return ''
+    return '\n<script src="/gift/embed.js" data-path="/prague/" defer></script>'
+
+
 def cart_part(lang, city, current, extra_js=''):
     """Корзина живёт только в разделе косметики: на страницах процедур она
     не нужна и только мешала бы кнопкой внизу экрана."""
@@ -4097,6 +4112,7 @@ def doc(lang, city, rel, current, title, desc, main, cta=None, other_rel=None,
             + footer(lang, city)
             + sticky + gotop_btn(lang) + schema + '<script>' + NAV_JS + '</script>'
             + cart_part(lang, city, current, extra_js)
+            + gift_popup(city, rel)
             + '\n</body></html>')
 
 

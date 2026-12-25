@@ -14,10 +14,20 @@ def fail(kind, detail):
         examples[kind].append(detail)
 
 
+# Праздничный попап лежит отдельной папкой в корне сайта, а не в сборке:
+# его не генерирует build.py. Проверяем его файлы там, где они на самом деле,
+# чтобы проверка оставалась честной и не молчала, если папку забыли залить.
+EXTRA = {'/gift/': os.path.join(ROOT, 'gift')}
+
+
 def exists(url):
     p = url.split('#')[0].split('?')[0]
     if not p.startswith('/'):
         return True
+    for pre, d in EXTRA.items():
+        if p.startswith(pre):
+            fs = os.path.join(d, p[len(pre):])
+            return os.path.isfile(fs) or os.path.isfile(os.path.join(fs, 'index.html'))
     fs = os.path.join(SITE, p.lstrip('/'))
     return os.path.isfile(fs) or os.path.isfile(os.path.join(fs, 'index.html'))
 
