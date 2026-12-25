@@ -29,7 +29,7 @@
 <meta name="google-site-verification" content="w0gr_xIGKVAPVdWsNGRQxfjPjKZGN87bxB6bOTXDnwI"><link rel="preload" as="image" media="(max-width:720px)" href="/assets/photos/hero-bg-m.webp" type="image/webp"><link rel="preload" as="image" media="(min-width:721px)" href="/assets/photos/hero-bg.webp" type="image/webp"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=360ce198">
+<link rel="stylesheet" href="/assets/app.css?v=fca0f46e">
 <link rel="icon" href="/favicon.svg">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K921K357QH"></script>
 <script>
@@ -375,6 +375,11 @@ data-price="349" data-ord="1">
     var c=read(),n=count(c),f=document.querySelector('.cart-fab');
     /* на самой странице корзины плавающая кнопка не нужна: перекрывает итоги */
     if(f){f.hidden=!n||!!document.getElementById('cart-box');
+      /* Кнопка «наверх» стоит в том же нижнем углу и на телефоне налезала на
+         корзину — закрывала её правый край вместе со словом «Корзина», и палец
+         попадал по прокрутке вместо заказа. Пока корзина видна, поднимаем
+         «наверх» над ней. */
+      document.body.classList.toggle('has-cart-fab',!f.hidden);
       var e=f.querySelector('.cart-fab-n');if(e)e.textContent=n;}
     [].forEach.call(document.querySelectorAll('.cart-add'),function(b){
       var on=!!c[b.dataset.id];

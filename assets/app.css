@@ -1396,7 +1396,8 @@ footer a{color:#fff;text-decoration:none}
 .gotop.is-on{opacity:1;visibility:visible;transform:none}
 .gotop:hover{background:var(--navy);color:#fff}
 .gotop svg{width:19px;height:19px;display:block}
-@media(max-width:720px){.gotop{bottom:calc(74px + env(safe-area-inset-bottom));width:42px;height:42px}}
+@media(max-width:720px){.gotop{bottom:calc(74px + env(safe-area-inset-bottom));width:42px;height:42px}
+  body.has-cart-fab .gotop{bottom:calc(136px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.gotop{transition:none}}
 
 /* липкая кнопка на телефоне */

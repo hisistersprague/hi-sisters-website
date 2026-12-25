@@ -29,7 +29,7 @@
 <meta name="google-site-verification" content="w0gr_xIGKVAPVdWsNGRQxfjPjKZGN87bxB6bOTXDnwI"><link rel="preload" as="image" media="(max-width:720px)" href="/assets/photos/hero-bg-m.webp" type="image/webp"><link rel="preload" as="image" media="(min-width:721px)" href="/assets/photos/hero-bg.webp" type="image/webp"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=360ce198">
+<link rel="stylesheet" href="/assets/app.css?v=fca0f46e">
 <link rel="icon" href="/favicon.svg">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K921K357QH"></script>
 <script>
@@ -78,7 +78,7 @@ addEventListener('click',function(ev){
 <section class="tint"><div class="wrap"><div class="quick"><h2>Коротко</h2><ul><li>Профессиональные средства, которыми мы работаем на приёме: уход для кожи и для волос.</li><li>Подбираем после консультации, а не продаём «на всякий случай».</li><li>Что есть в наличии — помечено в карточке; остальное привозим под заказ.</li></ul></div></div></section>
 
 
-<section class="rose"><div class="wrap">
+<section class="rose" id="catalog"><div class="wrap">
   <div class="sec-head"><h2>Каталог</h2><p class="shop-brands">Бренды в каталоге: <a href="/ru/prague/cosmetics/alphascience/">AlphaScience</a>, <a href="/ru/prague/cosmetics/bao-med/">Bao-Med</a>, <a href="/ru/prague/cosmetics/charismo/">CHARISMO</a>, <a href="/ru/prague/cosmetics/dmk/">DMK</a>, <a href="/ru/prague/cosmetics/dsd/">DSD</a>, <a href="/ru/prague/cosmetics/epilax/">Epilax</a>, <a href="/ru/prague/cosmetics/forlle-d/">Forlle&#x27;d</a>, <a href="/ru/prague/cosmetics/jan-marini/">Jan Marini</a>, <a href="/ru/prague/cosmetics/mediceuticals/">Mediceuticals</a>, <a href="/ru/prague/cosmetics/orising/">Orising</a>, <a href="/ru/prague/cosmetics/renew/">RENEW</a>, <a href="/ru/prague/cosmetics/skinderma/">Skinderma</a>.</p></div>
   <div class="shop-bar"><div class="shop-row shop-find"><input type="search" id="shop-q" placeholder="Поиск по названию или бренду" autocomplete="off" aria-label="Поиск по названию или бренду"><button class="chip shop-toggle" type="button" id="shop-more" aria-expanded="false" aria-controls="shop-rows">Фильтры</button></div><div class="shop-rows" id="shop-rows"><div class="shop-row"><span class="shop-lbl">Бренд</span><div class="chips" data-f="brand"><button class="chip is-on" type="button" data-v="">Все</button><button class="chip" type="button" data-v="Epilax">Epilax</button><button class="chip" type="button" data-v="Mediceuticals">Mediceuticals</button><button class="chip" type="button" data-v="Bao-Med">Bao-Med</button><button class="chip" type="button" data-v="DSD">DSD</button><button class="chip" type="button" data-v="DMK">DMK</button><button class="chip" type="button" data-v="CHARISMO">CHARISMO</button><button class="chip" type="button" data-v="Orising">Orising</button><button class="chip" type="button" data-v="Skinderma">Skinderma</button><button class="chip" type="button" data-v="AlphaScience">AlphaScience</button><button class="chip" type="button" data-v="Forlle&#x27;d">Forlle&#x27;d</button><button class="chip" type="button" data-v="Jan Marini">Jan Marini</button><button class="chip" type="button" data-v="RENEW">RENEW</button></div></div><div class="shop-row"><span class="shop-lbl">Назначение</span><div class="chips" data-f="cat"><button class="chip is-on" type="button" data-v="">Все</button><button class="chip" type="button" data-v="body">Уход за телом</button><button class="chip" type="button" data-v="hair-care">Уход за волосами</button><button class="chip" type="button" data-v="hair-loss">Против выпадения волос</button><button class="chip" type="button" data-v="hair-wash">Шампуни и очищение</button><button class="chip" type="button" data-v="face">Уход за лицом</button></div></div><div class="shop-row"><span class="shop-lbl">Наличие</span><div class="chips" data-f="stock"><button class="chip is-on" type="button" data-v="">Все</button><button class="chip" type="button" data-v="in">В наличии</button><button class="chip" type="button" data-v="pre">Под заказ</button></div></div><div class="shop-row"><span class="shop-lbl">Подборка</span><div class="chips" data-f="top"><button class="chip is-on" type="button" data-v="">Все</button><button class="chip" type="button" data-v="1">Хиты продаж</button></div></div><div class="shop-row"><label class="shop-lbl" for="shop-sort">Сортировка</label><select class="shop-sort" id="shop-sort"><option value="def">По подбору</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option></select></div></div></div>
   <div class="shop-count">Товаров: <span id="shop-n">419</span></div>
@@ -4564,6 +4564,11 @@ data-price="367" data-ord="418">
     var c=read(),n=count(c),f=document.querySelector('.cart-fab');
     /* на самой странице корзины плавающая кнопка не нужна: перекрывает итоги */
     if(f){f.hidden=!n||!!document.getElementById('cart-box');
+      /* Кнопка «наверх» стоит в том же нижнем углу и на телефоне налезала на
+         корзину — закрывала её правый край вместе со словом «Корзина», и палец
+         попадал по прокрутке вместо заказа. Пока корзина видна, поднимаем
+         «наверх» над ней. */
+      document.body.classList.toggle('has-cart-fab',!f.hidden);
       var e=f.querySelector('.cart-fab-n');if(e)e.textContent=n;}
     [].forEach.call(document.querySelectorAll('.cart-add'),function(b){
       var on=!!c[b.dataset.id];
