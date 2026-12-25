@@ -1,0 +1,84 @@
+@font-face{font-family:Jost;src:url(fonts/jost-latin.woff2) format('woff2');font-weight:400 500;font-display:block;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2212}
+@font-face{font-family:Jost;src:url(fonts/jost-latin-ext.woff2) format('woff2');font-weight:400 500;font-display:block;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F}
+@font-face{font-family:Jost;src:url(fonts/jost-cyrillic.woff2) format('woff2');font-weight:400 500;font-display:block;unicode-range:U+0400-045F,U+0490-0491}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-garamond-latin.woff2) format('woff2');font-weight:500 600;font-display:block;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2212}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-garamond-latin-ext.woff2) format('woff2');font-weight:500 600;font-display:block;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-garamond-cyrillic.woff2) format('woff2');font-weight:500 600;font-display:block;unicode-range:U+0400-045F,U+0490-0491}
+:root{--navy:#130b56;--deep:#0a0738;--cream:#faf6ef;--paper:#fffcf6;--gold:#d6b57d;--peach:#e8c6b0;--goldink:#7f6031;--soft:#544c78;--warn:#a5263f;
+  --foil:linear-gradient(118deg,#c69c5c,#f0dcae 34%,#d6b57d 58%,#f3e3bd 78%,#c39a5b);--disp:"Cormorant Garamond",Georgia,serif;--body:Jost,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--cream);color:var(--navy);font:400 16px/1.42 var(--body);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}#codeV:focus,#title:focus{outline:none} /* сюда фокус ставит скрипт, чтобы результат прочитал скринридер */
+#pop{position:fixed;inset:0;overflow:hidden;isolation:isolate;opacity:0;transition:opacity .35s}#pop.on{opacity:1}
+#bg,#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#fx{z-index:9}.prize #fx{z-index:7}
+#veil{position:absolute;inset:0;z-index:6;background:var(--deep);opacity:0;pointer-events:none}
+#hit{position:absolute;z-index:5;touch-action:none;border-radius:50%;cursor:grab}#hit:active{cursor:grabbing}
+
+/* первый экран */
+#intro{position:absolute;z-index:6;left:20px;right:20px;top:56px;text-align:center;pointer-events:none} /* сверху справа крестик окна: 52 px */
+#h1{font-weight:500}#h1 span{display:block;width:max-content;margin:0 auto;white-space:nowrap}
+#h1 .a{font:500 40px/1.12 var(--body);text-transform:uppercase;letter-spacing:.055em;margin-right:auto;color:var(--goldink)}
+#h1 .b{font:600 100px/.86 var(--disp);font-variant-numeric:lining-nums;letter-spacing:-.02em}
+#lead{margin:12px auto 0;max-width:20.5em;font-size:17.5px;line-height:1.36;text-wrap:balance}#lead b{font-weight:500}
+#act{position:absolute;z-index:6;left:16px;right:16px;bottom:max(14px,env(safe-area-inset-bottom))}
+.btn{display:block;width:100%;border-radius:9px;padding:16px 20px;font-weight:500;font-size:18px;line-height:1.2;text-align:center;text-decoration:none;background:var(--navy);color:#fff;transition:background .2s}
+.btn:hover{background:#241a86}.btn:disabled{opacity:.7;cursor:default}
+#act .btn{box-shadow:0 10px 28px #130b5640}
+#hint{margin-top:9px;text-align:center;font-size:15px;line-height:1.3;color:var(--soft)}
+
+/* подарочная карточка */
+#card{position:absolute;z-index:8;left:8px;right:8px;bottom:8px;visibility:hidden}#card.on{visibility:visible}
+#scroll{perspective:1500px;perspective-origin:50% 30%}
+#card.done #scroll,#card.sw #scroll{max-height:calc(100dvh - 58px);border-radius:12px}#card.done #scroll{overflow-y:auto}#card.sw #scroll{overflow:hidden}
+.th{position:relative;height:92px;transform-style:preserve-3d;will-change:transform}
+.face{position:absolute;inset:0;display:flex;overflow:hidden;border-radius:12px 12px 0 0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper)}
+#card.solo .face{border-radius:7px;box-shadow:0 24px 60px #05032499}
+.back{transform:rotateX(180deg);align-items:center;justify-content:center;background:var(--navy)}.back img{height:62px}
+.face::after{content:"";position:absolute;inset:0;border:13px solid transparent;border-image:url(img/kraj.webp) 46 round;pointer-events:none;opacity:var(--lace,0)} /* то же золотое кружево, что на бумажках в шаре */
+.back::after{opacity:0}
+#card:not(.flip) .back,#card.flip .face:not(.back){visibility:hidden} /* Safari не прячет оборот сам */
+#title{flex:1;display:flex;align-items:stretch;font-weight:500}
+#sum{flex:none;min-width:156px;padding:0 16px;display:flex;align-items:center;justify-content:center;background:var(--foil);color:var(--deep);font:600 50px/1 var(--disp);font-variant-numeric:lining-nums;letter-spacing:-.015em;white-space:nowrap;--w:156;transition:width .45s cubic-bezier(.3,1,.4,1)}
+#sum i{font-style:normal;display:inline-block;will-change:transform}#title{transform:scale(calc(1 - .07*var(--lace,0)),calc(1 - .2*var(--lace,0)))} /* пока карточка летит, её содержимое чуть меньше: вокруг кружево */
+.ti{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:0 14px 2px 16px}
+.ti small{font:500 15px/1.25 var(--body);color:var(--goldink)}.ti em{font:600 23px/1.05 var(--disp);font-variant-numeric:lining-nums;text-wrap:balance}
+.fold{position:relative;display:flow-root;background:var(--paper);padding:0 16px;transform-origin:50% 0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fold::after{content:"";position:absolute;inset:0;background:#0a0738;opacity:var(--sh,0);pointer-events:none}
+.f1{padding-top:12px;padding-bottom:4px;border-top:1px solid #d6b57d80}.f2{margin-top:-1px;padding-bottom:15px;border-radius:0 0 12px 12px}
+label.f{display:block;margin:0 0 5px;font-weight:500;font-size:16px}
+input[type=tel]{width:100%;height:50px;padding:0 14px;font-size:17px;background:#fff;border:1.5px solid #8d84b4;border-radius:9px}input[type=tel]:focus{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--navy)}input[type=tel]::placeholder{color:#6f6794;opacity:1}
+.small a{color:var(--navy);text-underline-offset:3px}.err{text-wrap:pretty;margin-top:5px;color:var(--warn);font-size:15px;font-weight:500}.err:empty{display:none}
+.two{display:flex;align-items:center;gap:11px;min-height:48px;margin-top:9px;font-size:16.5px;line-height:1.25;font-weight:500;cursor:pointer;position:relative}.two span{flex:1}
+.two input{position:absolute;opacity:0;width:48px;height:28px;left:0;cursor:pointer}
+.two i{flex:none;width:48px;height:28px;border-radius:14px;background:#a49cc4;position:relative;transition:background .25s}.two i::after{content:"";position:absolute;width:22px;height:22px;left:3px;top:3px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0a073850;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.two input:checked+i{background:var(--navy)}.two input:checked+i::after{transform:translateX(20px)}.two input:focus-visible+i{outline:3px solid var(--gold);outline-offset:3px}
+.two b{font:600 25px/1 var(--disp);font-variant-numeric:lining-nums;white-space:nowrap;color:var(--goldink)}
+.terms{font-size:14.5px;line-height:1.36;color:var(--soft)}.fold .btn{margin-top:11px;padding:15px 18px}.small{margin-top:9px;font-size:14px;line-height:1.36;color:var(--soft)}
+#body .terms{margin-top:3px}.terms,.small{text-wrap:pretty}
+
+/* код */
+.code{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px 9px 14px;background:#f3ebdc;border:1.5px solid var(--gold);border-radius:9px}
+.code span{min-width:0;flex:1}.code small{display:block;font-size:14px;line-height:1.3;color:var(--goldink);font-weight:500}
+.code strong{display:block;width:max-content;font:500 25px/1.2 var(--body);letter-spacing:.03em;white-space:nowrap;transform-origin:0 60%;-webkit-user-select:all;user-select:all}
+.code button{flex:none;min-height:46px;padding:0 16px;border-radius:9px;background:var(--navy);color:#fff;font-weight:500}.code button:hover{background:#241a86}
+.lk{padding:6px 2px;margin:-6px 0;font-weight:500;text-decoration:underline;text-underline-offset:3px;color:var(--navy)}
+#kod .small{overflow-wrap:anywhere}#kod ol{margin-top:8px;padding-left:19px;font-size:15.5px;line-height:1.42}#kod li::marker{font-weight:500;color:var(--goldink)}
+#friend{margin-top:12px;border:1.5px solid var(--gold);border-radius:9px;overflow:hidden}#friend h3{padding:8px 14px 9px;background:var(--foil);color:var(--deep);font-weight:500}
+#friend b{display:block;font:600 24px/1.08 var(--disp);font-variant-numeric:lining-nums;text-wrap:balance}#friend h3 span{display:block;font-size:15px;line-height:1.25}#friend .code{border:0;border-radius:0;background:none}#friend .code strong{font-size:22px}
+#kod .terms{margin-top:9px;font-size:14px}#howTwo{margin-top:7px;font-size:15.5px;line-height:1.36;text-wrap:pretty}
+.send{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 10px 10px}.send a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:9px;background:var(--peach);color:var(--navy);font-weight:500;font-size:17px;text-decoration:none;transition:background .2s}.send a:hover{background:#f0d6c5}.send svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* поздравление над формой, только на компьютере */
+#wish{position:absolute;z-index:6;left:48px;width:min(440px,var(--col));opacity:0;visibility:hidden;pointer-events:none;color:var(--cream)}
+#wish b{display:block;width:max-content;white-space:nowrap;font:600 56px/1 var(--disp)}#wish span{display:block;margin-top:5px;font-size:20px;line-height:1.25;color:var(--peach)}
+
+@media (max-height:760px){#intro{top:50px}#lead{margin-top:8px;font-size:16.5px;line-height:1.32}.th{height:82px}#sum{font-size:44px;min-width:140px;--w:140}.fold .btn,#act .btn{padding:14px 18px}input[type=tel]{height:46px}.two{min-height:44px;margin-top:6px}#friend{margin-top:9px}#friend h3{padding:6px 14px 7px}#kod ol{margin-top:6px}#kod .terms{margin-top:7px}}
+@media (min-width:500px) and (min-height:761px){#lead{font-size:21px}#act{left:40px;right:40px}#act .btn{font-size:20px;padding:19px}#card{left:20px;right:20px;bottom:20px}.ti em{font-size:30px}}
+@media (max-width:330px){.ti small{font-size:13px;line-height:1.1}}
+@media (max-width:350px){.ti{padding-left:12px;padding-right:8px}.ti em{font-size:22px}#friend b{font-size:22px}}
+.wide #intro{left:48px;right:auto;top:auto;width:var(--col);text-align:left}.wide #h1 span{margin-left:0}.wide #lead{margin:20px 0 0;font-size:21px;line-height:1.4;max-width:19.5em}
+.wide #act{left:48px;right:auto;bottom:auto;width:min(380px,var(--col))}.wide #act .btn{padding:19px 24px;font-size:19px}.wide #hint{text-align:left;font-size:16px;margin-top:12px}
+.wide #card{left:48px;right:auto;bottom:auto;width:min(440px,var(--col))}.wide .th{height:98px}.wide #sum{font-size:56px;min-width:174px;--w:174}.wide .ti em{font-size:28px}
+/* телефон, повёрнутый набок */
+@media (max-height:480px){.wide .th{height:62px}.wide #sum{font-size:38px;min-width:128px;--w:128}.wide .ti em{font-size:21px}.wide .ti small{font-size:13.5px}.wide #lead{font-size:17px;margin-top:10px}.wide #act .btn{padding:14px 18px;font-size:17px}.wide #hint{margin-top:7px;font-size:14.5px}.fold.f1{padding-top:8px}}
