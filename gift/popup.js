@@ -93,20 +93,36 @@ function kodText(phone, { code, friend }) {
   const text = L.message.replace('{sum}', fs).replace('{code}', friend) + (DEMO ? ` (${L.label[0].toLowerCase()})` : ''), q = encodeURIComponent; message = text + '\n' + base; $('copyF').textContent = L.copy; // в показе и в сообщении видно, что код ненастоящий
   $('wa').href = `https://wa.me/?text=${q(message)}`; $('tg').href = `https://t.me/share/url?url=${q(base)}&text=${q(text)}`; $('wa').setAttribute('aria-label', L.friend[0].replace('{sum}', fs) + ', WhatsApp'); $('tg').setAttribute('aria-label', L.friend[0].replace('{sum}', fs) + ', Telegram'); // открывают приложение с готовым сообщением, остаётся выбрать, кому
 }
-function waUrl(phone) {
-  const t = (two() ? L.waMsgTwo : L.waMsg).replace('{sum}', money(SET.sum)).replace('{phone}', phone);
+/* Код делаем из самого номера: последние шесть цифр. Тогда он у каждой свой,
+   выдавать руками ничего не нужно, а главное — по коду сразу видно, чей он:
+   администратор ищет эти шесть цифр в базе и находит того, кто привёл.
+   Выдуманный код ни на кого не укажет, так что подделать его бессмысленно. */
+function myCode(e164) { return 'HS-' + e164.replace(/\D/g, '').slice(-6); }
+function waUrl(phone, code) {
+  const t = L.waMsg.replace('{sum}', money(SET.sum)).replace('{code}', code).replace('{phone}', phone);
   return `https://wa.me/${SET.wa}?text=${encodeURIComponent(t)}`;
 }
-function waScreen(phone) { // та же карточка, что и под код, но без кода: его пришлёт клиника
-  const s = money(SET.sum), o = document.createElement('button');
-  one('.code', kod).hidden = true; $('friend').hidden = true; one('ol', kod).hidden = false;
+function waScreen(phone, code) { // та же карточка, что и под код: код показываем сразу, его не нужно ждать
+  const s = money(SET.sum), r = money(SET.refSum), base = `${SET.site}/${LANG}/prague/`, q = encodeURIComponent;
+  const o = document.createElement('button');
+  one('.code', kod).hidden = false; one('.code small', kod).textContent = L.label[1];
+  $('codeV').textContent = code; $('copy').textContent = L.copy; one('ol', kod).hidden = false;
   o.type = 'button'; o.className = 'lk'; o.textContent = L.other; o.onclick = () => kodGo(false);
-  const [a, b] = L.waLead.split('{phone}');
+  const [a, b] = L.waCode.split('{phone}');
   one('.small', kod).replaceChildren(a + phone.replace(/ /g, '\u00a0') + b + ' ', o);
-  one('ol', kod).replaceChildren(...L.waHow.map(t => Object.assign(document.createElement('li'), { textContent:t.replace('{sum}', s).replace('{ref}', money(SET.refSum)) })));
-  $('howTwo').hidden = false; $('howTwo').textContent = L.refTerms; // условие приглашения — под шагами, не в общих условиях
-  one('.terms', kod).textContent = two() ? L.termsTwo : L.terms;
-  $('book').href = waUrl(phone); $('book').textContent = L.waBtn; // и запасной путь, если окно не открылось само
+  one('ol', kod).replaceChildren(...L.waHow.map(t => Object.assign(document.createElement('li'),
+    { textContent:t.replace('{sum}', s).replace('{ref}', r) })));
+  $('howTwo').hidden = false; $('howTwo').textContent = L.refTerms;
+  one('.terms', kod).textContent = L.terms;
+  /* Блок «приведите подругу»: свой код в нём не повторяем — он уже крупно показан выше,
+     от кнопок нужно только готовое сообщение с ним. */
+  const F = $('friend'); F.hidden = false; one('.code', F).hidden = true;
+  one('b', F).textContent = L.refHead[0]; one('span', F).textContent = L.refHead[1].replace('{ref}', r);
+  const text = L.message.replace('{sum}', s).replace('{code}', code);
+  $('wa').href = `https://wa.me/?text=${q(text + '\n' + base)}`;
+  $('tg').href = `https://t.me/share/url?url=${q(base)}&text=${q(text)}`;
+  $('wa').setAttribute('aria-label', L.refHead[0] + ', WhatsApp'); $('tg').setAttribute('aria-label', L.refHead[0] + ', Telegram');
+  $('book').href = waUrl(phone, code); $('book').textContent = L.waBtn; // и запасной путь, если окно не открылось само
 }
 function kodFit() { for (const e of [$('codeV'), $('codeF')]) { e.style.fontSize = ''; const w = e.offsetWidth, W = e.parentElement.clientWidth; if (w > W) e.style.fontSize = Math.floor(parseFloat(getComputedStyle(e).fontSize) * W / w * 10) / 10 + 'px'; } } // длинный код уменьшается, а не переносится
 function kodSet(on) { const w = $('wish'), y = card.offsetTop, yw = w.offsetTop, hid = w.hidden; kodOn = on; fm.hidden = on; kod.hidden = !on; if (on) kodFit(); if (G.wide) { card.style.top = ''; card.style.top = wishTop(card.offsetHeight, card.offsetWidth, G.vh) + 'px'; } place(); if (on) scene.kod(G.cardTop); return [y - card.offsetTop, hid || w.hidden ? 0 : yw - w.offsetTop]; } // меняет содержимое карточки и ставит её на место; возвращает, где она была
@@ -122,7 +138,7 @@ const busy = on => { const b = one('.btn', fm); b.disabled = on; b.textContent =
 fm.addEventListener('submit', async e => {
   e.preventDefault(); if (kodT >= 0 || one('.btn', fm).disabled) return; const a = number(tel.value), er = $('err'), bad = m => { er.textContent = m; tel.setAttribute('aria-invalid', 'true'); tel.focus(); };
   if (!a) return bad(L.err); tel.value = a.show; er.textContent = ''; tel.removeAttribute('aria-invalid'); busy(true);
-  if (WA) { window.open(waUrl(a.show), '_blank', 'noopener'); waScreen(a.show); kodGo(true); say('done'); return; }
+  if (WA) { const c = myCode(a.e164); window.open(waUrl(a.show, c), '_blank', 'noopener'); waScreen(a.show, c); kodGo(true); say('done'); return; }
   try { kodText(a.show, await getCode({ phone:a.e164, friend:two(), lang:LANG })); kodGo(true); if (!DEMO) say('done'); } catch (x) { console.warn(x); busy(false); bad(L.fail); }
 });
 fm.addEventListener('change', e => {
