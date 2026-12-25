@@ -27,6 +27,7 @@
    "title": "Косметика для волос и кожи головы",
    "subtitle": "Профессиональные средства, которыми мы работаем в клинике. Подбираем индивидуально после консультации трихолога.",
    "note": "Цены в CZK. Косметика в наличии в клинике: Bulovka Medical & Business Centre, Praha 8.",
+   "browse": "Смотреть каталог",
    "cta": "Подобрать уход с трихологом",
    "cats": {
     "loss": "Против выпадения волос",
@@ -39,6 +40,7 @@
    "title": "Косметика для волосся та шкіри голови",
    "subtitle": "Професійні засоби, якими ми працюємо в клініці. Підбираємо індивідуально після консультації трихолога.",
    "note": "Ціни в CZK. Косметика в наявності в клініці: Bulovka Medical & Business Centre, Praha 8.",
+   "browse": "Дивитися каталог",
    "cta": "Підібрати догляд з трихологом",
    "cats": {
     "loss": "Проти випадіння волосся",
@@ -51,6 +53,7 @@
    "title": "Kosmetika pro vlasy a pokožku hlavy",
    "subtitle": "Profesionální přípravky, se kterými pracujeme na klinice. Vybíráme individuálně po konzultaci s trichologem.",
    "note": "Ceny v CZK. K dostání na klinice: Bulovka Medical & Business Centre, Praha 8.",
+   "browse": "Zobrazit katalog",
    "cta": "Vybrat péči s trichologem",
    "cats": {
     "loss": "Proti vypadávání vlasů",
@@ -63,6 +66,7 @@
    "title": "Hair and scalp cosmetics",
    "subtitle": "Professional products we use at the clinic, selected individually after a trichologist consultation.",
    "note": "Prices in CZK. Available at the clinic: Bulovka Medical & Business Centre, Praha 8.",
+   "browse": "Browse the catalogue",
    "cta": "Get a trichologist’s advice",
    "cats": {
     "loss": "Against hair loss",
@@ -75,6 +79,7 @@
    "title": "Cosmética para el cabello y el cuero cabelludo",
    "subtitle": "Productos profesionales con los que trabajamos en la clínica, seleccionados tras una consulta tricológica.",
    "note": "Precios en CZK. Disponible en la clínica: Bulovka Medical & Business Centre, Praga 8.",
+   "browse": "Ver el catálogo",
    "cta": "Elegir el cuidado con la tricóloga",
    "cats": {
     "loss": "Contra la caída del cabello",
