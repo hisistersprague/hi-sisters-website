@@ -8,13 +8,16 @@ function number(v) {
   if (!/^[1-9]\d{7,14}$/.test(d)) return null; const c = Object.keys(GROUPS).find(c => d.startsWith(c)); if (!c) return { e164:'+' + d, show:'+' + d };
   let i = c.length; const g = GROUPS[c]; if (d.length !== i + g.reduce((a, b) => a + b)) return null; return { e164:'+' + d, show:['+' + c, ...g.map(n => d.slice(i, i += n))].join(' ') };
 }
-const LANG = TEXTS[QP.get('lang')] ? QP.get('lang') : 'en', L = TEXTS[LANG], MANUAL = QP.has('manual'), DEMO = !SET.endpoint;
+const LANG = TEXTS[QP.get('lang')] ? QP.get('lang') : 'en', L = TEXTS[LANG], MANUAL = QP.has('manual'), WA = !SET.endpoint && !!SET.wa, DEMO = !SET.endpoint && !WA;
+// WA: адреса приёма номеров нет и не нужно. Кнопка открывает наш рабочий WhatsApp
+// с готовым сообщением, код клиентка получает ответом от клиники. Номер нигде
+// не сохраняется: он только подставляется в текст, который она отправляет сама.
 const TL = (o => ({ out:o, show:o + 800, go:o + 2300, land:o + 2800, f1:o + 2780, f2:o + 3040, end:o + 3460 }))(scene.out); // show–go: подарок крупно на экране полторы секунды, касание пропускает ожидание
 const fm = $('body'), tel = $('phone'), card = $('card'), pop = $('pop'), kod = $('kod'), one = (s, r = document) => r.querySelector(s), two = () => fm.elements.friend.checked, total = () => SET.sum + (two() ? SET.friendSum : 0); // two — включено «подарить и подруге»
 document.documentElement.lang = LANG; document.title = L.name;
 one('#h1 .a').textContent = L.h; one('#h1 .b').textContent = money(SET.sum); $('lead').innerHTML = L.lead; $('go').textContent = L.btn; $('hint').textContent = L.hint;
 $('wish').children[0].textContent = L.wish[0]; $('wish').children[1].textContent = L.wish[1]; one('label.f').textContent = L.phone; one('.two span').textContent = L.gift; one('.two b').textContent = '+' + money(SET.friendSum);
-one('.btn', fm).textContent = L.send; one('.small', fm).innerHTML = L.consent; one('.back img').alt = '';
+one('.btn', fm).textContent = L.send; one('.small', fm).innerHTML = WA ? L.waConsent : L.consent; one('.back img').alt = '';
 function words() { const t = two() ? L.cardTwo : L.card; one('.ti small').textContent = t[0]; one('.ti em').textContent = t[1].replace('{sum}', money(SET.sum)); one('.terms', fm).textContent = two() ? L.termsTwo : L.terms; } words();
 
 function wishTop(h, w, vh) { // поздравление и карточка стоят по центру высоты как один блок; не помещается — остаётся одна карточка
@@ -88,10 +91,24 @@ function kodText(phone, { code, friend }) {
   const text = L.message.replace('{sum}', fs).replace('{code}', friend) + (DEMO ? ` (${L.label[0].toLowerCase()})` : ''), q = encodeURIComponent; message = text + '\n' + base; $('copyF').textContent = L.copy; // в показе и в сообщении видно, что код ненастоящий
   $('wa').href = `https://wa.me/?text=${q(message)}`; $('tg').href = `https://t.me/share/url?url=${q(base)}&text=${q(text)}`; $('wa').setAttribute('aria-label', L.friend[0].replace('{sum}', fs) + ', WhatsApp'); $('tg').setAttribute('aria-label', L.friend[0].replace('{sum}', fs) + ', Telegram'); // открывают приложение с готовым сообщением, остаётся выбрать, кому
 }
+function waUrl(phone) {
+  const t = (two() ? L.waMsgTwo : L.waMsg).replace('{sum}', money(SET.sum)).replace('{phone}', phone);
+  return `https://wa.me/${SET.wa}?text=${encodeURIComponent(t)}`;
+}
+function waScreen(phone) { // та же карточка, что и под код, но без кода: его пришлёт клиника
+  const s = money(SET.sum), o = document.createElement('button');
+  one('.code', kod).hidden = true; $('friend').hidden = true; $('howTwo').hidden = true; one('ol', kod).hidden = false;
+  o.type = 'button'; o.className = 'lk'; o.textContent = L.other; o.onclick = () => kodGo(false);
+  const [a, b] = L.waLead.split('{phone}');
+  one('.small', kod).replaceChildren(a + phone.replace(/ /g, '\u00a0') + b + ' ', o);
+  one('ol', kod).replaceChildren(...L.waHow.map(t => Object.assign(document.createElement('li'), { textContent:t.replace('{sum}', s) })));
+  one('.terms', kod).textContent = two() ? L.termsTwo : L.terms;
+  $('book').href = waUrl(phone); $('book').textContent = L.waBtn; // и запасной путь, если окно не открылось само
+}
 function kodFit() { for (const e of [$('codeV'), $('codeF')]) { e.style.fontSize = ''; const w = e.offsetWidth, W = e.parentElement.clientWidth; if (w > W) e.style.fontSize = Math.floor(parseFloat(getComputedStyle(e).fontSize) * W / w * 10) / 10 + 'px'; } } // длинный код уменьшается, а не переносится
 function kodSet(on) { const w = $('wish'), y = card.offsetTop, yw = w.offsetTop, hid = w.hidden; kodOn = on; fm.hidden = on; kod.hidden = !on; if (on) kodFit(); if (G.wide) { card.style.top = ''; card.style.top = wishTop(card.offsetHeight, card.offsetWidth, G.vh) + 'px'; } place(); if (on) scene.kod(G.cardTop); return [y - card.offsetTop, hid || w.hidden ? 0 : yw - w.offsetTop]; } // меняет содержимое карточки и ставит её на место; возвращает, где она была
 function kodGo(to) { if (phase !== 'won' || kodT >= 0) return; card.classList.add('sw'); card.classList.remove('done'); if (to) { kodSet(true); wishOff = $('wish').hidden; kodSet(false); } else wishOff = false; kodTo = to; kodSw = false; kodT = clock; if (CALM) { kodSet(to); kodEnd(); } }
-function kodEnd() { kodT = -1; G.kod = kodOn ? 1 : 0; card.classList.remove('sw'); card.classList.add('done'); card.style.transform = ''; for (const f of [...fm.children, ...kod.children]) fold(f, 1); busy(false); $('scroll').scrollTop = 0; focus(kodOn ? $('codeV') : tel); }
+function kodEnd() { kodT = -1; G.kod = kodOn ? 1 : 0; card.classList.remove('sw'); card.classList.add('done'); card.style.transform = ''; for (const f of [...fm.children, ...kod.children]) fold(f, 1); busy(false); $('scroll').scrollTop = 0; focus(kodOn ? (WA ? $('book') : $('codeV')) : tel); }
 function kodStep() {
   if (codeBump >= 0) { const p = seg(0, 420, clock - codeBump); $('codeV').style.transform = p < 1 ? `scale(${1 + .12 * Math.sin(p * Math.PI) * (1 - p * .4)})` : ''; if (p >= 1) codeBump = -1; }
   if (kodT < 0) return; const t = clock - kodT; if (t >= KS.sw && !kodSw) { kodSw = true; kodDy = kodSet(kodTo); if (kodTo) { codeBump = clock + 260; const r = G.card; burst(r[0] + r[2] * .3, r[1] + $('th').offsetHeight + 50, 26, { v:300 }); } }
@@ -102,6 +119,7 @@ const busy = on => { const b = one('.btn', fm); b.disabled = on; b.textContent =
 fm.addEventListener('submit', async e => {
   e.preventDefault(); if (kodT >= 0 || one('.btn', fm).disabled) return; const a = number(tel.value), er = $('err'), bad = m => { er.textContent = m; tel.setAttribute('aria-invalid', 'true'); tel.focus(); };
   if (!a) return bad(L.err); tel.value = a.show; er.textContent = ''; tel.removeAttribute('aria-invalid'); busy(true);
+  if (WA) { window.open(waUrl(a.show), '_blank', 'noopener'); waScreen(a.show); kodGo(true); say('done'); return; }
   try { kodText(a.show, await getCode({ phone:a.e164, friend:two(), lang:LANG })); kodGo(true); if (!DEMO) say('done'); } catch (x) { console.warn(x); busy(false); bad(L.fail); }
 });
 fm.addEventListener('change', e => {
