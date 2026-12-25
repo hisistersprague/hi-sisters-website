@@ -2935,7 +2935,10 @@ footer a{color:#fff;text-decoration:none}
 .gotop:hover{background:var(--navy);color:#fff}
 .gotop svg{width:19px;height:19px;display:block}
 @media(max-width:720px){.gotop{bottom:calc(74px + env(safe-area-inset-bottom));width:42px;height:42px}
-  body.has-cart-fab .gotop{bottom:calc(136px + env(safe-area-inset-bottom))}}
+  body.has-cart-fab .gotop{bottom:calc(136px + env(safe-area-inset-bottom))}
+  /* В магазине корзина уже стоит полосой внизу — плавающая кнопка была бы
+     второй такой же и только занимала бы угол. */
+  .sticky-cart ~ .cart-fab{display:none}}
 @media(prefers-reduced-motion:reduce){.gotop{transition:none}}
 
 /* липкая кнопка на телефоне */
@@ -3989,9 +3992,12 @@ HELPER = {
 }
 
 
-def helper_widget(lang, city):
-    """Помощник: отвечает карточками из нашей же базы, непонятное — человеку."""
+def helper_widget(lang, city, current=''):
+    """Помощник: отвечает карточками из нашей же базы, непонятное — человеку.
+    В разделе косметики подставляем вопросы магазина: туда приходят за
+    средством, и «больно ли это» там ни при чём."""
     h = HELPER[lang]; b = BOT_UI[lang]
+    shop = (current == 'cosmetics' and cart_on(city))
     st = studios[city]
     hours = (st.get('hours') or {}).get(lang, '')
     digits = re.sub(r'[^0-9]', '', st['phone'])
@@ -3999,8 +4005,9 @@ def helper_widget(lang, city):
         return ''.join('<button type="button" class="hlp-chip" data-hlp-chip'
                        ' data-q="%s">%s</button>' % (e(q), e(lab))
                        for lab, q in b.get(key, []))
-    chips = _chips('chips')
-    more = _chips('chips2')
+    chips = _chips('shopChips' if shop else 'chips')
+    more = _chips('shopChips2' if shop else 'chips2')
+    ask = b.get('shopAsk', b['ask']) if shop else b['ask']
     # Запись — первой и самой заметной: окошко открывают 129 человек в неделю,
     # а спрашивают единицы, значит нажимать им проще, чем печатать.
     cta = ('<a class="hlp-cta" href="%s" data-book data-hlp-act="book">%s</a>'
@@ -4029,7 +4036,7 @@ def helper_widget(lang, city):
             '</div></div>'
             % (lang, city, e(h['open']), e(h['h']), e(h['close']), e(h['h']),
                cta, chips, more,
-               e(b['ask']), e(b['ask']), e(b['send']),
+               e(ask), e(ask), e(b['send']),
                e(b['human']), digits, digits, digits, digits, e(st['phone']),
                e(b['auto']), (' · ' + e(hours)) if hours else ''))
 
@@ -4055,7 +4062,9 @@ def gift_popup(city, rel):
     if city != 'prague':
         return ''
     r = rel or ''
-    if 'booking' in r or 'cart' in r:
+    # Косметику исключаем целиком: подарок действует на первый визит в клинику,
+    # к средствам он отношения не имеет, а шар закрывал карточки и корзину.
+    if 'booking' in r or 'cart' in r or 'cosmetics' in r:
         return ''
     return '\n<script src="/gift/embed.js" data-path="/prague/" data-live defer></script>'
 
@@ -4075,14 +4084,26 @@ def doc(lang, city, rel, current, title, desc, main, cta=None, other_rel=None,
     if add_city:
         title, desc = with_city(title, desc, lang, city)
     label = cta or HERO[lang]['cta']
-    sticky = ('<div class="sticky"><a class="btn btn-gold" href="%s" data-book>%s</a></div>'
-              % (book_href(lang, city), e(label))) if with_band else ''
+    # В магазине внизу экрана должна быть не запись на процедуру, а заказ:
+    # человек пришёл за средством. На самой странице корзины полосы нет —
+    # там кнопка отправки стоит в самой форме.
+    shop_bar = (current == 'cosmetics' and cart_on(city) and rel != REL['cart'])
+    if not with_band:
+        sticky = ''
+    elif shop_bar:
+        sticky = ('<div class="sticky sticky-cart"><a class="btn btn-gold" href="/%s/%s/%s">'
+                  '<span data-cart-bar>%s</span></a></div>'
+                  % (lang, city, REL['cart'], e(CART_UI[lang]['order'])))
+    else:
+        sticky = ('<div class="sticky"><a class="btn btn-gold" href="%s" data-book>%s</a></div>'
+                  % (book_href(lang, city), e(label)))
     # На телефоне запись и так висит полосой внизу, на компьютере её не было —
     # показываем компактную кнопку рядом со стрелкой «наверх», после прокрутки.
     if with_band:
-        sticky += ('<a class="btn btn-gold flybook" href="%s" data-book data-flycta>%s</a>'
-                   % (book_href(lang, city), e(CONSULT[lang]['fly'])))
-        sticky += helper_widget(lang, city)
+        if not shop_bar:
+            sticky += ('<a class="btn btn-gold flybook" href="%s" data-book data-flycta>%s</a>'
+                       % (book_href(lang, city), e(CONSULT[lang]['fly'])))
+        sticky += helper_widget(lang, city, current)
     # Google показывает около 60 знаков: длинный хвост с названием клиники только мешает
     if len(title) > 65 and ', Hi Sisters Clinic' in title:
         title = title.replace(', Hi Sisters Clinic', '')
@@ -4304,7 +4325,12 @@ BOT_UI = {
         'chips':[('Сколько стоит','Сколько стоит лазерная эпиляция'),
                  ('Где вы находитесь','Где вы находитесь')],
         'chips2':[('Больно ли это','Больно ли это'),
-                  ('Сколько нужно сеансов','Сколько процедур нужно')]},
+                  ('Сколько нужно сеансов','Сколько процедур нужно')],
+        'shopAsk':'Спросите о средстве, доставке или оплате',
+        'shopChips':[('Как оформить заказ','Как оформить заказ'),
+                     ('Сколько стоит доставка','Сколько стоит доставка')],
+        'shopChips2':[('Как оплатить','Как оплатить заказ'),
+                      ('Что значит «под заказ»','Что значит под заказ')]},
  'uk': {'ask':'Запитайте про процедуру, ціну або підготовку',
         'send':'Запитати', 'more':'Докладніше',
         'hi':'Оберіть питання — відповім одразу. Або напишіть своє.',
@@ -4313,7 +4339,12 @@ BOT_UI = {
         'chips':[('Скільки коштує','Скільки коштує лазерна епіляція'),
                  ('Де ви розташовані','Де ви розташовані')],
         'chips2':[('Чи боляче це','Чи боляче це'),
-                  ('Скільки потрібно сеансів','Скільки процедур потрібно')]},
+                  ('Скільки потрібно сеансів','Скільки процедур потрібно')],
+        'shopAsk':'Запитайте про засіб, доставку або оплату',
+        'shopChips':[('Як оформити замовлення','Як оформити замовлення'),
+                     ('Скільки коштує доставка','Скільки коштує доставка')],
+        'shopChips2':[('Як оплатити','Як оплатити замовлення'),
+                      ('Що означає «під замовлення»','Що означає під замовлення')]},
  'cs': {'ask':'Zeptejte se na ošetření, cenu nebo přípravu',
         'send':'Zeptat se', 'more':'Více',
         'hi':'Vyberte otázku — odpovím hned. Nebo napište vlastní.',
@@ -4322,7 +4353,12 @@ BOT_UI = {
         'chips':[('Kolik to stojí','Kolik stojí laserová epilace'),
                  ('Kde vás najdu','Kde vás najdu')],
         'chips2':[('Bolí to','Bolí to'),
-                  ('Kolik sezení je potřeba','Kolik procedur je potřeba')]},
+                  ('Kolik sezení je potřeba','Kolik procedur je potřeba')],
+        'shopAsk':'Zeptejte se na přípravek, dopravu nebo platbu',
+        'shopChips':[('Jak objednat','Jak objednat'),
+                     ('Kolik stojí doprava','Kolik stojí doprava')],
+        'shopChips2':[('Jak zaplatit','Jak zaplatit objednávku'),
+                      ('Co znamená „na objednávku“','Co znamená na objednávku')]},
  'en': {'ask':'Ask about a treatment, a price or the preparation',
         'send':'Ask', 'more':'Read more',
         'hi':'Pick a question — I answer straight away. Or type your own.',
@@ -4331,7 +4367,12 @@ BOT_UI = {
         'chips':[('How much is it','How much is laser hair removal'),
                  ('Where are you','Where are you')],
         'chips2':[('Does it hurt','Does it hurt'),
-                  ('How many sessions','How many sessions')]},
+                  ('How many sessions','How many sessions')],
+        'shopAsk':'Ask about a product, delivery or payment',
+        'shopChips':[('How do I order','How do I place an order'),
+                     ('How much is delivery','How much is delivery')],
+        'shopChips2':[('How can I pay','How can I pay for an order'),
+                      ('What does “to order” mean','What does to order mean')]},
  'es': {'ask':'Pregunta por un tratamiento, un precio o la preparación',
         'send':'Preguntar', 'more':'Más detalles',
         'hi':'Elige una pregunta: respondo al momento. O escribe la tuya.',
@@ -4340,7 +4381,12 @@ BOT_UI = {
         'chips':[('Cuánto cuesta','Cuánto cuesta la depilación láser'),
                  ('Dónde estáis','dirección')],
         'chips2':[('Duele','Duele'),
-                  ('Cuántas sesiones','Cuántas sesiones')]},
+                  ('Cuántas sesiones','Cuántas sesiones')],
+        'shopAsk':'Pregunta por un producto, el envío o el pago',
+        'shopChips':[('Cómo hago un pedido','Cómo hago un pedido'),
+                     ('Cuánto cuesta el envío','Cuánto cuesta el envío')],
+        'shopChips2':[('Cómo se paga','Cómo se paga un pedido'),
+                      ('Qué significa «bajo pedido»','Qué significa bajo pedido')]},
 }
 
 # Слова, по которым человек ищет то же самое другими словами.
@@ -4482,6 +4528,105 @@ def _kb_add(out, seen, title, text, url='', extra='', tag=''):
     out.append(card)
 
 
+# Частые вопросы магазина. Отвечаем только тем, что уже написано на сайте:
+# срок поставки под заказ и срок возврата Анна не называла, поэтому их здесь
+# нет и выдумывать их нельзя — вместо срока говорим «подтвердим в ответ».
+BOT_SHOP_QA = {
+ 'ru': [('Как оформить заказ',
+         'Добавьте средства в корзину, заполните имя, фамилию и телефон — заказ '
+         'откроется в WhatsApp готовым сообщением. В ответ пришлём подтверждение '
+         'и сумму к оплате.'),
+        ('Сколько стоит доставка',
+         'По Чехии: от 99 Kč в пункт выдачи Balíkovna, от 149 Kč курьером на адрес. '
+         'Точную сумму подтвердим при заказе.'),
+        ('Как оплатить заказ',
+         'По QR-коду или банковским переводом. Карты мы не принимаем.'),
+        ('Что значит «под заказ»',
+         'Этого средства сейчас нет на полке — привозим его от поставщика. '
+         'Срок подтвердим в ответ на заказ.'),
+        ('Где посмотреть состав',
+         'Состав указан в карточке средства, под описанием — кнопка «Состав». '
+         'Если его там нет, значит мы ещё не получили его от производителя: '
+         'выдумывать состав мы не станем.'),
+        ('Как подобрать средство',
+         'Назначение и состав написаны в карточке. Подбор под вашу кожу или волосы — '
+         'это консультация: вслепую, по переписке, мы такого не делаем.')],
+ 'uk': [('Як оформити замовлення',
+         'Додайте засоби в кошик, заповніть ім’я, прізвище та телефон — замовлення '
+         'відкриється у WhatsApp готовим повідомленням. У відповідь надішлемо '
+         'підтвердження та суму до сплати.'),
+        ('Скільки коштує доставка',
+         'Чехією: від 99 Kč у пункт видачі Balíkovna, від 149 Kč кур’єром на адресу. '
+         'Точну суму підтвердимо при замовленні.'),
+        ('Як оплатити замовлення',
+         'За QR-кодом або банківським переказом. Картки ми не приймаємо.'),
+        ('Що означає «під замовлення»',
+         'Цього засобу зараз немає на полиці — привозимо його від постачальника. '
+         'Термін підтвердимо у відповідь на замовлення.'),
+        ('Де подивитися склад',
+         'Склад указано в картці засобу, під описом — кнопка «Склад». Якщо його там '
+         'немає, ми ще не отримали його від виробника: вигадувати склад ми не будемо.'),
+        ('Як підібрати засіб',
+         'Призначення і склад написані в картці. Підбір під вашу шкіру чи волосся — '
+         'це консультація: наосліп, у листуванні, ми такого не робимо.')],
+ 'cs': [('Jak objednat',
+         'Přidejte přípravky do košíku, vyplňte jméno, příjmení a telefon — objednávka '
+         'se otevře ve WhatsAppu jako hotová zpráva. Odpovíme potvrzením a částkou '
+         'k úhradě.'),
+        ('Kolik stojí doprava',
+         'Po Česku: od 99 Kč na výdejní místo Balíkovna, od 149 Kč kurýrem na adresu. '
+         'Přesnou částku potvrdíme při objednávce.'),
+        ('Jak zaplatit objednávku',
+         'QR kódem nebo bankovním převodem. Karty nepřijímáme.'),
+        ('Co znamená „na objednávku“',
+         'Tento přípravek teď nemáme skladem — vozíme ho od dodavatele. Termín '
+         'potvrdíme v odpovědi na objednávku.'),
+        ('Kde najdu složení',
+         'Složení je v kartě přípravku pod popisem — tlačítko „Složení“. Pokud tam '
+         'není, zatím jsme ho od výrobce nedostali: vymýšlet ho nebudeme.'),
+        ('Jak vybrat přípravek',
+         'Určení a složení najdete v kartě. Výběr pro vaši pleť nebo vlasy je '
+         'konzultace: naslepo po zprávách to neděláme.')],
+ 'en': [('How do I place an order',
+         'Add the products to your cart, fill in your name, surname and phone — the '
+         'order opens in WhatsApp as a ready message. We reply with a confirmation '
+         'and the amount to pay.'),
+        ('How much is delivery',
+         'Within Czechia: from 99 Kč to a Balíkovna pickup point, from 149 Kč by '
+         'courier to your address. We confirm the exact amount with your order.'),
+        ('How can I pay for an order',
+         'By QR code or bank transfer. We do not accept cards.'),
+        ('What does “to order” mean',
+         'We do not have it on the shelf right now — we bring it in from the supplier. '
+         'We confirm the timing when we answer your order.'),
+        ('Where do I find the ingredients',
+         'In the product card, under the description — the “Ingredients” button. If it '
+         'is not there, we have not had it from the manufacturer yet, and we will not '
+         'make it up.'),
+        ('How do I choose a product',
+         'What it is for and what is in it are on the card. Choosing for your own skin '
+         'or hair is a consultation — we do not do that blind over messages.')],
+ 'es': [('Cómo hago un pedido',
+         'Añade los productos al carrito, rellena nombre, apellido y teléfono: el '
+         'pedido se abre en WhatsApp como un mensaje listo. Te respondemos con la '
+         'confirmación y el importe a pagar.'),
+        ('Cuánto cuesta el envío',
+         'Dentro de Chequia: desde 99 Kč a un punto Balíkovna, desde 149 Kč por '
+         'mensajero a tu dirección. El importe exacto lo confirmamos con el pedido.'),
+        ('Cómo se paga un pedido',
+         'Con código QR o transferencia bancaria. No aceptamos tarjetas.'),
+        ('Qué significa «bajo pedido»',
+         'Ahora no lo tenemos en la estantería: lo traemos del proveedor. El plazo lo '
+         'confirmamos al responder a tu pedido.'),
+        ('Dónde veo la composición',
+         'En la ficha del producto, debajo de la descripción: el botón «Composición». '
+         'Si no está, aún no la hemos recibido del fabricante y no la vamos a inventar.'),
+        ('Cómo elijo un producto',
+         'Para qué sirve y qué lleva está en la ficha. Elegir para tu piel o tu pelo es '
+         'una consulta: a ciegas por mensajes no lo hacemos.')],
+}
+
+
 def bot_kb(lang, city):
     """Всё, что помощник умеет отвечать, одним списком."""
     out, seen = [], set()
@@ -4502,6 +4647,11 @@ def bot_kb(lang, city):
             syn.get('book', '') + ' ' + BOT_INTENT_EXTRA['book'].get(lang, ''))
     _kb_add(out, seen, HERO[lang]['cta'], '%s %s' % (CTABAND[lang]['p'], CTABAND[lang]['p2']),
             book_href(lang, city), syn.get('book', ''))
+
+    # 0.5. Магазин: заказ, доставка, оплата. Только там, где корзина есть.
+    if cart_on(city):
+        for q, a in BOT_SHOP_QA.get(lang, []):
+            _kb_add(out, seen, q, a, '/%s/%s/%s' % (lang, city, REL['cosmetics']), q + ' ' + a)
 
     # 1. Частые вопросы — отвечают на размытые вопросы лучше строк прайса
     fq = (ui.get('faq') or {}).get(lang) or {}
@@ -4616,6 +4766,7 @@ def bot_data(lang, city):
     digits = re.sub(r'[^0-9]', '', st['phone'])
     u = dict(BOT_UI[lang])
     u.pop('chips', None); u.pop('chips2', None)
+    u.pop('shopChips', None); u.pop('shopChips2', None)
     u['hours'] = (st.get('hours') or {}).get(lang, '')
     u['stop'] = BOT_STOP.get(lang, '')
     u['red'] = BOT_RED.get(lang, '')
@@ -6193,7 +6344,7 @@ DELIVERY = [
 ]
 
 CART_UI = {
- 'ru': {'add': 'В корзину', 'added': 'В корзине', 'nav': 'Корзина',
+ 'ru': {'add': 'В корзину', 'added': 'В корзине', 'nav': 'Корзина', 'order': 'Оформить заказ',
         'h1': 'Корзина', 'empty': 'Пока пусто. Загляните в каталог косметики.',
         'back': 'В каталог косметики', 'goods': 'Товары', 'delivery': 'Доставка',
         'total': 'Итого', 'remove': 'Убрать', 'qty': 'Количество',
@@ -6207,7 +6358,7 @@ CART_UI = {
         'need': 'Заполните имя и телефон',
         'qrTitle': 'Оплатить сразу', 'qrHint': 'Отсканируйте код в банковском приложении. Можно и не платить сейчас — дождитесь нашего подтверждения.', 'qrAcc': 'Счёт', 'qrVs': 'Переменный символ',
         'seoTitle': 'Корзина — Hi Sisters', 'pcs': 'шт.'},
- 'uk': {'add': 'У кошик', 'added': 'У кошику', 'nav': 'Кошик',
+ 'uk': {'add': 'У кошик', 'added': 'У кошику', 'nav': 'Кошик', 'order': 'Оформити замовлення',
         'h1': 'Кошик', 'empty': 'Поки порожньо. Зазирніть до каталогу косметики.',
         'back': 'До каталогу косметики', 'goods': 'Товари', 'delivery': 'Доставка',
         'total': 'Разом', 'remove': 'Прибрати', 'qty': 'Кількість',
@@ -6221,7 +6372,7 @@ CART_UI = {
         'need': "Заповніть ім'я і телефон",
         'qrTitle': 'Сплатити одразу', 'qrHint': 'Відскануйте код у банківському застосунку. Можна й не платити зараз — дочекайтеся нашого підтвердження.', 'qrAcc': 'Рахунок', 'qrVs': 'Змінний символ',
         'seoTitle': 'Кошик — Hi Sisters', 'pcs': 'шт.'},
- 'cs': {'add': 'Do košíku', 'added': 'V košíku', 'nav': 'Košík',
+ 'cs': {'add': 'Do košíku', 'added': 'V košíku', 'nav': 'Košík', 'order': 'Dokončit objednávku',
         'h1': 'Košík', 'empty': 'Zatím prázdno. Podívejte se do katalogu kosmetiky.',
         'back': 'Do katalogu kosmetiky', 'goods': 'Zboží', 'delivery': 'Doprava',
         'total': 'Celkem', 'remove': 'Odebrat', 'qty': 'Počet',
@@ -6235,7 +6386,7 @@ CART_UI = {
         'need': 'Vyplňte jméno a telefon',
         'qrTitle': 'Zaplatit hned', 'qrHint': 'Naskenujte kód v bankovní aplikaci. Platit hned nemusíte — počkejte na naše potvrzení.', 'qrAcc': 'Účet', 'qrVs': 'Variabilní symbol',
         'seoTitle': 'Košík — Hi Sisters', 'pcs': 'ks'},
- 'en': {'add': 'Add to cart', 'added': 'In cart', 'nav': 'Cart',
+ 'en': {'add': 'Add to cart', 'added': 'In cart', 'nav': 'Cart', 'order': 'Checkout',
         'h1': 'Cart', 'empty': 'Empty so far. Have a look at the cosmetics catalogue.',
         'back': 'To the cosmetics catalogue', 'goods': 'Items', 'delivery': 'Delivery',
         'total': 'Total', 'remove': 'Remove', 'qty': 'Quantity',
@@ -6249,7 +6400,7 @@ CART_UI = {
         'need': 'Please fill in your name and phone',
         'qrTitle': 'Pay now', 'qrHint': 'Scan the code in your banking app. You do not have to pay yet — wait for our confirmation.', 'qrAcc': 'Account', 'qrVs': 'Variable symbol',
         'seoTitle': 'Cart — Hi Sisters', 'pcs': 'pcs'},
- 'es': {'add': 'Añadir', 'added': 'En el carrito', 'nav': 'Carrito',
+ 'es': {'add': 'Añadir', 'added': 'En el carrito', 'nav': 'Carrito', 'order': 'Finalizar pedido',
         'h1': 'Carrito', 'empty': 'De momento está vacío. Echa un vistazo al catálogo.',
         'back': 'Al catálogo de cosmética', 'goods': 'Productos', 'delivery': 'Envío',
         'total': 'Total', 'remove': 'Quitar', 'qty': 'Cantidad',
@@ -6509,8 +6660,16 @@ CART_JS = r"""
          корзину — закрывала её правый край вместе со словом «Корзина», и палец
          попадал по прокрутке вместо заказа. Пока корзина видна, поднимаем
          «наверх» над ней. */
-      document.body.classList.toggle('has-cart-fab',!f.hidden);
+      /* На телефоне в магазине плавающую корзину прячет CSS — там её место
+         занимает нижняя полоса. Значит и «наверх» поднимать не надо. */
+      document.body.classList.toggle('has-cart-fab',
+        !f.hidden && !document.querySelector('.sticky-cart'));
       var e=f.querySelector('.cart-fab-n');if(e)e.textContent=n;}
+    /* Нижняя полоса в магазине — та же корзина. Показываем в ней число,
+       чтобы человек видел, сколько набрал, не открывая её. */
+    var bar=document.querySelector('[data-cart-bar]');
+    if(bar){if(!bar.dataset.t)bar.dataset.t=bar.textContent;
+      bar.textContent=n?bar.dataset.t+' \u00b7 '+n:bar.dataset.t;}
     [].forEach.call(document.querySelectorAll('.cart-add'),function(b){
       var on=!!c[b.dataset.id];
       b.classList.toggle('is-in',on);
