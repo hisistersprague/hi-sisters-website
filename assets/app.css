@@ -1397,7 +1397,10 @@ footer a{color:#fff;text-decoration:none}
 .gotop:hover{background:var(--navy);color:#fff}
 .gotop svg{width:19px;height:19px;display:block}
 @media(max-width:720px){.gotop{bottom:calc(74px + env(safe-area-inset-bottom));width:42px;height:42px}
-  body.has-cart-fab .gotop{bottom:calc(136px + env(safe-area-inset-bottom))}}
+  body.has-cart-fab .gotop{bottom:calc(136px + env(safe-area-inset-bottom))}
+  /* В магазине корзина уже стоит полосой внизу — плавающая кнопка была бы
+     второй такой же и только занимала бы угол. */
+  .sticky-cart ~ .cart-fab{display:none}}
 @media(prefers-reduced-motion:reduce){.gotop{transition:none}}
 
 /* липкая кнопка на телефоне */
