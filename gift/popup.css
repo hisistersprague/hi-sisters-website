@@ -55,6 +55,7 @@ input[type=tel]{width:100%;height:50px;padding:0 14px;font-size:17px;background:
 .two input:checked+i{background:var(--navy)}.two input:checked+i::after{transform:translateX(20px)}.two input:focus-visible+i{outline:3px solid var(--gold);outline-offset:3px}
 .two b{font:600 25px/1 var(--disp);font-variant-numeric:lining-nums;white-space:nowrap;color:var(--goldink)}
 .terms{font-size:14.5px;line-height:1.36;color:var(--soft)}.fold .btn{margin-top:11px;padding:15px 18px}.small{margin-top:9px;font-size:14px;line-height:1.36;color:var(--soft)}
+.refn{margin-top:10px;font-size:15.5px;line-height:1.36;text-wrap:pretty}.refn b{font-weight:600;color:var(--goldink);white-space:nowrap}
 #body .terms{margin-top:3px}.terms,.small{text-wrap:pretty}
 
 /* код */

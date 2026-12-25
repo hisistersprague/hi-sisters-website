@@ -16,7 +16,9 @@ const TL = (o => ({ out:o, show:o + 800, go:o + 2300, land:o + 2800, f1:o + 2780
 const fm = $('body'), tel = $('phone'), card = $('card'), pop = $('pop'), kod = $('kod'), one = (s, r = document) => r.querySelector(s), two = () => fm.elements.friend.checked, total = () => SET.sum + (two() ? SET.friendSum : 0); // two — включено «подарить и подруге»
 document.documentElement.lang = LANG; document.title = L.name;
 one('#h1 .a').textContent = L.h; one('#h1 .b').textContent = money(SET.sum); $('lead').innerHTML = L.lead; $('go').textContent = L.btn; $('hint').textContent = L.hint;
-$('wish').children[0].textContent = L.wish[0]; $('wish').children[1].textContent = L.wish[1]; one('label.f').textContent = L.phone; if (WA) one('.two', fm).hidden = true; one('.two span').textContent = L.gift; one('.two b').textContent = '+' + money(SET.friendSum);
+$('wish').children[0].textContent = L.wish[0]; $('wish').children[1].textContent = L.wish[1]; one('label.f').textContent = L.phone; if (WA) { const t = one('.two', fm), n = document.createElement('p'); t.hidden = true; n.className = 'refn';
+  n.innerHTML = L.refForm.replace('{ref}', money(SET.refSum)); t.after(n); } // предложение про подругу видно до того,
+// как человек оставит номер: на экране с кодом оно было бы уже поздно one('.two span').textContent = L.gift; one('.two b').textContent = '+' + money(SET.friendSum);
 one('.btn', fm).textContent = L.send; one('.small', fm).innerHTML = WA ? L.waConsent : L.consent; one('.back img').alt = '';
 function words() { const t = two() ? L.cardTwo : L.card; one('.ti small').textContent = t[0]; one('.ti em').textContent = t[1].replace('{sum}', money(SET.sum)); one('.terms', fm).textContent = two() ? L.termsTwo : L.terms; } words();
 
