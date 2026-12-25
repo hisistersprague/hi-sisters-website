@@ -2934,7 +2934,8 @@ footer a{color:#fff;text-decoration:none}
 .gotop.is-on{opacity:1;visibility:visible;transform:none}
 .gotop:hover{background:var(--navy);color:#fff}
 .gotop svg{width:19px;height:19px;display:block}
-@media(max-width:720px){.gotop{bottom:calc(74px + env(safe-area-inset-bottom));width:42px;height:42px}}
+@media(max-width:720px){.gotop{bottom:calc(74px + env(safe-area-inset-bottom));width:42px;height:42px}
+  body.has-cart-fab .gotop{bottom:calc(136px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.gotop{transition:none}}
 
 /* липкая кнопка на телефоне */
@@ -5805,7 +5806,7 @@ def shop_block(lang, city, cur):
     else:
         brands_line = ''
     return ("""
-<section class="rose"><div class="wrap">
+<section class="rose" id="catalog"><div class="wrap">
   <div class="sec-head"><h2>%s</h2>%s</div>
   <div class="shop-bar">%s</div>
   <div class="shop-count">%s<span id="shop-n">%d</span></div>
@@ -6504,6 +6505,11 @@ CART_JS = r"""
     var c=read(),n=count(c),f=document.querySelector('.cart-fab');
     /* на самой странице корзины плавающая кнопка не нужна: перекрывает итоги */
     if(f){f.hidden=!n||!!document.getElementById('cart-box');
+      /* Кнопка «наверх» стоит в том же нижнем углу и на телефоне налезала на
+         корзину — закрывала её правый край вместе со словом «Корзина», и палец
+         попадал по прокрутке вместо заказа. Пока корзина видна, поднимаем
+         «наверх» над ней. */
+      document.body.classList.toggle('has-cart-fab',!f.hidden);
       var e=f.querySelector('.cart-fab-n');if(e)e.textContent=n;}
     [].forEach.call(document.querySelectorAll('.cart-add'),function(b){
       var on=!!c[b.dataset.id];
@@ -7089,6 +7095,11 @@ def build_cosmetics(lang, city):
         note = COSM_NOTE_ES[lang]
         cta_link = ''
 
+    # На эту страницу приходят за средством. Раньше обе кнопки вели на запись,
+    # и купить с верхнего экрана было нельзя — каталог идёт первым.
+    # У Валенсии витрины нет, там кнопке вести некуда.
+    shop_cta = ('<a class="btn btn-gold" href="#catalog">%s</a>'
+                % e(cu.get('browse', '')) if city == 'prague' and cu.get('browse') else '')
     hero_style = cosmetics_hero_style()
     main = f"""
 <section class="hero hero-sm has-img"{hero_style}><div class="wrap">
@@ -7096,7 +7107,7 @@ def build_cosmetics(lang, city):
   <h1>{e(hd['h1'])}</h1>
   <p class="lead">{e(hd['lead'])}</p>
   <div class="cta-row">
-    <a class="btn btn-gold" href="{book_href(lang, city)}" data-book>{e(h['cta'])}</a>
+    {shop_cta}<a class="btn {'btn-ghost' if shop_cta else 'btn-gold'}" href="{book_href(lang, city)}" data-book>{e(h['cta'])}</a>
     {cta_link}
   </div>
 </div></section>
