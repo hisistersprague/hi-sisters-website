@@ -114,20 +114,26 @@ function waScreen(phone, code) { // та же карточка, что и под
     { textContent:t.replace('{sum}', s).replace('{ref}', r) })));
   $('howTwo').hidden = false; $('howTwo').textContent = L.refTerms;
   one('.terms', kod).textContent = L.terms;
-  /* Блок «приведите подругу»: свой код в нём не повторяем — он уже крупно показан выше,
-     от кнопок нужно только готовое сообщение с ним. */
-  const F = $('friend'); F.hidden = false; one('.code', F).hidden = true;
-  one('b', F).textContent = L.refHead[0]; one('span', F).textContent = L.refHead[1].replace('{ref}', r);
-  const text = L.message.replace('{sum}', s).replace('{code}', code);
-  $('wa').href = `https://wa.me/?text=${q(text + '\n' + base)}`;
+  /* Кнопка ведёт на запись: WhatsApp уже открылся сам по нажатию «Получить код»,
+     и дальше человеку нужно именно записаться — иначе скидкой не воспользуешься. */
+  $('book').href = `${base}booking/`; $('book').textContent = L.book;
+  /* Блок для подруги — как в исходной сборке: заголовок, код с кнопкой «Скопировать»
+     и два мессенджера. Код тот же самый, её собственный: подруга называет его при записи,
+     и по нему видно, кто привёл. «Скопировать» кладёт в буфер всё сообщение целиком —
+     так его можно вставить и в Viber, и в SMS, и в Instagram. */
+  const F = $('friend'); F.hidden = false; one('.code', F).hidden = false;
+  one('b', F).textContent = L.friend[0].replace('{sum}', s); one('span', F).textContent = L.friend[1];
+  one('small', F).textContent = L.friendLabel; $('codeF').textContent = code; $('copyF').textContent = L.copy;
+  const text = L.message.replace('{sum}', s).replace('{code}', code); message = text + '\n' + base;
+  $('wa').href = `https://wa.me/?text=${q(message)}`;
   $('tg').href = `https://t.me/share/url?url=${q(base)}&text=${q(text)}`;
-  $('wa').setAttribute('aria-label', L.refHead[0] + ', WhatsApp'); $('tg').setAttribute('aria-label', L.refHead[0] + ', Telegram');
-  $('book').href = waUrl(phone, code); $('book').textContent = L.waBtn; // и запасной путь, если окно не открылось само
+  $('wa').setAttribute('aria-label', L.friend[0].replace('{sum}', s) + ', WhatsApp');
+  $('tg').setAttribute('aria-label', L.friend[0].replace('{sum}', s) + ', Telegram');
 }
 function kodFit() { for (const e of [$('codeV'), $('codeF')]) { e.style.fontSize = ''; const w = e.offsetWidth, W = e.parentElement.clientWidth; if (w > W) e.style.fontSize = Math.floor(parseFloat(getComputedStyle(e).fontSize) * W / w * 10) / 10 + 'px'; } } // длинный код уменьшается, а не переносится
 function kodSet(on) { const w = $('wish'), y = card.offsetTop, yw = w.offsetTop, hid = w.hidden; kodOn = on; fm.hidden = on; kod.hidden = !on; if (on) kodFit(); if (G.wide) { card.style.top = ''; card.style.top = wishTop(card.offsetHeight, card.offsetWidth, G.vh) + 'px'; } place(); if (on) scene.kod(G.cardTop); return [y - card.offsetTop, hid || w.hidden ? 0 : yw - w.offsetTop]; } // меняет содержимое карточки и ставит её на место; возвращает, где она была
 function kodGo(to) { if (phase !== 'won' || kodT >= 0) return; card.classList.add('sw'); card.classList.remove('done'); if (to) { kodSet(true); wishOff = $('wish').hidden; kodSet(false); } else wishOff = false; kodTo = to; kodSw = false; kodT = clock; if (CALM) { kodSet(to); kodEnd(); } }
-function kodEnd() { kodT = -1; G.kod = kodOn ? 1 : 0; card.classList.remove('sw'); card.classList.add('done'); card.style.transform = ''; for (const f of [...fm.children, ...kod.children]) fold(f, 1); busy(false); $('scroll').scrollTop = 0; focus(kodOn ? (WA ? $('book') : $('codeV')) : tel); }
+function kodEnd() { kodT = -1; G.kod = kodOn ? 1 : 0; card.classList.remove('sw'); card.classList.add('done'); card.style.transform = ''; for (const f of [...fm.children, ...kod.children]) fold(f, 1); busy(false); $('scroll').scrollTop = 0; focus(kodOn ? $('codeV') : tel); }
 function kodStep() {
   if (codeBump >= 0) { const p = seg(0, 420, clock - codeBump); $('codeV').style.transform = p < 1 ? `scale(${1 + .12 * Math.sin(p * Math.PI) * (1 - p * .4)})` : ''; if (p >= 1) codeBump = -1; }
   if (kodT < 0) return; const t = clock - kodT; if (t >= KS.sw && !kodSw) { kodSw = true; kodDy = kodSet(kodTo); if (kodTo) { codeBump = clock + 260; const r = G.card; burst(r[0] + r[2] * .3, r[1] + $('th').offsetHeight + 50, 26, { v:300 }); } }
