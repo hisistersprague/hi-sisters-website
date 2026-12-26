@@ -7248,8 +7248,15 @@ def build_cosmetics(lang, city):
 
     if city == 'prague':
         note = cu.get('note', '')
-        cta_link = ('<a class="btn btn-ghost" href="/%s/%s/trichology/">%s</a>'
-                    % (lang, city, e(cu.get('cta', ''))) if services['trichology']['page'].get(lang) else '')
+        # Две кнопки подбора: косметолог для кожи, трихолог для волос.
+        # В каталоге и то и другое, по одной кнопке половина людей не поймёт,
+        # к кому им. Запись остаётся общей и уходит последней.
+        def _spec(key, rel, label):
+            return ('<a class="btn btn-ghost" href="/%s/%s/%s/">%s</a>'
+                    % (lang, city, rel, e(label))) if (
+                        services.get(key, {}).get('page', {}).get(lang) and label) else ''
+        cta_link = (_spec('cosmetology', 'cosmetology', cu.get('cta2', ''))
+                    + _spec('trichology', 'trichology', cu.get('cta', '')))
     else:
         note = COSM_NOTE_ES[lang]
         cta_link = ''
@@ -7266,8 +7273,7 @@ def build_cosmetics(lang, city):
   <h1>{e(hd['h1'])}</h1>
   <p class="lead">{e(hd['lead'])}</p>
   <div class="cta-row">
-    {shop_cta}<a class="btn {'btn-ghost' if shop_cta else 'btn-gold'}" href="{book_href(lang, city)}" data-book>{e(h['cta'])}</a>
-    {cta_link}
+    {shop_cta}{cta_link}<a class="btn {'btn-ghost' if shop_cta else 'btn-gold'}" href="{book_href(lang, city)}" data-book>{e(h['cta'])}</a>
   </div>
 </div></section>
 {quick_list(QUICK_SHOP[lang], lang)}
