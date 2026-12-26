@@ -29,6 +29,7 @@
    "note": "Цены в CZK. Косметика в наличии в клинике: Bulovka Medical & Business Centre, Praha 8.",
    "browse": "Смотреть каталог",
    "cta": "Подобрать уход с трихологом",
+   "cta2": "Подобрать уход с косметологом",
    "cats": {
     "loss": "Против выпадения волос",
     "scalp": "Шампуни по типу кожи головы",
@@ -42,6 +43,7 @@
    "note": "Ціни в CZK. Косметика в наявності в клініці: Bulovka Medical & Business Centre, Praha 8.",
    "browse": "Дивитися каталог",
    "cta": "Підібрати догляд з трихологом",
+   "cta2": "Підібрати догляд з косметологом",
    "cats": {
     "loss": "Проти випадіння волосся",
     "scalp": "Шампуні за типом шкіри голови",
@@ -55,6 +57,7 @@
    "note": "Ceny v CZK. K dostání na klinice: Bulovka Medical & Business Centre, Praha 8.",
    "browse": "Zobrazit katalog",
    "cta": "Vybrat péči s trichologem",
+   "cta2": "Vybrat péči s kosmetoložkou",
    "cats": {
     "loss": "Proti vypadávání vlasů",
     "scalp": "Šampony podle typu pokožky hlavy",
@@ -68,6 +71,7 @@
    "note": "Prices in CZK. Available at the clinic: Bulovka Medical & Business Centre, Praha 8.",
    "browse": "Browse the catalogue",
    "cta": "Get a trichologist’s advice",
+   "cta2": "Get a cosmetologist’s advice",
    "cats": {
     "loss": "Against hair loss",
     "scalp": "Shampoos by scalp type",
@@ -81,6 +85,7 @@
    "note": "Precios en CZK. Disponible en la clínica: Bulovka Medical & Business Centre, Praga 8.",
    "browse": "Ver el catálogo",
    "cta": "Elegir el cuidado con la tricóloga",
+   "cta2": "Elegir el cuidado con la cosmetóloga",
    "cats": {
     "loss": "Contra la caída del cabello",
     "scalp": "Champús según el tipo de cuero cabelludo",
