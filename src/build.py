@@ -3804,6 +3804,72 @@ def header(lang, city, rel, current, other_rel=None, langs=None):
 </header>"""
 
 
+# Блок на странице косметики вместо общего «первая консультация бесплатно»:
+# подарок на первый визит действует на процедуры, а не на средства. Здесь
+# другое предложение — платный онлайн-подбор ухода, бесплатный при заказе
+# от 5000 Kč. Цифры названы Анной 26.12.2026, выдумывать их нельзя.
+SHOP_CONSULT = {
+ 'ru': {'h':'Подбор ухода — онлайн',
+        'p':'Онлайн-консультация с врачом-косметологом и трихологом — 500 Kč. '
+            'При покупке косметики от 5000 Kč консультация бесплатная.',
+        'p2':'Разбираем, что происходит с кожей и волосами и чем вы уже пользуетесь, '
+             'и собираем уход из каталога под вашу задачу. Время согласуем в WhatsApp.',
+        'cta':'Записаться на онлайн-консультацию',
+        'what':'Онлайн-консультация по уходу'},
+ 'uk': {'h':'Підбір догляду — онлайн',
+        'p':'Онлайн-консультація з лікарем-косметологом і трихологом — 500 Kč. '
+            'При купівлі косметики від 5000 Kč консультація безкоштовна.',
+        'p2':'Розбираємо, що відбувається зі шкірою та волоссям і чим ви вже користуєтеся, '
+             'і збираємо догляд із каталогу під вашу задачу. Час узгоджуємо у WhatsApp.',
+        'cta':'Записатися на онлайн-консультацію',
+        'what':'Онлайн-консультація щодо догляду'},
+ 'cs': {'h':'Výběr péče online',
+        'p':'Online konzultace s lékařkou kosmetoložkou a tricholožkou — 500 Kč. '
+            'Při nákupu kosmetiky od 5000 Kč je konzultace zdarma.',
+        'p2':'Probereme, co se děje s pletí a vlasy a co už používáte, a poskládáme péči '
+             'z katalogu podle vašeho cíle. Termín domluvíme na WhatsAppu.',
+        'cta':'Objednat online konzultaci',
+        'what':'Online konzultace k péči'},
+ 'en': {'h':'Choosing your care online',
+        'p':'An online consultation with our doctor cosmetologist and trichologist is 500 Kč. '
+            'With a cosmetics order from 5000 Kč the consultation is free.',
+        'p2':'We go through what is happening with your skin and hair and what you already '
+             'use, and put the routine together from the catalogue. We agree the time on WhatsApp.',
+        'cta':'Book an online consultation',
+        'what':'Online consultation about skincare'},
+ 'es': {'h':'Elegir el cuidado online',
+        'p':'La consulta online con nuestra médica cosmetóloga y tricóloga cuesta 500 Kč. '
+            'Con una compra de cosmética desde 5000 Kč la consulta es gratuita.',
+        'p2':'Repasamos qué pasa con tu piel y tu cabello y qué usas ya, y armamos el '
+             'cuidado del catálogo según tu objetivo. La hora la acordamos por WhatsApp.',
+        'cta':'Reservar consulta online',
+        'what':'Consulta online sobre el cuidado'},
+}
+
+
+def shop_consult_band(lang, city):
+    """Нижний блок страницы косметики: платная онлайн-консультация."""
+    st = studios[city]
+    c = SHOP_CONSULT[lang]
+    cityname = st['city'].get(lang, st['city']['en'])
+    hours = (st.get('hours') or {}).get(lang, '')
+    return f"""
+<section class="band"><div class="wrap">
+  <h2>{e(c['h'])}</h2>
+  <p>{nbsp_num(e(c['p']))}</p>
+  <p class="band-p2">{nbsp_num(e(c['p2']))}</p>
+  <div class="cta-row">
+    <a class="btn btn-gold" href="{wa_book(lang, city, c['what'])}" target="_blank"
+       rel="noopener" data-wa>{e(c['cta'])}</a>
+    <a class="btn btn-ghost" href="tel:{ st['phone'].replace(' ','')}">{e(st['phone'])}</a>
+  </div>
+  <div class="b-meta">
+    {e(cityname)} · <a href="{st.get('maps','#')}" target="_blank" rel="noopener">{nbsp_num(e(st['address']))}</a><br>
+    {e(hours)}
+  </div>
+</div></section>"""
+
+
 def band(lang, city):
     """Блок записи: один и тот же призыв в конце каждой страницы."""
     st = studios[city]
@@ -3967,26 +4033,31 @@ HELPER = {
  'ru': {'open':'Чем помочь?', 'h':'Чем помочь?',
         'p':'Подскажем, какой метод подойдёт и сколько будет стоить курс. Отвечаем в рабочие часы: %s.',
         'book':'Записаться на бесплатную консультацию', 'wa':'Спросить в WhatsApp',
+        'shopBook':'Онлайн-консультация — 500 Kč',
         'price':'Посмотреть цены', 'close':'Закрыть',
         'msg':'Здравствуйте! У меня вопрос по процедурам.'},
  'uk': {'open':'Чим допомогти?', 'h':'Чим допомогти?',
         'p':'Підкажемо, який метод підійде і скільки коштуватиме курс. Відповідаємо в робочі години: %s.',
         'book':'Записатися на безкоштовну консультацію', 'wa':'Запитати у WhatsApp',
+        'shopBook':'Онлайн-консультація — 500 Kč',
         'price':'Переглянути ціни', 'close':'Закрити',
         'msg':'Добрий день! У мене питання щодо процедур.'},
  'cs': {'open':'S čím poradíme?', 'h':'S čím poradíme?',
         'p':'Poradíme, která metoda se hodí a kolik bude kúra stát. Odpovídáme v otevírací době: %s.',
         'book':'Objednat se na konzultaci zdarma', 'wa':'Zeptat se na WhatsAppu',
+        'shopBook':'Online konzultace — 500 Kč',
         'price':'Zobrazit ceník', 'close':'Zavřít',
         'msg':'Dobrý den! Mám dotaz k ošetření.'},
  'en': {'open':'How can we help?', 'h':'How can we help?',
         'p':'We will tell you which method suits you and what the course will cost. We reply during opening hours: %s.',
         'book':'Book a free consultation', 'wa':'Ask on WhatsApp',
+        'shopBook':'Online consultation — 500 Kč',
         'price':'See prices', 'close':'Close',
         'msg':'Hello! I have a question about your treatments.'},
  'es': {'open':'¿En qué te ayudamos?', 'h':'¿En qué te ayudamos?',
         'p':'Te decimos qué método te conviene y cuánto costará el tratamiento. Respondemos en horario de apertura: %s.',
         'book':'Reservar consulta gratuita', 'wa':'Preguntar por WhatsApp',
+        'shopBook':'Consulta online — 500 Kč',
         'price':'Ver precios', 'close':'Cerrar',
         'msg':'¡Hola! Tengo una pregunta sobre los tratamientos.'},
 }
@@ -4010,8 +4081,16 @@ def helper_widget(lang, city, current=''):
     ask = b.get('shopAsk', b['ask']) if shop else b['ask']
     # Запись — первой и самой заметной: окошко открывают 129 человек в неделю,
     # а спрашивают единицы, значит нажимать им проще, чем печатать.
-    cta = ('<a class="hlp-cta" href="%s" data-book data-hlp-act="book">%s</a>'
-           % (book_href(lang, city), e(h['book'])))
+    # В магазине бесплатной консультации нет: подарок на первый визит к средствам
+    # не относится. Там платная онлайн-консультация, а договариваются о ней
+    # в WhatsApp — в форме записи такой услуги нет.
+    if shop:
+        cta = ('<a class="hlp-cta" href="%s" target="_blank" rel="noopener"'
+               ' data-hlp-act="consult">%s</a>'
+               % (wa_book(lang, city, SHOP_CONSULT[lang]['what']), e(h['shopBook'])))
+    else:
+        cta = ('<a class="hlp-cta" href="%s" data-book data-hlp-act="book">%s</a>'
+               % (book_href(lang, city), e(h['book'])))
     return ('\n<div class="hlp" data-hlp data-bot="/assets/bot/%s-%s.json">'
             '<button class="hlp-open" type="button" data-hlp-open aria-expanded="false"'
             ' aria-controls="hlp-box" aria-label="%s">'
@@ -4079,7 +4158,7 @@ def cart_part(lang, city, current, extra_js=''):
 
 
 def doc(lang, city, rel, current, title, desc, main, cta=None, other_rel=None,
-        with_band=True, schema='', langs=None, add_city=True, noindex=False,
+        with_band=True, band_html='', schema='', langs=None, add_city=True, noindex=False,
         og_image=None, crumb=None, reviewed=False, extra_js=''):
     if add_city:
         title, desc = with_city(title, desc, lang, city)
@@ -4132,7 +4211,7 @@ def doc(lang, city, rel, current, title, desc, main, cta=None, other_rel=None,
     return (head(lang, city, title, desc, rel, langs=langs, section=current,
                  noindex=noindex, og_image=og_image)
             + header(lang, city, rel, current, other_rel, langs=langs)
-            + bar + '\n<main id="main">' + main + note + (band(lang, city) if with_band else '') + '</main>'
+            + bar + '\n<main id="main">' + main + note + ((band_html or band(lang, city)) if with_band else '') + '</main>'
             + footer(lang, city)
             + sticky + gotop_btn(lang) + schema + '<script>' + NAV_JS + '</script>'
             + cart_part(lang, city, current, extra_js)
@@ -4330,7 +4409,8 @@ BOT_UI = {
         'shopChips':[('Как оформить заказ','Как оформить заказ'),
                      ('Сколько стоит доставка','Сколько стоит доставка')],
         'shopChips2':[('Как оплатить','Как оплатить заказ'),
-                      ('Что значит «под заказ»','Что значит под заказ')]},
+                      ('Что значит «под заказ»','Что значит под заказ'),
+                      ('Сколько стоит консультация','Сколько стоит консультация')]},
  'uk': {'ask':'Запитайте про процедуру, ціну або підготовку',
         'send':'Запитати', 'more':'Докладніше',
         'hi':'Оберіть питання — відповім одразу. Або напишіть своє.',
@@ -4344,7 +4424,8 @@ BOT_UI = {
         'shopChips':[('Як оформити замовлення','Як оформити замовлення'),
                      ('Скільки коштує доставка','Скільки коштує доставка')],
         'shopChips2':[('Як оплатити','Як оплатити замовлення'),
-                      ('Що означає «під замовлення»','Що означає під замовлення')]},
+                      ('Що означає «під замовлення»','Що означає під замовлення'),
+                      ('Скільки коштує консультація','Скільки коштує консультація')]},
  'cs': {'ask':'Zeptejte se na ošetření, cenu nebo přípravu',
         'send':'Zeptat se', 'more':'Více',
         'hi':'Vyberte otázku — odpovím hned. Nebo napište vlastní.',
@@ -4358,7 +4439,8 @@ BOT_UI = {
         'shopChips':[('Jak objednat','Jak objednat'),
                      ('Kolik stojí doprava','Kolik stojí doprava')],
         'shopChips2':[('Jak zaplatit','Jak zaplatit objednávku'),
-                      ('Co znamená „na objednávku“','Co znamená na objednávku')]},
+                      ('Co znamená „na objednávku“','Co znamená na objednávku'),
+                      ('Kolik stojí konzultace','Kolik stojí konzultace')]},
  'en': {'ask':'Ask about a treatment, a price or the preparation',
         'send':'Ask', 'more':'Read more',
         'hi':'Pick a question — I answer straight away. Or type your own.',
@@ -4372,7 +4454,8 @@ BOT_UI = {
         'shopChips':[('How do I order','How do I place an order'),
                      ('How much is delivery','How much is delivery')],
         'shopChips2':[('How can I pay','How can I pay for an order'),
-                      ('What does “to order” mean','What does to order mean')]},
+                      ('What does “to order” mean','What does to order mean'),
+                      ('How much is a consultation','How much is a consultation')]},
  'es': {'ask':'Pregunta por un tratamiento, un precio o la preparación',
         'send':'Preguntar', 'more':'Más detalles',
         'hi':'Elige una pregunta: respondo al momento. O escribe la tuya.',
@@ -4386,7 +4469,8 @@ BOT_UI = {
         'shopChips':[('Cómo hago un pedido','Cómo hago un pedido'),
                      ('Cuánto cuesta el envío','Cuánto cuesta el envío')],
         'shopChips2':[('Cómo se paga','Cómo se paga un pedido'),
-                      ('Qué significa «bajo pedido»','Qué significa bajo pedido')]},
+                      ('Qué significa «bajo pedido»','Qué significa bajo pedido'),
+                      ('Cuánto cuesta la consulta','Cuánto cuesta la consulta')]},
 }
 
 # Слова, по которым человек ищет то же самое другими словами.
@@ -4550,7 +4634,11 @@ BOT_SHOP_QA = {
          'выдумывать состав мы не станем.'),
         ('Как подобрать средство',
          'Назначение и состав написаны в карточке. Подбор под вашу кожу или волосы — '
-         'это консультация: вслепую, по переписке, мы такого не делаем.')],
+         'это консультация: вслепую, по переписке, мы такого не делаем. '
+         'Онлайн-консультация стоит 500 Kč, при покупке от 5000 Kč — бесплатная.'),
+        ('Сколько стоит консультация',
+         'Онлайн-консультация с врачом-косметологом и трихологом — 500 Kč. '
+         'При покупке косметики от 5000 Kč она бесплатная. Время согласуем в WhatsApp.')],
  'uk': [('Як оформити замовлення',
          'Додайте засоби в кошик, заповніть ім’я, прізвище та телефон — замовлення '
          'відкриється у WhatsApp готовим повідомленням. У відповідь надішлемо '
@@ -4568,7 +4656,11 @@ BOT_SHOP_QA = {
          'немає, ми ще не отримали його від виробника: вигадувати склад ми не будемо.'),
         ('Як підібрати засіб',
          'Призначення і склад написані в картці. Підбір під вашу шкіру чи волосся — '
-         'це консультація: наосліп, у листуванні, ми такого не робимо.')],
+         'це консультація: наосліп, у листуванні, ми такого не робимо. '
+         'Онлайн-консультація коштує 500 Kč, при купівлі від 5000 Kč — безкоштовна.'),
+        ('Скільки коштує консультація',
+         'Онлайн-консультація з лікарем-косметологом і трихологом — 500 Kč. '
+         'При купівлі косметики від 5000 Kč вона безкоштовна. Час узгодимо у WhatsApp.')],
  'cs': [('Jak objednat',
          'Přidejte přípravky do košíku, vyplňte jméno, příjmení a telefon — objednávka '
          'se otevře ve WhatsAppu jako hotová zpráva. Odpovíme potvrzením a částkou '
@@ -4586,7 +4678,11 @@ BOT_SHOP_QA = {
          'není, zatím jsme ho od výrobce nedostali: vymýšlet ho nebudeme.'),
         ('Jak vybrat přípravek',
          'Určení a složení najdete v kartě. Výběr pro vaši pleť nebo vlasy je '
-         'konzultace: naslepo po zprávách to neděláme.')],
+         'konzultace: naslepo po zprávách to neděláme. Online konzultace stojí '
+         '500 Kč, při nákupu od 5000 Kč je zdarma.'),
+        ('Kolik stojí konzultace',
+         'Online konzultace s lékařkou kosmetoložkou a tricholožkou stojí 500 Kč. '
+         'Při nákupu kosmetiky od 5000 Kč je zdarma. Termín domluvíme na WhatsAppu.')],
  'en': [('How do I place an order',
          'Add the products to your cart, fill in your name, surname and phone — the '
          'order opens in WhatsApp as a ready message. We reply with a confirmation '
@@ -4605,7 +4701,11 @@ BOT_SHOP_QA = {
          'make it up.'),
         ('How do I choose a product',
          'What it is for and what is in it are on the card. Choosing for your own skin '
-         'or hair is a consultation — we do not do that blind over messages.')],
+         'or hair is a consultation — we do not do that blind over messages. '
+         'An online consultation is 500 Kč, and free with an order from 5000 Kč.'),
+        ('How much is a consultation',
+         'An online consultation with our doctor cosmetologist and trichologist is 500 Kč. '
+         'With a cosmetics order from 5000 Kč it is free. We agree the time on WhatsApp.')],
  'es': [('Cómo hago un pedido',
          'Añade los productos al carrito, rellena nombre, apellido y teléfono: el '
          'pedido se abre en WhatsApp como un mensaje listo. Te respondemos con la '
@@ -4623,7 +4723,12 @@ BOT_SHOP_QA = {
          'Si no está, aún no la hemos recibido del fabricante y no la vamos a inventar.'),
         ('Cómo elijo un producto',
          'Para qué sirve y qué lleva está en la ficha. Elegir para tu piel o tu pelo es '
-         'una consulta: a ciegas por mensajes no lo hacemos.')],
+         'una consulta: a ciegas por mensajes no lo hacemos. La consulta online '
+         'cuesta 500 Kč y es gratuita con un pedido desde 5000 Kč.'),
+        ('Cuánto cuesta la consulta',
+         'La consulta online con nuestra médica cosmetóloga y tricóloga cuesta 500 Kč. '
+         'Con una compra de cosmética desde 5000 Kč es gratuita. La hora la acordamos '
+         'por WhatsApp.')],
 }
 
 
@@ -7282,8 +7387,11 @@ def build_cosmetics(lang, city):
 <section class="{'alt' if shop else ''}"><div class="wrap"><p class="note">{e(note)}</p></div></section>
 """
     title = '%s — %s, Hi Sisters Clinic' % (hd['h1'], cityname)
+    # Где есть витрина — внизу предложение подбора, а не «первая консультация
+    # бесплатно»: бесплатный первый визит про процедуры, а не про средства.
     return doc(lang, city, REL['cosmetics'], 'cosmetics', title, hd['lead'], main,
                og_image='/assets/photos/hero-cosmetics.jpg',
+               band_html=shop_consult_band(lang, city) if cart_on(city) else '',
                schema=crumbs(lang, city, [(hd['h1'], REL['cosmetics'])])
                       + shop_schema(lang, city))
 
