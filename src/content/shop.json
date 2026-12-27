@@ -177,7 +177,7 @@
   "volume": "35 ml × 3",
   "price": 1600,
   "cat": "hair-loss",
-  "stock": "in",
+  "stock": "pre",
   "img": "dsd-science-7.jpg",
   "desc": {
    "ru": "Лосьон — против выпадения волос",
@@ -708,7 +708,7 @@
   "volume": "250 ml",
   "price": 1700,
   "cat": "hair-loss",
-  "stock": "in",
+  "stock": "pre",
   "img": "numinox.jpg",
   "desc": {
    "ru": "Сыворотка — против выпадения волос",
@@ -1518,7 +1518,7 @@
   "volume": "178 ml",
   "price": 1200,
   "cat": "face",
-  "stock": "in",
+  "stock": "pre",
   "img": "catalog/jm-age-intervention-gentle-cleanser-178ml.jpg",
   "desc": {
    "ru": "Очищающее средство — очищение лица",
