@@ -104,7 +104,7 @@
   "volume": "200 ml",
   "price": 800,
   "cat": "hair-wash",
-  "stock": "pre",
+  "stock": "in",
   "img": "dsd-4-1-keratin-shampoo.jpg",
   "desc": {
    "ru": "Шампунь — восстановление и кератиновый уход",
@@ -275,7 +275,7 @@
   "volume": "200 ml",
   "price": 1200,
   "cat": "hair-care",
-  "stock": "in",
+  "stock": "pre",
   "img": "dsd-4-3-keratin-mask.jpg",
   "desc": {
    "ru": "Маска — восстановление и кератиновый уход",
@@ -419,7 +419,7 @@
   "volume": "200 ml",
   "price": 800,
   "cat": "hair-wash",
-  "stock": "in",
+  "stock": "pre",
   "img": "dsd-1-3-peeling.jpg",
   "desc": {
    "ru": "Очищающее средство — глубокое очищение",
@@ -708,7 +708,7 @@
   "volume": "250 ml",
   "price": 1700,
   "cat": "hair-loss",
-  "stock": "pre",
+  "stock": "in",
   "img": "numinox.jpg",
   "desc": {
    "ru": "Сыворотка — против выпадения волос",
@@ -732,7 +732,7 @@
   "volume": "250 ml",
   "price": 1900,
   "cat": "hair-loss",
-  "stock": "in",
+  "stock": "pre",
   "img": "set-folligen-vitatin-cellagen.jpg",
   "desc": {
    "ru": "Набор — против выпадения волос, для женщин",
@@ -756,7 +756,7 @@
   "volume": "250 ml",
   "price": 1900,
   "cat": "hair-loss",
-  "stock": "in",
+  "stock": "pre",
   "img": "set-saturate-vitatin-cellagen.jpg",
   "desc": {
    "ru": "Набор — против выпадения волос, для женщин",
@@ -893,7 +893,7 @@
   "volume": "125 ml",
   "price": 900,
   "cat": "hair-loss",
-  "stock": "pre",
+  "stock": "in",
   "img": "numinox.jpg",
   "desc": {
    "ru": "Сыворотка — против выпадения волос",
@@ -965,7 +965,7 @@
   "volume": "15 ml",
   "price": 1200,
   "cat": "hair-loss",
-  "stock": "in",
+  "stock": "pre",
   "img": "trichogenix.jpg",
   "desc": {
    "ru": "Сыворотка — уход за кожей головы",
@@ -1013,7 +1013,7 @@
   "volume": "1000 ml",
   "price": 1430,
   "cat": "hair-wash",
-  "stock": "in",
+  "stock": "pre",
   "img": "crm-mediceuticals-vivid-1000-ml.jpg",
   "desc": {
    "ru": "Шампунь — глубокое очищение",
@@ -1302,7 +1302,7 @@
   "volume": "120 ml",
   "price": 1500,
   "cat": "face",
-  "stock": "in",
+  "stock": "pre",
   "img": "dmk-herb-mineral-mist.jpg",
   "desc": {
    "ru": "Спрей — увлажнение кожи",
@@ -1326,7 +1326,7 @@
   "volume": "60 ml",
   "price": 900,
   "cat": "face",
-  "stock": "in",
+  "stock": "pre",
   "img": "dmk-herb-mineral-mist-60.jpg",
   "desc": {
    "ru": "Спрей — увлажнение кожи",
@@ -1374,7 +1374,7 @@
   "volume": "180 ml",
   "price": 1600,
   "cat": "face",
-  "stock": "in",
+  "stock": "pre",
   "img": "dmk-milk-cleanser.jpg",
   "desc": {
    "ru": "Очищающее средство — очищение лица",
@@ -1398,7 +1398,7 @@
   "volume": "50 ml",
   "price": 1700,
   "cat": "face",
-  "stock": "in",
+  "stock": "pre",
   "img": "dmk-nutrascreen.jpg",
   "desc": {
    "ru": "Солнцезащитный крем — защита SPF 30",
@@ -1422,7 +1422,7 @@
   "volume": "50 ml",
   "price": 2100,
   "cat": "face",
-  "stock": "in",
+  "stock": "pre",
   "img": "dmk-pro-amino-creme.jpg",
   "desc": {
    "ru": "Крем — возрастной уход",
@@ -1470,7 +1470,7 @@
   "volume": "178 ml",
   "price": 1200,
   "cat": "face",
-  "stock": "in",
+  "stock": "pre",
   "img": "marini-c-esta-cleansing-gel.jpg",
   "desc": {
    "ru": "Гель — очищение лица",
@@ -1638,7 +1638,7 @@
   "volume": "30 ml",
   "price": 3800,
   "cat": "face",
-  "stock": "in",
+  "stock": "pre",
   "img": "marini-c-esta-serum.jpg",
   "desc": {
    "ru": "Сыворотка — витамин C и антиоксидантная защита",
@@ -1662,7 +1662,7 @@
   "volume": "28 g",
   "price": 3800,
   "cat": "face",
-  "stock": "in",
+  "stock": "pre",
   "img": "marini-duality-xc.jpg",
   "desc": {
    "ru": "Крем — возрастной уход",
@@ -1686,7 +1686,7 @@
   "volume": "57 g",
   "price": 1700,
   "cat": "face",
-  "stock": "in",
+  "stock": "pre",
   "img": "",
   "desc": {
    "ru": "Солнцезащитный крем — защита SPF 45",
@@ -1727,7 +1727,7 @@
   "volume": "28 g",
   "price": 3500,
   "cat": "face",
-  "stock": "in",
+  "stock": "pre",
   "img": "marini-transformation-cream.jpg",
   "desc": {
    "ru": "Крем — возрастной уход",
