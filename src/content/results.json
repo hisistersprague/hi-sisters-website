@@ -57,6 +57,13 @@
    "cs": "Brada",
    "en": "Chin",
    "es": "Mentón"
+  },
+  "legs": {
+   "ru": "Ноги",
+   "uk": "Ноги",
+   "cs": "Nohy",
+   "en": "Legs",
+   "es": "Piernas"
   }
  },
  "items": [
@@ -64,43 +71,50 @@
    "service": "laser",
    "base": "laser-underarms-2",
    "zone": "underarms",
-   "sessions": 2
+   "sessions": 2,
+   "ar": "900/388"
   },
   {
    "service": "laser",
    "base": "laser-underarms-6",
    "zone": "underarms",
-   "sessions": 6
+   "sessions": 6,
+   "ar": "900/388"
   },
   {
    "service": "laser",
    "base": "laser-bikini-3",
    "zone": "bikini",
-   "sessions": 3
+   "sessions": 3,
+   "ar": "900/388"
   },
   {
    "service": "laser",
    "base": "laser-bikini-5a",
    "zone": "bikini",
-   "sessions": 5
+   "sessions": 5,
+   "ar": "900/388"
   },
   {
    "service": "laser",
    "base": "laser-bikini-5b",
    "zone": "bikini",
-   "sessions": 5
+   "sessions": 5,
+   "ar": "900/388"
   },
   {
    "service": "electro",
    "base": "electro-chin",
    "zone": "chin",
-   "sessions": 12
+   "sessions": 12,
+   "ar": "4/3"
   },
   {
    "service": "electro",
    "base": "electro-chin-15",
    "zone": "chin",
-   "sessions": 15
+   "sessions": 15,
+   "ar": "4/3"
   },
   {
    "service": "injections",
@@ -111,7 +125,8 @@
     "cs": "Botulotoxin · oblast mezi obočím",
     "en": "Botulinum therapy · glabella",
     "es": "Toxina botulínica · entrecejo"
-   }
+   },
+   "ar": "4/3"
   },
   {
    "service": "injections",
@@ -122,7 +137,8 @@
     "cs": "Botulotoxin · čelo a mezi obočím",
     "en": "Botulinum therapy · forehead and glabella",
     "es": "Toxina botulínica · frente y entrecejo"
-   }
+   },
+   "ar": "4/3"
   },
   {
    "service": "injections",
@@ -133,6 +149,126 @@
     "cs": "Zvětšení rtů · výplň",
     "en": "Lip augmentation · filler",
     "es": "Aumento de labios · relleno"
+   },
+   "ar": "4/3"
+  },
+  {
+   "service": "laser",
+   "base": "laser-bikini-5c",
+   "zone": "bikini",
+   "sessions": 5,
+   "ar": "580/348"
+  },
+  {
+   "service": "laser",
+   "base": "laser-bikini-5d",
+   "zone": "bikini",
+   "sessions": 5,
+   "ar": "398/280"
+  },
+  {
+   "service": "laser",
+   "base": "laser-bikini-4",
+   "zone": "bikini",
+   "sessions": 4,
+   "ar": "484/300"
+  },
+  {
+   "service": "laser",
+   "base": "laser-legs-5",
+   "zone": "legs",
+   "sessions": 5,
+   "ar": "356/320"
+  },
+  {
+   "service": "laser",
+   "base": "laser-face-3",
+   "ar": "692/280",
+   "cap": {
+    "ru": "Мужское лицо и шея · после 3 сеансов",
+    "uk": "Чоловіче обличчя та шия · після 3 сеансів",
+    "cs": "Mužský obličej a krk · po 3 sezeních",
+    "en": "A man’s face and neck · after 3 sessions",
+    "es": "Rostro y cuello masculinos · después de 3 sesiones"
+   }
+  },
+  {
+   "service": "electro",
+   "base": "electro-bikini-11",
+   "zone": "bikini",
+   "sessions": 11,
+   "ar": "720/330"
+  },
+  {
+   "service": "electro",
+   "base": "electro-bikini-i",
+   "ar": "428/294",
+   "cap": {
+    "ru": "Бикини · промежуточный результат курса",
+    "uk": "Бікіні · проміжний результат курсу",
+    "cs": "Bikiny · průběžný výsledek kúry",
+    "en": "Bikini · interim result of the course",
+    "es": "Bikini · resultado intermedio del curso"
+   }
+  },
+  {
+   "service": "electro",
+   "base": "electro-underarms-i",
+   "ar": "428/294",
+   "cap": {
+    "ru": "Подмышки · промежуточный результат курса",
+    "uk": "Пахви · проміжний результат курсу",
+    "cs": "Podpaží · průběžný výsledek kúry",
+    "en": "Underarms · interim result of the course",
+    "es": "Axilas · resultado intermedio del curso"
+   }
+  },
+  {
+   "service": "cosmetology",
+   "base": "cosmetology-peeling-1",
+   "ar": "446/626",
+   "cap": {
+    "ru": "Пигментные пятна и следы постакне · курс пилингов",
+    "uk": "Пігментні плями та сліди постакне · курс пілінгів",
+    "cs": "Pigmentové skvrny a stopy po akné · kúra peelingů",
+    "en": "Pigment spots and post-acne marks · a course of peels",
+    "es": "Manchas de pigmentación y marcas de post-acné · un curso de peelings"
+   }
+  },
+  {
+   "service": "cosmetology",
+   "base": "cosmetology-pigment-1",
+   "ar": "444/800",
+   "cap": {
+    "ru": "Пигментация и тон кожи · курс пилингов и мезотерапия",
+    "uk": "Пігментація та тон шкіри · курс пілінгів і мезотерапія",
+    "cs": "Pigmentace a tón pleti · kúra peelingů a mezoterapie",
+    "en": "Pigmentation and skin tone · a course of peels and mesotherapy",
+    "es": "Pigmentación y tono de la piel · un curso de peelings y mesoterapia"
+   }
+  },
+  {
+   "service": "cosmetology",
+   "base": "cosmetology-acne-1",
+   "ar": "892/328",
+   "cap": {
+    "ru": "Акне и пигментация · курс пилингов и терапия акне",
+    "uk": "Акне та пігментація · курс пілінгів і терапія акне",
+    "cs": "Akné a pigmentace · kúra peelingů a terapie akné",
+    "en": "Acne and pigmentation · a course of peels and acne therapy",
+    "es": "Acné y pigmentación · un curso de peelings y terapia del acné"
+   }
+  },
+  {
+   "service": "cosmetology",
+   "base": "cosmetology-acne-2",
+   "ar": "874/356",
+   "cap": {
+    "ru": "Акне · системные ретиноиды по назначению врача, затем энзимотерапия и пилинги",
+    "uk": "Акне · системні ретиноїди за призначенням лікаря, потім ензимотерапія та пілінги",
+    "cs": "Akné · systémové retinoidy podle doporučení lékaře, poté enzymoterapie a peelingy",
+    "en": "Acne · systemic retinoids prescribed by a doctor, then enzyme therapy and peels",
+    "es": "Acné · retinoides sistémicos recetados por un médico, luego enzimoterapia y peelings"
    }
   }
  ],
@@ -143,6 +279,13 @@
    "cs": "Fotografie našich klientek. Výsledek závisí na výchozím stavu, dávkování a individuální reakci — u každé je jiný.",
    "en": "Photos of our own clients. The result depends on the starting point, the dose and the individual response — it differs for everyone.",
    "es": "Fotos de nuestras clientas. El resultado depende del punto de partida, la dosis y la reacción individual: es distinto en cada persona."
+  },
+  "cosmetology": {
+   "ru": "Фотографии наших клиенток. Результат зависит от причины проблемы, типа кожи и домашнего ухода — программу подбираем на консультации.",
+   "uk": "Фотографії наших клієнток. Результат залежить від причини проблеми, типу шкіри та домашнього догляду — програму добираємо на консультації.",
+   "cs": "Fotografie našich klientek. Výsledek závisí na příčině problému, typu pleti a domácí péči — program sestavujeme na konzultaci.",
+   "en": "Photographs of our clients. The result depends on the cause of the problem, the skin type and home care — we build the programme at the consultation.",
+   "es": "Fotografías de nuestras clientas. El resultado depende de la causa del problema, el tipo de piel y el cuidado en casa: diseñamos el programa en la consulta."
   }
  }
 }
