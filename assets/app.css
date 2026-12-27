@@ -1169,12 +1169,17 @@ details.qa p{margin:10px 0 0;font-size:16px;line-height:1.65;color:var(--ink)}
 .quick li{margin-bottom:7px;font-size:16px;line-height:1.55;color:var(--navy)}
 .quick li:last-child{margin-bottom:0}
 @media(max-width:720px){.quick{padding:18px 18px}.quick li{font-size:15.5px}}
-.ba-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.ba-car{position:relative}
+.ba-rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;padding:2px 2px 12px;scrollbar-width:none;-ms-overflow-style:none}
+.ba-rail::-webkit-scrollbar{display:none}
+.ba-rail .ba-card{flex:0 0 min(86vw,var(--w,460px));scroll-snap-align:start}
+.ba-card.ba-stack .ba-pair{grid-template-columns:1fr}
 .ba-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;max-width:640px;
   box-shadow:0 14px 34px rgba(19,11,86,.08)}
 .ba-pair{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line)}
 .ba-pair figure{margin:0;position:relative;background:#fff}
-.ba-pair img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.ba-pair img{width:100%;height:var(--ih,170px);object-fit:cover;display:block}
 .ba-pair figcaption{position:absolute;left:10px;top:10px;padding:4px 10px;border-radius:999px;
   background:rgba(10,7,56,.78);color:#fff;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
 .ba-pair figure:last-child figcaption{background:var(--accent);color:var(--navy-deep);font-weight:600}
