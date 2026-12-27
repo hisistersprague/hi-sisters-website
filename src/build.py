@@ -1448,14 +1448,17 @@ def results_block(key, lang):
                   '<div class="ba-pair">%s</div><p>%s</p></article>'
                   % (' ba-stack' if stack else '', w, ipx, pair, e(cap)))
     prev_, next_ = BA_NAV[lang]
+    # Листать нечего, когда снимок один: кнопки в этом случае не рисуем.
+    nav = len(items) > 1
+    car = ('<div class="ba-car" data-car>'
+           '<button class="rc-btn rc-prev" type="button" aria-label="%s">\u2039</button>'
+           '<div class="rc-track ba-rail">%s</div>'
+           '<button class="rc-btn rc-next" type="button" aria-label="%s">\u203a</button></div>'
+           % (e(prev_), cards, e(next_))) if nav else (
+           '<div class="ba-car"><div class="ba-rail">%s</div></div>' % cards)
     return ('\n<section class="alt"><div class="wrap">'
-            '<div class="sec-head"><h2>%s</h2><p>%s</p></div>'
-            '<div class="ba-car" data-car>'
-            '<button class="rc-btn rc-prev" type="button" aria-label="%s">\u2039</button>'
-            '<div class="rc-track ba-rail">%s</div>'
-            '<button class="rc-btn rc-next" type="button" aria-label="%s">\u203a</button>'
-            '</div></div></section>'
-            % (e(u['title'][lang]), e(note), e(prev_), cards, e(next_)))
+            '<div class="sec-head"><h2>%s</h2><p>%s</p></div>%s</div></section>'
+            % (e(u['title'][lang]), e(note), car))
 
 
 # Блок бесплатной консультации на странице лазера. Главный аргумент студии:
