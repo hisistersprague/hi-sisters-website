@@ -1397,8 +1397,23 @@ def compare_block(key, lang):
             % (e(compare['title'][lang]), e(compare['lead'][lang]), head, body))
 
 
+# высота блока с фотографиями в карточке и границы её ширины
+BA_H, BA_WMIN, BA_WMAX = 340, 260, 560
+
+BA_NAV = {'ru': ('Предыдущие фото', 'Следующие фото'),
+          'uk': ('Попередні фото', 'Наступні фото'),
+          'cs': ('Předchozí fotky', 'Další fotky'),
+          'en': ('Previous photos', 'Next photos'),
+          'es': ('Fotos anteriores', 'Fotos siguientes')}
+
+
 def results_block(key, lang):
-    """Фотографии «до и после» по этой услуге."""
+    """Фотографии «до и после» по этой услуге — каруселью.
+
+    Кадры сняты в разных пропорциях: у каждой карточки своя, иначе браузер
+    подрезал бы снимок под общий формат и срезал часть зоны. Пропорция лежит
+    в results.json рядом с самой фотографией.
+    """
     items = [x for x in results['items'] if x['service'] == key]
     if not items:
         return ''
@@ -1408,18 +1423,39 @@ def results_block(key, lang):
     for it in items:
         cap = (it['cap'][lang] if it.get('cap')
                else u['pattern'][lang] % (results['zones'][it['zone']][lang], it['sessions']))
+        ar = it.get('ar') or '4/3'
+        try:
+            iw, ih = (int(n) for n in ar.split('/'))
+        except ValueError:
+            iw, ih = 4, 3
+        # Кадры сняты в разных пропорциях. Чтобы ряд не прыгал по высоте,
+        # высоту блока с фотографиями держим одинаковой, а ширину карточки
+        # считаем под пропорцию кадра — тогда снимок почти не подрезается.
+        # Широкую пару ставим друг под другом: рядом она выродилась бы в полоску.
+        side = 2.0 * BA_H * iw / ih
+        stack = side > BA_WMAX
+        ipx = (BA_H // 2 - 1) if stack else BA_H
+        w = int(max(BA_WMIN, min(BA_WMAX, round(ipx * iw / ih if stack else side))))
         pair = ''
         for suf, lab in (('before', u['before'][lang]), ('after', u['after'][lang])):
             src = '/assets/results/%s-%s.jpg' % (it['base'], suf)
             pair += ('<figure><picture><source srcset="%s" type="image/webp">'
-                     '<img src="%s" alt="%s — %s" loading="lazy" width="900" height="390">'
+                     '<img src="%s" alt="%s — %s" loading="lazy" width="%d" height="%d">'
                      '</picture><figcaption>%s</figcaption></figure>'
-                     % (e(src.replace('.jpg', '.webp')), e(src), e(cap), e(lab), e(lab)))
-        cards += '<article class="ba-card"><div class="ba-pair">%s</div><p>%s</p></article>' % (pair, e(cap))
+                     % (e(src.replace('.jpg', '.webp')), e(src), e(cap), e(lab),
+                        iw, ih, e(lab)))
+        cards += ('<article class="ba-card%s" style="--w:%dpx;--ih:%dpx">'
+                  '<div class="ba-pair">%s</div><p>%s</p></article>'
+                  % (' ba-stack' if stack else '', w, ipx, pair, e(cap)))
+    prev_, next_ = BA_NAV[lang]
     return ('\n<section class="alt"><div class="wrap">'
             '<div class="sec-head"><h2>%s</h2><p>%s</p></div>'
-            '<div class="ba-grid">%s</div></div></section>'
-            % (e(u['title'][lang]), e(note), cards))
+            '<div class="ba-car" data-car>'
+            '<button class="rc-btn rc-prev" type="button" aria-label="%s">\u2039</button>'
+            '<div class="rc-track ba-rail">%s</div>'
+            '<button class="rc-btn rc-next" type="button" aria-label="%s">\u203a</button>'
+            '</div></div></section>'
+            % (e(u['title'][lang]), e(note), e(prev_), cards, e(next_)))
 
 
 # Блок бесплатной консультации на странице лазера. Главный аргумент студии:
@@ -2708,12 +2744,17 @@ details.qa p{margin:10px 0 0;font-size:16px;line-height:1.65;color:var(--ink)}
 .quick li{margin-bottom:7px;font-size:16px;line-height:1.55;color:var(--navy)}
 .quick li:last-child{margin-bottom:0}
 @media(max-width:720px){.quick{padding:18px 18px}.quick li{font-size:15.5px}}
-.ba-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.ba-car{position:relative}
+.ba-rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;padding:2px 2px 12px;scrollbar-width:none;-ms-overflow-style:none}
+.ba-rail::-webkit-scrollbar{display:none}
+.ba-rail .ba-card{flex:0 0 min(86vw,var(--w,460px));scroll-snap-align:start}
+.ba-card.ba-stack .ba-pair{grid-template-columns:1fr}
 .ba-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;max-width:640px;
   box-shadow:0 14px 34px rgba(19,11,86,.08)}
 .ba-pair{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line)}
 .ba-pair figure{margin:0;position:relative;background:#fff}
-.ba-pair img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.ba-pair img{width:100%;height:var(--ih,170px);object-fit:cover;display:block}
 .ba-pair figcaption{position:absolute;left:10px;top:10px;padding:4px 10px;border-radius:999px;
   background:rgba(10,7,56,.78);color:#fff;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
 .ba-pair figure:last-child figcaption{background:var(--accent);color:var(--navy-deep);font-weight:600}
@@ -5696,7 +5737,7 @@ NAV_JS = """(function(){
     var next=car.querySelector('.rc-next');
     if(!track||!prev||!next) return;
     function step(){
-      var card=track.querySelector('.rev');
+      var card=track.firstElementChild;
       return card?card.getBoundingClientRect().width+16:320;
     }
     function sync(){
