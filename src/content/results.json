@@ -118,30 +118,6 @@
   },
   {
    "service": "injections",
-   "base": "injections-botox-1",
-   "cap": {
-    "ru": "Ботулинотерапия · межбровье",
-    "uk": "Ботулінотерапія · міжбрів’я",
-    "cs": "Botulotoxin · oblast mezi obočím",
-    "en": "Botulinum therapy · glabella",
-    "es": "Toxina botulínica · entrecejo"
-   },
-   "ar": "4/3"
-  },
-  {
-   "service": "injections",
-   "base": "injections-botox-2",
-   "cap": {
-    "ru": "Ботулинотерапия · лоб и межбровье",
-    "uk": "Ботулінотерапія · чоло та міжбрів’я",
-    "cs": "Botulotoxin · čelo a mezi obočím",
-    "en": "Botulinum therapy · forehead and glabella",
-    "es": "Toxina botulínica · frente y entrecejo"
-   },
-   "ar": "4/3"
-  },
-  {
-   "service": "injections",
    "base": "injections-lips-1",
    "cap": {
     "ru": "Увеличение губ · филлер",
@@ -269,6 +245,18 @@
     "cs": "Akné · systémové retinoidy podle doporučení lékaře, poté enzymoterapie a peelingy",
     "en": "Acne · systemic retinoids prescribed by a doctor, then enzyme therapy and peels",
     "es": "Acné · retinoides sistémicos recetados por un médico, luego enzimoterapia y peelings"
+   }
+  },
+  {
+   "service": "injections",
+   "base": "injections-lips-2",
+   "ar": "818/474",
+   "cap": {
+    "ru": "Губы · естественный объём и чёткий контур",
+    "uk": "Губи · природний об’єм і чіткий контур",
+    "cs": "Rty · přirozený objem a zřetelný kontur",
+    "en": "Lips · natural volume and a clear contour",
+    "es": "Labios · volumen natural y contorno definido"
    }
   }
  ],
