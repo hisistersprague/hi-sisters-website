@@ -6054,6 +6054,8 @@ NAV_JS = """(function(){
     });
   });
   var off=false; try{off=sessionStorage.getItem('hs-hlp')==='off';}catch(e){}
+  /* на подборе пакета окошко закрыло бы левую колонку подписей — там только по кнопке */
+  if(document.getElementById('pk')) off=true;
   if(!off) setTimeout(function(){ open('auto'); }, 25000);
 })();
 (function(){
@@ -7825,6 +7827,8 @@ PKG_UI = {
         'exactAtConsult': 'Точное число сеансов и итоговую сумму называем на бесплатной консультации — до того, как вы заплатите.',
         'electroByTime': 'Электроэпиляция считается по времени работы, а не по зонам:',
         'min': 'мин',
+        'elOnlyTag': 'только электро',
+        'elOnlyNote': 'Лицо женщинам мы делаем только электроэпиляцией — переключила направление.',
         'waText': 'Здравствуйте! Собрала пакет на сайте: {what}. Ориентировочно {sum}. Хочу записаться.'},
  'uk': {'h1': 'Зберіть свій пакет',
         'lead': 'Торкніться зони на фігурі — вона потрапить у пакет, і ви одразу побачите суму. '
@@ -7838,6 +7842,8 @@ PKG_UI = {
         'exactAtConsult': 'Точну кількість сеансів і підсумкову суму називаємо на безкоштовній консультації — до того, як ви заплатите.',
         'electroByTime': 'Електроепіляція рахується за часом роботи, а не за зонами:',
         'min': 'хв',
+        'elOnlyTag': 'тільки електро',
+        'elOnlyNote': 'Обличчя жінкам ми робимо лише електроепіляцією — перемкнула напрямок.',
         'waText': 'Вітаю! Зібрала пакет на сайті: {what}. Орієнтовно {sum}. Хочу записатися.'},
  'cs': {'h1': 'Sestavte si balíček',
         'lead': 'Dotkněte se zóny na postavě — přidá se do balíčku a hned uvidíte částku. '
@@ -7851,6 +7857,8 @@ PKG_UI = {
         'exactAtConsult': 'Přesný počet sezení a konečnou částku řekneme na bezplatné konzultaci — dřív, než zaplatíte.',
         'electroByTime': 'Elektroepilace se počítá podle času práce, ne podle zón:',
         'min': 'min',
+        'elOnlyTag': 'jen elektroepilace',
+        'elOnlyNote': 'Obličej ženám děláme výhradně elektroepilací — přepnuli jsme směr.',
         'waText': 'Dobrý den! Sestavila jsem si na webu balíček: {what}. Orientačně {sum}. Chci se objednat.'},
  'en': {'h1': 'Build your package',
         'lead': 'Tap a zone on the figure — it goes into the package and you see the amount at once. '
@@ -7864,6 +7872,8 @@ PKG_UI = {
         'exactAtConsult': 'The exact number of sessions and the final amount are named at the free consultation — before you pay.',
         'electroByTime': 'Electrolysis is priced by working time, not by zones:',
         'min': 'min',
+        'elOnlyTag': 'electrolysis only',
+        'elOnlyNote': 'For women we treat the face with electrolysis only — switched over for you.',
         'waText': 'Hello! I put together a package on your site: {what}. Around {sum}. I would like to book.'},
  'es': {'h1': 'Arma tu paquete',
         'lead': 'Toca una zona de la figura: entra en el paquete y ves el importe al instante. '
@@ -7877,6 +7887,8 @@ PKG_UI = {
         'exactAtConsult': 'El número exacto de sesiones y el importe final se dicen en la consulta gratuita, antes de que pagues.',
         'electroByTime': 'La electrólisis se cobra por tiempo de trabajo, no por zonas:',
         'min': 'min',
+        'elOnlyTag': 'solo electrólisis',
+        'elOnlyNote': 'En mujeres tratamos el rostro solo con electrólisis — hemos cambiado de método.',
         'waText': '¡Hola! He armado un paquete en la web: {what}. Alrededor de {sum}. Quiero reservar.'},
 }
 
@@ -7916,6 +7928,11 @@ def pkg_zones(city, sex, lang):
                 # лицо считаем лицевой зоной: по нему сцена решает, показывать бюст
                 if part in PKG_FACE_PARTS:
                     z['area'] = 'face'
+                    # правило клиники: женское лицо лазером не делаем вообще,
+                    # только электроэпиляция. Строку прайса не трогаем — убираем
+                    # лишь возможность выбрать её как лазерную зону.
+                    if sex == 'f':
+                        z['elOnly'] = 1
             out.append(z)
     return out
 
@@ -8028,6 +8045,7 @@ def build_package(lang, city):
       '<button type="button" data-dir="laser" aria-pressed="true">%s</button>'
       '<button type="button" data-dir="electro" aria-pressed="false">%s</button>'
       '</div>'
+      '<p id="pk-note" class="pk-note" role="status" hidden></p>'
       '<div id="pk-list" hidden></div>'
       '</div>'
       '<aside id="pk-rail"></aside>'
