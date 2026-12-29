@@ -1803,6 +1803,38 @@ input::placeholder,textarea::placeholder{color:rgba(244,239,230,.55)}
 .hlp-chip{background:rgba(255,255,255,.1);color:var(--ink);border-color:rgba(255,255,255,.22)}
 .hlp-chip:hover{background:rgba(255,255,255,.2)}
 
+/* У главной страницы свой холодный набор цветов (body[data-page="home"] main).
+   Он задан на потомках и потому перебивает :root — значит переопределяем и его,
+   иначе середина главной остаётся светлой, а текст на ней уже кремовый. */
+body[data-page="home"] main{
+  --rose:rgba(16,27,82,.5); --rose-line:rgba(232,198,176,.26);
+  --blush:rgba(16,27,82,.38);
+  --cream:#0B1340; --cream-deep:#101B52;
+  --line:rgba(255,255,255,.13); --line-gold:rgba(232,198,176,.3)}
+
+/* звёзды отзывов были тёмным золотом #7F6031 — на тёмной карточке пропадали */
+.stars,.rev-trust-stars{color:#E8C6B0}
+/* должность специалиста была тёмно-малиновой — тот же случай */
+.role{color:#F2B5E8}
+/* подпись под QR лежит на белой подложке, значит остаётся тёмной */
+.cart-qr-h{color:var(--navy-deep)}
+/* должность в карточке специалиста: .mate .role перебивал общее правило */
+.mate .role{color:#F2B5E8}
+/* стрелка в шагах сертификата была нарисована цветом линии — почти невидима */
+.gb-arrow{color:rgba(232,198,176,.75)}
+/* кнопка записи в шапке была ярко-розовой с белым текстом: контраста не хватало,
+   и она же спорила с персиковой кнопкой на главной. Теперь одна на всём сайте. */
+.btn-sm{background:var(--cta);border-color:var(--cta);color:var(--cta-ink)}
+/* ...но «ghost» остаётся прозрачной, иначе светлый текст лёг на персик */
+.btn-ghost.btn-sm{background:transparent;border-color:var(--accent);color:var(--ink)}
+/* Страницы услуг писали цены и ссылки ярко-розовым #FF2E88: на кремовом фоне
+   он читался, на тёмном даёт 2,9–4,0 вместо 4,5. Берём светлее, тон тот же. */
+body[data-page="services"] .prow-price,
+body[data-page="services"] .cmp tbody th,
+body[data-page="services"] .more-list a,
+body[data-page="services"] .more-list span.more-flat{color:#FFA3C8}
+body[data-page="services"] .more-list a{border-color:#FFA3C8}
+
 /* фаска по краю панели — то, из-за чего они выглядят стеклом, а не краской */
 .card,.offer,.alt,.svc-card,.ptable,.rev,.step,.prod,.note,.quick,.infocard,
 .jr-card,.ba-card,.proc,.studio,.hlp-box,.prow-body,.pgroup,.svc-block,.fact,
