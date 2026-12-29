@@ -635,6 +635,27 @@ section{padding:50px 0}
 .gift{padding:58px 0 62px;background:var(--cream)}
 .gift-grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);
    gap:34px;align-items:center}
+/* Карточка сертификата наклоняется за курсором: перспектива живёт на обёртке,
+   поворот — на самой карточке, блик и перелив — отдельными слоями сверху. */
+.gift-card-lie{perspective:1100px}
+.gift-card{--rx:0deg;--ry:0deg;--mx:0%;--my:0%;overflow:hidden;
+   transition:transform 600ms cubic-bezier(.2,.8,.2,1),box-shadow 600ms cubic-bezier(.2,.8,.2,1)}
+.gift-card.is-live{transform:rotateX(var(--rx)) rotateY(var(--ry));
+   transition-duration:90ms;
+   box-shadow:0 26px 54px -20px rgba(10,18,38,.5)}
+.gift-card-light{position:absolute;inset:-50%;pointer-events:none;opacity:0;
+   transition:opacity 260ms;
+   background:radial-gradient(closest-side,rgba(255,232,208,.26),transparent 62%);
+   transform:translate(var(--mx),var(--my))}
+.gift-card.is-live .gift-card-light{opacity:1}
+.gift-card-glint{position:absolute;left:0;top:-10%;width:34%;height:120%;
+   pointer-events:none;opacity:0;
+   background:linear-gradient(90deg,transparent,rgba(255,236,214,.3) 46%,
+      rgba(255,236,214,.1) 62%,transparent)}
+@media(prefers-reduced-motion:reduce){
+   .gift-card,.gift-card.is-live{transform:none;transition:none}
+   .gift-card-light,.gift-card-glint{display:none}
+}
 .gift-card{position:relative;margin:0;padding:30px 26px 26px;border-radius:18px;
    background:linear-gradient(145deg,#141C3A,#0A1226 65%);
    border:1px solid var(--gold-ui);display:flex;flex-direction:column;gap:18px;

@@ -29,7 +29,7 @@
 <meta name="google-site-verification" content="w0gr_xIGKVAPVdWsNGRQxfjPjKZGN87bxB6bOTXDnwI"><link rel="preload" as="image" media="(max-width:720px)" href="/assets/photos/hero-bg-m.webp" type="image/webp"><link rel="preload" as="image" media="(min-width:721px)" href="/assets/photos/hero-bg.webp" type="image/webp"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=dcc3ce0e">
+<link rel="stylesheet" href="/assets/app.css?v=9b1bf977">
 <link rel="icon" href="/favicon.svg">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K921K357QH"></script>
 <script>
@@ -350,6 +350,47 @@ data-price="400" data-ord="1">
   /* на подборе пакета окошко закрыло бы левую колонку подписей — там только по кнопке */
   if(document.getElementById('pk')) off=true;
   if(!off) setTimeout(function(){ open('auto'); }, 25000);
+})();
+(function(){
+  /* Карточка сертификата наклоняется за курсором, как на планшете: перспектива
+     задана на обёртке, поворот — на карточке. На телефоне — пока палец на ней. */
+  var lie=document.querySelector('[data-gift-tilt]'); if(!lie) return;
+  var card=lie.querySelector('.gift-card'); if(!card) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var raf=0, active=false;
+  function set(x,y){
+    card.style.setProperty('--ry',((x-.5)*14).toFixed(2)+'deg');
+    card.style.setProperty('--rx',((.5-y)*11).toFixed(2)+'deg');
+    card.style.setProperty('--mx',((x-.5)*100).toFixed(1)+'%');
+    card.style.setProperty('--my',((y-.5)*100).toFixed(1)+'%');
+  }
+  function move(e){
+    var r=card.getBoundingClientRect();
+    var x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));
+    var y=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));
+    cancelAnimationFrame(raf); raf=requestAnimationFrame(function(){set(x,y);});
+  }
+  function off(){ active=false; card.classList.remove('is-live');
+    cancelAnimationFrame(raf); set(.5,.5); }
+  card.addEventListener('pointerdown',function(e){
+    active=true; card.classList.add('is-live'); move(e); });
+  card.addEventListener('pointermove',function(e){
+    if(active||e.pointerType==='mouse'){ card.classList.add('is-live'); move(e); } });
+  ['pointerup','pointercancel','pointerleave'].forEach(function(n){
+    card.addEventListener(n,off); });
+  /* перелив по золоту — один раз, когда карточку увидели */
+  var gl=card.querySelector('.gift-card-glint');
+  if(gl&&gl.animate&&window.IntersectionObserver){
+    var seen=new IntersectionObserver(function(es){
+      if(!es.some(function(x){return x.isIntersecting;})) return;
+      seen.disconnect();
+      gl.animate([{transform:'translateX(-130%) skewX(-18deg)',opacity:0},
+                  {opacity:1,offset:.2},{opacity:1,offset:.7},
+                  {transform:'translateX(330%) skewX(-18deg)',opacity:0}],
+                 {duration:1500,delay:420,easing:'cubic-bezier(.4,.1,.5,1)'});
+    },{threshold:.4});
+    seen.observe(card);
+  }
 })();
 (function(){
   var b=document.querySelector('[data-gotop]'); if(!b) return;
