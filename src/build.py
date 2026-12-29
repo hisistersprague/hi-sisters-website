@@ -130,6 +130,7 @@ REL = {'home': '', 'services': 'services/', 'training': 'training/',
        'booking': 'booking/',
        'faq': 'faq/', 'prices': 'prices/',
        'compare': 'laser-or-electro/',
+       'package': 'package/',
        'gift': 'gift/',
        'cart': 'cosmetics/cart/',
        'journal': 'journal/'}
@@ -7756,6 +7757,299 @@ COMPARE_PAGE = {
 }
 
 
+# ───────────────────────── Подбор пакета на 3D-фигуре ─────────────────────────
+# Фигура, раскладка подписей и сам движок перенесены с планшета клиники
+# (assets/pkg/*). Цены и названия зон берутся ТОЛЬКО из нашего прайса —
+# поэтому разъехаться с /prices/ они не могут. Соответствие «строка прайса →
+# часть модели» задано по русской подписи: языковые массивы в группе
+# параллельны, значит номер строки у всех языков один.
+PKG_VER = '1'
+
+PKG_FACE_PARTS = {'forehead', 'brows', 'eyes', 'nose', 'cheeks', 'upper_lip',
+                  'lips', 'chin', 'jaw', 'sideburns', 'face_full', 'scalp'}
+
+PKG_PART = {
+    # тело, женский прайс
+    'Подмышки': 'underarms', 'Глубокое бикини': 'bikini_deep',
+    'Частичное бикини': 'bikini_classic', 'Классическое бикини': 'bikini_classic',
+    'Голени с коленями': 'shins', 'Голени с коленями и пальцами': 'shins',
+    'Ноги полностью': 'legs_full', 'Бёдра полностью': 'thighs', 'Бёдра': 'thighs',
+    'Бёдра, задняя часть': 'thighs_back',
+    'Руки по локоть': 'forearms', 'Руки полностью': 'arms_full',
+    'Ареолы': 'areola', 'Белая линия живота': 'abdomen_line', 'Ягодицы': 'buttocks',
+    'Лицо (1 зона)': 'face_full', 'Задняя часть шеи': 'neck_back',
+    # тело, мужской прайс
+    'Плечи': 'shoulders', 'Грудь': 'chest', 'Торс полностью': 'chest',
+    'Живот полностью': 'abdomen', 'Лопатки': 'back', 'Спина полностью': 'back',
+    'Поясница': 'lower_back', 'Тотальное бикини': 'bikini_deep',
+    'Бикини полностью': 'bikini_deep', 'Шея полностью': 'neck',
+    # лицо
+    'Межбровье': 'brows', 'Зона лба': 'forehead', 'Зона щёк': 'cheeks',
+    'Бакенбарды': 'sideburns', 'Нижняя челюсть': 'jaw',
+    'Верхняя губа': 'upper_lip', 'Подбородок': 'chin',
+    # «Половина бедра» и «Половина шеи» (Валенсия) намеренно не сопоставлены:
+    # таких частей на модели нет, и гадать за прайс нельзя. Они видны в списке.
+}
+
+# из каких зон состоит готовый комплекс — по русской подписи комплекса
+PKG_BUNDLE = {
+    'Подмышки + глубокое бикини': ['underarms', 'bikini_deep'],
+    'Подмышки + глубокое бикини + ноги полностью': ['underarms', 'bikini_deep', 'legs_full'],
+    'Подмышки + глубокое бикини + голени с коленями': ['underarms', 'bikini_deep', 'shins'],
+    'Подмышки + глубокое бикини + голени': ['underarms', 'bikini_deep', 'shins'],
+    'Лоб + межбровье': ['forehead', 'brows'],
+    'Верхняя губа + подбородок + нижняя челюсть': ['upper_lip', 'chin', 'jaw'],
+    'Щёки + бакенбарды': ['cheeks', 'sideburns'],
+    'Всё лицо (без шеи)': ['forehead', 'brows', 'cheeks', 'sideburns', 'jaw',
+                           'upper_lip', 'chin'],
+}
+
+# какие группы прайса собираются в фигуру: (женские, мужские, лицо, комплексы тела, комплексы лица)
+PKG_GROUPS = {
+    'prague':   {'f': ['laserWomen'], 'm': ['laserMen', 'menFaceItems'],
+                 'bundles': {'f': ['complexes'], 'm': ['menFacePackages']}},
+    'valencia': {'f': ['laserWomenEs'], 'm': ['laserMenEs'],
+                 'bundles': {'f': ['laserPackagesEs'], 'm': []}},
+}
+
+PKG_UI = {
+ 'ru': {'h1': 'Соберите свой пакет',
+        'lead': 'Коснитесь зоны на фигуре — она попадёт в пакет, и вы сразу увидите сумму. '
+                'Готовые комплексы уже со скидкой.',
+        'women': 'Женщинам', 'men': 'Мужчинам',
+        'front': 'Спереди', 'back': 'Сзади', 'face': 'Лицо', 'list': 'Списком',
+        'laser': 'Лазер', 'electro': 'Электроэпиляция',
+        'yourPackage': 'Ваш пакет', 'emptyHint': 'Пока пусто. Выберите зоны на фигуре или откройте список.',
+        'remove': 'убрать', 'perSession': 'За сеанс', 'asBundle': 'Комплексом',
+        'readyMade': 'Готовые комплексы', 'book': 'Записаться с этим пакетом',
+        'exactAtConsult': 'Точное число сеансов и итоговую сумму называем на бесплатной консультации — до того, как вы заплатите.',
+        'electroByTime': 'Электроэпиляция считается по времени работы, а не по зонам:',
+        'min': 'мин',
+        'waText': 'Здравствуйте! Собрала пакет на сайте: {what}. Ориентировочно {sum}. Хочу записаться.'},
+ 'uk': {'h1': 'Зберіть свій пакет',
+        'lead': 'Торкніться зони на фігурі — вона потрапить у пакет, і ви одразу побачите суму. '
+                'Готові комплекси вже зі знижкою.',
+        'women': 'Жінкам', 'men': 'Чоловікам',
+        'front': 'Спереду', 'back': 'Ззаду', 'face': 'Обличчя', 'list': 'Списком',
+        'laser': 'Лазер', 'electro': 'Електроепіляція',
+        'yourPackage': 'Ваш пакет', 'emptyHint': 'Поки порожньо. Оберіть зони на фігурі або відкрийте список.',
+        'remove': 'прибрати', 'perSession': 'За сеанс', 'asBundle': 'Комплексом',
+        'readyMade': 'Готові комплекси', 'book': 'Записатися з цим пакетом',
+        'exactAtConsult': 'Точну кількість сеансів і підсумкову суму називаємо на безкоштовній консультації — до того, як ви заплатите.',
+        'electroByTime': 'Електроепіляція рахується за часом роботи, а не за зонами:',
+        'min': 'хв',
+        'waText': 'Вітаю! Зібрала пакет на сайті: {what}. Орієнтовно {sum}. Хочу записатися.'},
+ 'cs': {'h1': 'Sestavte si balíček',
+        'lead': 'Dotkněte se zóny na postavě — přidá se do balíčku a hned uvidíte částku. '
+                'Hotové balíčky jsou už se slevou.',
+        'women': 'Pro ženy', 'men': 'Pro muže',
+        'front': 'Zepředu', 'back': 'Zezadu', 'face': 'Obličej', 'list': 'Seznamem',
+        'laser': 'Laser', 'electro': 'Elektroepilace',
+        'yourPackage': 'Váš balíček', 'emptyHint': 'Zatím prázdné. Vyberte zóny na postavě nebo otevřete seznam.',
+        'remove': 'odebrat', 'perSession': 'Za sezení', 'asBundle': 'Jako balíček',
+        'readyMade': 'Hotové balíčky', 'book': 'Objednat se s tímto balíčkem',
+        'exactAtConsult': 'Přesný počet sezení a konečnou částku řekneme na bezplatné konzultaci — dřív, než zaplatíte.',
+        'electroByTime': 'Elektroepilace se počítá podle času práce, ne podle zón:',
+        'min': 'min',
+        'waText': 'Dobrý den! Sestavila jsem si na webu balíček: {what}. Orientačně {sum}. Chci se objednat.'},
+ 'en': {'h1': 'Build your package',
+        'lead': 'Tap a zone on the figure — it goes into the package and you see the amount at once. '
+                'Ready-made sets already include the discount.',
+        'women': 'For women', 'men': 'For men',
+        'front': 'Front', 'back': 'Back', 'face': 'Face', 'list': 'As a list',
+        'laser': 'Laser', 'electro': 'Electrolysis',
+        'yourPackage': 'Your package', 'emptyHint': 'Empty so far. Pick zones on the figure or open the list.',
+        'remove': 'remove', 'perSession': 'Per session', 'asBundle': 'As a set',
+        'readyMade': 'Ready-made sets', 'book': 'Book with this package',
+        'exactAtConsult': 'The exact number of sessions and the final amount are named at the free consultation — before you pay.',
+        'electroByTime': 'Electrolysis is priced by working time, not by zones:',
+        'min': 'min',
+        'waText': 'Hello! I put together a package on your site: {what}. Around {sum}. I would like to book.'},
+ 'es': {'h1': 'Arma tu paquete',
+        'lead': 'Toca una zona de la figura: entra en el paquete y ves el importe al instante. '
+                'Los paquetes ya hechos llevan el descuento incluido.',
+        'women': 'Para mujeres', 'men': 'Para hombres',
+        'front': 'De frente', 'back': 'De espaldas', 'face': 'Rostro', 'list': 'En lista',
+        'laser': 'Láser', 'electro': 'Electrólisis',
+        'yourPackage': 'Tu paquete', 'emptyHint': 'De momento vacío. Elige zonas en la figura o abre la lista.',
+        'remove': 'quitar', 'perSession': 'Por sesión', 'asBundle': 'Como paquete',
+        'readyMade': 'Paquetes ya hechos', 'book': 'Reservar con este paquete',
+        'exactAtConsult': 'El número exacto de sesiones y el importe final se dicen en la consulta gratuita, antes de que pagues.',
+        'electroByTime': 'La electrólisis se cobra por tiempo de trabajo, no por zonas:',
+        'min': 'min',
+        'waText': '¡Hola! He armado un paquete en la web: {what}. Alrededor de {sum}. Quiero reservar.'},
+}
+
+PKG_LOC = {'ru': 'ru-RU', 'uk': 'uk-UA', 'cs': 'cs-CZ', 'en': 'en-GB', 'es': 'es-ES'}
+
+
+def pkg_rows(group, lang):
+    """Строки группы прайса на нужном языке; порядок у всех языков один."""
+    g = prices['groups'].get(group)
+    if not g:
+        return []
+    return (g.get(lang) if isinstance(g, dict) else g) or []
+
+
+def pkg_zones(city, sex, lang):
+    """Зоны одной фигуры: id, часть модели, название на языке страницы, цена."""
+    out, seen = [], set()
+    cfg = PKG_GROUPS.get(city)
+    if not cfg:
+        return out
+    for group in cfg[sex]:
+        ru = pkg_rows(group, 'ru')
+        loc = pkg_rows(group, lang) or ru
+        for i, r in enumerate(ru):
+            part = PKG_PART.get(r.get('label', ''))
+            price = r.get('price')
+            if price is None:
+                continue
+            zid = '%s-%d' % (group, i)
+            if zid in seen:
+                continue
+            seen.add(zid)
+            lab = (loc[i].get('label') if i < len(loc) else None) or r.get('label', '')
+            z = {'id': zid, 'title': lab, 'price': price}
+            if part:
+                z['part'] = part
+                # лицо считаем лицевой зоной: по нему сцена решает, показывать бюст
+                if part in PKG_FACE_PARTS:
+                    z['area'] = 'face'
+            out.append(z)
+    return out
+
+
+def pkg_bundles(city, sex, lang, zones):
+    """Готовые комплексы. `was` берём из прайса, а если его нет — считаем
+    по сумме зон, из которых комплекс состоит: придумывать «старую цену» нельзя."""
+    cfg = PKG_GROUPS.get(city)
+    if not cfg:
+        return []
+    by_part = {}
+    for z in zones:
+        by_part.setdefault(z.get('part'), z['id'])
+    out = []
+    for group in cfg['bundles'].get(sex, []):
+        ru = pkg_rows(group, 'ru')
+        loc = pkg_rows(group, lang) or ru
+        for i, r in enumerate(ru):
+            parts = PKG_BUNDLE.get(r.get('label', ''))
+            if not parts:
+                continue
+            ids = [by_part.get(p) for p in parts]
+            if not all(ids):
+                continue
+            now = r.get('now', r.get('price'))
+            if now is None:
+                continue
+            was = r.get('was')
+            if was is None:
+                pz = {z['id']: z for z in zones}
+                was = sum(pz[q]['price'] for q in ids)
+            if was <= now:
+                continue
+            lab = (loc[i].get('label') if i < len(loc) else None) or r.get('label', '')
+            out.append({'id': '%s-%d' % (group, i), 'title': lab,
+                        'was': was, 'now': now, 'zones': ids})
+    return out
+
+
+def pkg_electro(city, lang):
+    """Электроэпиляция считается по времени — отдаём пакеты, а не цену зоны."""
+    group = 'electroPackages' if city == 'prague' else 'electroEs'
+    ru, loc = pkg_rows(group, 'ru'), pkg_rows(group, lang)
+    packs = []
+    for i, r in enumerate(ru):
+        lab = r.get('label', '')
+        mins = re.search(r'(\d+)\s*(?:мин|min)', lab)
+        if not mins or r.get('price') is None:
+            continue
+        area = 'face' if ('Лицо' in lab or 'лица' in lab) else 'body'
+        packs.append({'minutes': int(mins.group(1)), 'price': r['price'], 'area': area})
+    packs.sort(key=lambda p: (p['area'], p['minutes']))
+    return packs
+
+
+def pkg_data(lang, city):
+    st = studios[city]
+    ui = PKG_UI[lang]
+    sets = {'laser': {}, 'electro': {}}
+    bundles = []
+    for sex in ('f', 'm'):
+        zs = pkg_zones(city, sex, lang)
+        if not zs:
+            continue
+        sets['laser'][sex] = zs
+        bundles += pkg_bundles(city, sex, lang, zs)
+        # для электро те же зоны, но без цены: платится время
+        sets['electro'][sex] = [{k: v for k, v in z.items() if k != 'price'} for z in zs]
+    sets['electro']['packages'] = pkg_electro(city, lang)
+    if not sets['laser']:
+        return None
+    return {'lang': lang, 'loc': PKG_LOC[lang], 'cur': ('Kč' if city == 'prague' else '€'),
+            'phone': re.sub(r'\D', '', st.get('phone', '')),
+            'course': PKG_COURSE[lang], 'ui': ui, 'sets': sets, 'bundles': bundles}
+
+
+PKG_COURSE = {
+ 'ru': 'Курс обычно 6–10 сеансов, интервал между ними растёт с 2 до 6 месяцев.',
+ 'uk': 'Курс зазвичай 6–10 сеансів, інтервал між ними зростає з 2 до 6 місяців.',
+ 'cs': 'Kúra je obvykle 6–10 sezení, interval mezi nimi se prodlužuje ze 2 na 6 měsíců.',
+ 'en': 'A course is usually 6–10 sessions, with the interval growing from 2 to 6 months.',
+ 'es': 'La pauta suele ser de 6–10 sesiones, con el intervalo creciendo de 2 a 6 meses.',
+}
+
+
+def build_package(lang, city):
+    data = pkg_data(lang, city)
+    if not data:
+        return None
+    ui = PKG_UI[lang]
+    v = '?v=' + PKG_VER
+    body = (
+      '<div class="wrap">'
+      '<h1>%s</h1><p class="lead">%s</p>'
+      '<link rel="stylesheet" href="/assets/pkg/picker.css%s">'
+      '<div id="pk" data-view="front" data-dir="laser">'
+      '<div class="pk-main">'
+      '<div id="pk-stage" role="img" aria-label="%s"></div>'
+      '<div class="pk-bar pk-sexes">'
+      '<button type="button" data-sex="f" aria-pressed="true">%s</button>'
+      '<button type="button" data-sex="m" aria-pressed="false">%s</button>'
+      '</div>'
+      '<div class="pk-bar pk-modes">'
+      '<button type="button" data-mode="front" aria-pressed="true">%s</button>'
+      '<button type="button" data-mode="back" aria-pressed="false">%s</button>'
+      '<button type="button" data-mode="face" aria-pressed="false">%s</button>'
+      '<button type="button" data-mode="list" aria-pressed="false">%s</button>'
+      '</div>'
+      '<div class="pk-bar pk-dirs">'
+      '<button type="button" data-dir="laser" aria-pressed="true">%s</button>'
+      '<button type="button" data-dir="electro" aria-pressed="false">%s</button>'
+      '</div>'
+      '<div id="pk-list" hidden></div>'
+      '</div>'
+      '<aside id="pk-rail"></aside>'
+      '</div></div>'
+    ) % (e(ui['h1']), e(ui['lead']), v, e(ui['h1']),
+         e(ui['women']), e(ui['men']),
+         e(ui['front']), e(ui['back']), e(ui['face']), e(ui['list']),
+         e(ui['laser']), e(ui['electro']))
+
+    boot = ('<script>window.HS_PKG=%s;</script>'
+            '<script type="importmap">{"imports":{"three":"/assets/pkg/three.module.js"}}</script>'
+            '<script type="module" src="/assets/pkg/picker.js%s"></script>'
+            ) % (json.dumps(data, ensure_ascii=False, separators=(',', ':')), v)
+
+    main = '<main id="main">' + body + boot + '</main>'
+    title = ui['h1']
+    desc = ui['lead']
+    return doc(lang, city, REL['package'], 'services', title, desc, main,
+               crumb=[(nav_label('services', lang), REL['services']),
+                      (ui['h1'], REL['package'])])
+
+
 def build_compare_page(lang, city):
     """«Лазер или электроэпиляция» отдельной страницей.
 
@@ -9393,6 +9687,11 @@ if __name__ == '__main__':
                 pages.append('/%s/%s/%s' % (lang, city, rel))
                 if rel != REL['booking']:     # форму записи индексировать незачем
                     seo_pages.append((lang, city, rel))
+            pkg_html = build_package(lang, city)
+            if pkg_html:
+                write(os.path.join(d, 'package', 'index.html'), pkg_html)
+                pages.append('/%s/%s/%s' % (lang, city, REL['package']))
+                seo_pages.append((lang, city, REL['package']))
             cmp_html = build_compare_page(lang, city)
             if cmp_html:
                 write(os.path.join(d, 'laser-or-electro', 'index.html'), cmp_html)
