@@ -628,6 +628,8 @@ data-price="177" data-ord="29">
     });
   });
   var off=false; try{off=sessionStorage.getItem('hs-hlp')==='off';}catch(e){}
+  /* на подборе пакета окошко закрыло бы левую колонку подписей — там только по кнопке */
+  if(document.getElementById('pk')) off=true;
   if(!off) setTimeout(function(){ open('auto'); }, 25000);
 })();
 (function(){
