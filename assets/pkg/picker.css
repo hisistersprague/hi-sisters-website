@@ -1,0 +1,131 @@
+/* Подбор пакета: стекло планшета поверх переменных сайта.
+   Цвета берутся из app.css (--cta, --ink, --gold-ui и т.д.) — отдельной палитры здесь нет. */
+
+#pk{--pk-line:rgba(232,198,176,.45);--pk-on:#E8C6B0;
+  display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:26px;align-items:start;
+  margin:26px 0 8px}
+
+/* ---------- сцена ---------- */
+#pk-stage{position:relative;aspect-ratio:4/5;min-height:420px;border-radius:24px;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 12%,rgba(24,39,95,.75),rgba(7,13,42,.92));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 30px 70px -40px rgba(2,5,22,.8);
+  opacity:0;transition:opacity .5s}
+#pk-stage.is-ready{opacity:1}
+#pk-stage canvas{display:block;width:100%;height:100%}
+#pk[data-view="list"] #pk-stage{display:none}
+
+.pk-labels{position:absolute;inset:0;pointer-events:none}
+.pk-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pk-line{fill:none;stroke:var(--pk-line);stroke-width:1}
+.pk-line.is-on{stroke:var(--pk-on);stroke-width:1.4}
+.pk-dot{fill:var(--pk-line)}
+.pk-dot.is-on{fill:var(--pk-on)}
+
+/* ---------- подпись-кнопка ---------- */
+.pk-label{position:absolute;pointer-events:auto;display:flex;flex-direction:column;align-items:flex-start;
+  gap:1px;padding:8px 13px;border-radius:14px;cursor:pointer;text-align:left;max-width:44%;
+  background:rgba(11,19,64,.62);color:var(--ink);
+  border:1px solid rgba(255,255,255,.13);
+  -webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),0 14px 30px -22px rgba(2,5,22,.9);
+  transition:border-color .18s,background .18s,transform .18s}
+.pk-label.on-left{left:8px}
+.pk-label.on-right{right:8px;align-items:flex-end;text-align:right}
+.pk-label:hover{border-color:var(--pk-on);transform:translateY(-1px)}
+.pk-label:focus-visible{outline:2px solid var(--pk-on);outline-offset:2px}
+.pk-l-name{font-size:14px;line-height:1.25}
+.pk-l-price{font-size:13px;color:var(--muted)}
+.pk-l-add{position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07)}
+.pk-label.on-left .pk-l-add{right:-30px}
+.pk-label.on-right .pk-l-add{left:-30px}
+.pk-l-add::before,.pk-l-add::after{content:'';position:absolute;left:50%;top:50%;background:var(--ink);
+  transform:translate(-50%,-50%)}
+.pk-l-add::before{width:9px;height:1.4px}
+.pk-l-add::after{width:1.4px;height:9px}
+.pk-label.is-on{background:rgba(232,198,176,.16);border-color:var(--pk-on)}
+.pk-label.is-on .pk-l-price{color:var(--ink)}
+.pk-label.is-on .pk-l-add{background:var(--pk-on);border-color:var(--pk-on)}
+.pk-label.is-on .pk-l-add::before{background:var(--navy-deep)}
+.pk-label.is-on .pk-l-add::after{display:none}
+.pk-labels.is-tight .pk-label{padding:6px 10px}
+.pk-labels.is-tight .pk-l-name{font-size:13px}
+
+/* ---------- переключатели ---------- */
+.pk-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.pk-bar button{padding:8px 16px;border-radius:999px;cursor:pointer;font-size:14px;
+  background:rgba(255,255,255,.06);color:var(--ink);border:1px solid rgba(255,255,255,.14)}
+.pk-bar button:hover{border-color:var(--pk-on)}
+.pk-bar button[aria-pressed="true"]{background:var(--cta);border-color:var(--cta);color:var(--cta-ink);font-weight:600}
+.pk-dirs{margin-top:10px}
+.pk-dirs button{font-size:13.5px;padding:7px 14px}
+
+/* ---------- правая колонка ---------- */
+#pk-rail{position:sticky;top:130px;padding:22px 22px 24px;border-radius:22px;
+  background:rgba(16,27,82,.5);border:1px solid rgba(255,255,255,.1);
+  -webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 26px 60px -36px rgba(2,5,22,.8)}
+.pk-r-h{font-size:22px;margin:0 0 4px}
+.pk-r-h2{font-size:15px;margin:22px 0 10px;color:var(--muted);font-weight:500}
+.pk-r-empty{font-size:14px;color:var(--muted);margin:6px 0 0;line-height:1.55}
+.pk-r-list{list-style:none;margin:14px 0 0;padding:0}
+.pk-r-list li{display:flex;align-items:baseline;gap:9px;padding:7px 0;
+  border-bottom:1px solid rgba(255,255,255,.08);font-size:14.5px}
+.pk-r-list b{margin-left:auto;font-family:'Jost',sans-serif;font-weight:600;white-space:nowrap}
+.pk-r-del{width:18px;height:18px;flex:none;border-radius:999px;cursor:pointer;position:relative;
+  background:transparent;border:1px solid rgba(255,255,255,.22)}
+.pk-r-del::before,.pk-r-del::after{content:'';position:absolute;left:50%;top:50%;width:8px;height:1.3px;
+  background:var(--muted);transform:translate(-50%,-50%) rotate(45deg)}
+.pk-r-del::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.pk-r-del:hover{border-color:var(--pk-on)}
+.pk-r-del:hover::before,.pk-r-del:hover::after{background:var(--pk-on)}
+.pk-r-sum{display:flex;align-items:baseline;gap:8px;margin:14px 0 0;font-size:14.5px}
+.pk-r-sum b{margin-left:auto;font-family:'Jost',sans-serif;font-weight:600;font-size:21px;color:var(--pk-on)}
+.pk-r-sum s{color:var(--muted);font-size:14px}
+.pk-r-note{font-size:13px;color:var(--muted);line-height:1.55;margin:12px 0 0}
+.pk-r-time{list-style:none;margin:8px 0 0;padding:0}
+.pk-r-time li{display:flex;gap:10px;font-size:14px;padding:4px 0}
+.pk-r-time b{margin-left:auto;font-family:'Jost',sans-serif}
+.pk-r-go{display:block;text-align:center;margin-top:16px}
+.pk-r-bundles{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pk-r-bundles button{width:100%;display:flex;flex-direction:column;gap:3px;text-align:left;cursor:pointer;
+  padding:11px 13px;border-radius:14px;font-size:13.5px;line-height:1.35;
+  background:rgba(255,255,255,.05);color:var(--ink);border:1px solid rgba(255,255,255,.12)}
+.pk-r-bundles button:hover{border-color:var(--pk-on)}
+.pk-b-p b{font-family:'Jost',sans-serif;font-weight:600;font-size:16px;color:var(--pk-on)}
+.pk-b-p s{color:var(--muted);margin-left:6px}
+
+/* ---------- список вместо фигуры ---------- */
+#pk-list{display:none}
+#pk[data-view="list"] #pk-list{display:block;margin-top:18px}
+.pk-flat{list-style:none;margin:0;padding:0;display:grid;gap:8px;
+  grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.pk-f{width:100%;display:flex;align-items:baseline;gap:10px;cursor:pointer;text-align:left;
+  padding:12px 14px;border-radius:14px;font-size:14.5px;
+  background:rgba(255,255,255,.05);color:var(--ink);border:1px solid rgba(255,255,255,.12)}
+.pk-f b{margin-left:auto;font-family:'Jost',sans-serif;font-weight:600;white-space:nowrap}
+.pk-f:hover{border-color:var(--pk-on)}
+.pk-f.is-on{background:rgba(232,198,176,.16);border-color:var(--pk-on)}
+
+/* ---------- узкий экран ---------- */
+@media(max-width:959px){
+  #pk{grid-template-columns:1fr;gap:18px}
+  #pk-rail{position:static}
+  #pk-stage{aspect-ratio:3/4;min-height:380px}
+  .pk-label{max-width:40%;padding:6px 10px}
+  .pk-l-name{font-size:12.5px}
+  .pk-l-price{font-size:11.5px}
+  .pk-l-add{width:18px;height:18px;margin-top:-9px}
+  .pk-label.on-left .pk-l-add{right:-24px}
+  .pk-label.on-right .pk-l-add{left:-24px}
+}
+@media(max-width:560px){
+  /* на телефоне подписи вокруг фигуры не помещаются — остаётся фигура и список под ней */
+  .pk-labels{display:none}
+  #pk-list{display:block;margin-top:16px}
+  #pk[data-view="list"] #pk-stage{display:none}
+  #pk-stage{aspect-ratio:1/1;min-height:300px}
+}
+@media(prefers-reduced-motion:reduce){
+  .pk-label{transition:none}
+}
