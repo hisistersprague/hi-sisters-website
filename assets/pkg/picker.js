@@ -18,6 +18,11 @@ let project = null;        // сцена отдаёт её каждый кадр
 let drawn = [];            // подписи, уже разложенные по колонкам
 
 const money = (n) => n.toLocaleString(D.loc).replace(/\u00A0/g, '\u202F') + '\u202F' + D.cur;
+// правило клиники: женское лицо лазером не делаем — только электроэпиляция.
+// Строка прайса остаётся, но выбрать её как лазерную зону нельзя.
+const elOnly = (z) => dir === 'laser' && !!z.elOnly;
+let note = '';            // короткое пояснение под переключателями
+
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 /* ---------- какие зоны показываем сейчас ---------- */
@@ -81,7 +86,8 @@ function layout() {
     el.className = 'pk-label' + (picked.has(z.id) ? ' is-on' : '');
     el.dataset.id = z.id;
     el.innerHTML = '<span class="pk-l-name">' + esc(z.title) + '</span>' +
-      (z.price ? '<span class="pk-l-price">' + money(z.price) + '</span>' : '') +
+      (elOnly(z) ? '<span class="pk-l-price pk-l-el">' + esc(T.elOnlyTag || '') + '</span>'
+        : z.price ? '<span class="pk-l-price">' + money(z.price) + '</span>' : '') +
       '<span class="pk-l-add" aria-hidden="true"></span>';
     el.setAttribute('aria-pressed', picked.has(z.id) ? 'true' : 'false');
     wrap.appendChild(el);
@@ -201,7 +207,9 @@ function listView() {
   const zs = zonesAll();
   box.innerHTML = '<ul class="pk-flat">' + zs.map((z) =>
     '<li><button type="button" class="pk-f' + (picked.has(z.id) ? ' is-on' : '') + '" data-id="' + esc(z.id) + '">' +
-    '<span>' + esc(z.title) + '</span>' + (z.price ? '<b>' + money(z.price) + '</b>' : '') + '</button></li>').join('') + '</ul>';
+    '<span>' + esc(z.title) + '</span>' +
+    (elOnly(z) ? '<i class="pk-f-el">' + esc(T.elOnlyTag || '') + '</i>'
+      : z.price ? '<b>' + money(z.price) + '</b>' : '') + '</button></li>').join('') + '</ul>';
 }
 
 /* ---------- отрисовка ---------- */
@@ -216,6 +224,8 @@ function paint() {
     const parts = chosen().map((z) => z.part).filter(Boolean);
     stage.setGlow(parts, hover ? [hover] : []);
   }
+  const nb = document.getElementById('pk-note');
+  if (nb) { nb.textContent = note; nb.hidden = !note; }
   layout();
   rail();
   listView();
@@ -224,6 +234,13 @@ function paint() {
 /* ---------- события ---------- */
 
 function toggle(id) {
+  const z = zonesAll().find((q) => q.id === id);
+  if (z && elOnly(z)) {        // не считаем лицо лазером — переводим на электро
+    dir = 'electro'; picked = new Set([id]); note = T.elOnlyNote || '';
+    paint();
+    return;
+  }
+  note = '';
   if (picked.has(id)) picked.delete(id); else picked.add(id);
   paint();
 }
@@ -255,13 +272,13 @@ function setView(v) {
 async function setSex(s) {
   if (s === sex) return;
   sex = s;
-  picked = new Set();                 // зоны у женщин и мужчин разные — набор не переносится
+  picked = new Set(); note = '';                 // зоны у женщин и мужчин разные — набор не переносится
   if (stage) await stage.setFigure(s);
   paint();
 }
 function setDir(d) {
   if (d === dir) return;
-  dir = d; picked = new Set();
+  dir = d; picked = new Set(); note = '';
   if (!D.sets[d]) { root.dataset.flat = '1'; } else { delete root.dataset.flat; }
   paint();
 }
