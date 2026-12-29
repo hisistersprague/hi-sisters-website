@@ -2220,6 +2220,27 @@ section{padding:50px 0}
 .gift{padding:58px 0 62px;background:var(--cream)}
 .gift-grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);
    gap:34px;align-items:center}
+/* Карточка сертификата наклоняется за курсором: перспектива живёт на обёртке,
+   поворот — на самой карточке, блик и перелив — отдельными слоями сверху. */
+.gift-card-lie{perspective:1100px}
+.gift-card{--rx:0deg;--ry:0deg;--mx:0%;--my:0%;overflow:hidden;
+   transition:transform 600ms cubic-bezier(.2,.8,.2,1),box-shadow 600ms cubic-bezier(.2,.8,.2,1)}
+.gift-card.is-live{transform:rotateX(var(--rx)) rotateY(var(--ry));
+   transition-duration:90ms;
+   box-shadow:0 26px 54px -20px rgba(10,18,38,.5)}
+.gift-card-light{position:absolute;inset:-50%;pointer-events:none;opacity:0;
+   transition:opacity 260ms;
+   background:radial-gradient(closest-side,rgba(255,232,208,.26),transparent 62%);
+   transform:translate(var(--mx),var(--my))}
+.gift-card.is-live .gift-card-light{opacity:1}
+.gift-card-glint{position:absolute;left:0;top:-10%;width:34%;height:120%;
+   pointer-events:none;opacity:0;
+   background:linear-gradient(90deg,transparent,rgba(255,236,214,.3) 46%,
+      rgba(255,236,214,.1) 62%,transparent)}
+@media(prefers-reduced-motion:reduce){
+   .gift-card,.gift-card.is-live{transform:none;transition:none}
+   .gift-card-light,.gift-card-glint{display:none}
+}
 .gift-card{position:relative;margin:0;padding:30px 26px 26px;border-radius:18px;
    background:linear-gradient(145deg,#141C3A,#0A1226 65%);
    border:1px solid var(--gold-ui);display:flex;flex-direction:column;gap:18px;
@@ -5139,12 +5160,17 @@ def gift_card(lang):
     g = gift['ui'][lang]
     cur = gift['currency']
     lo, hi = gift['amounts'][0], gift['amounts'][-1]
-    return ('<figure class="gift-card" role="img" aria-label="%s">'
+    # обёртка нужна ради перспективы: наклон задаётся на самой карточке,
+    # а точка схода должна жить на родителе, иначе карточка плющится
+    return ('<div class="gift-card-lie" data-gift-tilt>'
+            '<figure class="gift-card" role="img" aria-label="%s">'
             '<span class="hero-mark gift-card-mark" aria-hidden="true">'
             '<span class="m-top"></span><span class="m-sub"></span></span>'
             '<figcaption class="gift-card-ttl">%s</figcaption>'
             '<span class="gift-card-sum">%s \u2013 %s</span>'
-            '</figure>'
+            '<span class="gift-card-light" aria-hidden="true"></span>'
+            '<span class="gift-card-glint" aria-hidden="true"></span>'
+            '</figure></div>'
             % (e(g['alt']), e(g['h1']), e(_money(lo, cur)), e(_money(hi, cur))))
 
 
@@ -6057,6 +6083,47 @@ NAV_JS = """(function(){
   /* на подборе пакета окошко закрыло бы левую колонку подписей — там только по кнопке */
   if(document.getElementById('pk')) off=true;
   if(!off) setTimeout(function(){ open('auto'); }, 25000);
+})();
+(function(){
+  /* Карточка сертификата наклоняется за курсором, как на планшете: перспектива
+     задана на обёртке, поворот — на карточке. На телефоне — пока палец на ней. */
+  var lie=document.querySelector('[data-gift-tilt]'); if(!lie) return;
+  var card=lie.querySelector('.gift-card'); if(!card) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var raf=0, active=false;
+  function set(x,y){
+    card.style.setProperty('--ry',((x-.5)*14).toFixed(2)+'deg');
+    card.style.setProperty('--rx',((.5-y)*11).toFixed(2)+'deg');
+    card.style.setProperty('--mx',((x-.5)*100).toFixed(1)+'%');
+    card.style.setProperty('--my',((y-.5)*100).toFixed(1)+'%');
+  }
+  function move(e){
+    var r=card.getBoundingClientRect();
+    var x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));
+    var y=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));
+    cancelAnimationFrame(raf); raf=requestAnimationFrame(function(){set(x,y);});
+  }
+  function off(){ active=false; card.classList.remove('is-live');
+    cancelAnimationFrame(raf); set(.5,.5); }
+  card.addEventListener('pointerdown',function(e){
+    active=true; card.classList.add('is-live'); move(e); });
+  card.addEventListener('pointermove',function(e){
+    if(active||e.pointerType==='mouse'){ card.classList.add('is-live'); move(e); } });
+  ['pointerup','pointercancel','pointerleave'].forEach(function(n){
+    card.addEventListener(n,off); });
+  /* перелив по золоту — один раз, когда карточку увидели */
+  var gl=card.querySelector('.gift-card-glint');
+  if(gl&&gl.animate&&window.IntersectionObserver){
+    var seen=new IntersectionObserver(function(es){
+      if(!es.some(function(x){return x.isIntersecting;})) return;
+      seen.disconnect();
+      gl.animate([{transform:'translateX(-130%) skewX(-18deg)',opacity:0},
+                  {opacity:1,offset:.2},{opacity:1,offset:.7},
+                  {transform:'translateX(330%) skewX(-18deg)',opacity:0}],
+                 {duration:1500,delay:420,easing:'cubic-bezier(.4,.1,.5,1)'});
+    },{threshold:.4});
+    seen.observe(card);
+  }
 })();
 (function(){
   var b=document.querySelector('[data-gotop]'); if(!b) return;
