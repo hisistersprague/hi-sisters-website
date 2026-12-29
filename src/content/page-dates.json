@@ -27,6 +27,10 @@
   "h": "4ddd82d4ae48013d37a7e9e76c4365d5",
   "d": "2026-12-27"
  },
+ "https://hi-sisters.clinic/ru/prague/package/": {
+  "h": "a636d15d7acbbf047bb271d707858a71",
+  "d": "2026-12-29"
+ },
  "https://hi-sisters.clinic/ru/prague/laser-or-electro/": {
   "h": "54e60470a8c26137d8d38262f01e34be",
   "d": "2026-12-27"
@@ -1959,6 +1963,10 @@
   "h": "38ee66a4676243f54e79f3cabb612a7a",
   "d": "2026-12-27"
  },
+ "https://hi-sisters.clinic/ru/valencia/package/": {
+  "h": "315a368dc2f147dc109d62b8d0920243",
+  "d": "2026-12-29"
+ },
  "https://hi-sisters.clinic/ru/valencia/laser-or-electro/": {
   "h": "4b8c89d3ee35dd309cee35ef3db8160c",
   "d": "2026-12-27"
@@ -2094,6 +2102,10 @@
  "https://hi-sisters.clinic/uk/prague/booking/": {
   "h": "47604601279ea17dd22b3d276c424888",
   "d": "2026-12-27"
+ },
+ "https://hi-sisters.clinic/uk/prague/package/": {
+  "h": "2a1033525d9f01c10fd57e7edc3b0630",
+  "d": "2026-12-29"
  },
  "https://hi-sisters.clinic/uk/prague/laser-or-electro/": {
   "h": "fdd77a9b6b88eec5ef3859e99f7a89a8",
@@ -4027,6 +4039,10 @@
   "h": "d1d9db5babe00abfff04ea3b089962db",
   "d": "2026-12-27"
  },
+ "https://hi-sisters.clinic/uk/valencia/package/": {
+  "h": "10859b73bb128ae6af4febe35bc387ed",
+  "d": "2026-12-29"
+ },
  "https://hi-sisters.clinic/uk/valencia/laser-or-electro/": {
   "h": "268cb0201350123967b7c436091a2cde",
   "d": "2026-12-27"
@@ -4162,6 +4178,10 @@
  "https://hi-sisters.clinic/cs/prague/booking/": {
   "h": "ed774fad9379d770b285258bb88881bb",
   "d": "2026-12-27"
+ },
+ "https://hi-sisters.clinic/cs/prague/package/": {
+  "h": "ec54db1a04db096b8b17a60f79b406d0",
+  "d": "2026-12-29"
  },
  "https://hi-sisters.clinic/cs/prague/laser-or-electro/": {
   "h": "e412cbf33b1e01aabee7e1d5ae12d17b",
@@ -6079,6 +6099,10 @@
   "h": "589ebfb501dc1728494590c064807ecb",
   "d": "2026-12-27"
  },
+ "https://hi-sisters.clinic/cs/valencia/package/": {
+  "h": "eec6c2dced085e3e36d49ad47a1251a4",
+  "d": "2026-12-29"
+ },
  "https://hi-sisters.clinic/cs/valencia/laser-or-electro/": {
   "h": "e57bca8be549b6237797164b10876839",
   "d": "2026-12-27"
@@ -6214,6 +6238,10 @@
  "https://hi-sisters.clinic/en/prague/booking/": {
   "h": "66116af546fdcb39818c672004edd471",
   "d": "2026-12-27"
+ },
+ "https://hi-sisters.clinic/en/prague/package/": {
+  "h": "dadbd30b594af97a143d251f6c3a95c9",
+  "d": "2026-12-29"
  },
  "https://hi-sisters.clinic/en/prague/laser-or-electro/": {
   "h": "47bbe9201f86a34a5d6eef12272d3e3f",
@@ -8131,6 +8159,10 @@
   "h": "ade132dc86ed9e3964229fc952eadbb0",
   "d": "2026-12-27"
  },
+ "https://hi-sisters.clinic/en/valencia/package/": {
+  "h": "18b5dc97bb0e7449dbc0a57fd3f56c79",
+  "d": "2026-12-29"
+ },
  "https://hi-sisters.clinic/en/valencia/laser-or-electro/": {
   "h": "336f10d9629b467c55c6f77544fd4e51",
   "d": "2026-12-27"
@@ -8266,6 +8298,10 @@
  "https://hi-sisters.clinic/es/prague/booking/": {
   "h": "b0b50bd3c15dba267e4093ea50c42e8b",
   "d": "2026-12-27"
+ },
+ "https://hi-sisters.clinic/es/prague/package/": {
+  "h": "1ef833649ba00586138549b07b808de5",
+  "d": "2026-12-29"
  },
  "https://hi-sisters.clinic/es/prague/laser-or-electro/": {
   "h": "a9bb814156e6172d1f8aa6e7129faae2",
@@ -10182,6 +10218,10 @@
  "https://hi-sisters.clinic/es/valencia/booking/": {
   "h": "7943bc5f0482e1c50d5b4a5fe871e7ee",
   "d": "2026-12-27"
+ },
+ "https://hi-sisters.clinic/es/valencia/package/": {
+  "h": "d120596d5befe8253178521e65a197c8",
+  "d": "2026-12-29"
  },
  "https://hi-sisters.clinic/es/valencia/laser-or-electro/": {
   "h": "b4a28a2bca7c3579cc63a7d301acafa1",
