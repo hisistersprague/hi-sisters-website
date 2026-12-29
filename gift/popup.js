@@ -1,5 +1,5 @@
 /* Раскладка, полёт карточки, форма и код. Сцена — scene.js, тексты и суммы — texts.js. */
-const say = m => { if (parent !== self) parent.postMessage({ hs:m }, '*'); }; // окну на сайте (embed.js): ready — картинки готовы, close — закрыть, done — код получен, off — отправлять некуда, посетителям не показываем
+const say = m => { if (parent !== self) parent.postMessage({ hs:m }, '*'); }; // окну на сайте (embed.js): ready — картинки готовы, close — закрыть, done — код получен, off — отправлять некуда, посетителям не показываем; spin — шар крутанули, friend — включили подарок подруге, share — отправили код подруге. Эти три нужны только для счётчика на сайте
 // номер: девять цифр без кода страны — чешский; 00 вместо + и код без плюса понимаем; остальное просим проверить. Возвращает { e164, show } или null
 const GROUPS = { 420:[3, 3, 3], 421:[3, 3, 3], 380:[2, 3, 2, 2], 34:[3, 3, 3], 48:[3, 3, 3], 7:[3, 3, 2, 2] };
 function number(v) {
@@ -76,7 +76,8 @@ function direct() {
 }
 const focus = e => { if (!MANUAL) e.focus({ preventScroll:true }); };
 function settle() { phase = 'won'; G.cam = 1; $('veil').style.opacity = 0; pop.classList.remove('prize'); card.classList.remove('solo', 'flip'); card.style.setProperty('--lace', 0); setIntro(0); card.classList.add('on', 'done'); $('th').style.transform = 'none'; $('hit').setAttribute('data-won', ''); for (const f of [...fm.children, ...kod.children]) fold(f, 1); setSum(total()); if (S.landT < 0) S.landT = clock - 5000; focus($('title')); }
-function spin(dir) { if (phase === 'spin' || phase === 'won') return; if (phase === 'intro') { T0 = -1e4; direct(); } phase = 'spin'; T0 = clock; popped = landed = false; S.dir = dir || 1; if (CALM) settle(); else scene.start(); }
+let spun = false; // шар крутят один раз за показ, но флаг надёжнее, чем вера в phase
+function spin(dir) { if (phase === 'spin' || phase === 'won') return; if (!spun) { spun = true; say('spin'); } if (phase === 'intro') { T0 = -1e4; direct(); } phase = 'spin'; T0 = clock; popped = landed = false; S.dir = dir || 1; if (CALM) settle(); else scene.start(); }
 
 /* ---------- отправка и экран с кодом: форма складывается под карточку, раскрывается код ---------- */
 async function getCode(data) { // { code — её код, friend — код для подруги }; показ — образцы без отправки, на сайте — запрос на SET.endpoint
@@ -147,8 +148,10 @@ fm.addEventListener('submit', async e => {
   if (WA) { const c = myCode(a.e164); window.open(waUrl(a.show, c), '_blank', 'noopener'); waScreen(a.show, c); kodGo(true); say('done'); return; }
   try { kodText(a.show, await getCode({ phone:a.e164, friend:two(), lang:LANG })); kodGo(true); if (!DEMO) say('done'); } catch (x) { console.warn(x); busy(false); bad(L.fail); }
 });
+let friendSaid = false;
 fm.addEventListener('change', e => {
-  if (e.target.name !== 'friend') return; const b = $('sum'), w0 = b.offsetWidth; words(); // золотая часть плавно расширяется под новую сумму
+  if (e.target.name !== 'friend') return; if (two() && !friendSaid) { friendSaid = true; say('friend'); }
+  const b = $('sum'), w0 = b.offsetWidth; words(); // золотая часть плавно расширяется под новую сумму
   b.style.cssText = 'transition:none;width:auto;min-width:0'; const now = sumEl.textContent; sumEl.textContent = money(total()); const w1 = Math.max(b.offsetWidth, two() ? 0 : parseFloat(getComputedStyle(b).getPropertyValue('--w')) || 0); sumEl.textContent = now; b.style.cssText = `transition:none;width:${w0}px;min-width:0`; b.offsetWidth; b.style.cssText = `width:${w1}px;min-width:0`;
   if (CALM) setSum(total()); else { roll = { a:parseInt(shown), b:total(), t:clock }; bump = clock; if (two()) burst(G.card[0] + 90, G.th.y, 26, { v:340 }); }
   if (G.wide && phase === 'won') card.style.top = wishTop(card.offsetHeight, card.offsetWidth, G.vh) + 'px'; place();
@@ -159,6 +162,7 @@ async function copy(text, b) { // без https буфера обмена нет:
   try { await navigator.clipboard.writeText(text); } catch { const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); b.focus({ preventScroll:true }); }
   const was = b.textContent; if (was === L.copied) return; b.textContent = L.copied; setTimeout(() => { b.textContent = was; }, 2200);
 }
+for (const id of ['wa', 'tg']) $(id).addEventListener('click', () => say('share')); // код ушёл подруге
 $('copy').addEventListener('click', e => copy($('codeV').textContent, e.currentTarget));
 $('copyF').addEventListener('click', e => copy(message, e.currentTarget)); // для подруги копируется всё сообщение: подойдёт для Viber, SMS, Instagram
 
