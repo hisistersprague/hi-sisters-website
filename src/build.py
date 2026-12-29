@@ -3953,7 +3953,9 @@ def nav_submenu(lang, city, rel):
         if city not in svc.get('cities', []) or not (svc.get('page') or {}).get(lang):
             continue
         out.append((k + '/', svc['page'][lang]['title']))
-    out.append((REL['package'], nav_label('package', lang)))
+    # Анна 30.12.2026: подбор пакета пока спрятан — страница собирается,
+    # но ссылок на неё на сайте нет. Вернуть: раскомментировать строку.
+    # out.append((REL['package'], nav_label('package', lang)))
     out.append((REL['services'], NAV_ALL[lang]))
     # отметку текущего раздела несёт верхний пункт, в подменю только подсветка
     return ''.join('<a href="/%s/%s/%s"%s>%s</a>'
@@ -5863,7 +5865,6 @@ def build_services(lang, city):
   <p class="lead">{e(sp['lead'])}</p>
   <div class="cta-row">
     <a class="btn btn-gold" href="{book_href(lang, city)}" data-book>{e(h['cta'])}</a>
-    <a class="btn btn-ghost" href="/{lang}/{city}/{REL['package']}">{e(PKG_UI[lang]['h1'])}</a>
     <span class="free">{e(h['free'])}</span>
   </div>
 </div></section>
@@ -8226,6 +8227,7 @@ def build_package(lang, city):
     title = ui['h1']
     desc = ui['lead']
     return doc(lang, city, REL['package'], 'services', title, desc, main,
+               noindex=True,
                crumb=[(nav_label('services', lang), REL['services']),
                       (ui['h1'], REL['package'])])
 
@@ -9867,11 +9869,12 @@ if __name__ == '__main__':
                 pages.append('/%s/%s/%s' % (lang, city, rel))
                 if rel != REL['booking']:     # форму записи индексировать незачем
                     seo_pages.append((lang, city, rel))
+            # Спрятана по просьбе Анны 30.12.2026: страница собирается и
+            # открывается по прямому адресу, но в карту сайта не попадает
+            # и закрыта от поиска. Вернуть: снять noindex и два append ниже.
             pkg_html = build_package(lang, city)
             if pkg_html:
                 write(os.path.join(d, 'package', 'index.html'), pkg_html)
-                pages.append('/%s/%s/%s' % (lang, city, REL['package']))
-                seo_pages.append((lang, city, REL['package']))
             cmp_html = build_compare_page(lang, city)
             if cmp_html:
                 write(os.path.join(d, 'laser-or-electro', 'index.html'), cmp_html)
