@@ -143,6 +143,9 @@ NAV_EXTRA = {   # чего нет в старом ui.nav
          'es': 'Preguntas y respuestas'},
  'gift': {l: gift['ui'][l]['nav'] for l in LANGS},
  'journal': {l: journal['ui'][l]['nav'] for l in LANGS},
+ 'package': {'ru': 'Собрать пакет', 'uk': 'Зібрати пакет',
+             'cs': 'Sestavit balíček', 'en': 'Build a package',
+             'es': 'Arma tu paquete'},
 }
 
 
@@ -2256,6 +2259,26 @@ section{padding:50px 0}
 .gift-col{min-width:0}
 .gift-col h2{font-size:32px;margin:6px 0 12px}
 .gift-lead{color:var(--muted);margin-bottom:18px;max-width:58ch}
+/* Номиналы сертификата карточками: фотография и честная строка, на что
+   хватает. Что именно — считает gift_enough по нашему прайсу. */
+.gift-enough{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;
+   list-style:none;padding:0;margin:0 0 18px}
+.gift-sum{position:relative;overflow:hidden;border-radius:16px;min-height:188px;
+   border:1px solid var(--line-gold);background:#0B1234;display:flex;
+   align-items:flex-end;isolation:isolate}
+.gift-sum img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+   object-position:50% 38%;z-index:0}
+.gift-sum::before{content:"";position:absolute;inset:0;z-index:1;
+   background:linear-gradient(rgba(11,18,52,.1) 6%,rgba(11,18,52,.52) 34%,
+      rgba(11,18,52,.9) 64%,#0B1234 92%)}
+.gift-sum-in{position:relative;z-index:2;display:grid;gap:3px;
+   padding:14px 16px 15px;width:100%}
+.gift-sum-in b{font-family:'Cormorant Garamond',serif;font-size:30px;line-height:1;
+   color:#fff;font-variant-numeric:lining-nums}
+.gift-sum-in span{font-size:14px;line-height:1.35;color:#E1E6F4}
+.gift-sum-bare{padding:16px;border-radius:16px;border:1px solid var(--line-gold)}
+@media(max-width:560px){.gift-enough{grid-template-columns:1fr}
+   .gift-sum{min-height:154px}}
 .gift-sums{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0 0 8px}
 .gift-sums li{padding:8px 16px;border:1px solid var(--line-gold);border-radius:999px;
    background:var(--surface);font-weight:500;white-space:nowrap}
@@ -3930,6 +3953,7 @@ def nav_submenu(lang, city, rel):
         if city not in svc.get('cities', []) or not (svc.get('page') or {}).get(lang):
             continue
         out.append((k + '/', svc['page'][lang]['title']))
+    out.append((REL['package'], nav_label('package', lang)))
     out.append((REL['services'], NAV_ALL[lang]))
     # отметку текущего раздела несёт верхний пункт, в подменю только подсветка
     return ''.join('<a href="/%s/%s/%s"%s>%s</a>'
@@ -5155,6 +5179,76 @@ def gift_sums(lang):
     return ''.join('<li>%s</li>' % e(_money(a, cur)) for a in gift['amounts'])
 
 
+GIFT_ENOUGH = {
+ 'ru': {'for': 'Хватает на', 'one': 'сеанс', 'few': 'сеанса'},
+ 'uk': {'for': 'Вистачить на', 'one': 'сеанс', 'few': 'сеанси'},
+ 'cs': {'for': 'Vystačí na', 'one': 'sezení', 'few': 'sezení'},
+ 'en': {'for': 'Enough for', 'one': 'session', 'few': 'sessions'},
+ 'es': {'for': 'Alcanza para', 'one': 'sesión', 'few': 'sesiones'},
+}
+# фотографии к номиналам: подбираются по словам в названии позиции,
+# повторов избегаем — иначе четыре карточки выглядят одинаково
+GIFT_PIX = [('бикини', 'gift-laser-bikini.jpg'),
+            ('голен', 'gift-laser-legs.jpg'),
+            ('ноги', 'gift-laser-legs.jpg'),
+            ('подмышк', 'gift-laser-underarms.jpg')]
+GIFT_PIX_REST = ['gift-laser-body.jpg', 'gift-laser-underarms.jpg',
+                 'gift-laser-legs.jpg', 'gift-laser-bikini.jpg']
+
+
+def gift_enough(lang):
+    """Что покрывает каждый номинал — считаем по нашему же прайсу, чтобы
+    подпись не могла разойтись с ценами. Берём позицию, которая лучше всего
+    «съедает» сумму, не больше четырёх сеансов, и не повторяем позиции."""
+    rows_ru, rows_loc = [], []
+    for grp, key in (('laserWomen', 'price'), ('complexes', 'now')):
+        ru = prices['groups'][grp]['ru']
+        loc = prices['groups'][grp].get(lang) or ru
+        for i, r in enumerate(ru):
+            if not r.get(key):
+                continue
+            lab = (loc[i].get('label') if i < len(loc) else None) or r.get('label', '')
+            rows_ru.append((r.get('label', ''), r[key]))
+            rows_loc.append(lab)
+    out, used, pix_used = [], set(), set()
+    cur = gift['currency']
+    t = GIFT_ENOUGH[lang]
+    for a in gift['amounts']:
+        best = None
+        for i, (ru_lab, pz) in enumerate(rows_ru):
+            if ru_lab in used or pz > a:
+                continue
+            n = min(4, a // pz)
+            if n < 1:
+                continue
+            score = n * pz
+            if not best or score > best[0] or (score == best[0] and pz > best[2]):
+                best = (score, ru_lab, pz, n, rows_loc[i])
+        if not best:
+            out.append((a, '', ''))
+            continue
+        used.add(best[1])
+        low = best[1].lower()
+        img = ''
+        for word, f in GIFT_PIX:
+            if word in low and f not in pix_used:
+                img = f
+                break
+        if not img:
+            img = next((f for f in GIFT_PIX_REST if f not in pix_used), GIFT_PIX_REST[0])
+        pix_used.add(img)
+        n = best[3]
+        what = best[4] if n == 1 else '%s \u2014 %d\u202f%s' % (best[4], n, t['one'] if n == 1 else t['few'])
+        out.append((a, what, img))
+    return ''.join(
+        '<li class="gift-sum">'
+        '<img src="/assets/%s" alt="" loading="lazy" width="410" height="300">'
+        '<span class="gift-sum-in"><b>%s</b><span>%s %s</span></span></li>'
+        % (e(img), e(_money(a, cur)), e(t['for']), e(what))
+        if img else '<li class="gift-sum gift-sum-bare"><b>%s</b></li>' % e(_money(a, cur))
+        for a, what, img in out)
+
+
 def gift_card(lang):
     """Карточка сертификата: рисуем вёрсткой, отдельная картинка не нужна."""
     g = gift['ui'][lang]
@@ -5281,7 +5375,7 @@ def build_gift(lang, city):
     {gift_card(lang)}
     <div class="gift-col">
       <div class="sec-head"><h2>{e(g['amountsTitle'])}</h2></div>
-      <ul class="gift-sums gift-sums-lg">{gift_sums(lang)}</ul>
+      <ul class="gift-enough">{gift_enough(lang)}</ul>
       <p class="gift-any">{e(g['anyAmount'])}</p>
     </div>
   </div>
@@ -5769,6 +5863,7 @@ def build_services(lang, city):
   <p class="lead">{e(sp['lead'])}</p>
   <div class="cta-row">
     <a class="btn btn-gold" href="{book_href(lang, city)}" data-book>{e(h['cta'])}</a>
+    <a class="btn btn-ghost" href="/{lang}/{city}/{REL['package']}">{e(PKG_UI[lang]['h1'])}</a>
     <span class="free">{e(h['free'])}</span>
   </div>
 </div></section>
