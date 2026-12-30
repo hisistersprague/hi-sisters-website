@@ -1639,6 +1639,7 @@ body[data-page="home"]::after{
 .pd-th{font-size:19px;margin:28px 0 0}
 .pd-terms{margin:12px 0 0;padding:0;list-style:none}
 .pd-terms li{padding:6px 0 6px 18px;position:relative;color:var(--muted)}
+.pd-terms-l{margin:10px 0 0;font-size:.92rem}
 .pd-terms li:before{content:"·";position:absolute;left:6px;font-weight:700;color:var(--gold-dark)}
 @media(max-width:760px){.pd{grid-template-columns:1fr}}
 .jr-next{margin:38px 0 0;padding-top:26px;border-top:1px solid var(--line-gold)}
