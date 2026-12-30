@@ -7317,6 +7317,80 @@ def build_cart(lang, city):
                          else CART_PAGE_JS))
 
 
+# Товарная выгрузка для Google Merchant Center: только то, что лежит на полке.
+# «Под заказ» туда не отдаём — Google для предзаказа требует дату поставки,
+# а её мы не знаем и выдумывать не будем. ДМК не попадает сюда никогда:
+# у него нет видимой цены, и продавать его через сайт нам нельзя.
+# Штрихкодов (GTIN) у нас нет ни у одного средства, поэтому честно пишем
+# identifier_exists=no, а не подставляем выдуманный номер.
+FEED_GCAT = {
+ 'hair-wash': 'Health & Beauty > Personal Care > Hair Care',
+ 'hair-loss': 'Health & Beauty > Personal Care > Hair Care',
+ 'hair-care': 'Health & Beauty > Personal Care > Hair Care',
+ 'face': 'Health & Beauty > Personal Care > Cosmetics > Skin Care',
+ 'body': 'Health & Beauty > Personal Care > Cosmetics > Skin Care',
+}
+
+FEED_HEAD = {
+ 'cs': ('Hi Sisters Clinic \u2014 kosmetika skladem',
+        'Profesion\u00e1ln\u00ed kosmetika, kterou pou\u017e\u00edv\u00e1me na klinice v Praze. '
+        'Ve v\u00fdpisu jsou jen p\u0159\u00edpravky, kter\u00e9 m\u00e1me skladem.'),
+}
+
+
+def feed_items(lang, city):
+    """Позиции для выгрузки: в наличии, с ценой и с фотографией."""
+    out = []
+    for it in city_products(city):
+        if it.get('stock') != 'in' or it.get('priceHidden') or not it.get('price'):
+            continue
+        if not it.get('img'):
+            continue
+        out.append(it)
+    return out
+
+
+def shop_feed(lang, city):
+    """RSS-выгрузка товаров для Google Merchant Center."""
+    st = studios[city]
+    title, desc = FEED_HEAD.get(lang, FEED_HEAD['cs'])
+    rows = []
+    for it in feed_items(lang, city):
+        brand = it['brand']
+        name = prod_name(it, lang)
+        full = prod_full(brand, name)
+        vol = prod_vol(it.get('volume', '') or '', lang)
+        ttl = full + ((', ' + vol) if vol else '')
+        d = (it.get('desc') or {}).get(lang) or (it.get('desc') or {}).get('ru', '')
+        ing = (it.get('ing') or {}).get(lang) or ''
+        body = d.rstrip('. ') + '.'
+        if ing:
+            cut = ing if len(ing) <= 900 else ing[:900].rsplit(',', 1)[0]
+            body += ' ' + cut.rstrip('., ') + '.'
+        url_ = '%s/%s/%s/%s' % (BASE, lang, city, prod_rel(it))
+        row = [('g:id', cart_id(it)),
+               ('g:title', ttl[:150]),
+               ('g:description', body[:4900]),
+               ('g:link', url_),
+               ('g:image_link', '%s/assets/shop/%s' % (BASE, it['img'])),
+               ('g:availability', 'in_stock'),
+               # Google ждёт код валюты по ISO (CZK), а не знак «Kč».
+               ('g:price', '%.2f %s' % (float(it['price']), CUR_CODE[city])),
+               ('g:brand', brand),
+               ('g:condition', 'new'),
+               ('g:identifier_exists', 'no')]
+        gcat = FEED_GCAT.get(it.get('cat'))
+        if gcat:
+            row.append(('g:google_product_category', gcat))
+        rows.append('<item>%s</item>'
+                    % ''.join('<%s>%s</%s>' % (k, e(v), k) for k, v in row))
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel>'
+            '<title>%s</title><link>%s/%s/%s/%s</link><description>%s</description>'
+            '%s</channel></rss>\n'
+            % (e(title), BASE, lang, city, REL['cosmetics'], e(desc), ''.join(rows)))
+
+
 def shop_schema(lang, city):
     """Разметка товаров: Google показывает цену и наличие прямо в выдаче."""
     items = list(shop_items) if city == 'prague' else \
@@ -9975,6 +10049,11 @@ if __name__ == '__main__':
             lang_ = rel_.split('/')[0]
             txt = txt.replace(UPD_ISO, iso).replace(UPD_MARK, fmt_date(iso, lang_ if lang_ in LANGS else 'cs'))
             io.open(path_, 'w', encoding='utf-8').write(txt)
+    # выгрузка для Google Merchant Center: чешская, по складу Праги
+    if cart_on('prague'):
+        _feed = shop_feed('cs', 'prague')
+        write(os.path.join(OUT, 'feeds', 'google-shopping-cs.xml'), _feed)
+        print('выгрузка товаров: %d позиций' % _feed.count('<item>'))
     io.open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8').write(ROBOTS)
     # IndexNow: ключ лежит в корне сайта, по нему Bing, Seznam и Yandex проверяют,
     # что просьбу переобойти страницы прислал владелец домена. Seznam важен для Праги,
