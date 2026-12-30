@@ -1,0 +1,407 @@
+{
+ "ru": {
+  "nav": "Конфиденциальность",
+  "cookieNav": "Настройки cookie",
+  "h1": "Политика конфиденциальности",
+  "lead": "Какие данные собирает сайт hi-sisters.clinic, зачем они нужны, кому мы их передаём и как их удалить.",
+  "from": "Политика действует с 30 декабря 2026 года.",
+  "banner": "Мы используем cookie, чтобы считать статистику посещений и показывать рекламу. Без вашего согласия ничего из этого не включается.",
+  "yes": "Принять всё",
+  "no": "Только необходимые",
+  "more": "Подробнее",
+  "sections": [
+   {
+    "h": "Кто обрабатывает данные",
+    "items": [
+     "Сайт hi-sisters.clinic ведёт Hi sisters s.r.o., IČO 17522552, Chlumčanského 497/5, 180 00 Praha 8-Libeň.",
+     "Вопросы о своих данных присылайте на hi.sisters.prague@gmail.com или по телефону +420 702 192 946.",
+     "Эта политика о самом сайте. Карточки клиентов, которые мы ведём в клинике, живут отдельно и по другим правилам."
+    ]
+   },
+   {
+    "h": "Запись на процедуру",
+    "items": [
+     "Форма записи на сайте — это окно системы CleverBox. Вы вводите имя и телефон, они нужны, чтобы назначить время и подтвердить визит.",
+     "Данные уходят в CleverBox, а не на наш сайт: сайт статический, он ничего не хранит и не принимает.",
+     "Мы считаем, сколько раз форму открыли и начали заполнять. Что вы в неё написали, эта статистика не видит."
+    ]
+   },
+   {
+    "h": "Заказ косметики",
+    "items": [
+     "Для заказа нужны имя, фамилия, телефон, а при доставке на адрес — адрес.",
+     "Корзина лежит в памяти вашего браузера, пока вы не отправите заказ. Мы её не видим.",
+     "Сам заказ уходит готовым сообщением в WhatsApp — его отправляете вы.",
+     "Копия заказа приходит нам на почту через сервис formsubmit.co: имя, телефон, адрес и список средств проходят через него."
+    ]
+   },
+   {
+    "h": "Переписка",
+    "items": [
+     "Когда вы пишете нам в WhatsApp, Telegram или Viber, переписка идёт по правилам этих служб, а не по нашим.",
+     "Мы храним переписку столько, сколько нужно, чтобы довести ваш вопрос или заказ до конца."
+    ]
+   },
+   {
+    "h": "Cookie и статистика",
+    "items": [
+     "Сайт работает и без cookie: чтобы читать страницы и смотреть каталог, соглашаться ни на что не нужно.",
+     "С вашего согласия мы включаем Google Analytics — он показывает, сколько людей пришло и какие страницы читают, — и Google Ads, чтобы понимать, какая реклама сработала.",
+     "Пока вы не согласились, эти службы ничего не записывают: отказ стоит по умолчанию.",
+     "Согласие можно отозвать в любой момент — ссылка «Настройки cookie» в подвале каждой страницы."
+    ]
+   },
+   {
+    "h": "Кому мы передаём данные",
+    "items": [
+     "CleverBox — система записи, через неё проходит форма записи.",
+     "formsubmit.co — сервис, который присылает нам копию заказа на почту.",
+     "Перевозчику — имя, телефон и адрес, иначе посылку не доставить.",
+     "Google — обезличенная статистика посещений и данные рекламы, только при вашем согласии.",
+     "Больше мы никому ваши данные не передаём и никому их не продаём."
+    ]
+   },
+   {
+    "h": "Сколько храним",
+    "items": [
+     "Данные заказа — столько, сколько требуют бухгалтерский и налоговый учёт.",
+     "Переписку и записи на процедуры — пока это нужно для вашего вопроса или вашего лечения.",
+     "Статистику Google — по срокам, которые задаёт сама служба."
+    ]
+   },
+   {
+    "h": "Ваши права",
+    "items": [
+     "Вы можете попросить показать, какие данные у нас о вас есть, исправить их или удалить.",
+     "Вы можете возразить против обработки и отозвать согласие на cookie.",
+     "Напишите на hi.sisters.prague@gmail.com — ответим.",
+     "Если ответ вас не устроит, можно пожаловаться в Úřad pro ochranu osobních údajů, uoou.gov.cz."
+    ]
+   }
+  ]
+ },
+ "uk": {
+  "nav": "Конфіденційність",
+  "cookieNav": "Налаштування cookie",
+  "h1": "Політика конфіденційності",
+  "lead": "Які дані збирає сайт hi-sisters.clinic, навіщо вони потрібні, кому ми їх передаємо і як їх видалити.",
+  "from": "Політика діє з 30 грудня 2026 року.",
+  "banner": "Ми використовуємо cookie, щоб рахувати статистику відвідувань і показувати рекламу. Без вашої згоди нічого з цього не вмикається.",
+  "yes": "Прийняти все",
+  "no": "Лише необхідні",
+  "more": "Докладніше",
+  "sections": [
+   {
+    "h": "Хто обробляє дані",
+    "items": [
+     "Сайт hi-sisters.clinic веде Hi sisters s.r.o., IČO 17522552, Chlumčanského 497/5, 180 00 Praha 8-Libeň.",
+     "Питання про свої дані надсилайте на hi.sisters.prague@gmail.com або телефонуйте +420 702 192 946.",
+     "Ця політика — про сам сайт. Картки клієнтів, які ми ведемо в клініці, живуть окремо і за іншими правилами."
+    ]
+   },
+   {
+    "h": "Запис на процедуру",
+    "items": [
+     "Форма запису на сайті — це вікно системи CleverBox. Ви вводите ім’я й телефон, вони потрібні, щоб призначити час і підтвердити візит.",
+     "Дані йдуть у CleverBox, а не на наш сайт: сайт статичний, він нічого не зберігає й не приймає.",
+     "Ми рахуємо, скільки разів форму відкрили й почали заповнювати. Що ви в неї написали, ця статистика не бачить."
+    ]
+   },
+   {
+    "h": "Замовлення косметики",
+    "items": [
+     "Для замовлення потрібні ім’я, прізвище, телефон, а при доставці на адресу — адреса.",
+     "Кошик лежить у пам’яті вашого браузера, доки ви не надішлете замовлення. Ми його не бачимо.",
+     "Саме замовлення йде готовим повідомленням у WhatsApp — його надсилаєте ви.",
+     "Копія замовлення приходить нам на пошту через сервіс formsubmit.co: ім’я, телефон, адреса та список засобів проходять через нього."
+    ]
+   },
+   {
+    "h": "Листування",
+    "items": [
+     "Коли ви пишете нам у WhatsApp, Telegram чи Viber, листування йде за правилами цих служб, а не за нашими.",
+     "Ми зберігаємо листування стільки, скільки потрібно, щоб довести ваше питання або замовлення до кінця."
+    ]
+   },
+   {
+    "h": "Cookie та статистика",
+    "items": [
+     "Сайт працює й без cookie: щоб читати сторінки та дивитися каталог, погоджуватися ні на що не треба.",
+     "За вашої згоди ми вмикаємо Google Analytics — він показує, скільки людей прийшло та які сторінки читають, — і Google Ads, щоб розуміти, яка реклама спрацювала.",
+     "Доки ви не погодилися, ці служби нічого не записують: відмова стоїть за замовчуванням.",
+     "Згоду можна відкликати будь-коли — посилання «Налаштування cookie» в підвалі кожної сторінки."
+    ]
+   },
+   {
+    "h": "Кому ми передаємо дані",
+    "items": [
+     "CleverBox — система запису, через неї проходить форма запису.",
+     "formsubmit.co — сервіс, який надсилає нам копію замовлення на пошту.",
+     "Перевізнику — ім’я, телефон і адресу, інакше посилку не доставити.",
+     "Google — знеособлена статистика відвідувань і дані реклами, лише за вашої згоди.",
+     "Більше ми нікому ваші дані не передаємо і нікому їх не продаємо."
+    ]
+   },
+   {
+    "h": "Скільки зберігаємо",
+    "items": [
+     "Дані замовлення — стільки, скільки вимагають бухгалтерський і податковий облік.",
+     "Листування та записи на процедури — доки це потрібно для вашого питання чи вашого лікування.",
+     "Статистику Google — за термінами, які задає сама служба."
+    ]
+   },
+   {
+    "h": "Ваші права",
+    "items": [
+     "Ви можете попросити показати, які дані в нас про вас є, виправити їх або видалити.",
+     "Ви можете заперечити проти обробки й відкликати згоду на cookie.",
+     "Напишіть на hi.sisters.prague@gmail.com — відповімо.",
+     "Якщо відповідь вас не влаштує, можна поскаржитися до Úřad pro ochranu osobních údajů, uoou.gov.cz."
+    ]
+   }
+  ]
+ },
+ "cs": {
+  "nav": "Soukromí",
+  "cookieNav": "Nastavení cookies",
+  "h1": "Zásady ochrany osobních údajů",
+  "lead": "Jaké údaje web hi-sisters.clinic sbírá, k čemu je potřebuje, komu je předáváme a jak je smazat.",
+  "from": "Zásady platí od 30. prosince 2026.",
+  "banner": "Používáme cookies, abychom měřili návštěvnost a mohli zobrazovat reklamu. Bez vašeho souhlasu se nic z toho nezapne.",
+  "yes": "Přijmout vše",
+  "no": "Jen nezbytné",
+  "more": "Více",
+  "sections": [
+   {
+    "h": "Kdo údaje zpracovává",
+    "items": [
+     "Web hi-sisters.clinic provozuje Hi sisters s.r.o., IČO 17522552, Chlumčanského 497/5, 180 00 Praha 8-Libeň.",
+     "S dotazy ke svým údajům pište na hi.sisters.prague@gmail.com nebo volejte +420 702 192 946.",
+     "Tyto zásady jsou o samotném webu. Karty klientek, které vedeme na klinice, žijí zvlášť a podle jiných pravidel."
+    ]
+   },
+   {
+    "h": "Objednání na proceduru",
+    "items": [
+     "Objednávkový formulář na webu je okno systému CleverBox. Vyplníte jméno a telefon; potřebujeme je, abychom domluvili termín a potvrdili návštěvu.",
+     "Údaje jdou do CleverBoxu, ne na náš web: web je statický, nic neukládá ani nepřijímá.",
+     "Měříme, kolikrát byl formulář otevřen a kolikrát ho někdo začal vyplňovat. Co jste do něj napsala, tato statistika nevidí."
+    ]
+   },
+   {
+    "h": "Objednávka kosmetiky",
+    "items": [
+     "K objednávce potřebujeme jméno, příjmení, telefon a při doručení na adresu také adresu.",
+     "Košík leží v paměti vašeho prohlížeče, dokud objednávku neodešlete. My do něj nevidíme.",
+     "Samotná objednávka odchází jako hotová zpráva ve WhatsAppu — odesíláte ji vy.",
+     "Kopie objednávky nám chodí e-mailem přes službu formsubmit.co: jméno, telefon, adresa a seznam přípravků procházejí přes ni."
+    ]
+   },
+   {
+    "h": "Zprávy",
+    "items": [
+     "Když nám píšete na WhatsApp, Telegram nebo Viber, konverzace běží podle pravidel těchto služeb, ne podle našich.",
+     "Zprávy uchováváme po dobu, kterou potřebujeme, abychom váš dotaz nebo objednávku dotáhli do konce."
+    ]
+   },
+   {
+    "h": "Cookies a statistiky",
+    "items": [
+     "Web funguje i bez cookies: ke čtení stránek a prohlížení katalogu nemusíte souhlasit s ničím.",
+     "S vaším souhlasem zapínáme Google Analytics — ukazuje, kolik lidí přišlo a které stránky čtou — a Google Ads, abychom věděli, která reklama zabrala.",
+     "Dokud nesouhlasíte, tyto služby nic nezaznamenávají: ve výchozím stavu je nastaven nesouhlas.",
+     "Souhlas lze kdykoli odvolat — odkaz „Nastavení cookies“ je v patičce každé stránky."
+    ]
+   },
+   {
+    "h": "Komu údaje předáváme",
+    "items": [
+     "CleverBox — objednávkový systém, přes který jde rezervační formulář.",
+     "formsubmit.co — služba, která nám posílá kopii objednávky e-mailem.",
+     "Dopravci — jméno, telefon a adresu, jinak zásilku nedoručí.",
+     "Google — anonymizovanou statistiku návštěvnosti a reklamní data, a to jen s vaším souhlasem.",
+     "Nikomu dalšímu vaše údaje nepředáváme a nikomu je neprodáváme."
+    ]
+   },
+   {
+    "h": "Jak dlouho údaje uchováváme",
+    "items": [
+     "Údaje z objednávky po dobu, kterou vyžaduje účetnictví a daňové předpisy.",
+     "Zprávy a rezervace po dobu, kterou potřebujeme k vašemu dotazu nebo vaší péči.",
+     "Statistiky Google po dobu, kterou nastavuje sama služba."
+    ]
+   },
+   {
+    "h": "Vaše práva",
+    "items": [
+     "Můžete si vyžádat, jaké údaje o vás máme, nechat je opravit nebo smazat.",
+     "Můžete vznést námitku proti zpracování a odvolat souhlas s cookies.",
+     "Napište na hi.sisters.prague@gmail.com — odpovíme.",
+     "Pokud vám odpověď nebude stačit, můžete se obrátit na Úřad pro ochranu osobních údajů, uoou.gov.cz."
+    ]
+   }
+  ]
+ },
+ "en": {
+  "nav": "Privacy",
+  "cookieNav": "Cookie settings",
+  "h1": "Privacy policy",
+  "lead": "What data hi-sisters.clinic collects, what it is for, who we pass it to and how to have it deleted.",
+  "from": "This policy applies from 30 December 2026.",
+  "banner": "We use cookies to measure visits and to show advertising. None of it is switched on without your consent.",
+  "yes": "Accept all",
+  "no": "Essential only",
+  "more": "Read more",
+  "sections": [
+   {
+    "h": "Who handles the data",
+    "items": [
+     "hi-sisters.clinic is run by Hi sisters s.r.o., company number (IČO) 17522552, Chlumčanského 497/5, 180 00 Prague 8-Libeň, Czechia.",
+     "With questions about your data write to hi.sisters.prague@gmail.com or call +420 702 192 946.",
+     "This policy is about the website itself. The client records we keep at the clinic live separately and under different rules."
+    ]
+   },
+   {
+    "h": "Booking a treatment",
+    "items": [
+     "The booking form on the site is a window into the CleverBox system. You enter your name and phone; we need them to set a time and confirm the visit.",
+     "The data goes to CleverBox, not to our site: the site is static, it stores nothing and receives nothing.",
+     "We count how often the form is opened and how often someone starts filling it in. That count does not see what you typed."
+    ]
+   },
+   {
+    "h": "Ordering cosmetics",
+    "items": [
+     "For an order we need your name, surname, phone, and for delivery to an address, the address.",
+     "The cart lives in your browser's memory until you send the order. We cannot see it.",
+     "The order itself goes as a ready message in WhatsApp — you are the one who sends it.",
+     "A copy of the order reaches us by e-mail through formsubmit.co: your name, phone, address and the list of products pass through that service."
+    ]
+   },
+   {
+    "h": "Messages",
+    "items": [
+     "When you write to us on WhatsApp, Telegram or Viber, the conversation runs under those services' rules, not ours.",
+     "We keep messages for as long as we need to see your question or order through."
+    ]
+   },
+   {
+    "h": "Cookies and statistics",
+    "items": [
+     "The site works without cookies: to read the pages and browse the catalogue you need to agree to nothing.",
+     "With your consent we switch on Google Analytics — it shows how many people came and which pages they read — and Google Ads, so we know which advertising worked.",
+     "Until you agree, those services record nothing: refusal is the default.",
+     "You can withdraw consent at any time — the “Cookie settings” link is in the footer of every page."
+    ]
+   },
+   {
+    "h": "Who we pass data to",
+    "items": [
+     "CleverBox — the booking system the form runs on.",
+     "formsubmit.co — the service that e-mails us a copy of your order.",
+     "The carrier — your name, phone and address, otherwise the parcel cannot be delivered.",
+     "Google — anonymised visit statistics and advertising data, only with your consent.",
+     "We pass your data to no one else and we sell it to no one."
+    ]
+   },
+   {
+    "h": "How long we keep it",
+    "items": [
+     "Order data for as long as accounting and tax rules require.",
+     "Messages and bookings for as long as we need them for your question or your care.",
+     "Google statistics for the periods the service itself sets."
+    ]
+   },
+   {
+    "h": "Your rights",
+    "items": [
+     "You can ask what data we hold about you, have it corrected or deleted.",
+     "You can object to the processing and withdraw your cookie consent.",
+     "Write to hi.sisters.prague@gmail.com and we will answer.",
+     "If our answer is not enough, you can complain to the Czech data protection authority, Úřad pro ochranu osobních údajů, uoou.gov.cz."
+    ]
+   }
+  ]
+ },
+ "es": {
+  "nav": "Privacidad",
+  "cookieNav": "Ajustes de cookies",
+  "h1": "Política de privacidad",
+  "lead": "Qué datos recoge hi-sisters.clinic, para qué sirven, a quién se los pasamos y cómo borrarlos.",
+  "from": "Esta política está en vigor desde el 30 de diciembre de 2026.",
+  "banner": "Usamos cookies para medir las visitas y mostrar publicidad. Nada de eso se activa sin tu consentimiento.",
+  "yes": "Aceptar todo",
+  "no": "Solo lo necesario",
+  "more": "Más detalles",
+  "sections": [
+   {
+    "h": "Quién trata los datos",
+    "items": [
+     "hi-sisters.clinic lo gestiona Hi sisters s.r.o., IČO 17522552, Chlumčanského 497/5, 180 00 Praga 8-Libeň, Chequia.",
+     "Para preguntas sobre tus datos escribe a hi.sisters.prague@gmail.com o llama al +420 702 192 946.",
+     "Esta política trata de la web. Las fichas de clientas que llevamos en la clínica van aparte y con otras reglas."
+    ]
+   },
+   {
+    "h": "Reservar un tratamiento",
+    "items": [
+     "El formulario de reserva es una ventana del sistema CleverBox. Escribes nombre y teléfono; los necesitamos para fijar la hora y confirmar la visita.",
+     "Los datos van a CleverBox, no a nuestra web: la web es estática, no guarda ni recibe nada.",
+     "Contamos cuántas veces se abre el formulario y cuántas alguien empieza a rellenarlo. Ese recuento no ve lo que escribiste."
+    ]
+   },
+   {
+    "h": "Pedido de cosmética",
+    "items": [
+     "Para el pedido necesitamos nombre, apellido, teléfono y, si hay entrega a domicilio, la dirección.",
+     "El carrito vive en la memoria de tu navegador hasta que envías el pedido. Nosotros no lo vemos.",
+     "El pedido sale como mensaje listo por WhatsApp: lo envías tú.",
+     "Una copia nos llega por correo a través de formsubmit.co: nombre, teléfono, dirección y la lista de productos pasan por ese servicio."
+    ]
+   },
+   {
+    "h": "Mensajes",
+    "items": [
+     "Cuando nos escribes por WhatsApp, Telegram o Viber, la conversación se rige por las reglas de esos servicios, no por las nuestras.",
+     "Guardamos los mensajes el tiempo que haga falta para resolver tu consulta o tu pedido."
+    ]
+   },
+   {
+    "h": "Cookies y estadísticas",
+    "items": [
+     "La web funciona sin cookies: para leer las páginas y ver el catálogo no tienes que aceptar nada.",
+     "Con tu consentimiento activamos Google Analytics —muestra cuánta gente entra y qué páginas lee— y Google Ads, para saber qué anuncio funcionó.",
+     "Mientras no aceptes, esos servicios no registran nada: por defecto está el rechazo.",
+     "Puedes retirar el consentimiento cuando quieras: el enlace «Ajustes de cookies» está en el pie de cada página."
+    ]
+   },
+   {
+    "h": "A quién pasamos los datos",
+    "items": [
+     "CleverBox: el sistema de reservas por el que va el formulario.",
+     "formsubmit.co: el servicio que nos envía por correo la copia del pedido.",
+     "Al transportista: nombre, teléfono y dirección; si no, el paquete no llega.",
+     "Google: estadísticas de visitas anonimizadas y datos de publicidad, solo con tu consentimiento.",
+     "A nadie más pasamos tus datos y a nadie se los vendemos."
+    ]
+   },
+   {
+    "h": "Cuánto tiempo los guardamos",
+    "items": [
+     "Los datos del pedido, el tiempo que exigen la contabilidad y las normas fiscales.",
+     "Los mensajes y las reservas, mientras hagan falta para tu consulta o tu cuidado.",
+     "Las estadísticas de Google, los plazos que fija el propio servicio."
+    ]
+   },
+   {
+    "h": "Tus derechos",
+    "items": [
+     "Puedes pedir qué datos tenemos de ti, corregirlos o borrarlos.",
+     "Puedes oponerte al tratamiento y retirar el consentimiento de cookies.",
+     "Escribe a hi.sisters.prague@gmail.com y te respondemos.",
+     "Si la respuesta no te basta, puedes reclamar ante la autoridad checa de protección de datos, Úřad pro ochranu osobních údajů, uoou.gov.cz."
+    ]
+   }
+  ]
+ }
+}
