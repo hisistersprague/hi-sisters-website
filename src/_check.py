@@ -68,8 +68,9 @@ for fp in sorted(pages):
         if len(re.findall(r'<a class="nav-a"', nav.group(1))) != want:
             fail('в навигации не %d кнопок' % want, rel)
         cur = len(re.findall(r'aria-current="page"', nav.group(1)))
-        # на странице записи своего пункта в шапке нет — подсвечивать нечего
-        if cur > 1 or (cur == 0 and '/booking/' not in rel):
+        # на странице записи и в политике конфиденциальности своего пункта
+        # в шапке нет — подсвечивать нечего
+        if cur > 1 or (cur == 0 and '/booking/' not in rel and '/privacy/' not in rel):
             fail('не отмечен текущий раздел', rel)
 
     if not re.search(r'<title>\S', h):

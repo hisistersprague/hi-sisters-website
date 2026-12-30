@@ -103,6 +103,7 @@ promo = L('promo.json')
 gift = L('gift.json')
 journal = L('journal.json')
 terms = L('terms.json')
+privacy = L('privacy.json')
 svc_reviews = L('service-reviews.json')
 procs = L('procedures.json')
 PROC_UI, PROC_SUBS, PROC_ITEMS = procs['ui'], procs['subs'], procs['items']
@@ -135,6 +136,7 @@ REL = {'home': '', 'services': 'services/', 'training': 'training/',
        'gift': 'gift/',
        'cart': 'cosmetics/cart/',
        'terms': 'cosmetics/terms/',
+       'privacy': 'privacy/',
        'journal': 'journal/'}
 NAV_EXTRA = {   # чего нет в старом ui.nav
  'prices': {'ru': 'Цены', 'uk': 'Ціни', 'cs': 'Ceník', 'en': 'Prices', 'es': 'Precios'},
@@ -3223,6 +3225,22 @@ body[data-page="home"]::after{
 .pd-terms{margin:12px 0 0;padding:0;list-style:none}
 .pd-terms li{padding:6px 0 6px 18px;position:relative;color:var(--muted)}
 .pd-terms-l{margin:10px 0 0;font-size:.92rem}
+/* полоска согласия: снизу, поверх всего, но не на весь экран — читать
+   страницу она не мешает, а ответить можно в один клик */
+/* цвета здесь заданы прямо, а не переменными: в тёмной теме --ink
+   становится светлым, и полоска превращалась в белый текст на кремовом */
+.ccb{position:fixed;left:12px;right:12px;bottom:12px;z-index:90;max-width:720px;
+  margin:0 auto;background:#0B1340;color:#fff;border-radius:14px;
+  padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.28);
+  display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.ccb p{margin:0;flex:1 1 260px;font-size:.92rem;line-height:1.45;color:#fff}
+.ccb a{color:#E8C6B0}
+.ccb-btn{display:flex;gap:8px;flex:0 0 auto}
+.ccb .btn-ghost{color:#fff;background:transparent;border-color:rgba(255,255,255,.55)}
+/* на телефоне внизу уже стоят чат, «наверх» и полоса корзины — поднимаем
+   полоску над ними, чтобы она ничего не закрывала */
+@media(max-width:720px){.ccb{bottom:calc(136px + env(safe-area-inset-bottom));
+  padding:12px 14px}.ccb-btn{width:100%;}.ccb-btn .btn{flex:1 1 0}}
 .pd-terms li:before{content:"·";position:absolute;left:6px;font-weight:700;color:var(--gold-dark)}
 @media(max-width:760px){.pd{grid-template-columns:1fr}}
 .jr-next{margin:38px 0 0;padding-top:26px;border-top:1px solid var(--line-gold)}
@@ -3826,9 +3844,9 @@ def head(lang, city, title, desc, rel='', langs=None, section='', noindex=False,
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/app.css?v={CSSVER}">
 <link rel="icon" href="/favicon.svg">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}/* Пока человек не ответил, аналитика и реклама не пишут ничего:   отказ стоит по умолчанию, а не согласие. */gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:600}});try{{if(localStorage.getItem('hs-cc')==='all')gtag('consent','update',{{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'}});}}catch(e){{}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K921K357QH"></script>
 <script>
-window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
 gtag('js',new Date());gtag('config','AW-18276095826');gtag('config','G-K921K357QH');
 addEventListener('click',function(ev){{
   var c=document.body.dataset.city,g=document.documentElement.lang;
@@ -4122,6 +4140,8 @@ def footer(lang, city):
     ot = studios[other]
     tl = ('<a href="/%s/%s/%s">%s</a>' % (lang, city, REL['terms'], e(terms[lang]['nav']))
           ) if cart_on(city) else ''
+    tl += ('<a href="/%s/%s/%s">%s</a>' % (lang, city, REL['privacy'], e(privacy[lang]['nav']))
+           + '<a href="#" data-cc-open>%s</a>' % e(privacy[lang]['cookieNav']))
     nav = ''.join('<a href="/%s/%s/%s">%s</a>' % (lang, city, REL[k], e(nav_label(k, lang)))
                   for k in nav_order(city) + ['prices', 'faq', 'journal']) + tl
     lg = LEGAL.get(city)
@@ -4420,6 +4440,7 @@ def doc(lang, city, rel, current, title, desc, main, cta=None, other_rel=None,
             + sticky + gotop_btn(lang) + schema + '<script>' + NAV_JS + '</script>'
             + cart_part(lang, city, current, extra_js)
             + gift_popup(city, rel)
+            + cookie_bar(lang, city)
             + '\n</body></html>')
 
 
@@ -7281,6 +7302,67 @@ def cart_cfg(lang, city):
     return 'var HS=%s;' % json.dumps(cfg, ensure_ascii=False)
 
 
+def cookie_bar(lang, city):
+    """Полоска согласия на cookie. Отказ — такая же кнопка, как согласие:
+    иначе это не выбор. Пока ответа нет, Google ничего не пишет."""
+    pr = privacy[lang]
+    return ('\n<div class="ccb" data-ccb hidden role="dialog" aria-label="%s">'
+            '<p>%s <a href="/%s/%s/%s">%s</a></p>'
+            '<div class="ccb-btn">'
+            '<button type="button" class="btn btn-ghost btn-sm" data-cc="no">%s</button>'
+            '<button type="button" class="btn btn-gold btn-sm" data-cc="all">%s</button>'
+            '</div></div>'
+            '<script>(function(){'
+            'var b=document.querySelector("[data-ccb]");if(!b)return;'
+            'function put(v){try{localStorage.setItem("hs-cc",v);}catch(e){}'
+            ' var g=v==="all"?"granted":"denied";'
+            # Отказ после согласия тоже надо передать: иначе до перезагрузки
+            # страницы Google продолжал бы считать, что согласие есть.
+            ' if(typeof gtag==="function")gtag("consent","update",'
+            '{ad_storage:g,ad_user_data:g,ad_personalization:g,analytics_storage:g});'
+            ' b.hidden=true;}'
+            'var had=null;try{had=localStorage.getItem("hs-cc");}catch(e){}'
+            'if(!had)b.hidden=false;'
+            'b.addEventListener("click",function(e){var t=e.target.closest("[data-cc]");'
+            'if(t)put(t.dataset.cc);});'
+            'document.addEventListener("click",function(e){'
+            'var o=e.target.closest("[data-cc-open]");if(!o)return;e.preventDefault();'
+            'b.hidden=false;});'
+            '})();</script>'
+            % (e(pr['cookieNav']), e(pr['banner']), lang, city, REL['privacy'],
+               e(pr['more']), e(pr['no']), e(pr['yes'])))
+
+
+def build_privacy(lang, city):
+    """Политика конфиденциальности: одна на весь сайт, в каждом городе своя копия,
+    чтобы ссылка в подвале не уводила из раздела."""
+    pr = privacy[lang]
+    st = studios[city]
+    cityname = st['city'].get(lang, st['city']['en'])
+    secs = ''.join(
+        '<section class="%s"><div class="wrap"><div class="prose"><h2>%s</h2><ul>%s</ul></div>'
+        '</div></section>'
+        % ('alt' if n % 2 else 'tint', e(x['h']),
+           ''.join('<li>%s</li>' % nbsp_num(e(i)) for i in x['items']))
+        for n, x in enumerate(pr['sections']))
+    main = f"""
+<section class="hero hero-sm"><div class="wrap">
+  <div class="kicker">{e(cityname)}</div>
+  <h1>{e(pr['h1'])}</h1>
+  <p class="lead">{e(pr['lead'])}</p>
+</div></section>
+{secs}
+<section><div class="wrap">
+  <p class="note">{e(pr['from'])}</p>
+  <p class="note"><a href="#" data-cc-open>{e(pr['cookieNav'])}</a></p>
+</div></section>
+"""
+    title = '%s — Hi Sisters Clinic' % pr['h1']
+    return doc(lang, city, REL['privacy'], 'privacy', title, pr['lead'], main,
+               with_band=False, add_city=False,
+               schema=crumbs(lang, city, [(pr['h1'], REL['privacy'])]))
+
+
 def terms_href_label(lang):
     """Подпись ссылки на условия: тот же текст, что в подвале."""
     return terms[lang]['nav']
@@ -9566,9 +9648,9 @@ ROOT_LINKS = {'ru': 'Русский', 'uk': 'Українська', 'cs': 'Češ
               'en': 'English', 'es': 'Español'}
 
 
-GTAG = ('<script async src="https://www.googletagmanager.com/gtag/js?id=G-K921K357QH">'
+GTAG = ("<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}/* Пока человек не ответил, аналитика и реклама не пишут ничего:   отказ стоит по умолчанию, а не согласие. */gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:600});try{if(localStorage.getItem('hs-cc')==='all')gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}catch(e){}</script>"
+        '<script async src="https://www.googletagmanager.com/gtag/js?id=G-K921K357QH">'
         '</script><script>'
-        'window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}'
         "gtag('js',new Date());gtag('config','AW-18276095826');"
         "gtag('config','G-K921K357QH');"
         '</script>')
@@ -10030,6 +10112,9 @@ if __name__ == '__main__':
             cart_html = build_cart(lang, city)
             if cart_html:
                 write(os.path.join(d, 'cosmetics', 'cart', 'index.html'), cart_html)
+            write(os.path.join(d, 'privacy', 'index.html'), build_privacy(lang, city))
+            pages.append('/%s/%s/%s' % (lang, city, REL['privacy']))
+            seo_pages.append((lang, city, REL['privacy']))
             terms_html = build_terms(lang, city)
             if terms_html:
                 write(os.path.join(d, 'cosmetics', 'terms', 'index.html'), terms_html)
