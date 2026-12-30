@@ -1640,6 +1640,22 @@ body[data-page="home"]::after{
 .pd-terms{margin:12px 0 0;padding:0;list-style:none}
 .pd-terms li{padding:6px 0 6px 18px;position:relative;color:var(--muted)}
 .pd-terms-l{margin:10px 0 0;font-size:.92rem}
+/* полоска согласия: снизу, поверх всего, но не на весь экран — читать
+   страницу она не мешает, а ответить можно в один клик */
+/* цвета здесь заданы прямо, а не переменными: в тёмной теме --ink
+   становится светлым, и полоска превращалась в белый текст на кремовом */
+.ccb{position:fixed;left:12px;right:12px;bottom:12px;z-index:90;max-width:720px;
+  margin:0 auto;background:#0B1340;color:#fff;border-radius:14px;
+  padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.28);
+  display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.ccb p{margin:0;flex:1 1 260px;font-size:.92rem;line-height:1.45;color:#fff}
+.ccb a{color:#E8C6B0}
+.ccb-btn{display:flex;gap:8px;flex:0 0 auto}
+.ccb .btn-ghost{color:#fff;background:transparent;border-color:rgba(255,255,255,.55)}
+/* на телефоне внизу уже стоят чат, «наверх» и полоса корзины — поднимаем
+   полоску над ними, чтобы она ничего не закрывала */
+@media(max-width:720px){.ccb{bottom:calc(136px + env(safe-area-inset-bottom));
+  padding:12px 14px}.ccb-btn{width:100%;}.ccb-btn .btn{flex:1 1 0}}
 .pd-terms li:before{content:"·";position:absolute;left:6px;font-weight:700;color:var(--gold-dark)}
 @media(max-width:760px){.pd{grid-template-columns:1fr}}
 .jr-next{margin:38px 0 0;padding-top:26px;border-top:1px solid var(--line-gold)}
