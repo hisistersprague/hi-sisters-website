@@ -102,6 +102,7 @@ zones = L('zones.json')
 promo = L('promo.json')
 gift = L('gift.json')
 journal = L('journal.json')
+terms = L('terms.json')
 svc_reviews = L('service-reviews.json')
 procs = L('procedures.json')
 PROC_UI, PROC_SUBS, PROC_ITEMS = procs['ui'], procs['subs'], procs['items']
@@ -133,6 +134,7 @@ REL = {'home': '', 'services': 'services/', 'training': 'training/',
        'package': 'package/',
        'gift': 'gift/',
        'cart': 'cosmetics/cart/',
+       'terms': 'cosmetics/terms/',
        'journal': 'journal/'}
 NAV_EXTRA = {   # чего нет в старом ui.nav
  'prices': {'ru': 'Цены', 'uk': 'Ціни', 'cs': 'Ceník', 'en': 'Prices', 'es': 'Precios'},
@@ -3220,6 +3222,7 @@ body[data-page="home"]::after{
 .pd-th{font-size:19px;margin:28px 0 0}
 .pd-terms{margin:12px 0 0;padding:0;list-style:none}
 .pd-terms li{padding:6px 0 6px 18px;position:relative;color:var(--muted)}
+.pd-terms-l{margin:10px 0 0;font-size:.92rem}
 .pd-terms li:before{content:"·";position:absolute;left:6px;font-weight:700;color:var(--gold-dark)}
 @media(max-width:760px){.pd{grid-template-columns:1fr}}
 .jr-next{margin:38px 0 0;padding-top:26px;border-top:1px solid var(--line-gold)}
@@ -4117,8 +4120,10 @@ def footer(lang, city):
     cityname = st['city'].get(lang, st['city']['en'])
     othername = studios[other]['city'].get(lang, studios[other]['city']['en'])
     ot = studios[other]
+    tl = ('<a href="/%s/%s/%s">%s</a>' % (lang, city, REL['terms'], e(terms[lang]['nav']))
+          ) if cart_on(city) else ''
     nav = ''.join('<a href="/%s/%s/%s">%s</a>' % (lang, city, REL[k], e(nav_label(k, lang)))
-                  for k in nav_order(city) + ['prices', 'faq', 'journal'])
+                  for k in nav_order(city) + ['prices', 'faq', 'journal']) + tl
     lg = LEGAL.get(city)
     legal = ('<p class="foot-legal">%s, IČO %s · %s</p>'
              % (e(lg['name']), e(lg['ico']), e(st['address']))) if lg else ''
@@ -4835,6 +4840,10 @@ BOT_SHOP_QA = {
          'Назначение и состав написаны в карточке. Подбор под вашу кожу или волосы — '
          'это консультация: вслепую, по переписке, мы такого не делаем. '
          'Онлайн-консультация стоит 500 Kč, при покупке от 5000 Kč — бесплатная.'),
+        ('Можно ли вернуть средство',
+         'Да, в течение 14 дней с получения, без объяснения причин: напишите нам на почту '
+         'или в WhatsApp. Косметику в запечатанной упаковке после вскрытия вернуть нельзя — '
+         'так установил закон. Подробности — в условиях заказа.'),
         ('Сколько стоит консультация',
          'Онлайн-консультация с врачом-косметологом и трихологом — 500 Kč. '
          'При покупке косметики от 5000 Kč она бесплатная. Время согласуем в WhatsApp.')],
@@ -4857,6 +4866,10 @@ BOT_SHOP_QA = {
          'Призначення і склад написані в картці. Підбір під вашу шкіру чи волосся — '
          'це консультація: наосліп, у листуванні, ми такого не робимо. '
          'Онлайн-консультація коштує 500 Kč, при купівлі від 5000 Kč — безкоштовна.'),
+        ('Чи можна повернути засіб',
+         'Так, протягом 14 днів з отримання, без пояснення причин: напишіть нам на пошту '
+         'або у WhatsApp. Косметику в запечатаному упакуванні після розкриття повернути не '
+         'можна — так установив закон. Подробиці — в умовах замовлення.'),
         ('Скільки коштує консультація',
          'Онлайн-консультація з лікарем-косметологом і трихологом — 500 Kč. '
          'При купівлі косметики від 5000 Kč вона безкоштовна. Час узгодимо у WhatsApp.')],
@@ -4879,6 +4892,10 @@ BOT_SHOP_QA = {
          'Určení a složení najdete v kartě. Výběr pro vaši pleť nebo vlasy je '
          'konzultace: naslepo po zprávách to neděláme. Online konzultace stojí '
          '500 Kč, při nákupu od 5000 Kč je zdarma.'),
+        ('Lze přípravek vrátit',
+         'Ano, do 14 dnů od převzetí a bez udání důvodu: napište nám e-mailem nebo na '
+         'WhatsApp. Kosmetiku v uzavřeném obalu po otevření vrátit nelze — tak to stanoví '
+         'zákon. Podrobnosti jsou v obchodních podmínkách.'),
         ('Kolik stojí konzultace',
          'Online konzultace s lékařkou kosmetoložkou a tricholožkou stojí 500 Kč. '
          'Při nákupu kosmetiky od 5000 Kč je zdarma. Termín domluvíme na WhatsAppu.')],
@@ -4902,6 +4919,10 @@ BOT_SHOP_QA = {
          'What it is for and what is in it are on the card. Choosing for your own skin '
          'or hair is a consultation — we do not do that blind over messages. '
          'An online consultation is 500 Kč, and free with an order from 5000 Kč.'),
+        ('Can I return a product',
+         'Yes, within 14 days of receiving it and without giving a reason: write to us by '
+         'e-mail or on WhatsApp. Cosmetics in sealed packaging cannot be returned once the '
+         'seal is broken — that is what the law says. The details are in the order terms.'),
         ('How much is a consultation',
          'An online consultation with our doctor cosmetologist and trichologist is 500 Kč. '
          'With a cosmetics order from 5000 Kč it is free. We agree the time on WhatsApp.')],
@@ -4924,6 +4945,10 @@ BOT_SHOP_QA = {
          'Para qué sirve y qué lleva está en la ficha. Elegir para tu piel o tu pelo es '
          'una consulta: a ciegas por mensajes no lo hacemos. La consulta online '
          'cuesta 500 Kč y es gratuita con un pedido desde 5000 Kč.'),
+        ('Se puede devolver un producto',
+         'Sí, en 14 días desde que lo recibes y sin explicar por qué: escríbenos por correo '
+         'o por WhatsApp. La cosmética en envase precintado no se puede devolver una vez '
+         'abierto el precinto: lo fija la ley. Los detalles, en las condiciones del pedido.'),
         ('Cuánto cuesta la consulta',
          'La consulta online con nuestra médica cosmetóloga y tricóloga cuesta 500 Kč. '
          'Con una compra de cosmética desde 5000 Kč es gratuita. La hora la acordamos '
@@ -6522,27 +6547,27 @@ SHOP_TERMS = {
         'Доставка — от 99 Kč в пункт выдачи Balíkovna, от 149 Kč курьером '
         'на адрес. Точную сумму подтверждаем при заказе.',
         'Оплата по QR-коду или переводом по реквизитам.',
-        'Возврат возможен — условия согласуем при заказе.'],
+        'Возврат в течение 14 дней — подробности в условиях заказа.'],
  'uk': ['Надсилаємо по Чехії. Забрати можна в клініці в Празі.',
         'Доставка — від 99 Kč у пункт видачі Balíkovna, від 149 Kč кур’єром '
         'на адресу. Точну суму підтверджуємо при замовленні.',
         'Оплата за QR-кодом або переказом за реквізитами.',
-        'Повернення можливе — умови узгоджуємо при замовленні.'],
+        'Повернення протягом 14 днів — подробиці в умовах замовлення.'],
  'cs': ['Posíláme po České republice. Vyzvednout lze na klinice v Praze.',
         'Doprava — od 99 Kč na výdejní místo Balíkovna, od 149 Kč kurýrem '
         'na adresu. Přesnou částku potvrdíme při objednávce.',
         'Platba QR kódem nebo převodem na účet.',
-        'Vrácení je možné — podmínky domluvíme při objednávce.'],
+        'Vrácení do 14 dnů — podrobnosti v obchodních podmínkách.'],
  'en': ['We ship within Czechia. You can also collect it at the Prague clinic.',
         'Delivery from 99 CZK to a Balíkovna pickup point, from 149 CZK by '
         'courier to your address. We confirm the exact amount when you order.',
         'Payment by QR code or bank transfer.',
-        'Returns are possible — we agree the terms when you order.'],
+        'Returns within 14 days — the details are in the order terms.'],
  'es': ['Enviamos dentro de Chequia. También se puede recoger en la clínica de Praga.',
         'Envío desde 99 CZK a un punto de recogida Balíkovna, desde 149 CZK '
         'por mensajero a su dirección. Confirmamos el importe exacto al pedir.',
         'Pago con código QR o transferencia bancaria.',
-        'La devolución es posible: acordamos las condiciones al hacer el pedido.'],
+        'Devolución en 14 días: los detalles, en las condiciones del pedido.'],
 }
 
 
@@ -7256,6 +7281,41 @@ def cart_cfg(lang, city):
     return 'var HS=%s;' % json.dumps(cfg, ensure_ascii=False)
 
 
+def terms_href_label(lang):
+    """Подпись ссылки на условия: тот же текст, что в подвале."""
+    return terms[lang]['nav']
+
+
+def build_terms(lang, city):
+    """Условия заказа, доставки и возврата. Только там, где есть витрина:
+    в Валенсии магазина нет, и обещать по нему нечего."""
+    if not cart_on(city):
+        return ''
+    t = terms[lang]
+    st = studios[city]
+    cityname = st['city'].get(lang, st['city']['en'])
+    secs = ''.join(
+        '<section class="%s"><div class="wrap"><div class="prose"><h2>%s</h2><ul>%s</ul></div>'
+        '</div></section>'
+        % ('alt' if n % 2 else 'tint', e(x['h']),
+           ''.join('<li>%s</li>' % nbsp_num(e(i)) for i in x['items']))
+        for n, x in enumerate(t['sections']))
+    main = f"""
+<section class="hero hero-sm"><div class="wrap">
+  <div class="kicker"><a href="/{lang}/{city}/{REL['cosmetics']}">{e(nav_label('cosmetics', lang))}</a> · {e(cityname)}</div>
+  <h1>{e(t['h1'])}</h1>
+  <p class="lead">{e(t['lead'])}</p>
+</div></section>
+{secs}
+<section><div class="wrap"><p class="note">{e(t['from'])}</p></div></section>
+"""
+    title = '%s — Hi Sisters Clinic' % t['h1']
+    return doc(lang, city, REL['terms'], 'cosmetics', title, t['lead'], main,
+               other_rel=REL['cosmetics'], add_city=False,
+               schema=crumbs(lang, city, [(nav_label('cosmetics', lang), REL['cosmetics']),
+                                          (t['h1'], REL['terms'])]))
+
+
 def build_cart(lang, city):
     """Страница корзины. Пустая в HTML — наполняет её скрипт из localStorage,
     поэтому индексировать её нечего и незачем."""
@@ -7298,7 +7358,7 @@ def build_cart(lang, city):
     <label>{e(cu['note'])}<textarea id="cart-note" rows="2"></textarea></label>
     <p id="cart-warn" class="cart-warn" hidden>{e(cu['need'])}</p>
     <button type="button" id="cart-send" class="btn btn-gold cart-send">{e(cu['submit'])}</button>
-    <p class="cart-hint">{e(cu['hint'])}</p>
+    <p class="cart-hint">{e(cu['hint'])} <a href="/{lang}/{city}/{REL['terms']}">{e(terms_href_label(lang))}</a></p>
     <div class="cart-pay"><h3>{e(cu['payTitle'])}</h3><p>{e(cu['payText'])}</p></div>
     <div id="cart-qr-w" class="cart-qr" hidden>
       <h3>{e(cu['qrTitle'])}</h3>
@@ -7650,6 +7710,7 @@ def build_product(lang, city, p):
     label = full + ((', ' + vol) if vol else '')
     btn = su['btnPre'] if pre else ou['btn']
     terms = ''.join('<li>%s</li>' % e(t) for t in SHOP_TERMS[lang])
+    terms_nav = terms_href_label(lang)
 
     ing_sec = ('<section class="tint"><div class="wrap"><div class="sec-head"><h2>%s</h2></div>'
                '<p>%s</p><p class="prod-note">%s</p></div></section>'
@@ -7690,6 +7751,7 @@ def build_product(lang, city, p):
          target="_blank" rel="noopener">{e(btn)}</a></p>
       <h2 class="pd-th">{e(u['terms'])}</h2>
       <ul class="pd-terms">{terms}</ul>
+      <p class="pd-terms-l"><a href="/{lang}/{city}/{REL['terms']}">{e(terms_nav)}</a></p>
     </div>
   </div>
 </div></section>
@@ -9968,6 +10030,11 @@ if __name__ == '__main__':
             cart_html = build_cart(lang, city)
             if cart_html:
                 write(os.path.join(d, 'cosmetics', 'cart', 'index.html'), cart_html)
+            terms_html = build_terms(lang, city)
+            if terms_html:
+                write(os.path.join(d, 'cosmetics', 'terms', 'index.html'), terms_html)
+                pages.append('/%s/%s/%s' % (lang, city, REL['terms']))
+                seo_pages.append((lang, city, REL['terms']))
             gift_html = build_gift(lang, city)
             if gift_html:
                 write(os.path.join(d, 'gift', 'index.html'), gift_html)
