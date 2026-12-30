@@ -1,0 +1,417 @@
+{
+ "ru": {
+  "nav": "Условия заказа",
+  "h1": "Условия заказа, доставки и возврата",
+  "lead": "Правила, по которым работает магазин косметики Hi Sisters: как оформить заказ, сколько стоит доставка, как оплатить и как вернуть средство.",
+  "from": "Условия действуют с 30 декабря 2026 года.",
+  "sections": [
+   {
+    "h": "Кто продаёт",
+    "items": [
+     "Hi sisters s.r.o., IČO 17522552, Chlumčanského 497/5, 180 00 Praha 8-Libeň.",
+     "Телефон +420 702 192 946, почта hi.sisters.prague@gmail.com.",
+     "Эти условия действуют для заказов косметики через сайт hi-sisters.clinic."
+    ]
+   },
+   {
+    "h": "Как оформить заказ",
+    "items": [
+     "Добавьте средства в корзину и укажите имя, фамилию и телефон. Заказ откроется в WhatsApp готовым сообщением — его нужно отправить нам.",
+     "В ответ мы подтверждаем наличие, сумму и доставку. Договор считается заключённым с этого подтверждения.",
+     "Пока мы не ответили, заказ вас ни к чему не обязывает."
+    ]
+   },
+   {
+    "h": "Цены",
+    "items": [
+     "Цены указаны в чешских кронах. Цена в карточке — это цена самого средства, доставка считается отдельно.",
+     "У части средств цена на сайте не указана: её называем в личном сообщении.",
+     "Действует цена на момент, когда мы подтвердили заказ."
+    ]
+   },
+   {
+    "h": "Оплата",
+    "items": [
+     "По QR-коду или банковским переводом по реквизитам, которые пришлём вместе с подтверждением.",
+     "Карты мы не принимаем.",
+     "Заказ отправляем после того, как получим оплату. При самовывозе оплатить можно в клинике."
+    ]
+   },
+   {
+    "h": "Доставка",
+    "items": [
+     "По Чехии: в пункт выдачи Balíkovna — от 99 Kč, курьером на адрес — от 149 Kč. Точную сумму подтверждаем при заказе.",
+     "Самовывоз из клиники в Праге — бесплатно.",
+     "Средства с пометкой «под заказ» мы привозим от поставщика. Срок называем в ответ на заказ, до оплаты."
+    ]
+   },
+   {
+    "h": "Возврат в течение 14 дней",
+    "items": [
+     "Вы вправе отказаться от заказа в течение 14 дней со дня, когда получили посылку, и не обязаны объяснять почему.",
+     "Напишите нам на почту или в WhatsApp. Достаточно одного сообщения, ждать нашего согласия не нужно.",
+     "Средство отправьте обратно в течение 14 дней после такого сообщения, на адрес клиники.",
+     "Деньги вернём в течение 14 дней с того дня, когда получили уведомление, тем же способом, которым вы платили. До возврата товара или доказательства отправки мы вправе подождать.",
+     "Обратную доставку оплачивает покупатель.",
+     "Исключение, которое устанавливает закон: косметику в запечатанной упаковке, которую по соображениям гигиены нельзя вернуть после вскрытия, вернуть нельзя (§ 1837 Гражданского кодекса ЧР)."
+    ]
+   },
+   {
+    "h": "Если со средством что-то не так",
+    "items": [
+     "Напишите нам и приложите фотографию. Разберёмся, заменим средство или вернём деньги.",
+     "Заявить о браке можно в течение двух лет с получения, а у средств с указанным сроком годности — в пределах этого срока.",
+     "Расходы на обратную отправку бракованного средства берём на себя."
+    ]
+   },
+   {
+    "h": "Личные данные",
+    "items": [
+     "Для заказа нам нужны имя, фамилия и телефон. Берём их только для того, чтобы собрать, подтвердить и доставить заказ.",
+     "Имя, телефон и адрес передаём перевозчику — иначе посылку не доставить. Больше никому ваши данные мы не передаём.",
+     "Храним их столько, сколько требует бухгалтерский и налоговый учёт.",
+     "Вы можете попросить показать, исправить или удалить свои данные — напишите на hi.sisters.prague@gmail.com."
+    ]
+   },
+   {
+    "h": "Если мы не договоримся",
+    "items": [
+     "Сначала напишите нам: почти всё решается в переписке.",
+     "Если решения не нашли, покупатель вправе обратиться в Чешскую торговую инспекцию (Česká obchodní inspekce), adr.coi.cz."
+    ]
+   }
+  ]
+ },
+ "uk": {
+  "nav": "Умови замовлення",
+  "h1": "Умови замовлення, доставки та повернення",
+  "lead": "Правила, за якими працює магазин косметики Hi Sisters: як оформити замовлення, скільки коштує доставка, як оплатити та як повернути засіб.",
+  "from": "Умови діють з 30 грудня 2026 року.",
+  "sections": [
+   {
+    "h": "Хто продає",
+    "items": [
+     "Hi sisters s.r.o., IČO 17522552, Chlumčanského 497/5, 180 00 Praha 8-Libeň.",
+     "Телефон +420 702 192 946, пошта hi.sisters.prague@gmail.com.",
+     "Ці умови діють для замовлень косметики через сайт hi-sisters.clinic."
+    ]
+   },
+   {
+    "h": "Як оформити замовлення",
+    "items": [
+     "Додайте засоби в кошик і вкажіть ім’я, прізвище та телефон. Замовлення відкриється у WhatsApp готовим повідомленням — його треба надіслати нам.",
+     "У відповідь ми підтверджуємо наявність, суму та доставку. Договір вважається укладеним із цього підтвердження.",
+     "Поки ми не відповіли, замовлення вас ні до чого не зобов’язує."
+    ]
+   },
+   {
+    "h": "Ціни",
+    "items": [
+     "Ціни вказано в чеських кронах. Ціна в картці — це ціна самого засобу, доставка рахується окремо.",
+     "У частини засобів ціна на сайті не вказана: її називаємо в особистому повідомленні.",
+     "Діє ціна на момент, коли ми підтвердили замовлення."
+    ]
+   },
+   {
+    "h": "Оплата",
+    "items": [
+     "За QR-кодом або банківським переказом за реквізитами, які надішлемо разом із підтвердженням.",
+     "Картки ми не приймаємо.",
+     "Замовлення надсилаємо після того, як отримаємо оплату. При самовивозі оплатити можна в клініці."
+    ]
+   },
+   {
+    "h": "Доставка",
+    "items": [
+     "Чехією: у пункт видачі Balíkovna — від 99 Kč, кур’єром на адресу — від 149 Kč. Точну суму підтверджуємо при замовленні.",
+     "Самовивіз із клініки в Празі — безкоштовно.",
+     "Засоби з позначкою «під замовлення» ми привозимо від постачальника. Термін називаємо у відповідь на замовлення, до оплати."
+    ]
+   },
+   {
+    "h": "Повернення протягом 14 днів",
+    "items": [
+     "Ви маєте право відмовитися від замовлення протягом 14 днів від дня, коли отримали посилку, і не зобов’язані пояснювати чому.",
+     "Напишіть нам на пошту або у WhatsApp. Досить одного повідомлення, чекати нашої згоди не потрібно.",
+     "Засіб надішліть назад протягом 14 днів після такого повідомлення, на адресу клініки.",
+     "Гроші повернемо протягом 14 днів від дня, коли отримали повідомлення, тим самим способом, яким ви платили. До повернення товару або доказу відправлення ми маємо право зачекати.",
+     "Зворотну доставку оплачує покупець.",
+     "Виняток, який встановлює закон: косметику в запечатаному упакуванні, яку з гігієнічних міркувань не можна повернути після розкриття, повернути не можна (§ 1837 Цивільного кодексу ЧР)."
+    ]
+   },
+   {
+    "h": "Якщо із засобом щось не так",
+    "items": [
+     "Напишіть нам і додайте фотографію. Розберемося, замінимо засіб або повернемо гроші.",
+     "Заявити про брак можна протягом двох років з отримання, а в засобів із зазначеним терміном придатності — у межах цього терміну.",
+     "Витрати на зворотне відправлення бракованого засобу беремо на себе."
+    ]
+   },
+   {
+    "h": "Особисті дані",
+    "items": [
+     "Для замовлення нам потрібні ім’я, прізвище та телефон. Беремо їх лише для того, щоб зібрати, підтвердити й доставити замовлення.",
+     "Ім’я, телефон і адресу передаємо перевізнику — інакше посилку не доставити. Більше нікому ваші дані ми не передаємо.",
+     "Зберігаємо їх стільки, скільки вимагає бухгалтерський і податковий облік.",
+     "Ви можете попросити показати, виправити або видалити свої дані — напишіть на hi.sisters.prague@gmail.com."
+    ]
+   },
+   {
+    "h": "Якщо ми не домовимося",
+    "items": [
+     "Спершу напишіть нам: майже все вирішується в листуванні.",
+     "Якщо рішення не знайшли, покупець має право звернутися до Чеської торгової інспекції (Česká obchodní inspekce), adr.coi.cz."
+    ]
+   }
+  ]
+ },
+ "cs": {
+  "nav": "Obchodní podmínky",
+  "h1": "Obchodní podmínky, doprava a vrácení",
+  "lead": "Pravidla, podle kterých funguje e-shop s kosmetikou Hi Sisters: jak objednat, kolik stojí doprava, jak zaplatit a jak přípravek vrátit.",
+  "from": "Podmínky platí od 30. prosince 2026.",
+  "sections": [
+   {
+    "h": "Kdo prodává",
+    "items": [
+     "Hi sisters s.r.o., IČO 17522552, Chlumčanského 497/5, 180 00 Praha 8-Libeň.",
+     "Telefon +420 702 192 946, e-mail hi.sisters.prague@gmail.com.",
+     "Tyto podmínky platí pro objednávky kosmetiky přes web hi-sisters.clinic."
+    ]
+   },
+   {
+    "h": "Jak objednat",
+    "items": [
+     "Přidejte přípravky do košíku a vyplňte jméno, příjmení a telefon. Objednávka se otevře ve WhatsAppu jako hotová zpráva — stačí ji odeslat.",
+     "Odpovíme potvrzením dostupnosti, částky a dopravy. Smlouva je uzavřená tímto naším potvrzením.",
+     "Dokud neodpovíme, objednávka vás k ničemu nezavazuje."
+    ]
+   },
+   {
+    "h": "Ceny",
+    "items": [
+     "Ceny jsou v českých korunách. Cena v kartě je cena samotného přípravku, doprava se počítá zvlášť.",
+     "U části přípravků cena na webu není: řekneme ji v osobní zprávě.",
+     "Platí cena v okamžiku, kdy jsme objednávku potvrdili."
+    ]
+   },
+   {
+    "h": "Platba",
+    "items": [
+     "QR kódem nebo bankovním převodem na údaje, které pošleme spolu s potvrzením.",
+     "Karty nepřijímáme.",
+     "Objednávku odesíláme poté, co platba dorazí. Při osobním odběru lze zaplatit na klinice."
+    ]
+   },
+   {
+    "h": "Doprava",
+    "items": [
+     "Po České republice: na výdejní místo Balíkovna od 99 Kč, kurýrem na adresu od 149 Kč. Přesnou částku potvrdíme při objednávce.",
+     "Osobní odběr na klinice v Praze je zdarma.",
+     "Přípravky označené „na objednávku“ vozíme od dodavatele. Termín řekneme v odpovědi na objednávku, ještě před platbou."
+    ]
+   },
+   {
+    "h": "Vrácení do 14 dnů",
+    "items": [
+     "Od objednávky můžete odstoupit do 14 dnů ode dne, kdy jste zásilku převzala, a nemusíte uvádět důvod.",
+     "Napište nám e-mailem nebo na WhatsApp. Stačí jedna zpráva, na náš souhlas není třeba čekat.",
+     "Přípravek pošlete zpět do 14 dnů od této zprávy na adresu kliniky.",
+     "Peníze vrátíme do 14 dnů ode dne, kdy nám oznámení dorazilo, stejným způsobem, jakým jste platila. Do vrácení zboží nebo doložení, že jste ho odeslala, jsme oprávněni počkat.",
+     "Zpáteční dopravu hradí kupující.",
+     "Výjimka, kterou stanoví zákon: kosmetiku v uzavřeném obalu, kterou z hygienických důvodů není vhodné vrátit poté, co byl obal porušen, vrátit nelze (§ 1837 občanského zákoníku)."
+    ]
+   },
+   {
+    "h": "Když je s přípravkem něco v nepořádku",
+    "items": [
+     "Napište nám a přiložte fotografii. Vyřešíme to — přípravek vyměníme, nebo vrátíme peníze.",
+     "Vadu lze reklamovat do dvou let od převzetí, u přípravků s uvedenou dobou použitelnosti v rámci této doby.",
+     "Náklady na zpětné odeslání vadného přípravku neseme my."
+    ]
+   },
+   {
+    "h": "Osobní údaje",
+    "items": [
+     "K objednávce potřebujeme jméno, příjmení a telefon. Používáme je jen k tomu, abychom objednávku sestavili, potvrdili a doručili.",
+     "Jméno, telefon a adresu předáváme dopravci — jinak zásilku nedoručí. Nikomu dalšímu vaše údaje nepředáváme.",
+     "Uchováváme je po dobu, kterou vyžaduje účetnictví a daňové předpisy.",
+     "Můžete si vyžádat přístup ke svým údajům, jejich opravu nebo výmaz — napište na hi.sisters.prague@gmail.com."
+    ]
+   },
+   {
+    "h": "Když se nedohodneme",
+    "items": [
+     "Napište nejdřív nám: skoro všechno se vyřeší ve zprávách.",
+     "Pokud řešení nenajdeme, má spotřebitel právo obrátit se na Českou obchodní inspekci, adr.coi.cz."
+    ]
+   }
+  ]
+ },
+ "en": {
+  "nav": "Order terms",
+  "h1": "Order, delivery and returns",
+  "lead": "The rules the Hi Sisters cosmetics shop runs on: how to order, what delivery costs, how to pay and how to send a product back.",
+  "from": "These terms apply from 30 December 2026.",
+  "sections": [
+   {
+    "h": "Who the seller is",
+    "items": [
+     "Hi sisters s.r.o., company number (IČO) 17522552, Chlumčanského 497/5, 180 00 Prague 8-Libeň, Czechia.",
+     "Phone +420 702 192 946, e-mail hi.sisters.prague@gmail.com.",
+     "These terms cover cosmetics ordered through hi-sisters.clinic."
+    ]
+   },
+   {
+    "h": "How to order",
+    "items": [
+     "Add the products to your cart and fill in your name, surname and phone. The order opens in WhatsApp as a ready message — send it to us.",
+     "We reply confirming availability, the amount and delivery. The contract is made by that confirmation of ours.",
+     "Until we reply, the order commits you to nothing."
+    ]
+   },
+   {
+    "h": "Prices",
+    "items": [
+     "Prices are in Czech koruna. The price on the card is for the product itself; delivery is counted separately.",
+     "Some products have no price on the site: we give it in a private message.",
+     "The price that applies is the one at the moment we confirmed the order."
+    ]
+   },
+   {
+    "h": "Payment",
+    "items": [
+     "By QR code or bank transfer to the details we send with the confirmation.",
+     "We do not accept cards.",
+     "We send the order once the payment reaches us. For collection you can pay at the clinic."
+    ]
+   },
+   {
+    "h": "Delivery",
+    "items": [
+     "Within Czechia: from 99 Kč to a Balíkovna pickup point, from 149 Kč by courier to your address. We confirm the exact amount with your order.",
+     "Collection at the Prague clinic is free.",
+     "Products marked “to order” are brought in from the supplier. We give the timing when we answer your order, before you pay."
+    ]
+   },
+   {
+    "h": "Returns within 14 days",
+    "items": [
+     "You may withdraw from the order within 14 days of the day you received the parcel, and you do not have to give a reason.",
+     "Write to us by e-mail or on WhatsApp. One message is enough; you do not need to wait for us to agree.",
+     "Send the product back within 14 days of that message, to the clinic address.",
+     "We refund within 14 days of the day your notice reached us, by the same means you paid. We may wait until the goods come back or you show they were sent.",
+     "Return postage is paid by the buyer.",
+     "One exception set by law: cosmetics in sealed packaging that cannot be returned for reasons of hygiene once the seal is broken (Section 1837 of the Czech Civil Code)."
+    ]
+   },
+   {
+    "h": "If something is wrong with the product",
+    "items": [
+     "Write to us and attach a photo. We will sort it out — replace the product or refund you.",
+     "A defect can be claimed within two years of receipt, and for products with a stated shelf life, within that period.",
+     "We cover the cost of sending a faulty product back."
+    ]
+   },
+   {
+    "h": "Personal data",
+    "items": [
+     "For an order we need your name, surname and phone. We use them only to put the order together, confirm it and deliver it.",
+     "We pass your name, phone and address to the carrier — otherwise the parcel cannot be delivered. We pass your data to no one else.",
+     "We keep them for as long as accounting and tax rules require.",
+     "You can ask to see, correct or delete your data — write to hi.sisters.prague@gmail.com."
+    ]
+   },
+   {
+    "h": "If we cannot agree",
+    "items": [
+     "Write to us first: almost everything is settled in messages.",
+     "If no solution is found, a consumer may turn to the Czech Trade Inspection Authority (Česká obchodní inspekce), adr.coi.cz."
+    ]
+   }
+  ]
+ },
+ "es": {
+  "nav": "Condiciones del pedido",
+  "h1": "Pedido, envío y devoluciones",
+  "lead": "Las reglas por las que funciona la tienda de cosmética de Hi Sisters: cómo pedir, cuánto cuesta el envío, cómo pagar y cómo devolver un producto.",
+  "from": "Estas condiciones están en vigor desde el 30 de diciembre de 2026.",
+  "sections": [
+   {
+    "h": "Quién vende",
+    "items": [
+     "Hi sisters s.r.o., IČO 17522552, Chlumčanského 497/5, 180 00 Praga 8-Libeň, Chequia.",
+     "Teléfono +420 702 192 946, correo hi.sisters.prague@gmail.com.",
+     "Estas condiciones se aplican a los pedidos de cosmética hechos en hi-sisters.clinic."
+    ]
+   },
+   {
+    "h": "Cómo hacer un pedido",
+    "items": [
+     "Añade los productos al carrito y rellena nombre, apellido y teléfono. El pedido se abre en WhatsApp como un mensaje listo: solo hay que enviárnoslo.",
+     "Respondemos confirmando disponibilidad, importe y envío. El contrato queda cerrado con esa confirmación nuestra.",
+     "Mientras no respondamos, el pedido no te obliga a nada."
+    ]
+   },
+   {
+    "h": "Precios",
+    "items": [
+     "Los precios están en coronas checas. El precio de la ficha es el del producto; el envío se cuenta aparte.",
+     "Algunos productos no llevan precio en la web: lo decimos en un mensaje privado.",
+     "Se aplica el precio del momento en que confirmamos el pedido."
+    ]
+   },
+   {
+    "h": "Pago",
+    "items": [
+     "Con código QR o transferencia bancaria a los datos que enviamos con la confirmación.",
+     "No aceptamos tarjetas.",
+     "Enviamos el pedido cuando recibimos el pago. Si lo recoges, puedes pagar en la clínica."
+    ]
+   },
+   {
+    "h": "Envío",
+    "items": [
+     "Dentro de Chequia: desde 99 Kč a un punto Balíkovna, desde 149 Kč por mensajero a tu dirección. El importe exacto lo confirmamos con el pedido.",
+     "Recoger en la clínica de Praga es gratis.",
+     "Los productos marcados «bajo pedido» los traemos del proveedor. El plazo lo decimos al responder al pedido, antes de pagar."
+    ]
+   },
+   {
+    "h": "Devolución en 14 días",
+    "items": [
+     "Puedes desistir del pedido en 14 días desde el día en que recibiste el paquete, y no tienes que explicar por qué.",
+     "Escríbenos por correo o por WhatsApp. Basta un mensaje; no hace falta esperar nuestra conformidad.",
+     "Envía el producto de vuelta en 14 días desde ese mensaje, a la dirección de la clínica.",
+     "Devolvemos el dinero en 14 días desde el día en que nos llegó el aviso, por el mismo medio con el que pagaste. Podemos esperar a que el producto vuelva o a que demuestres que lo enviaste.",
+     "El envío de vuelta lo paga quien compra.",
+     "Una excepción que fija la ley: la cosmética en envase precintado que por razones de higiene no es apta para devolución una vez abierto el precinto (§ 1837 del Código Civil checo)."
+    ]
+   },
+   {
+    "h": "Si el producto llega mal",
+    "items": [
+     "Escríbenos y adjunta una foto. Lo resolvemos: cambiamos el producto o devolvemos el dinero.",
+     "El defecto puede reclamarse en dos años desde la recepción y, en productos con fecha de caducidad indicada, dentro de ese plazo.",
+     "El coste de devolver un producto defectuoso lo asumimos nosotros."
+    ]
+   },
+   {
+    "h": "Datos personales",
+    "items": [
+     "Para el pedido necesitamos nombre, apellido y teléfono. Los usamos solo para preparar, confirmar y entregar el pedido.",
+     "Pasamos nombre, teléfono y dirección al transportista; si no, el paquete no llega. A nadie más damos tus datos.",
+     "Los guardamos el tiempo que exigen la contabilidad y las normas fiscales.",
+     "Puedes pedir ver, corregir o borrar tus datos: escribe a hi.sisters.prague@gmail.com."
+    ]
+   },
+   {
+    "h": "Si no llegamos a un acuerdo",
+    "items": [
+     "Escríbenos primero: casi todo se resuelve por mensajes.",
+     "Si no encontramos solución, quien compra puede acudir a la Inspección Checa de Comercio (Česká obchodní inspekce), adr.coi.cz."
+    ]
+   }
+  ]
+ }
+}
