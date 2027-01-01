@@ -638,7 +638,7 @@ PGROUP_TITLE = {
  'intimateWhitening': {'ru':'Отбеливание интимных зон','uk':'Відбілювання інтимних зон','cs':'Bělení intimních partií','en':'Intimate area whitening','es':'Blanqueamiento íntimo'},
  'intimatePeelingEs': {'ru':'Интимный пилинг','uk':'Інтимний пілінг','cs':'Intimní peeling','en':'Intimate peel','es':'Peeling íntimo'},
  'botox': {'ru':'Ботулинотерапия','uk':'Ботулінотерапія','cs':'—','en':'—','es':'—'},
- 'injections': {'ru':'Инъекционная косметология','uk':'Ін’єкційна косметологія','cs':'Injekce','en':'Injectables','es':'Cosmetología inyectable'},
+ 'injections': {'ru':'Инъекционная косметология','uk':'Ін’єкційна косметологія','cs':'—','en':'Injectables','es':'Cosmetología inyectable'},
  'laserWomen': {'ru':'Лазерная эпиляция · женщины','uk':'Лазерна епіляція · жінки','cs':'Laserová epilace · ženy','en':'Laser hair removal · women','es':'Depilación láser · mujeres'},
  'laserMen': {'ru':'Лазерная эпиляция · мужчины','uk':'Лазерна епіляція · чоловіки','cs':'Laserová epilace · muži','en':'Laser hair removal · men','es':'Depilación láser · hombres'},
  'complexes': {'ru':'Комплексы зон','uk':'Комплекси зон','cs':'Balíčky zón','en':'Area packages','es':'Combos de zonas'},
@@ -3598,9 +3598,10 @@ KNOWS_ABOUT = {
         'Лікування випадіння волосся', 'Ін’єкційна косметологія', 'Біоревіталізація',
         'Професійна косметика', 'Навчання лазерної епіляції',
         'Навчання електроепіляції'],
+ # по-чешски инъекционных услуг не называем вовсе — решение Анны 01.01.2027
  'cs': ['Laserová epilace', 'Elektroepilace', 'Epilace obličeje', 'Epilace bikin',
         'Kosmetologie', 'Čištění pleti', 'Chemické peelingy', 'Trichologie',
-        'Léčba padání vlasů', 'Injekční kosmetologie', 'Biorevitalizace',
+        'Léčba padání vlasů', 'Mikroproudová terapie', 'Masáž obličeje',
         'Profesionální kosmetika', 'Kurzy laserové epilace', 'Kurzy elektroepilace'],
  'en': ['Laser hair removal', 'Electrolysis', 'Facial hair removal', 'Bikini hair removal',
         'Cosmetology', 'Facial cleansing', 'Chemical peels', 'Trichology',
@@ -4772,7 +4773,7 @@ BOT_GROUP_ALIAS = {
  'botox':          {'ru':'ботокс ботулотоксин морщины уколы красоты','uk':'ботокс ботулотоксин зморшки',
                     'cs':'botox botulotoxin vrásky','en':'botox botulinum wrinkles','es':'bótox botulínica arrugas'},
  'injections':     {'ru':'инъекции уколы филлеры губы биоревитализация мезотерапия',
-                    'uk':'ін’єкції уколи філери губи біоревіталізація','cs':'injekce výplně rty biorevitalizace',
+                    'uk':'ін’єкції уколи філери губи біоревіталізація','cs':'',
                     'en':'injectables fillers lips biorevitalisation','es':'inyectables rellenos labios'},
  'cosmetologyItems':{'ru':'косметология лицо кожа уход чистка пилинг','uk':'косметологія обличчя шкіра догляд',
                     'cs':'kosmetologie pleť obličej péče','en':'cosmetology face skin care','es':'cosmetología cara piel'},
@@ -5048,7 +5049,8 @@ def bot_kb(lang, city):
                     return _money(now, pcur)
                 return '%s (%s %s)' % (_money(now, pcur), pu['save'],
                                        _money(was - now, pcur))
-            tiers = o.get('tiers')
+            tiers = [t for t in (o.get('tiers') or [])
+                     if lang in t.get('langs', LANGS)]
             if tiers:
                 body = '; '.join('%s — %s' % ((x['label'].get(lang) or ''),
                                               _p(x['now'], x.get('was')))
@@ -5177,7 +5179,7 @@ def promo_row(o, lang, city, cur, u):
         title = '<a href="/%s/%s/%s">%s</a>' % (lang, city, e(o['link']), title)
     head = ('<div class="ny-main"><h3>%s</h3><p>%s</p></div>'
             % (title, e(o['desc'][lang])))
-    tiers = o.get('tiers')
+    tiers = [t for t in (o.get('tiers') or []) if lang in t.get('langs', LANGS)]
     if tiers:
         li = ''.join('<li><span class="ny-t-l">%s</span>'
                      '<span class="ny-t-p"><b>%s</b>%s</span></li>'
