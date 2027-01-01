@@ -2003,6 +2003,14 @@
     "cs": "V kúře 5–10 ošetření v intervalu 3–7 dní, pak udržovací jednou za měsíc. Jednorázově jako osvěžení před akcí.",
     "en": "As a course of 5–10 sessions 3–7 days apart, then maintenance once a month. As a one-off, a refresher before an event.",
     "es": "En pauta de 5–10 sesiones cada 3–7 días y después mantenimiento mensual. Puntual, como refresco antes de un evento."
+   },
+   "photo": "carboxytherapy.jpg",
+   "photoAlt": {
+    "ru": "Карбокситерапия: состав наносят кистью на лицо",
+    "uk": "Карбоксітерапія: склад наносять пензлем на обличчя",
+    "cs": "Karboxyterapie: přípravek se nanáší štětcem na obličej",
+    "en": "Carboxytherapy: the preparation is brushed onto the face",
+    "es": "Carboxiterapia: el producto se aplica con pincel sobre el rostro"
    }
   },
   {
@@ -2622,6 +2630,14 @@
     "cs": "Kúra 5–15 ošetření, 2–3× týdně, pak udržovací jednou za 2–4 týdny. Balíčky na 5, 10 a 15 sezení jsou výhodnější než jednotlivá — ceny najdete v ceníku výše.",
     "en": "A course of 5–15 sessions, 2–3 times a week, then maintenance every 2–4 weeks. Packages of 5, 10 and 15 work out cheaper than single sessions — see the price list above.",
     "es": "Pauta de 5–15 sesiones, 2–3 veces por semana, y después mantenimiento cada 2–4 semanas. Los paquetes de 5, 10 y 15 salen más baratos que las sesiones sueltas: ver la tarifa arriba."
+   },
+   "photo": "microcurrent.jpg",
+   "photoAlt": {
+    "ru": "Микротоковая терапия лица: электроды на коже лица в клинике Hi Sisters",
+    "uk": "Мікрострумова терапія обличчя: електроди на шкірі обличчя в клініці Hi Sisters",
+    "cs": "Mikroproudová terapie obličeje: elektrody na pleti v klinice Hi Sisters",
+    "en": "Microcurrent facial therapy: electrodes on the skin at the Hi Sisters clinic",
+    "es": "Terapia de microcorrientes facial: electrodos sobre la piel en la clínica Hi Sisters"
    }
   },
   {
@@ -2785,6 +2801,14 @@
     "cs": "Kúra 6–15 sezení, 1–2× týdně, pak udržovací jednou za 2–4 týdny. Balíčky na 6, 8, 10 a 15 sezení jsou výhodnější než jednotlivá — ceny v ceníku výše.",
     "en": "A course of 6–15 sessions, once or twice a week, then maintenance every 2–4 weeks. Packages of 6, 8, 10 and 15 are better value than single sessions — see the price list above.",
     "es": "Pauta de 6–15 sesiones, una o dos veces por semana, y después mantenimiento cada 2–4 semanas. Los paquetes de 6, 8, 10 y 15 salen mejor de precio que las sesiones sueltas: ver la tarifa arriba."
+   },
+   "photo": "face-massage.jpg",
+   "photoAlt": {
+    "ru": "Массаж лица: руки косметолога работают со скулой и шеей",
+    "uk": "Масаж обличчя: руки косметолога працюють зі вилицею та шиєю",
+    "cs": "Masáž obličeje: ruce kosmetoložky pracují s lícní kostí a krkem",
+    "en": "Face massage: the cosmetologist works along the cheekbone and neck",
+    "es": "Masaje facial: la cosmetóloga trabaja el pómulo y el cuello"
    }
   },
   {
