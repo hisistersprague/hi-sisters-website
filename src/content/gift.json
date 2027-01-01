@@ -171,7 +171,7 @@
  "min": 2000,
  "max": 20000,
  "bonus": {
-  "active": true,
+  "active": false,
   "percent": 10,
   "examples": [
    5000,

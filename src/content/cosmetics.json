@@ -34,7 +34,10 @@
     "loss": "Против выпадения волос",
     "scalp": "Шампуни по типу кожи головы",
     "care": "Уход и питание"
-   }
+   },
+   "pick": "Подбор ухода",
+   "pickCosm": "с косметологом",
+   "pickTrich": "с трихологом"
   },
   "uk": {
    "eyebrow": "Косметика клініки",
@@ -48,7 +51,10 @@
     "loss": "Проти випадіння волосся",
     "scalp": "Шампуні за типом шкіри голови",
     "care": "Догляд і живлення"
-   }
+   },
+   "pick": "Підбір догляду",
+   "pickCosm": "з косметологом",
+   "pickTrich": "з трихологом"
   },
   "cs": {
    "eyebrow": "Kosmetika kliniky",
@@ -62,7 +68,10 @@
     "loss": "Proti vypadávání vlasů",
     "scalp": "Šampony podle typu pokožky hlavy",
     "care": "Péče a výživa"
-   }
+   },
+   "pick": "Výběr péče",
+   "pickCosm": "s kosmetoložkou",
+   "pickTrich": "s trichologem"
   },
   "en": {
    "eyebrow": "Clinic cosmetics",
@@ -76,7 +85,10 @@
     "loss": "Against hair loss",
     "scalp": "Shampoos by scalp type",
     "care": "Care & nutrition"
-   }
+   },
+   "pick": "Choosing your care",
+   "pickCosm": "with a cosmetologist",
+   "pickTrich": "with a trichologist"
   },
   "es": {
    "eyebrow": "Cosmética de la clínica",
@@ -90,7 +102,10 @@
     "loss": "Contra la caída del cabello",
     "scalp": "Champús según el tipo de cuero cabelludo",
     "care": "Cuidado y nutrición"
-   }
+   },
+   "pick": "Elegir el cuidado",
+   "pickCosm": "con la cosmetóloga",
+   "pickTrich": "con la tricóloga"
   }
  },
  "cats": [
