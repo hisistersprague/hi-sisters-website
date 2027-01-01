@@ -4789,11 +4789,11 @@ BOT_COURSE_WORDS = {'ru': 'обучение курс учёба научитьс
 BOT_PRICE_KEY = 'price'
 
 # «есть ли скидки», «ботокс акция» — слова, которыми спрашивают про акцию
-BOT_PROMO_WORDS = {'ru':'акция акции скидка скидки предложение новогодние декабрьские выгода дешевле',
-                   'uk':'акція акції знижка знижки пропозиція новорічні грудневі вигода',
-                   'cs':'akce sleva slevy nabídka novoroční prosincové výhodně',
-                   'en':'offer discount deal sale december new year',
-                   'es':'oferta descuento rebaja promoción diciembre año nuevo'}
+BOT_PROMO_WORDS = {'ru':'акция акции скидка скидки предложение новогодние январские выгода дешевле',
+                   'uk':'акція акції знижка знижки пропозиція новорічні січневі вигода',
+                   'cs':'akce sleva slevy nabídka novoroční lednové výhodně',
+                   'en':'offer discount deal sale january new year',
+                   'es':'oferta descuento rebaja promoción enero año nuevo'}
 
 # Слова, при которых помощник молчит и зовёт человека: это медицинские вопросы,
 # отвечать на них справкой с сайта нельзя.
@@ -5038,15 +5038,21 @@ def bot_kb(lang, city):
             t = (o.get('title') or {}).get(lang) or ''
             if not t:
                 continue
+            def _p(now, was):
+                # без старой цены — просто цена: экономию не с чем считать
+                if not was:
+                    return _money(now, pcur)
+                return '%s (%s %s)' % (_money(now, pcur), pu['save'],
+                                       _money(was - now, pcur))
             tiers = o.get('tiers')
             if tiers:
-                body = '; '.join('%s — %s (%s %s)'
-                                 % ((x['label'].get(lang) or ''), _money(x['now'], pcur),
-                                    pu['save'], _money(x['was'] - x['now'], pcur))
+                body = '; '.join('%s — %s' % ((x['label'].get(lang) or ''),
+                                              _p(x['now'], x.get('was')))
                                  for x in tiers)
+            elif (o.get('badge') or {}).get(lang):
+                body = o['badge'][lang]
             else:
-                body = '%s (%s %s)' % (_money(o['now'], pcur),
-                                       pu['save'], _money(o['was'] - o['now'], pcur))
+                body = _p(o['now'], o.get('was'))
             _kb_add(out, seen, '%s — %s' % (t, pu['label']),
                     '%s: %s. %s %s' % (t, body, pu['dates'], (o.get('desc') or {}).get(lang, '')),
                     '/%s/%s/' % (lang, city),
@@ -5157,7 +5163,11 @@ def _money(n, cur):
 
 
 def promo_row(o, lang, city, cur, u):
-    """Строка акции: либо одна цена, либо несколько схем (ботокс)."""
+    """Строка акции: одна цена, несколько схем или скидка процентом.
+
+    Перечёркнутую цену ставим только там, где она действительно была
+    в прайсе. Пакет, которого раньше не продавали, идёт без неё:
+    старую цену для него пришлось бы выдумать."""
     title = e(o['title'][lang])
     if o.get('link'):
         title = '<a href="/%s/%s/%s">%s</a>' % (lang, city, e(o['link']), title)
@@ -5166,10 +5176,18 @@ def promo_row(o, lang, city, cur, u):
     tiers = o.get('tiers')
     if tiers:
         li = ''.join('<li><span class="ny-t-l">%s</span>'
-                     '<span class="ny-t-p"><b>%s</b><s>%s</s></span></li>'
-                     % (e(t['label'][lang]), e(_money(t['now'], cur)), e(_money(t['was'], cur)))
+                     '<span class="ny-t-p"><b>%s</b>%s</span></li>'
+                     % (e(t['label'][lang]), e(_money(t['now'], cur)),
+                        ('<s>%s</s>' % e(_money(t['was'], cur))) if t.get('was') else '')
                      for t in tiers)
         return '<article class="ny-row">%s<ul class="ny-tiers">%s</ul></article>' % (head, li)
+    badge = (o.get('badge') or {}).get(lang)
+    if badge:
+        return ('<article class="ny-row">%s<div class="ny-price"><b>%s</b></div>'
+                '</article>' % (head, e(badge)))
+    if not o.get('was'):
+        return ('<article class="ny-row">%s<div class="ny-price"><b>%s</b></div>'
+                '</article>' % (head, e(_money(o['now'], cur))))
     save = o['was'] - o['now']
     return ('<article class="ny-row">%s<div class="ny-price"><b>%s</b><s>%s</s>'
             '<span class="ny-save">%s %s</span></div></article>'
