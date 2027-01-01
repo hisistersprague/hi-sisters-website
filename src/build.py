@@ -2107,6 +2107,10 @@ section{padding:50px 0}
     background:radial-gradient(120% 90% at 84% 0%,rgba(66,98,160,.34) 0%,rgba(28,42,74,0) 64%),
                linear-gradient(100deg,#070D1A 0%,#0A1426 32%,#101B31 62%,#17213A 100%)}
 /* снег: один тайл, двигаем transform — браузер считает это на видеокарте */
+.proc-pix{padding:26px 0 0}
+.proc-pix figure{margin:0}
+.proc-pix img{display:block;width:100%;max-width:760px;height:auto;margin:0 auto;
+  border-radius:18px;box-shadow:0 14px 34px rgba(8,15,48,.12)}
 .ny-snow{position:absolute;inset:0;z-index:1;pointer-events:none;user-select:none;opacity:.95;
   background-repeat:repeat;background-size:320px 320px;
   background-image:
@@ -9004,6 +9008,19 @@ def video_src(obj):
     return v if isinstance(v, str) and v else (v or {}).get('src') if isinstance(v, dict) else None
 
 
+def proc_photo(it, lang):
+    """Фото процедуры под шапкой. Есть не у всех — как и видео: ставим
+    только там, где снимок действительно показывает эту процедуру."""
+    f = it.get('photo')
+    if not f:
+        return ''
+    alt = (it.get('photoAlt') or {}).get(lang) or it['title'][lang]
+    return ('<section class="proc-pix"><div class="wrap"><figure>'
+            '<img src="/assets/proc/%s" alt="%s" width="960" height="720" '
+            'loading="lazy" decoding="async"></figure></div></section>'
+            % (e(f), e(alt)))
+
+
 def video_block(obj, lang, title=''):
     """Видео процедуры фоном блока: играет само, без звука, поверх — заголовок.
 
@@ -9400,6 +9417,7 @@ def build_proc(lang, city, it):
   </div>
 </div></section>
 
+{proc_photo(it, lang)}
 <section><div class="wrap arts"><div class="art">{proc_body(it, lang, 'h2')}</div></div></section>
 {video_block(it, lang, title_)}
 {price_block}
