@@ -515,6 +515,10 @@ section{padding:50px 0}
     background:radial-gradient(120% 90% at 84% 0%,rgba(66,98,160,.34) 0%,rgba(28,42,74,0) 64%),
                linear-gradient(100deg,#070D1A 0%,#0A1426 32%,#101B31 62%,#17213A 100%)}
 /* снег: один тайл, двигаем transform — браузер считает это на видеокарте */
+.proc-pix{padding:26px 0 0}
+.proc-pix figure{margin:0}
+.proc-pix img{display:block;width:100%;max-width:760px;height:auto;margin:0 auto;
+  border-radius:18px;box-shadow:0 14px 34px rgba(8,15,48,.12)}
 .ny-snow{position:absolute;inset:0;z-index:1;pointer-events:none;user-select:none;opacity:.95;
   background-repeat:repeat;background-size:320px 320px;
   background-image:
