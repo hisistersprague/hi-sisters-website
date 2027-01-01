@@ -2618,6 +2618,18 @@ section{padding:50px 0}
 .prod .pm{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px;
           font-size:14px;color:var(--muted)}
 .prod .pm b{font-family:'Cormorant Garamond',serif;font-size:21px;color:var(--ink);font-weight:600}
+/* переключатель объёма: одно средство — одна карточка. Кнопки мелкие, но
+   с полем для пальца: на телефоне по ним и будут попадать */
+.prod-vols{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.prod-vols .vol{font:inherit;font-size:13px;line-height:1;cursor:pointer;
+  padding:7px 10px;border-radius:999px;border:1px solid var(--line-gold);
+  background:transparent;color:var(--muted);white-space:nowrap}
+.prod-vols .vol:hover{border-color:var(--gold-ui);color:var(--ink)}
+.prod-vols .vol.is-on{background:var(--gold-ui);border-color:var(--gold-ui);
+  color:var(--cta-ink);font-weight:600}
+/* цена за 100 мл: чтобы банки разного объёма можно было сравнить */
+.pm-unit{font-size:12px;color:var(--muted);margin-top:2px;min-height:1em}
+.pm-unit:empty{display:none}
 .note{padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:16px;
       color:var(--muted);font-size:15px}
 .alt .note{background:var(--cream)}
@@ -3225,6 +3237,14 @@ body[data-page="home"]::after{
 .pd-terms{margin:12px 0 0;padding:0;list-style:none}
 .pd-terms li{padding:6px 0 6px 18px;position:relative;color:var(--muted)}
 .pd-terms-l{margin:10px 0 0;font-size:.92rem}
+/* другие объёмы того же средства — прямо под составом заказа */
+.pd-vols-l{margin:10px 0 0;font-size:.92rem;color:var(--muted)}
+/* подбор с врачом — строкой под кнопками: четыре кнопки подряд уводили
+   каталог на полтора экрана вниз на телефоне */
+.hero-spec{margin:-14px 0 26px;font-size:.95rem;color:var(--muted)}
+.hero-spec a{color:var(--ink);text-decoration:underline;
+  text-underline-offset:3px;text-decoration-color:var(--line-gold)}
+.pd-vols-l a{color:var(--ink)}
 /* полоска согласия: снизу, поверх всего, но не на весь экран — читать
    страницу она не мешает, а ответить можно в один клик */
 /* цвета здесь заданы прямо, а не переменными: в тёмной теме --ink
@@ -4378,7 +4398,7 @@ def cart_part(lang, city, current, extra_js=''):
     if current != 'cosmetics' or not cart_on(city):
         return ''
     return (cart_fab(lang, city) + '<script>' + cart_cfg(lang, city)
-            + CART_JS + extra_js + '</script>')
+            + CART_JS + VOL_JS + extra_js + '</script>')
 
 
 def doc(lang, city, rel, current, title, desc, main, cta=None, other_rel=None,
@@ -6295,8 +6315,9 @@ SHOP_JS = """
   var f={brand:'',cat:'',stock:'',top:'',q:[]};
   cards.forEach(function(c){
     var a=c.querySelector('.prod-order'); if(!a) return;
+    if(!a.dataset.base) a.dataset.base=a.getAttribute('href');
     var tpl=grid.dataset[c.dataset.stock==='pre'?'msgpre':'msg']||'{p}';
-    a.href=a.getAttribute('href')+'?text='+encodeURIComponent(tpl.replace('{p}',a.dataset.p));
+    a.href=a.dataset.base+'?text='+encodeURIComponent(tpl.replace('{p}',a.dataset.p));
   });
   var more=document.getElementById('shop-more'), rowsEl=document.getElementById('shop-rows');
   if(more&&rowsEl){ more.addEventListener('click',function(){
@@ -6315,7 +6336,7 @@ SHOP_JS = """
     var n=0;
     cards.forEach(function(c){
       var ok=(!f.brand||c.dataset.brand===f.brand)&&(!f.cat||c.dataset.cat===f.cat)
-             &&(!f.stock||c.dataset.stock===f.stock)&&(!f.top||c.dataset.top==='1')
+             &&(!f.stock||(c.dataset.stocks||c.dataset.stock||'').split(' ').indexOf(f.stock)>=0)&&(!f.top||c.dataset.top==='1')
              &&(!f.q||!f.q.length||f.q.every(function(w){
                  return (c.querySelector('.prod-pic').dataset.q||'').indexOf(w)>=0; }));
       c.hidden=!ok; if(ok) n++;
@@ -6411,8 +6432,9 @@ def shop_block(lang, city, cur):
             % (e(u['sort']), e(u['def']), e(u['asc']), e(u['desc'])))
     bar += '<div class="shop-rows" id="shop-rows">%s</div>' % rows
 
-    cards = ''.join(prod_card(it, lang, city, cur, n, short.get(it['cat'], ''))
-                    for n, it in enumerate(items))
+    groups = vol_groups(items, city)
+    cards = ''.join(prod_card(head, lang, city, cur, n, short.get(head['cat'], ''), vs)
+                    for n, (head, vs) in enumerate(groups))
     if len(brands) > 2 and city == 'prague':
         links = ', '.join('<a href="/%s/%s/%s%s/">%s</a>'
                           % (lang, city, REL['cosmetics'], brand_slug(b), e(b))
@@ -6432,7 +6454,7 @@ def shop_block(lang, city, cur):
   <div class="prods" id="shop-grid" data-msg="%s" data-msgpre="%s">%s</div>
   <p class="shop-empty" id="shop-empty" hidden>%s</p>
 </div></section>
-<script>%s</script>""" % (e(u['title']), brands_line, bar, e(u['count']), len(items),
+<script>%s</script>""" % (e(u['title']), brands_line, bar, e(u['count']), len(groups),
                           e(ORDER_UI[lang]['msg']), e(STOCK_UI[lang]['msgPre']), cards,
                           e(u['empty']), SHOP_JS))
 
@@ -6745,8 +6767,68 @@ def prod_for(title, desc):
     return rest[:1].upper() + rest[1:]
 
 
-def prod_card(p, lang, city, cur, ord_=0, cat_label=''):
-    """Фото, назначение, состав, цена и кнопка заказа — всё в одной карточке."""
+def vol_groups(items, city):
+    """Один товар — одна карточка. Раньше три объёма шампуня стояли тремя
+    плитками подряд, и человек листал одно и то же вместо выбора.
+
+    Внутри группы объёмы идут по возрастанию, а открываем карточку на том,
+    который лежит на полке и стоит дешевле: его можно забрать сегодня."""
+    groups, seen = [], {}
+    for it in items:
+        k = ((it.get('brand') or '').lower(),
+             re.sub(r'\s+', ' ', (it.get('name') or '').strip().lower())
+             ) if city == 'prague' else len(groups)
+        if k in seen:
+            groups[seen[k]].append(it)
+        else:
+            seen[k] = len(groups)
+            groups.append([it])
+    out = []
+    for vs in groups:
+        vs = sorted(vs, key=lambda v: (vol_num(v.get('volume') or '') or 0, v.get('price') or 0))
+        on = [v for v in vs if v.get('stock') == 'in' and v.get('price')] or vs
+        out.append((min(on, key=lambda v: v.get('price') or 0), vs))
+    return out
+
+
+VOL_MORE = {'ru': 'Другие объёмы', 'uk': "Інші об'єми", 'cs': 'Další objemy',
+            'en': 'Other sizes', 'es': 'Otros tamaños'}
+
+VOL_PICK = {'ru': 'Объём', 'uk': "Об'єм", 'cs': 'Objem', 'en': 'Size', 'es': 'Tamaño'}
+
+
+def vol_btns(vs, lang, city, cur, cur_i):
+    """Переключатель объёма: одно средство — одна карточка, а не три.
+
+    Все данные другого объёма лежат прямо на кнопке, поэтому переключение
+    ничего не грузит: меняются цена, фото, ссылка и кнопка заказа."""
+    su = STOCK_UI[lang]
+    out = ''
+    for i, v in enumerate(vs):
+        vol = prod_vol(v.get('volume', '') or '', lang)
+        hidden = v.get('priceHidden') or not v.get('price')
+        out += ('<button type="button" class="vol%s" data-i="%d" data-v="%s" data-p="%s"'
+                ' data-pt="%s" data-un="%s" data-u="%s" data-img="%s" data-id="%s"'
+                ' data-t="%s" data-st="%s" data-sl="%s">%s</button>'
+                % (' is-on' if i == cur_i else '', i, e(vol),
+                   '' if hidden else e(int(v['price'])),
+                   e(PRICE_ASK[lang]) if hidden else e('%s %s' % (nbsp_num(str(v['price'])), cur)),
+                   '' if hidden else e(unit_price(v['price'], v.get('volume') or '', lang, cur)),
+                   e('/%s/%s/%s' % (lang, city, prod_rel(v))) if prod_has_page(v) else '',
+                   e(v.get('img') or ''), e(cart_id(v)),
+                   e(prod_full(v.get('brand', ''), prod_name(v, lang))),
+                   e(v.get('stock') or ''),
+                   e(su['pre'] if v.get('stock') == 'pre' else su['in']),
+                   e(vol or '—')))
+    return ('<div class="prod-vols" role="group" aria-label="%s">%s</div>'
+            % (e(VOL_PICK[lang]), out))
+
+
+def prod_card(p, lang, city, cur, ord_=0, cat_label='', variants=None):
+    """Фото, назначение, цена и кнопка заказа — всё в одной карточке.
+
+    Состав здесь больше не раскрываем: он есть на странице товара, а в
+    каталоге 419 полных составов весили 110 КБ — на телефоне это ощутимо."""
     u = ORDER_UI[lang]
     brand = p.get('brand', '')
     name = prod_name(p, lang)
@@ -6757,8 +6839,9 @@ def prod_card(p, lang, city, cur, ord_=0, cat_label=''):
            % (e(img), e(full))) if img else ('<span class="prod-ph">%s</span>' % e(name[:2].upper()))
     desc = (p.get('desc') or {}).get(lang) or (p.get('desc') or {}).get('ru', '')
     ing = (p.get('ing') or {}).get(lang) or (p.get('ing') or {}).get('ru', '')
-    ing_html = ('<details class="prod-ing"><summary>%s</summary><p>%s<br><span class="prod-note">%s'
-                '</span></p></details>' % (e(u['ing']), e(ing), e(u['full']))) if ing else ''
+    # для поиска хватает начала состава: активные стоят в нём первыми,
+    # а целиком 419 составов добавляли к странице почти 100 КБ
+    ing_q = ing[:140]
     label = full + ((', ' + vol) if vol else '')
     su = STOCK_UI[lang]
     stock = p.get('stock')
@@ -6773,16 +6856,27 @@ def prod_card(p, lang, city, cur, ord_=0, cat_label=''):
     h3 = e(prod_title(brand, name))
     if prod_has_page(p):
         h3 = '<a href="/%s/%s/%s">%s</a>' % (lang, city, prod_rel(p), h3)
+    vs = variants or [p]
+    cur_i = next((i for i, v in enumerate(vs) if v is p), 0)
+    picker = vol_btns(vs, lang, city, cur, cur_i) if len(vs) > 1 else ''
+    # в поиск идут все объёмы группы, иначе «250» перестанет находить банку
+    q_vol = ' '.join(prod_vol(v.get('volume', '') or '', lang) for v in vs)
+    # фильтр по наличию смотрит на все объёмы: 50 мл на полке, 200 мл под заказ
+    stocks = ' '.join(dict.fromkeys(v.get('stock') or '' for v in vs))
+    unit = unit_price(p.get('price'), p.get('volume') or '', lang, cur) \
+        if not p.get('priceHidden') else ''
     return tight(f"""
       <article class="prod" data-brand="{e(brand)}" data-cat="{e(p.get('cat',''))}"
-               data-stock="{e(stock or '')}" data-top="{'1' if p.get('top') else ''}"
+               data-stock="{e(stock or '')}" data-stocks="{e(stocks)}"
+               data-top="{'1' if p.get('top') else ''}"
                data-price="{p.get('prank') or p.get('price') or 0}" data-ord="{ord_}">
-        <figure class="prod-pic" data-q="{e(search_key(brand, name, vol, desc, ing))}">{'<span class="prod-cat">' + e(cat_label) + '</span>' if cat_label else ''}{badge}{pic}</figure>
+        <figure class="prod-pic" data-q="{e(search_key(brand, name, q_vol, desc, ing_q))}">{'<span class="prod-cat">' + e(cat_label) + '</span>' if cat_label else ''}{badge}{pic}</figure>
         {'<div class="brand">' + e(brand) + '</div>' if brand else ''}
         <h3>{h3}</h3>
         <p class="prod-for">{e(prod_for(prod_title(brand, name), desc))}</p>
-        {ing_html}
-        <div class="pm"><span>{e(vol)}</span>{'<b>' + e(p['price']) + ' ' + e(cur) + '</b>' if not p.get('priceHidden') else '<i class="pm-ask">' + e(PRICE_ASK[lang]) + '</i>'}</div>
+        {picker}
+        <div class="pm"><span>{e(vol)}</span>{'<b>' + e(nbsp_num(str(p['price']))) + ' ' + e(cur) + '</b>' if not p.get('priceHidden') else '<i class="pm-ask">' + e(PRICE_ASK[lang]) + '</i>'}</div>
+        <div class="pm-unit">{e(unit)}</div>
         {cart_btn(p, lang, city) or
           f'<a class="btn btn-sm btn-gold prod-order" href="{wa_base(city)}" data-p="{e(label)}" target="_blank" rel="noopener">{e(btn)}</a>'}
       </article>""")
@@ -7111,6 +7205,53 @@ var HSQR=(function(){
   return {make:make};
 })();
 
+"""
+
+
+VOL_JS = r"""
+(function(){
+  /* Переключатель объёма. Все данные лежат на самой кнопке, поэтому ничего
+     не грузим: меняем цену, фото, ссылку и то, что уйдёт в корзину. */
+  document.addEventListener('click',function(ev){
+    var t=ev.target,b=t&&t.closest?t.closest('.prod-vols .vol'):null;
+    if(!b||b.classList.contains('is-on'))return;
+    var card=b.closest('.prod');if(!card)return;
+    var d=b.dataset;
+    [].forEach.call(b.parentNode.children,function(x){
+      x.classList.toggle('is-on',x===b);});
+    var img=card.querySelector('.prod-pic img');
+    if(img&&d.img)img.src='/assets/shop/'+d.img;
+    var a=card.querySelector('h3 a');
+    if(a&&d.u)a.href=d.u;
+    var pm=card.querySelector('.pm');
+    if(pm){
+      var sp=pm.querySelector('span');if(sp)sp.textContent=d.v;
+      var old=pm.querySelector('b,.pm-ask');
+      if(old){
+        var el=document.createElement(d.p?'b':'i');
+        if(!d.p)el.className='pm-ask';
+        el.textContent=d.pt;
+        pm.replaceChild(el,old);
+      }
+    }
+    var un=card.querySelector('.pm-unit');
+    if(un)un.textContent=d.un||'';
+    var badge=card.querySelector('.prod-stock');
+    if(badge&&d.st){badge.className='prod-stock is-'+d.st;badge.textContent=d.sl;}
+    card.dataset.stock=d.st||'';
+    var add=card.querySelector('.cart-add');
+    if(add&&d.p){add.dataset.id=d.id;add.dataset.t=d.t;add.dataset.p=d.p;
+      add.dataset.v=d.v;add.dataset.u=d.u||'';
+      if(window.HSCart)window.HSCart.paint();}
+    var wa=card.querySelector('.prod-order');
+    if(wa){wa.dataset.p=d.t+(d.v?', '+d.v:'');
+      var grid=document.getElementById('shop-grid');
+      if(grid&&wa.dataset.base){
+        var tpl=grid.dataset[d.st==='pre'?'msgpre':'msg']||'{p}';
+        wa.href=wa.dataset.base+'?text='+encodeURIComponent(tpl.replace('{p}',wa.dataset.p));
+      }}
+  });
+})();
 """
 
 
@@ -7649,6 +7790,39 @@ for _b in sorted({it.get('brand') for it in shop_items if it.get('brand')}):
         PROD_BY_SLUG[(brand_slug(_b), _s)] = _it
 
 
+# Единицы пишем так же, как в объёме товара: по всему сайту стоит «ml»,
+# и «250 ml» рядом с «за 100 мл» читалось бы как разные вещи.
+UNIT_LBL = {
+ 'ru': ('за 100 ml', 'за 100 г'), 'uk': ('за 100 ml', 'за 100 г'),
+ 'cs': ('za 100 ml', 'za 100 g'), 'en': ('per 100 ml', 'per 100 g'),
+ 'es': ('por 100 ml', 'por 100 g'),
+}
+
+
+def vol_num(vol):
+    """Объём числом в мл или граммах. None — если это не объём: ампулы,
+    капсулы, наборы. Выдумывать для них цену за 100 мл нельзя."""
+    m = re.search(r'(\d+(?:[.,]\d+)?)\s*(ml|мл|g|г|гр|l|л)\b', (vol or '').lower())
+    if not m:
+        return None
+    n = float(m.group(1).replace(',', '.'))
+    if m.group(2) in ('l', 'л'):
+        n *= 1000
+    return n if n > 0 else None
+
+
+def unit_price(price, vol, lang, cur):
+    """Цена за 100 мл или 100 г — чтобы банки разного объёма можно было
+    сравнить. Там, где объём ровно 100, не пишем: это та же цена."""
+    n = vol_num(vol)
+    if not price or not n or abs(n - 100) < 0.01:
+        return ''
+    gram = bool(re.search(r'(g|г|гр)\b', (vol or '').lower())) \
+        and not re.search(r'(ml|мл)\b', (vol or '').lower())
+    per = int(round(float(price) / n * 100))
+    return '%s %s %s' % (nbsp_num(str(per)), cur, UNIT_LBL[lang][1 if gram else 0])
+
+
 def prod_has_page(it):
     """Страница товара заводится только там, где есть что на ней показать:
     фото или состав. Карточка без того и другого — пустая страница, Google
@@ -7696,8 +7870,8 @@ def build_brand(lang, city, brand):
     order = {c: n for n, c in enumerate(SHOP_CATS)}
     items.sort(key=lambda it: (0 if it.get('top') else 1, order.get(it['cat'], 9), it['price']))
     short = dict(SHOP_CAT_SHORT[lang])
-    cards = ''.join(prod_card(it, lang, city, cur, n, short.get(it['cat'], ''))
-                    for n, it in enumerate(items))
+    cards = ''.join(prod_card(head, lang, city, cur, n, short.get(head['cat'], ''), vs)
+                    for n, (head, vs) in enumerate(vol_groups(items, city)))
     lead = u['lead'] % brand
     hero_style = cosmetics_hero_style()
     main = f"""
@@ -7783,10 +7957,33 @@ def build_product(lang, city, p):
     if vol:
         rows.append((u['vol'], vol))
     rows.append((u['avail'], su['pre'] if pre else su['in']))
-    rows.append((u['price'], (p['price'] and '%s %s' % (p['price'], st['currency']))
+    unit = unit_price(p.get('price'), p.get('volume') or '', lang, st['currency']) \
+        if not p.get('priceHidden') else ''
+    rows.append((u['price'],
+                 ((p['price'] and '%s %s' % (nbsp_num(str(p['price'])), st['currency']))
+                  + (' · ' + unit if unit else ''))
                  if not p.get('priceHidden') else PRICE_ASK_SHORT[lang]))
     facts = ''.join('<div class="pd-row"><dt>%s</dt><dd>%s</dd></div>' % (e(a), e(b))
                     for a, b in rows)
+    # Другие объёмы того же средства — отдельной строкой, а не вперемешку с
+    # соседями по марке: человек, который пришёл за 50 мл, должен видеть, что
+    # есть 200 мл, и сразу сколько они стоят.
+    _nm = lambda x: re.sub(r'\s+', ' ', (x.get('name') or '').strip().lower())
+    vsibs = sorted((x for x in city_products(city)
+                    if x is not p and prod_has_page(x)
+                    and (x.get('brand') or '').lower() == (brand or '').lower()
+                    and _nm(x) == _nm(p)),
+                   key=lambda x: vol_num(x.get('volume') or '') or 0)
+    vol_line = ''
+    if vsibs:
+        vol_line = ('<p class="pd-vols-l">%s: %s</p>'
+                    % (e(VOL_MORE[lang]),
+                       ', '.join('<a href="/%s/%s/%s">%s</a>'
+                                 % (lang, city, prod_rel(x),
+                                    e(prod_vol(x.get('volume') or '', lang)
+                                      + ((' — %s %s' % (nbsp_num(str(x['price'])), st['currency']))
+                                         if x.get('price') and not x.get('priceHidden') else '')))
+                                 for x in vsibs)))
     pic = ('<figure class="pd-pic"><img src="/assets/shop/%s" alt="%s" '
            'width="520" height="390"></figure>' % (e(p['img']), e(full))) if p.get('img') else ''
     label = full + ((', ' + vol) if vol else '')
@@ -7833,7 +8030,8 @@ def build_product(lang, city, p):
          target="_blank" rel="noopener">{e(btn)}</a></p>
       <h2 class="pd-th">{e(u['terms'])}</h2>
       <ul class="pd-terms">{terms}</ul>
-      <p class="pd-terms-l"><a href="/{lang}/{city}/{REL['terms']}">{e(terms_nav)}</a></p>
+      {vol_line}
+    <p class="pd-terms-l"><a href="/{lang}/{city}/{REL['terms']}">{e(terms_nav)}</a></p>
     </div>
   </div>
 </div></section>
@@ -7888,15 +8086,18 @@ def build_cosmetics(lang, city):
 
     if city == 'prague':
         note = cu.get('note', '')
-        # Две кнопки подбора: косметолог для кожи, трихолог для волос.
-        # В каталоге и то и другое, по одной кнопке половина людей не поймёт,
-        # к кому им. Запись остаётся общей и уходит последней.
+        # Косметолог для кожи, трихолог для волос: по одной кнопке половина
+        # людей не поймёт, к кому им. Но четырьмя кнопками подряд эти ссылки
+        # уводили каталог на полтора экрана вниз, поэтому они идут строкой
+        # под кнопками, а не кнопками.
         def _spec(key, rel, label):
-            return ('<a class="btn btn-ghost" href="/%s/%s/%s/">%s</a>'
+            return ('<a href="/%s/%s/%s/">%s</a>'
                     % (lang, city, rel, e(label))) if (
                         services.get(key, {}).get('page', {}).get(lang) and label) else ''
-        cta_link = (_spec('cosmetology', 'cosmetology', cu.get('cta2', ''))
-                    + _spec('trichology', 'trichology', cu.get('cta', '')))
+        _links = [x for x in (_spec('cosmetology', 'cosmetology', cu.get('pickCosm', '')),
+                              _spec('trichology', 'trichology', cu.get('pickTrich', ''))) if x]
+        cta_link = ('<p class="hero-spec">%s: %s</p>'
+                    % (e(cu.get('pick', '')), ' · '.join(_links))) if _links else ''
     else:
         note = COSM_NOTE_ES[lang]
         cta_link = ''
@@ -7913,8 +8114,9 @@ def build_cosmetics(lang, city):
   <h1>{e(hd['h1'])}</h1>
   <p class="lead">{e(hd['lead'])}</p>
   <div class="cta-row">
-    {shop_cta}{cta_link}<a class="btn {'btn-ghost' if shop_cta else 'btn-gold'}" href="{book_href(lang, city)}" data-book>{e(h['cta'])}</a>
+    {shop_cta}<a class="btn {'btn-ghost' if shop_cta else 'btn-gold'}" href="{book_href(lang, city)}" data-book>{e(h['cta'])}</a>
   </div>
+  {cta_link}
 </div></section>
 {quick_list(QUICK_SHOP[lang], lang)}
 {intro}
