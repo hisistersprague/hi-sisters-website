@@ -191,7 +191,7 @@
    "desc": {
     "ru": "Питание кожи головы там, где волосы редеют. Аппаратный вариант — без инъекций, инъекционный — точечно в проблемные зоны.",
     "uk": "Живлення шкіри голови там, де волосся рідшає. Апаратний варіант — без ін’єкцій, ін’єкційний — точково в проблемні зони.",
-    "cs": "Výživa pokožky hlavy tam, kde vlasy řídnou. Přístrojová varianta je bez injekcí, injekční míří přesně do problémových míst.",
+    "cs": "Výživa pokožky hlavy tam, kde vlasy řídnou. Přístrojovou variantu děláme dermapenem — přes mikrokanálky, bez vpichů stříkačkou.",
     "en": "Feeding the scalp where the hair is thinning. The device version needs no injections; the injection version goes straight into the problem areas.",
     "es": "Nutrición del cuero cabelludo donde el pelo se afina. La versión con aparato no lleva inyecciones; la inyectable va directa a las zonas problemáticas."
    },
@@ -216,7 +216,13 @@
       "cs": "Injekční",
       "en": "Injection",
       "es": "Inyectable"
-     }
+     },
+     "langs": [
+      "ru",
+      "uk",
+      "en",
+      "es"
+     ]
     }
    ]
   },

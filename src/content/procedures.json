@@ -1890,7 +1890,7 @@
     ],
     "cs": [
      "Na pleť se nanese maska a přípravek, které spolu uvolňují oxid uhličitý. Pleť na něj reaguje rozšířením kapilár — přítok krve a kyslíku se zvýší, tvář zrůžoví a objeví se pocit tepla a lehkého brnění. Díky tomu se zlepší barva pleti a kůže vypadá hustší a vyživenější.",
-     "Karboxyterapie dobře funguje jako příprava na jiná ošetření a jako péče o vyčerpanou, dehydratovanou pleť. Nenahrazuje injekční metody: vrásky nevyplní ani ovál nezmění, ale pleť výrazně osvěží a oživí."
+     "Karboxyterapie dobře funguje jako příprava na jiná ošetření a jako péče o vyčerpanou, dehydratovanou pleť. Vrásky nevyplní ani ovál nezmění, ale pleť výrazně osvěží a oživí."
     ],
     "en": [
      "A mask and an activating formula are applied; together they release carbon dioxide. The skin responds by widening its capillaries — blood and oxygen flow increase, the face flushes pink and you feel warmth and a light tingle. The complexion improves and the skin looks denser and better nourished.",
@@ -2047,7 +2047,7 @@
     ],
     "cs": [
      "Enzymatická maska na tváři ztuhne a pracuje přibližně 40–45 minut. Během té doby je cítit silné stahování, pulzování a teplo — pleť se „rozhýbe“ zvýšeným krevním tokem. Je to normální reakce a dopředu na ni upozorňujeme: ošetření není relaxační a ležet s takovou maskou v klidu nezvládne každá.",
-     "Po sejmutí masky je pleť hustší, vyrovnanější a svěžejší a zmenší se otoky. Toto ošetření se často bere v kúře při šedivosti, nižším tonusu, stopách po akné a jako alternativa injekcí, když na ně klientka není připravená."
+     "Po sejmutí masky je pleť hustší, vyrovnanější a svěžejší a zmenší se otoky. Toto ošetření se často bere v kúře při šedivosti, nižším tonusu, stopách po akné a tehdy, když klientka zatím nechce ošetření s jehlou."
     ],
     "en": [
      "The enzyme mask sets on the face and works for about 40–45 minutes. During that time you feel strong tightening, pulsing and warmth — the skin is being pushed by the increased blood flow. That is a normal reaction and we warn about it in advance: this is not a relaxing treatment, and lying still under that mask does not suit everyone.",
@@ -2075,7 +2075,7 @@
      "nižší tonus a hustota pleti",
      "šedivá barva pleti, otoky",
      "stopy po akné a nerovný tón",
-     "nejste připravená na injekce, ale chcete viditelný výsledek"
+     "nejste připravená na ošetření s jehlou, ale chcete viditelný výsledek"
     ],
     "en": [
      "loss of tone and skin density",
@@ -2708,7 +2708,7 @@
      "otoky a „těžká“ tvář po ránu",
      "napětí v šíji, stažená čelist, zvyk krčit čelo",
      "nižší tonus pleti",
-     "chcete výsledek bez přístrojů a injekcí",
+     "chcete výsledek bez přístrojů a jehel",
      "kúrová péče v kombinaci s ošetřeními"
     ],
     "en": [
@@ -2832,7 +2832,7 @@
    "lead": {
     "ru": "Процедуру проводим аппаратом Dermapen: тончайшие иглы создают микроканалы, через которые в кожу попадает коктейль. Без шприцевых инъекций.",
     "uk": "Процедуру проводимо апаратом Dermapen: найтонші голки створюють мікроканали, через які в шкіру потрапляє коктейль. Без шприцевих ін’єкцій.",
-    "cs": "Ošetření děláme přístrojem Dermapen: velmi tenké jehličky vytvoří mikrokanálky, kterými se do pleti dostane koktejl. Bez injekcí stříkačkou.",
+    "cs": "Ošetření děláme přístrojem Dermapen: velmi tenké jehličky vytvoří mikrokanálky, kterými se do pleti dostane koktejl. Bez vpichů stříkačkou.",
     "en": "We do this with a Dermapen: very fine needles create micro-channels through which the cocktail reaches the skin. No syringe injections.",
     "es": "Lo hacemos con Dermapen: unas agujas muy finas crean microcanales por los que el cóctel llega a la piel. Sin inyecciones con jeringa."
    },
@@ -2886,7 +2886,7 @@
      "stopy po akné a nerovná textura",
      "rozšířené póry",
      "krk a oblast pod bradou, kde je kůže tenčí",
-     "nechcete injekce stříkačkou"
+     "nechcete vpichy stříkačkou"
     ],
     "en": [
      "dehydrated skin, tightness, a dull tone",
@@ -3319,7 +3319,7 @@
    "lead": {
     "ru": "Коктейль для кожи головы вводим аппаратом Dermapen через микроканалы, без шприцевых инъекций. Делаем только после осмотра трихоскопом.",
     "uk": "Коктейль для шкіри голови вводимо апаратом Dermapen через мікроканали, без шприцевих ін’єкцій. Робимо лише після огляду трихоскопом.",
-    "cs": "Koktejl pro pokožku hlavy zavádíme přístrojem Dermapen přes mikrokanálky, bez injekcí stříkačkou. Děláme až po vyšetření trichoskopem.",
+    "cs": "Koktejl pro pokožku hlavy zavádíme přístrojem Dermapen přes mikrokanálky, bez vpichů stříkačkou. Děláme až po vyšetření trichoskopem.",
     "en": "The scalp cocktail goes in through micro-channels made by a Dermapen, with no syringe injections. We only do it after a trichoscopy.",
     "es": "El cóctel para el cuero cabelludo entra por microcanales hechos con Dermapen, sin inyecciones con jeringa. Solo lo hacemos tras la tricoscopia."
    },
@@ -3370,7 +3370,7 @@
      "padání potvrzené vyšetřením",
      "mastnota a zánět pokožky hlavy",
      "udržení po prodělaném padání",
-     "nechcete injekce stříkačkou"
+     "nechcete vpichy stříkačkou"
     ],
     "en": [
      "thinning hair and lower density",
