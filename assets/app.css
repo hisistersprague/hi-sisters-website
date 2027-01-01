@@ -1032,6 +1032,18 @@ a.chip{display:inline-flex;align-items:center;min-height:40px;text-decoration:no
 .prod .pm{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px;
           font-size:14px;color:var(--muted)}
 .prod .pm b{font-family:'Cormorant Garamond',serif;font-size:21px;color:var(--ink);font-weight:600}
+/* переключатель объёма: одно средство — одна карточка. Кнопки мелкие, но
+   с полем для пальца: на телефоне по ним и будут попадать */
+.prod-vols{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.prod-vols .vol{font:inherit;font-size:13px;line-height:1;cursor:pointer;
+  padding:7px 10px;border-radius:999px;border:1px solid var(--line-gold);
+  background:transparent;color:var(--muted);white-space:nowrap}
+.prod-vols .vol:hover{border-color:var(--gold-ui);color:var(--ink)}
+.prod-vols .vol.is-on{background:var(--gold-ui);border-color:var(--gold-ui);
+  color:var(--cta-ink);font-weight:600}
+/* цена за 100 мл: чтобы банки разного объёма можно было сравнить */
+.pm-unit{font-size:12px;color:var(--muted);margin-top:2px;min-height:1em}
+.pm-unit:empty{display:none}
 .note{padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:16px;
       color:var(--muted);font-size:15px}
 .alt .note{background:var(--cream)}
@@ -1640,6 +1652,14 @@ body[data-page="home"]::after{
 .pd-terms{margin:12px 0 0;padding:0;list-style:none}
 .pd-terms li{padding:6px 0 6px 18px;position:relative;color:var(--muted)}
 .pd-terms-l{margin:10px 0 0;font-size:.92rem}
+/* другие объёмы того же средства — прямо под составом заказа */
+.pd-vols-l{margin:10px 0 0;font-size:.92rem;color:var(--muted)}
+/* подбор с врачом — строкой под кнопками: четыре кнопки подряд уводили
+   каталог на полтора экрана вниз на телефоне */
+.hero-spec{margin:-14px 0 26px;font-size:.95rem;color:var(--muted)}
+.hero-spec a{color:var(--ink);text-decoration:underline;
+  text-underline-offset:3px;text-decoration-color:var(--line-gold)}
+.pd-vols-l a{color:var(--ink)}
 /* полоска согласия: снизу, поверх всего, но не на весь экран — читать
    страницу она не мешает, а ответить можно в один клик */
 /* цвета здесь заданы прямо, а не переменными: в тёмной теме --ink
