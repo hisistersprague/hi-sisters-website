@@ -1,6 +1,6 @@
 # Hi Sisters Clinic
 
-> Hair removal and skin care: a clinic in Prague (Czech Republic) and a studio in Valencia (Spain). Laser hair removal, electrolysis, cosmetology, trichology, injectables, professional cosmetics and courses for specialists. Founded in 2019 by Anna Nichyporuk, seven specialists, more than 8000 clients. The site is published in Russian, Ukrainian, Czech, English and Spanish.
+> Hair removal and skin care: a clinic in Prague (Czech Republic) and a studio in Valencia (Spain). Laser hair removal, electrolysis, cosmetology, trichology, professional cosmetics and courses for specialists. Founded in 2019 by Anna Nichyporuk, seven specialists, more than 8000 clients. The site is published in Russian, Ukrainian, Czech, English and Spanish.
 
 ## Facts
 - Prague clinic: Chlumčanského 497/5, Praha 8-Libeň, 180 00. Phone +420 702 192 946. Daily 10:00–19:00.
@@ -11,7 +11,7 @@
 - Two methods are used side by side. Laser removes dark hair quickly; electrolysis removes light, red, grey and vellus hair, and it is the method used on a woman's face.
 - A laser course is usually 6-10 sessions, with the interval growing from 2 to 6 months.
 - On large or difficult areas several specialists work at once, from 4 to 10 hands, so an area that takes hours alone is finished far faster.
-- Prague also does cosmetology, trichology and injectables; Valencia does hair removal, intimate peels and courses.
+- Prague also does cosmetology and trichology; Valencia does hair removal, intimate peels and courses.
 - Laser hair removal in Prague: from 550 CZK for a single session on one area.
 - Laser hair removal in Valencia: from 20 EUR for a single session on one area.
 - Full price list: https://hi-sisters.clinic/en/prague/prices/ and https://hi-sisters.clinic/en/valencia/prices/
@@ -940,5 +940,5 @@ The word “post-acne” covers three different things: red marks, brown marks a
 
 ## Other languages
 - Every page exists in five languages at /<lang>/<city>/<section>/, where <lang> is ru, uk, cs, en or es and <city> is prague or valencia — for example https://hi-sisters.clinic/cs/prague/laser/ or https://hi-sisters.clinic/es/valencia/prices/
-- Injectable cosmetology and the cosmetics shop are Prague only; the injectables pages exist in Russian and Ukrainian.
+- The cosmetics shop is Prague only.
 - Full list of pages: https://hi-sisters.clinic/sitemap.xml
