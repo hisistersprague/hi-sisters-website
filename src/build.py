@@ -461,10 +461,10 @@ DIR_TEXT = {
         'cosm':('Kosmetologie','Estetická kosmetologie a léčba akné'),
         'electro':('Elektroepilace','Jakýkoli chloupek, i světlý a šedivý')},
  'en': {'epil':('Hair removal','Laser hair removal and electrolysis'),
-        'cosm':('Skincare','Aesthetic and injectable skincare, acne treatment'),
+        'cosm':('Skincare','Aesthetic skincare and acne treatment'),
         'electro':('Electrolysis','Any hair, including light and grey')},
  'es': {'epil':('Depilación','Depilación láser y electrólisis'),
-        'cosm':('Cosmetología','Cosmetología estética e inyectable, tratamiento del acné'),
+        'cosm':('Cosmetología','Cosmetología estética y tratamiento del acné'),
         'electro':('Electrólisis','Cualquier vello, incluso claro y canoso')},
 }
 
@@ -622,6 +622,9 @@ PGROUPS = {
 }
 # Инъекции по-чешски не публикуем — такой договорённости держимся во всём прайсе
 LANG_SKIP = {'cs': {'injections', 'botox'},
+             # инъекции только на ru/uk — решение Анны 02.01.2027
+             'en': {'injections', 'botox'},
+             'es': {'injections', 'botox'},
              'en': {'injections', 'botox'},
              'es': {'injections', 'botox'}}
 
@@ -638,7 +641,7 @@ PGROUP_TITLE = {
  'intimateWhitening': {'ru':'Отбеливание интимных зон','uk':'Відбілювання інтимних зон','cs':'Bělení intimních partií','en':'Intimate area whitening','es':'Blanqueamiento íntimo'},
  'intimatePeelingEs': {'ru':'Интимный пилинг','uk':'Інтимний пілінг','cs':'Intimní peeling','en':'Intimate peel','es':'Peeling íntimo'},
  'botox': {'ru':'Ботулинотерапия','uk':'Ботулінотерапія','cs':'—','en':'—','es':'—'},
- 'injections': {'ru':'Инъекционная косметология','uk':'Ін’єкційна косметологія','cs':'—','en':'Injectables','es':'Cosmetología inyectable'},
+ 'injections': {'ru':'Инъекционная косметология','uk':'Ін’єкційна косметологія','cs':'—','en':'—','es':'—'},
  'laserWomen': {'ru':'Лазерная эпиляция · женщины','uk':'Лазерна епіляція · жінки','cs':'Laserová epilace · ženy','en':'Laser hair removal · women','es':'Depilación láser · mujeres'},
  'laserMen': {'ru':'Лазерная эпиляция · мужчины','uk':'Лазерна епіляція · чоловіки','cs':'Laserová epilace · muži','en':'Laser hair removal · men','es':'Depilación láser · hombres'},
  'complexes': {'ru':'Комплексы зон','uk':'Комплекси зон','cs':'Balíčky zón','en':'Area packages','es':'Combos de zonas'},
@@ -3605,13 +3608,13 @@ KNOWS_ABOUT = {
         'Profesionální kosmetika', 'Kurzy laserové epilace', 'Kurzy elektroepilace'],
  'en': ['Laser hair removal', 'Electrolysis', 'Facial hair removal', 'Bikini hair removal',
         'Cosmetology', 'Facial cleansing', 'Chemical peels', 'Trichology',
-        'Hair loss treatment', 'Injectable cosmetology', 'Biorevitalisation',
+        'Hair loss treatment', 'Microcurrent therapy', 'Facial massage',
         'Professional skin care products', 'Laser hair removal training',
         'Electrolysis training'],
  'es': ['Depilación láser', 'Electrólisis', 'Depilación facial', 'Depilación de ingles',
         'Cosmetología', 'Limpieza facial', 'Peelings químicos', 'Tricología',
-        'Tratamiento de la caída del cabello', 'Cosmetología inyectable',
-        'Biorrevitalización', 'Cosmética profesional', 'Cursos de depilación láser',
+        'Tratamiento de la caída del cabello', 'Terapia de microcorrientes',
+        'Masaje facial', 'Cosmética profesional', 'Cursos de depilación láser',
         'Cursos de electrólisis'],
 }
 
@@ -4774,7 +4777,7 @@ BOT_GROUP_ALIAS = {
                     'cs':'botox botulotoxin vrásky','en':'botox botulinum wrinkles','es':'bótox botulínica arrugas'},
  'injections':     {'ru':'инъекции уколы филлеры губы биоревитализация мезотерапия',
                     'uk':'ін’єкції уколи філери губи біоревіталізація','cs':'',
-                    'en':'injectables fillers lips biorevitalisation','es':'inyectables rellenos labios'},
+                    'en':'','es':''},
  'cosmetologyItems':{'ru':'косметология лицо кожа уход чистка пилинг','uk':'косметологія обличчя шкіра догляд',
                     'cs':'kosmetologie pleť obličej péče','en':'cosmetology face skin care','es':'cosmetología cara piel'},
  'trichologyItems':{'ru':'трихология волосы выпадение кожа головы','uk':'трихологія волосся випадіння',
@@ -10007,7 +10010,7 @@ def llms_txt():
     A('')
     A('> Hair removal and skin care: a clinic in Prague (Czech Republic) and a studio in '
       'Valencia (Spain). Laser hair removal, electrolysis, cosmetology, trichology, '
-      'injectables, professional cosmetics and courses for specialists. Founded in 2019 by '
+      'professional cosmetics and courses for specialists. Founded in 2019 by '
       'Anna Nichyporuk, seven specialists, more than 8000 clients. The site is published in '
       'Russian, Ukrainian, Czech, English and Spanish.')
     A('')
@@ -10026,7 +10029,7 @@ def llms_txt():
     A('- A laser course is usually 6-10 sessions, with the interval growing from 2 to 6 months.')
     A('- On large or difficult areas several specialists work at once, from 4 to 10 hands, '
       'so an area that takes hours alone is finished far faster.')
-    A('- Prague also does cosmetology, trichology and injectables; Valencia does hair removal, '
+    A('- Prague also does cosmetology and trichology; Valencia does hair removal, '
       'intimate peels and courses.')
     for city_ in CITIES:
         grp_ = ZONE_GROUP[city_]
@@ -10217,8 +10220,7 @@ def llms_txt():
     A('- Every page exists in five languages at /<lang>/<city>/<section>/, where <lang> is '
       'ru, uk, cs, en or es and <city> is prague or valencia — for example '
       '%s/cs/prague/laser/ or %s/es/valencia/prices/' % (BASE, BASE))
-    A('- Injectable cosmetology and the cosmetics shop are Prague only; the injectables '
-      'pages exist in Russian and Ukrainian.')
+    A('- The cosmetics shop is Prague only.')
     A('- Full list of pages: %s/sitemap.xml' % BASE)
     A('')
     return '\n'.join(L)
