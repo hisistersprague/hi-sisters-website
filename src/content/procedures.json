@@ -1876,8 +1876,8 @@
     "ru": "Неинъекционная процедура: кожу выводят из «спящего» состояния за счёт углекислого газа, который усиливает приток крови и кислорода.",
     "uk": "Неін’єкційна процедура: шкіру виводять зі «сплячого» стану завдяки вуглекислому газу, який посилює приплив крові та кисню.",
     "cs": "Neinvazivní ošetření: pleť se probere ze „spánku“ díky oxidu uhličitému, který zvýší přítok krve a kyslíku.",
-    "en": "A non-injection treatment: carbon dioxide wakes the skin up by increasing the flow of blood and oxygen.",
-    "es": "Un tratamiento sin inyecciones: el dióxido de carbono despierta la piel aumentando el aporte de sangre y oxígeno."
+    "en": "A needle-free treatment: carbon dioxide wakes the skin up by increasing the flow of blood and oxygen.",
+    "es": "Un tratamiento sin agujas: el dióxido de carbono despierta la piel aumentando el aporte de sangre y oxígeno."
    },
    "body": {
     "ru": [
@@ -1894,11 +1894,11 @@
     ],
     "en": [
      "A mask and an activating formula are applied; together they release carbon dioxide. The skin responds by widening its capillaries — blood and oxygen flow increase, the face flushes pink and you feel warmth and a light tingle. The complexion improves and the skin looks denser and better nourished.",
-     "Carboxytherapy works well as preparation for other treatments and as care for tired, dehydrated skin. It is not a replacement for injectables: it does not fill wrinkles or change the contour, but it noticeably refreshes the skin and makes it look alive."
+     "Carboxytherapy works well as preparation for other treatments and as care for tired, dehydrated skin. It does not fill wrinkles or change the contour, but it noticeably refreshes the skin and makes it look alive."
     ],
     "es": [
      "Se aplican una mascarilla y una fórmula activadora que juntas liberan dióxido de carbono. La piel responde dilatando los capilares: aumenta el flujo de sangre y oxígeno, el rostro se sonrosa y se nota calor y un ligero hormigueo. Mejora el tono y la piel se ve más densa y nutrida.",
-     "La carboxiterapia funciona bien como preparación para otros tratamientos y como cuidado de pieles cansadas y deshidratadas. No sustituye a los inyectables: no rellena arrugas ni cambia el óvalo facial, pero refresca la piel de forma notable y la deja con mejor aspecto."
+     "La carboxiterapia funciona bien como preparación para otros tratamientos y como cuidado de pieles cansadas y deshidratadas. No rellena arrugas ni cambia el óvalo facial, pero refresca la piel de forma notable y la deja con mejor aspecto."
     ]
    },
    "who": {
@@ -2051,11 +2051,11 @@
     ],
     "en": [
      "The enzyme mask sets on the face and works for about 40–45 minutes. During that time you feel strong tightening, pulsing and warmth — the skin is being pushed by the increased blood flow. That is a normal reaction and we warn about it in advance: this is not a relaxing treatment, and lying still under that mask does not suit everyone.",
-     "Once the mask is off, the skin looks denser, smoother and fresher, and puffiness goes down. It is often taken as a course for dullness, loss of tone and post-acne marks, and as an alternative to injectables for those not ready for them."
+     "Once the mask is off, the skin looks denser, smoother and fresher, and puffiness goes down. It is often taken as a course for dullness, loss of tone and post-acne marks, and when a client is not yet ready for treatments with a needle."
     ],
     "es": [
      "La mascarilla enzimática se endurece sobre el rostro y actúa unos 40–45 minutos. Durante ese tiempo se nota una tensión fuerte, pulsaciones y calor: la piel se «activa» por el aumento del flujo sanguíneo. Es una reacción normal y avisamos de ella por adelantado: no es un tratamiento relajante y no todo el mundo aguanta tumbada con esa mascarilla.",
-     "Al retirarla, la piel se ve más densa, uniforme y fresca, y baja la hinchazón. Se suele hacer en pauta para falta de luminosidad, pérdida de tono y marcas de acné, y como alternativa a los inyectables cuando aún no se quieren."
+     "Al retirarla, la piel se ve más densa, uniforme y fresca, y baja la hinchazón. Se suele hacer en pauta para falta de luminosidad, pérdida de tono y marcas de acné, y cuando todavía no se quieren tratamientos con aguja."
     ]
    },
    "who": {
@@ -2081,13 +2081,13 @@
      "loss of tone and skin density",
      "a dull complexion, puffiness",
      "post-acne marks and uneven tone",
-     "you are not ready for injectables but want a visible result"
+     "you are not ready for treatments with a needle but want a visible result"
     ],
     "es": [
      "pérdida de tono y densidad",
      "tono apagado, hinchazón",
      "marcas de acné y tono irregular",
-     "no quieres inyectables pero buscas un resultado visible"
+     "no quieres tratamientos con aguja pero buscas un resultado visible"
     ]
    },
    "how": {
@@ -2715,14 +2715,14 @@
      "puffiness and a heavy-looking face in the mornings",
      "neck tension, a clenched jaw, a habit of frowning",
      "loss of skin tone",
-     "you want results without devices or injections",
+     "you want results without devices or needles",
      "course-based care alongside other treatments"
     ],
     "es": [
      "hinchazón y cara «pesada» por la mañana",
      "tensión en el cuello, mandíbula apretada, costumbre de fruncir el ceño",
      "pérdida de tono de la piel",
-     "quieres resultados sin aparatos ni inyecciones",
+     "quieres resultados sin aparatos ni agujas",
      "cuidado en pauta combinado con otros tratamientos"
     ]
    },
@@ -2833,8 +2833,8 @@
     "ru": "Процедуру проводим аппаратом Dermapen: тончайшие иглы создают микроканалы, через которые в кожу попадает коктейль. Без шприцевых инъекций.",
     "uk": "Процедуру проводимо апаратом Dermapen: найтонші голки створюють мікроканали, через які в шкіру потрапляє коктейль. Без шприцевих ін’єкцій.",
     "cs": "Ošetření děláme přístrojem Dermapen: velmi tenké jehličky vytvoří mikrokanálky, kterými se do pleti dostane koktejl. Bez vpichů stříkačkou.",
-    "en": "We do this with a Dermapen: very fine needles create micro-channels through which the cocktail reaches the skin. No syringe injections.",
-    "es": "Lo hacemos con Dermapen: unas agujas muy finas crean microcanales por los que el cóctel llega a la piel. Sin inyecciones con jeringa."
+    "en": "We do this with a Dermapen: very fine needles create micro-channels through which the cocktail reaches the skin. No syringe needed.",
+    "es": "Lo hacemos con Dermapen: unas agujas muy finas crean microcanales por los que el cóctel llega a la piel. Sin jeringas."
    },
    "body": {
     "ru": [
@@ -2894,7 +2894,7 @@
      "post-acne marks and uneven texture",
      "enlarged pores",
      "the neck and under the chin, where the skin is thinner",
-     "you would rather avoid syringe injections"
+     "you would rather avoid a syringe"
     ],
     "es": [
      "piel deshidratada, tirantez, tono apagado",
@@ -2902,7 +2902,7 @@
      "marcas de acné y textura irregular",
      "poros dilatados",
      "cuello y zona bajo el mentón, donde la piel es más fina",
-     "prefieres evitar las inyecciones con jeringa"
+     "prefieres evitar las jeringas"
     ]
    },
    "how": {
@@ -3320,8 +3320,8 @@
     "ru": "Коктейль для кожи головы вводим аппаратом Dermapen через микроканалы, без шприцевых инъекций. Делаем только после осмотра трихоскопом.",
     "uk": "Коктейль для шкіри голови вводимо апаратом Dermapen через мікроканали, без шприцевих ін’єкцій. Робимо лише після огляду трихоскопом.",
     "cs": "Koktejl pro pokožku hlavy zavádíme přístrojem Dermapen přes mikrokanálky, bez vpichů stříkačkou. Děláme až po vyšetření trichoskopem.",
-    "en": "The scalp cocktail goes in through micro-channels made by a Dermapen, with no syringe injections. We only do it after a trichoscopy.",
-    "es": "El cóctel para el cuero cabelludo entra por microcanales hechos con Dermapen, sin inyecciones con jeringa. Solo lo hacemos tras la tricoscopia."
+    "en": "The scalp cocktail goes in through micro-channels made by a Dermapen, with no syringe. We only do it after a trichoscopy.",
+    "es": "El cóctel para el cuero cabelludo entra por microcanales hechos con Dermapen, sin jeringas. Solo lo hacemos tras la tricoscopia."
    },
    "body": {
     "ru": [
@@ -3377,14 +3377,14 @@
      "shedding confirmed by examination",
      "an oily or inflamed scalp",
      "maintenance after a period of shedding",
-     "you would rather avoid syringe injections"
+     "you would rather avoid a syringe"
     ],
     "es": [
      "cabello más fino y menor densidad",
      "caída confirmada en la exploración",
      "cuero cabelludo graso o inflamado",
      "mantenimiento tras una etapa de caída",
-     "prefieres evitar las inyecciones con jeringa"
+     "prefieres evitar las jeringas"
     ]
    },
    "how": {

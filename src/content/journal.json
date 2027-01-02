@@ -2017,7 +2017,7 @@
      {
       "h": "Qué vas a notar",
       "p": [
-       "No prometemos que no notes nada. El impulso del láser es un calor breve. En la electrólisis se nota un hormigueo claro: la aguja no inyecta nada en el folículo, solo conduce corriente hasta la zona de crecimiento del vello, y lo que se nota es esa corriente.",
+       "No prometemos que no notes nada. El impulso del láser es un calor breve. En la electrólisis se nota un hormigueo claro: la aguja no introduce nada en el folículo, solo conduce corriente hasta la zona de crecimiento del vello, y lo que se nota es esa corriente.",
        "La mayoría lo describe como molesto, no como doloroso. Vamos ajustando la intensidad sobre la marcha y en las zonas más sensibles usamos crema anestésica.",
        "Y aparte: el escozor en la piel no forma parte del tratamiento. Si la piel quema, los parámetros están mal elegidos. Dilo en el momento, sin aguantar hasta el final de la sesión."
       ]
@@ -4455,15 +4455,15 @@
     ]
    },
    "en": {
-    "title": "Electrolysis: how it works, and why it is current rather than an injection",
+    "title": "Electrolysis: how it works, and why it is current rather than a jab",
     "seoTitle": "Electrolysis: how it works, what it feels like, who it suits",
     "seoDesc": "The needle injects nothing into the skin — it conducts current to the growth zone. Why it removes light and grey hair and why maintenance does not exist.",
-    "lead": "Electrolysis is the method that attracts the most confusion. People call it an injection, use it to frighten each other, and write it off as outdated. In fact it is the only way to remove hair a laser cannot see at all — and on a woman's face it is the only method we use.",
+    "lead": "Electrolysis is the method that attracts the most confusion. People call it a jab, use it to frighten each other, and write it off as outdated. In fact it is the only way to remove hair a laser cannot see at all — and on a woman's face it is the only method we use.",
     "sections": [
      {
       "h": "What the needle does",
       "p": [
-       "Let me start with the main misunderstanding. In electrolysis the needle injects nothing into the skin. It is not an injection; no substance of any kind goes in.",
+       "Let me start with the main misunderstanding. In electrolysis the needle injects nothing into the skin. It is not a syringe jab; no substance of any kind goes in.",
        "The needle is a conductor. It follows the hair down its own channel, the one the hair grows in, and brings current to the growth zone. The current does the work; the needle only delivers it where it needs to go.",
        "Hence the sensation: you feel current, not a puncture. That gets its own section below, because it is what everyone asks about."
       ]
@@ -4540,15 +4540,15 @@
     ]
    },
    "es": {
-    "title": "Electrólisis: cómo funciona y por qué es corriente, no una inyección",
+    "title": "Electrólisis: cómo funciona y por qué es corriente, no un pinchazo",
     "seoTitle": "Electrólisis: cómo funciona, qué se siente, a quién le sirve",
     "seoDesc": "La aguja no introduce nada en la piel: conduce corriente a la zona de crecimiento. Por qué sirve con vello claro y cano y por qué no hay mantenimiento.",
-    "lead": "La electrólisis es el método sobre el que hay más confusión. La llaman inyección, se usa para asustar, se da por «anticuada». En realidad es la única forma de eliminar un vello que el láser sencillamente no ve, y en la cara de una mujer trabajamos solo con ella.",
+    "lead": "La electrólisis es el método sobre el que hay más confusión. La llaman pinchazo, se usa para asustar, se da por «anticuada». En realidad es la única forma de eliminar un vello que el láser sencillamente no ve, y en la cara de una mujer trabajamos solo con ella.",
     "sections": [
      {
       "h": "Qué hace la aguja",
       "p": [
-       "Empiezo por el malentendido principal. En la electrólisis la aguja no introduce nada en la piel. No es una inyección: dentro no entra ningún producto ni nada parecido.",
+       "Empiezo por el malentendido principal. En la electrólisis la aguja no introduce nada en la piel. No es un pinchazo con jeringa: dentro no entra ningún producto ni nada parecido.",
        "La aguja es un conductor. Baja junto al vello por su propio canal, ese en el que el vello crece, y lleva la corriente hasta la zona de crecimiento. Lo que trabaja es la corriente; la aguja solo la entrega donde hace falta.",
        "De ahí la sensación: se nota la corriente, no un pinchazo. De eso va el apartado siguiente, porque es lo que todo el mundo pregunta."
       ]
@@ -4930,7 +4930,7 @@
      {
       "h": "Scalp treatments",
       "p": [
-       "The main working treatment is scalp mesotherapy with a dermapen: the formula goes in through micro-channels, without syringe injections. It is done only after a trichoscope examination, never by default.",
+       "The main working treatment is scalp mesotherapy with a dermapen: the formula goes in through micro-channels, without a syringe. It is done only after a trichoscope examination, never by default.",
        "A course is usually six to ten treatments one to two weeks apart, with maintenance afterwards. The exact course is set by the trichologist after the examination, not by the price list.",
        "It is not done over inflammation or broken scalp skin, in pregnancy, with blood clotting disorders, or with a tendency to keloid scarring."
       ]
@@ -5013,7 +5013,7 @@
      {
       "h": "Tratamientos del cuero cabelludo",
       "p": [
-       "El tratamiento de trabajo principal es la mesoterapia capilar con dermapen: el cóctel entra por microcanales, sin inyecciones con jeringa. Se hace solo después de la exploración con tricoscopio, nunca por defecto.",
+       "El tratamiento de trabajo principal es la mesoterapia capilar con dermapen: el cóctel entra por microcanales, sin jeringas. Se hace solo después de la exploración con tricoscopio, nunca por defecto.",
        "La pauta suele ser de seis a diez sesiones cada una o dos semanas, y después mantenimiento. La pauta exacta la marca la tricóloga tras la exploración, no la tarifa.",
        "No se hace con inflamación o heridas en el cuero cabelludo, en el embarazo, con trastornos de la coagulación ni con tendencia a cicatrices queloides."
       ]
@@ -7026,7 +7026,7 @@
       "h": "What we do at the clinic",
       "p": [
        "First we take the load off. If the barrier is damaged, there will be no active treatment that day: we do not peel skin in that state, and that is not politeness, it is a condition of the result.",
-       "For dehydrated, tired skin the treatment we reach for most often is carboxytherapy. It is non-injectable: a mask and a formula release carbon dioxide, the skin answers by widening its capillaries, and blood and oxygen flow increase. The face turns pink, you feel warmth and a light tingling. Afterwards the complexion is more even and the skin looks denser and better fed.",
+       "For dehydrated, tired skin the treatment we reach for most often is carboxytherapy. It needs no needles: a mask and a formula release carbon dioxide, the skin answers by widening its capillaries, and blood and oxygen flow increase. The face turns pink, you feel warmth and a light tingling. Afterwards the complexion is more even and the skin looks denser and better fed.",
        "The second common route is a calm treatment with a hydrating mask: forty-five minutes, no redness, no flaking, no downtime. It is not a standalone “cure”, it is a step that works well between more active protocols and during a period when the skin simply needs a rest.",
        "And the home routine. Here it is not an accessory to the treatment but half the result: what to drop, what to bring back, and in what order to apply it. Without that, any January treatment lasts until the first week of the heating season."
       ]
@@ -7110,7 +7110,7 @@
       "h": "Qué hacemos en la clínica",
       "p": [
        "Primero quitamos carga. Si la barrera está dañada, ese día no hay tratamiento activo: no hacemos peeling sobre una piel así, y no es cortesía, es una condición del resultado.",
-       "Para la piel deshidratada y cansada, el tratamiento al que recurrimos más es la carboxiterapia. No es inyectable: una mascarilla y un producto liberan dióxido de carbono, la piel responde dilatando los capilares y aumenta el aporte de sangre y oxígeno. El rostro se sonrosa y se nota calor y un ligero hormigueo. Después el tono queda más uniforme y la piel se ve más densa y nutrida.",
+       "Para la piel deshidratada y cansada, el tratamiento al que recurrimos más es la carboxiterapia. No lleva agujas: una mascarilla y un producto liberan dióxido de carbono, la piel responde dilatando los capilares y aumenta el aporte de sangre y oxígeno. El rostro se sonrosa y se nota calor y un ligero hormigueo. Después el tono queda más uniforme y la piel se ve más densa y nutrida.",
        "La segunda vía habitual es un tratamiento tranquilo con mascarilla hidratante: cuarenta y cinco minutos, sin rojeces, sin descamación, sin recuperación. No es un «tratamiento curativo» por sí solo, sino un paso que funciona bien entre protocolos más activos y en una temporada en la que la piel solo necesita descansar.",
        "Y la rutina de casa. Aquí no es un complemento del tratamiento, sino la mitad del resultado: qué retirar, qué recuperar y en qué orden aplicarlo. Sin eso, cualquier tratamiento de enero dura hasta la primera semana de calefacción."
       ]

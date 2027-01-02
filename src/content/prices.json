@@ -3902,8 +3902,8 @@
   "microcurrentDesc": {
    "ru": "Мягкая неинвазивная процедура. Лифтинг без инъекций.",
    "uk": "М’яка процедура. Ліфтинг без ін’єкцій.",
-   "en": "Gentle non-invasive treatment. Natural lifting without injections.",
-   "es": "Lifting natural sin inyecciones (solo Praga).",
+   "en": "Gentle non-invasive treatment. Natural lifting without needles.",
+   "es": "Lifting natural sin agujas (solo Praga).",
    "cs": "Jemná neinvazivní procedura. Přirozený lifting efekt bez jehel a vpichů."
   },
   "microcurrentDuration": {
@@ -3923,8 +3923,8 @@
   "faceMassageDesc": {
    "ru": "Авторская техника массажа для подтянутого овала лица без инъекций и операций. Уже после первой процедуры лицо выглядит свежее, отдохнувшим и более подтянутым. Массаж сочетает лимфодренаж, глубокую работу с мышцами лица и техники релаксации.",
    "uk": "Авторська техніка масажу для підтягнутого овалу обличчя без ін’єкцій та операцій. Уже після першого сеансу обличчя виглядає свіжіше та більш підтягнутим.",
-   "en": "Signature facial massage technique for a lifted, sculpted face without injections or surgery. Visible results after the very first session.",
-   "es": "Técnica de masaje para un óvalo facial levantado sin inyecciones ni cirugía. Resultados visibles desde la primera sesión.",
+   "en": "Signature facial massage technique for a lifted, sculpted face without needles or surgery. Visible results after the very first session.",
+   "es": "Técnica de masaje para un óvalo facial levantado sin agujas ni cirugía. Resultados visibles desde la primera sesión.",
    "cs": "Autorská technika masáže pro pevnější kontury obličeje bez jehel a operací. Viditelné výsledky již po prvním ošetření."
   },
   "faceMassageDuration": {
